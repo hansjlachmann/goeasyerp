@@ -223,6 +223,7 @@ errors:
   # Request/Input
   ERR_INVALID_REQUEST_BODY: "Ugyldig forespørsel"
   ERR_INVALID_FIELDS: "Ugyldig felt-parameter"
+  ERR_UNKNOWN_FIELD: "Feltet %1 finnes ikke i tabellen %2"
   ERR_INVALID_FILTERS: "Ugyldig filter-parameter"
   ERR_INVALID_SORT_FIELD: "Ugyldig sorteringsfelt"
   ERR_INVALID_PAGE_ID: "Ugyldig side-ID"

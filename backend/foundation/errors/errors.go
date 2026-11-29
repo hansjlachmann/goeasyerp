@@ -141,6 +141,7 @@ const (
 	// Request/Input
 	ErrInvalidRequestBody  ErrorCode = "ERR_INVALID_REQUEST_BODY"
 	ErrInvalidFields       ErrorCode = "ERR_INVALID_FIELDS"
+	ErrUnknownField        ErrorCode = "ERR_UNKNOWN_FIELD"
 	ErrInvalidFilters      ErrorCode = "ERR_INVALID_FILTERS"
 	ErrInvalidSortField    ErrorCode = "ERR_INVALID_SORT_FIELD"
 	ErrInvalidPageID       ErrorCode = "ERR_INVALID_PAGE_ID"
@@ -925,6 +926,12 @@ func InvalidRequestBody() *AppError {
 // InvalidFields creates an error for invalid fields parameter
 func InvalidFields() *AppError {
 	return &AppError{Code: ErrInvalidFields}
+}
+
+// UnknownField: a field named in a request (compact fields) that the table does not have, or
+// one it never sends (sensitive)
+func UnknownField(field, tableCaption string) *AppError {
+	return &AppError{Code: ErrUnknownField, Params: []string{field, tableCaption}}
 }
 
 // InvalidFilters creates an error for invalid filters parameter

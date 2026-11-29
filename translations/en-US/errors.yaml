@@ -223,6 +223,7 @@ errors:
   # Request/Input
   ERR_INVALID_REQUEST_BODY: "Invalid request body"
   ERR_INVALID_FIELDS: "Invalid fields parameter"
+  ERR_UNKNOWN_FIELD: "Field %1 does not exist in table %2"
   ERR_INVALID_FILTERS: "Invalid filters parameter"
   ERR_INVALID_SORT_FIELD: "Invalid sort field"
   ERR_INVALID_PAGE_ID: "Invalid page ID"

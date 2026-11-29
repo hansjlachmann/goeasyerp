@@ -794,6 +794,12 @@ func (h *TablesHandler) ListRecords(c *fiber.Ctx) error {
 			return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.InvalidFields().Message(language)))
 		}
 	}
+	compact := isCompact(c)
+	if compact {
+		if appErr := checkCompactFields(table, requestedFields, i18n.GetInstance().TableCaption(tableName, language)); appErr != nil {
+			return c.Status(400).JSON(apitypes.NewErrorResponse(appErr.Message(language)))
+		}
+	}
 
 	// Pagination window (opt-in): offset/limit (list page windows) or page/page_size.
 	// Then total is the full filtered count. Without either the result set is returned
@@ -856,6 +862,34 @@ func (h *TablesHandler) ListRecords(c *fiber.Ctx) error {
 		}
 	}
 
+	// Pagination metadata: real values when a window was requested, otherwise the
+	// legacy single-page shape (all records reported as page 1).
+	respPage, respPageSize, respTotal, respOffset := 1, len(records), len(records), 0
+	if limit > 0 {
+		respPageSize, respTotal, respOffset = limit, total, offset
+		if pageSize > 0 {
+			respPage = page
+		}
+	}
+	listData := func() map[string]interface{} {
+		return map[string]interface{}{
+			"records":   records,
+			"total":     respTotal,
+			"page":      respPage,
+			"page_size": respPageSize,
+			"offset":    respOffset,
+			"truncated": truncated,
+		}
+	}
+
+	// A compact answer (integrations): the fields asked for, no captions
+	if compact {
+		for i, record := range records {
+			records[i] = compactRecord(table, record, requestedFields)
+		}
+		return c.JSON(apitypes.NewSuccessResponse(listData()))
+	}
+
 	// Get captions
 	ts := i18n.GetInstance()
 	captions := &apitypes.CaptionData{
@@ -878,24 +912,7 @@ func (h *TablesHandler) ListRecords(c *fiber.Ctx) error {
 	// Option field values in the user's language
 	captions.Options = optionCaptions(tableName, table, language)
 
-	// Pagination metadata: real values when a window was requested, otherwise the
-	// legacy single-page shape (all records reported as page 1).
-	respPage, respPageSize, respTotal, respOffset := 1, len(records), len(records), 0
-	if limit > 0 {
-		respPageSize, respTotal, respOffset = limit, total, offset
-		if pageSize > 0 {
-			respPage = page
-		}
-	}
-
-	response := apitypes.NewSuccessResponseWithCaptions(map[string]interface{}{
-		"records":   records,
-		"total":     respTotal,
-		"page":      respPage,
-		"page_size": respPageSize,
-		"offset":    respOffset,
-		"truncated": truncated,
-	}, captions)
+	response := apitypes.NewSuccessResponseWithCaptions(listData(), captions)
 	return c.JSON(response)
 }
 
@@ -936,6 +953,24 @@ func (h *TablesHandler) GetRecord(c *fiber.Ctx) error {
 	// FlowFilters (e.g. Date Filter) the FlowFields apply
 	if err := applyFlowFilters(c, table); err != nil {
 		return c.Status(400).JSON(apitypes.NewErrorResponse(err.Error()))
+	}
+
+	// A compact answer (integrations): fields = the fields to send (and the FlowFields to
+	// calculate), no captions
+	if isCompact(c) {
+		var fields []string
+		if raw := c.Query("fields", ""); raw != "" {
+			if err := json.Unmarshal([]byte(raw), &fields); err != nil {
+				return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.InvalidFields().Message(language)))
+			}
+		}
+		if appErr := checkCompactFields(table, fields, tableCaption); appErr != nil {
+			return c.Status(400).JSON(apitypes.NewErrorResponse(appErr.Message(language)))
+		}
+		if calc := flowFieldsToCalc(table.GetFlowFields(), fields); len(calc) > 0 {
+			table.CalcFields(calc...)
+		}
+		return c.JSON(apitypes.NewSuccessResponse(compactRecord(table, ftables.PublicMap(table), fields)))
 	}
 
 	// Calculate FlowFields

@@ -510,6 +510,27 @@ Rules:
 - A token request does not use cookies and is counted by the rate limit per address
   (300 requests a minute).
 
+Reading data (`GET /api/tables/<table>/list` and `GET /api/tables/<table>/card/<key>`):
+- `compact=true` leaves out the `captions` block (captions, field types, options, lookups — what
+  the pages need) and, with `fields`, cuts each record down to those fields plus its primary key.
+  A field the table does not have is refused (400, naming it). Without `compact` the answer is
+  the pages' one: every field, whatever `fields` says.
+- `fields` = a JSON list of field names, e.g. `["no","name","balance_lcy"]`: only the calculated
+  totals named are worked out (faster).
+- `filters` = a JSON list of `{"field", "expression"}` in the filter syntax of the filter pane
+  (`V1*`, `1000..1999`, `<>0`, `false`); `sort_by` / `sort_order` (`asc`, `desc`); `search`.
+- `page_size` and `page` (at most 1000 a page; `data.total` is the number of all matching
+  records); without them at most 10,000 records come back (`data.truncated` says when more
+  matched).
+
+```bash
+curl -G -H "Authorization: Bearer gee_…" https://erp.example.com/api/tables/Vendor/list \
+  --data-urlencode compact=true \
+  --data-urlencode 'fields=["no","name","balance_lcy"]' \
+  --data-urlencode 'filters=[{"field":"blocked","expression":"false"}]'
+# {"success":true,"data":{"records":[{"no":"V00010","name":"…","balance_lcy":"149140.49"},…],"total":8,…}}
+```
+
 ## Where the server sends mail (SMTP Setup)
 
 Only SUPER users may change SMTP Setup. Its SMTP server is never an address that reaches the
