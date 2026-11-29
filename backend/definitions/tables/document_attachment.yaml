@@ -1,0 +1,130 @@
+table:
+  id: 1173
+  name: Document_Attachment
+  caption: Document Attachment
+  posted: true               # written by the attachment endpoints only: the table API does not insert, delete or rename
+  description: "Document Attachment: a file attached to a record of any table (any type, stored byte for byte), linked to it by its RecordID — renamed with the record, deleted with it. Listed and downloaded with read permission on the record's table, uploaded and deleted with modify permission on it (/api/attachments)."
+  lookup_page_id: 1173
+  fields:
+    - name: entry_no
+      no: 1
+      type: int
+      db_name: entry_no
+      primary_key: true
+
+    # the record the file belongs to
+    - name: record_id
+      no: 2
+      type: RecordID
+      db_name: record_id
+      required: true
+      on_owner_delete: delete
+
+    # the record's table (filled from Record ID on insert)
+    - name: table_id
+      no: 3
+      type: int
+      db_name: table_id
+      table_relation:
+        table: Object
+        field: id
+        validate: false
+        filters:
+          type: {const: 1}
+        lookup_columns:
+          - source: id
+          - source: caption
+            search: name
+
+    - name: table_caption
+      no: 4
+      type: types.Text
+      db_name: table_caption
+      length: 80
+      flow_field: true
+      calc_formula: Lookup
+      source_table: Object_Translation
+      source_field: object_name
+      flow_filters:
+        - field: object_type
+          type: const
+          value: 1
+        - field: object_id
+          type: field
+          value: table_id
+        - field: language_id
+          type: language
+
+    - name: file_name
+      no: 5
+      type: types.Text
+      db_name: file_name
+      length: 250
+
+    - name: file_extension
+      no: 6
+      type: types.Text
+      db_name: file_extension
+      length: 20
+
+    # the type of the file's bytes (never the name's or the client's)
+    - name: content_type
+      no: 7
+      type: types.Text
+      db_name: content_type
+      length: 100
+
+    # bytes
+    - name: file_size
+      no: 8
+      type: int
+      db_name: file_size
+
+    # SHA-256, hex
+    - name: file_hash
+      no: 9
+      type: types.Text
+      db_name: file_hash
+      length: 64
+
+    # the file as uploaded; served only by /api/attachments (sensitive: never by the table API)
+    - name: content
+      no: 10
+      type: "[]byte"
+      db_name: content
+      content: any
+      max_size: 7000000
+      sensitive: true
+
+    - name: description
+      no: 11
+      type: types.Text
+      editable: true   # the user may change it (the other fields come from the upload)
+      db_name: description
+      length: 250
+
+    - name: attached_by
+      no: 12
+      type: types.Code
+      db_name: attached_by
+      length: 50
+      table_relation:
+        table: User
+        field: user_id
+        validate: false   # the user who attached it; not checked
+
+    - name: attached_at
+      no: 13
+      type: types.DateTime
+      db_name: attached_at
+
+  keys:
+    - name: Primary
+      fields: [entry_no]
+      clustered: true
+    - name: Record
+      fields: [record_id, file_hash]
+    - name: Hash
+      fields: [file_hash]
+    - name: Table
+      fields: [table_id, attached_at]

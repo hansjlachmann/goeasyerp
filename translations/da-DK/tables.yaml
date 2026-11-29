@@ -7225,6 +7225,22 @@ tables:
       revoked: "Tilbagekaldt"
       revoked_at: "Tilbagekaldt den"
       revoked_by: "Tilbagekaldt af"
+  document_attachment:
+    caption: "Vedhæftet dokument"
+    fields:
+      entry_no: "Løbenr."
+      record_id: "Post-id"
+      table_id: "Tabel-id"
+      table_caption: "Tabeltekst"
+      file_name: "Filnavn"
+      file_extension: "Filtype"
+      content_type: "Indholdstype"
+      file_size: "Filstørrelse"
+      file_hash: "Filhash"
+      content: "Indhold"
+      description: "Beskrivelse"
+      attached_by: "Vedhæftet af"
+      attached_at: "Vedhæftet"
   bulk_delete_log:
     caption: "Log over massesletning"
     fields:

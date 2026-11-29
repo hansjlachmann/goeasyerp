@@ -563,7 +563,108 @@ changes nothing. A company table's record is updated in the RecordID fields of i
 global table's record in every company and in the global tables. A RecordID field in a global
 table does not follow a company record's rename — a RecordID does not say which company the
 record is in (tablegen warns). Not yet handled: posting (a document moved to the posted tables
-with a new number) and deleting the record a RecordID names.
+with a new number). A RecordID field with `on_owner_delete: delete` takes its rows along when the
+record it names is deleted with its triggers (`Delete(true)`; see §14).
 
 RecordRef needs the database connection, which an app's code does not get (the app audit
 refuses it): RecordRef and RecordID are for the base application's code for now.
+
+## 14. Document Attachments
+
+Any record can have files attached: PDF, JSON, XML, pictures, Office files, anything. They are
+kept in table 1173 Document Attachment, one row per file, linked to the record by its RecordID
+(§13). The file is stored exactly as uploaded, and is never decoded or re-encoded.
+
+### Files in BLOB fields
+
+A BLOB field (`type: "[]byte"`) says what it may hold:
+
+```yaml
+- name: content
+  no: 10
+  type: "[]byte"
+  content: any         # picture (the default) or any
+  max_size: 7000000    # bytes; content: any only (0 or missing: the request limit, 8 MB)
+```
+
+- `picture` is the behaviour pictures always had: PNG, JPEG and WebP only, decoded, re-encoded
+  and scaled.
+- `any` stores the bytes unchanged. The content type comes from the bytes: PDF by its signature,
+  JSON and XML when they parse, otherwise standard sniffing. The file name is never used for the
+  type. An empty file, or one above `max_size`, is refused.
+
+### Turning on the Attachments part on a card
+
+Add a section with `attachments: true` to the card's page YAML. No other code is needed:
+
+```yaml
+      - name: Attachments
+        caption: Attachments
+        attachments: true
+```
+
+The part lists the record's files with their name, size, who attached them and when. It has
+Attach File, Download, Preview (PDF and pictures) and Delete. A new record must be saved first.
+The base application has it on the customer, vendor and project cards, and on the sales and
+purchase orders and invoices.
+
+### What happens to the attachments of a record
+
+- **Rename:** the record keeps its files. The RecordID rename cascade updates them.
+- **Delete with triggers** (`Delete(true)`, the user's delete): the files are deleted in the same
+  transaction. If that fails, the whole delete fails and is rolled back.
+- **Delete without triggers** (`Delete(false)`, e.g. a posting deleting its document): the files
+  stay until the posted documents carry them.
+- **Temporary records:** never touch stored files.
+
+### Permissions
+
+The permissions on Document Attachment apply first. The record's table then decides as well:
+
+- **List and download:** need read on the record's table.
+- **Attach and delete:** need modify on it.
+
+A user who may not see purchase invoices sees none of their files. The table API never writes
+the table (it is `posted`), only its Description, and never serves the content (`sensitive`).
+Page 1173 Document Attachments (Administration) shows only the files of tables the user may
+read.
+
+### API endpoints
+
+The endpoints work with the session cookie and with API tokens (`docs/operations.md`,
+"Integration users and API tokens").
+
+| Request | What it does |
+| --- | --- |
+| `POST /api/attachments` | multipart `record_id`, `description`, `file`. The new entry, with `entry_no`, `file_hash` (SHA-256) and `content_type`. |
+| `GET /api/attachments?record_id=23:V10000` | The record's attachments, metadata only. `?table=Vendor&key=V10000` finds the record by table and key. |
+| `GET /api/attachments/:entry_no/download` | The file. |
+| `GET /api/attachments/:entry_no/preview` | A PDF or PNG/JPEG/WebP shown in the browser. Other types: 415. |
+| `DELETE /api/attachments/:entry_no` | Deletes the attachment. |
+| `POST /api/attachments/:entry_no/link` | `{"record_id": "38:2|1023"}`. The same file on another record too, e.g. the purchase invoice made from an incoming document. |
+
+The same file (by its hash) may be attached to several records, but only once to the same
+record.
+
+```sh
+curl -H "Authorization: Bearer $GOEASYERP_TOKEN" \
+     -F record_id=23:V10000 -F description="Signed terms" -F file=@terms.pdf \
+     https://erp.example.com/api/attachments
+curl -H "Authorization: Bearer $GOEASYERP_TOKEN" -OJ \
+     https://erp.example.com/api/attachments/12/download
+```
+
+### Download security
+
+These rules are never weakened:
+
+- A download is always `Content-Disposition: attachment` with the name as
+  `filename*=UTF-8''…`, plus `X-Content-Type-Options: nosniff`.
+- HTML, SVG, XML and script types are sent as `application/octet-stream`, so a browser never
+  shows them as a page of the site.
+- Only PDF and PNG/JPEG/WebP have a preview. It is sent `inline` with
+  `Content-Security-Policy: sandbox`.
+
+A page action can fetch such a file for its selected row with
+`file_url: /api/attachments/{entry_no}/download`, plus `file_preview: true` to show it instead of
+saving it. The path must be under `/api/`.

@@ -146,6 +146,9 @@ type Section struct {
 	// Matrix: instead of fields, the section shows a table's records against periods (classic
 	// matrix forms: G/L Budget by Periods)
 	Matrix *Matrix `yaml:"matrix,omitempty" json:"matrix,omitempty"`
+	// Attachments: instead of fields, the section shows the files attached to the card's record
+	// (Document Attachment, linked by its RecordID: upload, download, preview, delete)
+	Attachments bool `yaml:"attachments,omitempty" json:"attachments,omitempty"`
 }
 
 // Matrix is a card section of a table's records (rows) against periods (columns): each cell is
@@ -380,6 +383,12 @@ type Action struct {
 	// the list loads again — a temporary source page searches again (Navigate's Find)
 	ApplyHeaderFields bool   `yaml:"apply_header_fields,omitempty" json:"apply_header_fields,omitempty"`
 	RunObject         string `yaml:"run_object,omitempty" json:"run_object,omitempty"` // Run codeunit, report, etc.
+	// FileURL (optional): the action gets a file from the server for the selected row and saves
+	// it — a path under /api/ with {field} replaced by the row's values
+	// ("/api/attachments/{entry_no}/download"); with FilePreview the file is shown in a window
+	// over the page instead (PDF, pictures)
+	FileURL     string `yaml:"file_url,omitempty" json:"file_url,omitempty"`
+	FilePreview bool   `yaml:"file_preview,omitempty" json:"file_preview,omitempty"`
 	// Enabled: actions are enabled unless the YAML says enabled: false (a missing value is
 	// omitted from the JSON; a plain bool sent false and disabled such actions and their shortcuts)
 	Enabled *bool `yaml:"enabled,omitempty" json:"enabled,omitempty"`

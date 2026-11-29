@@ -1357,6 +1357,10 @@ pages:
       total_usage_cost: "Total – Total Cost"
       total_inv_profit: "Total – Profit"
       total_inv_profit_pct: "Total – Profit %"
+  document_attachments:
+    caption: "Document Attachments"
+    fields:
+      record: "Record"
   bulk_deletes:
     caption: "Bulk Deletes"
   api_tokens:

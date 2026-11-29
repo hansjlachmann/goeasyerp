@@ -612,6 +612,7 @@ type flowFieldFilterer interface {
 // expressions) and search with search_fields (case-insensitive "contains"). Field names end
 // up in SQL text: only real, non-sensitive columns of the table are accepted.
 func applyListQuery(c *fiber.Ctx, table ftables.Table, language string) error {
+	applyRowRestriction(table, c.Params("table"), getSession(c))
 	if sortBy := c.Query("sort_by", ""); sortBy != "" {
 		// A stored column, or a Sum/Count FlowField (sorted on its calculated value)
 		sortable := ftables.IsQueryableColumn(table, sortBy)
@@ -928,6 +929,9 @@ func (h *TablesHandler) GetRecord(c *fiber.Ctx) error {
 	if !table.Get(parseRecordKey(id, table)) {
 		return c.Status(404).JSON(apitypes.NewErrorResponse(apperrors.RecordNotFound(tableCaption, id).Message(language)))
 	}
+	if !rowAllowed(table, tableName, sess) {
+		return c.Status(404).JSON(apitypes.NewErrorResponse(apperrors.RecordNotFound(tableCaption, id).Message(language)))
+	}
 
 	// FlowFilters (e.g. Date Filter) the FlowFields apply
 	if err := applyFlowFilters(c, table); err != nil {
@@ -1038,6 +1042,9 @@ func (h *TablesHandler) ModifyRecord(c *fiber.Ctx) error {
 
 	// Get existing record (supports composite keys via comma-separated values)
 	if !table.Get(parseRecordKey(id, table)) {
+		return c.Status(404).JSON(apitypes.NewErrorResponse(apperrors.RecordNotFound(tableCaption, id).Message(language)))
+	}
+	if !rowAllowed(table, tableName, sess) {
 		return c.Status(404).JSON(apitypes.NewErrorResponse(apperrors.RecordNotFound(tableCaption, id).Message(language)))
 	}
 	_, oldKey := fullPrimaryKey(table)
@@ -1161,6 +1168,9 @@ func (h *TablesHandler) DeleteRecord(c *fiber.Ctx) error {
 
 	// Get existing record (supports composite keys via comma-separated values)
 	if !table.Get(parseRecordKey(id, table)) {
+		return c.Status(404).JSON(apitypes.NewErrorResponse(apperrors.RecordNotFound(tableCaption, id).Message(language)))
+	}
+	if !rowAllowed(table, tableName, sess) {
 		return c.Status(404).JSON(apitypes.NewErrorResponse(apperrors.RecordNotFound(tableCaption, id).Message(language)))
 	}
 

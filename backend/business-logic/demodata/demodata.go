@@ -230,6 +230,8 @@ type Counts struct {
 	PostedPurchReceipts int
 	PostedPurchInvoices int
 	PostedPurchCrMemos  int
+	// Files attached to a vendor and the open purchase invoice (Document Attachment)
+	DocumentAttachments int
 	// AccountingPeriods: monthly periods of the fiscal years from two years ago to this year
 	// and the first period of the next year; the oldest year is closed
 	AccountingPeriods int
@@ -642,6 +644,9 @@ func Create(db database.Executor, company string, dbType database.DBType, opts O
 		err = insertDemoJournals(ftables.DBSource(exec, company, dbType), today, &counts, p)
 		if err == nil {
 			err = insertDemoReminders(ftables.DBSource(exec, company, dbType), types.NewDateFromTime(today), opts, &counts)
+		}
+		if err == nil {
+			err = insertDemoAttachments(ftables.DBSource(exec, company, dbType), &counts)
 		}
 		if err == nil && opts.AdjustExchRates != nil {
 			err = adjustDemoExchRates(ftables.DBSource(exec, company, dbType), types.NewDateFromTime(today), opts.AdjustExchRates, &counts)

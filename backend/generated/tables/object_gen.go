@@ -800,7 +800,7 @@ func (t *Object) renameReferences(field string, oldValue, newValue interface{}) 
 		condValue  int
 	}
 	references := map[string][]reference{
-		"id": {{"BOM_Journal_Template", false, "page_id", "", 0}, {"Change_Log_Setup_Table", true, "table_no", "", 0}, {"Date_Compr_Register", false, "table_id", "", 0}, {"FA_Journal_Template", false, "page_id", "", 0}, {"FA_Journal_Template", false, "maint_posting_report_id", "", 0}, {"FA_Reclass_Journal_Template", false, "page_id", "", 0}, {"Gen_Journal_Template", false, "page_id", "", 0}, {"Insurance_Journal_Template", false, "page_id", "", 0}, {"Intrastat_Jnl_Template", false, "page_id", "", 0}, {"Item_Journal_Template", false, "page_id", "", 0}, {"Job_Queue", false, "object_id_to_run", "object_type_to_run", 0}, {"Job_Queue", false, "object_id_to_run", "object_type_to_run", 1}, {"Permission", true, "object_id", "object_type", 1}, {"Permission", true, "object_id", "object_type", 2}, {"Printer_Selection", true, "report_id", "", 0}, {"Project_Journal_Template", false, "page_id", "", 0}, {"Report_Selections", false, "report_id", "", 0}, {"Req_Wksh_Template", false, "page_id", "", 0}, {"Res_Journal_Template", false, "page_id", "", 0}, {"Setup_Checklist_Line", false, "table_id", "", 0}, {"Setup_Checklist_Line", false, "page_id", "", 0}, {"Tax_Statement_Template", false, "page_id", "", 0}, {"User_Preferences", true, "page_id", "", 0}},
+		"id": {{"BOM_Journal_Template", false, "page_id", "", 0}, {"Change_Log_Setup_Table", true, "table_no", "", 0}, {"Date_Compr_Register", false, "table_id", "", 0}, {"Document_Attachment", false, "table_id", "", 0}, {"FA_Journal_Template", false, "page_id", "", 0}, {"FA_Journal_Template", false, "maint_posting_report_id", "", 0}, {"FA_Reclass_Journal_Template", false, "page_id", "", 0}, {"Gen_Journal_Template", false, "page_id", "", 0}, {"Insurance_Journal_Template", false, "page_id", "", 0}, {"Intrastat_Jnl_Template", false, "page_id", "", 0}, {"Item_Journal_Template", false, "page_id", "", 0}, {"Job_Queue", false, "object_id_to_run", "object_type_to_run", 0}, {"Job_Queue", false, "object_id_to_run", "object_type_to_run", 1}, {"Permission", true, "object_id", "object_type", 1}, {"Permission", true, "object_id", "object_type", 2}, {"Printer_Selection", true, "report_id", "", 0}, {"Project_Journal_Template", false, "page_id", "", 0}, {"Report_Selections", false, "report_id", "", 0}, {"Req_Wksh_Template", false, "page_id", "", 0}, {"Res_Journal_Template", false, "page_id", "", 0}, {"Setup_Checklist_Line", false, "table_id", "", 0}, {"Setup_Checklist_Line", false, "page_id", "", 0}, {"Tax_Statement_Template", false, "page_id", "", 0}, {"User_Preferences", true, "page_id", "", 0}},
 	}
 	var companies []string
 	rows, err := t.db.Query(`SELECT name FROM "Company"`)
@@ -849,6 +849,14 @@ func (t *Object) Delete(runTrigger bool) bool {
 			fmt.Printf("Error: OnDelete trigger failed: %v\n", err)
 			t.triggerErr = err
 			return false
+		}
+		// The rows that belong to the record (RecordID fields with on_owner_delete: delete,
+		// e.g. its attachments) go with it, in the delete's transaction
+		if t.temp == nil && recordid.HasOwnedFields() {
+			if err := recordid.DeleteOwned(t.db, t.dbType, t.company, t, true); err != nil {
+				t.triggerErr = err
+				return false
+			}
 		}
 	}
 

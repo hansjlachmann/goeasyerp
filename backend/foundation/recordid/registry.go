@@ -18,6 +18,9 @@ type Field struct {
 	Table  string // the table's name (its database table: "<company>$<Table>" or, global, "<Table>")
 	Column string
 	Global bool
+	// DeleteWithOwner (YAML on_owner_delete: delete): the rows go when the record they refer
+	// to is deleted with its triggers (DeleteOwned) — a record's attachments
+	DeleteWithOwner bool
 }
 
 var (
@@ -64,6 +67,19 @@ func HasFields() bool {
 	mu.RLock()
 	defer mu.RUnlock()
 	return len(fields) > 0
+}
+
+// HasOwnedFields reports whether a field of type RecordID takes its rows along when the record
+// it refers to is deleted (the generated Delete looks for them only then)
+func HasOwnedFields() bool {
+	mu.RLock()
+	defer mu.RUnlock()
+	for _, f := range fields {
+		if f.DeleteWithOwner {
+			return true
+		}
+	}
+	return false
 }
 
 // RegisterTables sets how a table's fields are found by its number (the generated code)
@@ -140,7 +156,7 @@ func RenameReferences(db database.Executor, dbType database.DBType, company stri
 	}
 	var companies []string
 	if global {
-		names, err := companyNames(db)
+		names, err := companyNames(db, dbType)
 		if err != nil {
 			return err
 		}
@@ -153,21 +169,17 @@ func RenameReferences(db database.Executor, dbType database.DBType, company stri
 		return ErrTooLong
 	}
 	for _, f := range Fields() {
-		var physical []string
-		switch {
-		case f.Global && global:
-			physical = []string{f.Table}
-		case f.Global:
-			continue
-		default:
-			for _, c := range companies {
-				physical = append(physical, c+"$"+f.Table)
+		for _, table := range physicalTables(f, companies, global) {
+			found, err := tableExists(db, dbType, table)
+			if err != nil {
+				return err
 			}
-		}
-		for _, table := range physical {
+			if !found {
+				continue // no table, no references (a database the table sync has not reached)
+			}
 			query := fmt.Sprintf(`UPDATE %s SET %s = %s WHERE %s = %s`, quote(table), quote(f.Column), placeholder(dbType, 1),
 				quote(f.Column), placeholder(dbType, 2))
-			_, err := db.Exec(query, renamed, old)
+			_, err = db.Exec(query, renamed, old)
 			if err != nil {
 				return fmt.Errorf("RecordID references in %s.%s: %w", table, f.Column, err)
 			}
@@ -176,8 +188,69 @@ func RenameReferences(db database.Executor, dbType database.DBType, company stri
 	return nil
 }
 
+// DeleteOwned deletes the rows that belong to a record being deleted: in every registered
+// RecordID field with DeleteWithOwner, the rows whose value is the record's RecordID — the
+// generated Delete (with triggers), in the delete's executor; the first error is returned, so
+// the delete fails. Which tables are looked in follows RenameReferences: a company record's
+// rows in its company, a global record's in every company and the global tables.
+func DeleteOwned(db database.Executor, dbType database.DBType, company string, rec Described, global bool) error {
+	id, err := Format(rec)
+	if err != nil {
+		return err
+	}
+	var companies []string
+	if global {
+		companies, err = companyNames(db, dbType)
+		if err != nil {
+			return err
+		}
+	} else {
+		companies = []string{company}
+	}
+	for _, f := range Fields() {
+		if !f.DeleteWithOwner {
+			continue
+		}
+		for _, table := range physicalTables(f, companies, global) {
+			found, err := tableExists(db, dbType, table)
+			if err != nil {
+				return err
+			}
+			if !found {
+				continue
+			}
+			query := fmt.Sprintf(`DELETE FROM %s WHERE %s = %s`, quote(table), quote(f.Column), placeholder(dbType, 1))
+			_, err = db.Exec(query, id.String())
+			if err != nil {
+				return fmt.Errorf("rows of %s.%s that belong to %s: %w", table, f.Column, id, err)
+			}
+		}
+	}
+	return nil
+}
+
+// physicalTables are the database tables of a RecordID field that can refer to a record of
+// the companies (a global field only to a global record)
+func physicalTables(f Field, companies []string, global bool) []string {
+	switch {
+	case f.Global && global:
+		return []string{f.Table}
+	case f.Global:
+		return nil
+	}
+	physical := make([]string, 0, len(companies))
+	for _, c := range companies {
+		physical = append(physical, c+"$"+f.Table)
+	}
+	return physical
+}
+
 // companyNames are the companies (the global Company table), in name order
-func companyNames(db database.Executor) ([]string, error) {
+func companyNames(db database.Executor, dbType database.DBType) ([]string, error) {
+	found, err := tableExists(db, dbType, "Company")
+	if err != nil || !found {
+		return nil, err
+	}
 	rows, err := db.Query(`SELECT name FROM "Company"`)
 	if err != nil {
 		return nil, err
@@ -203,4 +276,19 @@ func placeholder(dbType database.DBType, n int) string {
 		return "$" + strconv.Itoa(n)
 	}
 	return "?"
+}
+
+// tableExists reports whether the database has the table (in the search path on PostgreSQL) —
+// asked before a statement on it, since a failed statement ends a PostgreSQL transaction
+func tableExists(db database.Executor, dbType database.DBType, name string) (bool, error) {
+	var found bool
+	var err error
+	if dbType == database.DBTypePostgres {
+		err = db.QueryRow(`SELECT to_regclass($1) IS NOT NULL`, quote(name)).Scan(&found)
+	} else {
+		var n int
+		err = db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?`, name).Scan(&n)
+		found = n > 0
+	}
+	return found, err
 }

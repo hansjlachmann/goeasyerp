@@ -99,6 +99,11 @@ page:
           - source: vat_registration_no
           - source: eu_3_party_trade
 
+      # the files attached to the record (Document Attachment, by its RecordID)
+      - name: Attachments
+        caption: Attachments
+        attachments: true
+
   actions:
     - name: Back to List
       caption: Back to List

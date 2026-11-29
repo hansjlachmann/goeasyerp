@@ -75,6 +75,7 @@ export interface Section {
 	subpage?: Subpage; // instead of fields: a list page linked to the card's record
 	period_grid?: PeriodGrid; // instead of fields: the record's FlowFields per period
 	matrix?: Matrix; // instead of fields: a table's records against periods
+	attachments?: boolean; // instead of fields: the files attached to the card's record
 }
 
 /** A card section of a table's records (rows) against periods (columns): a FlowField per cell */
@@ -212,6 +213,8 @@ export interface Action {
 	run_page_params?: Record<string, string>; // page parameters of the opened page from this record's fields (parameter → field)
 	apply_header_fields?: boolean; // the header fields as typed become the page's parameters and the list loads again (Navigate's Find)
 	run_object?: string; // "codeunit:455", "report:93", a function "table:Job_Queue_Entry.ShowLineNo"
+	file_url?: string; // a file of the selected row from the server: a path under /api/ with {field} placeholders
+	file_preview?: boolean; // with file_url: shown over the page (PDF, pictures) instead of saved
 	enabled?: boolean;
 	denied?: boolean; // the user may not run it (sent with enabled false)
 	items?: Action[]; // a menu button: its menu items (each an action of its own)

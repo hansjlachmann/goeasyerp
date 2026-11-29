@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    download: "Last ned"
     amount_by_period: "Beløp per periode"
     from_history: "Fra historikk"
     import_or_export_budget: "Importer eller eksporter budsjett"
@@ -359,6 +360,7 @@ common:
 
   # Card page sections (page YAML section name in snake case)
   sections:
+    attachments: "Vedlegg"
     # Payments and checks
     check: "Sjekk"
     # Statistics pages
@@ -449,6 +451,7 @@ common:
 
   # Menu items
   menu:
+    document_attachments: "Dokumentvedlegg"
     drop_shipment_status: "Status for direkteleveringer"
     project_list: "Prosjektliste"
     project_register: "Prosjektjournal"

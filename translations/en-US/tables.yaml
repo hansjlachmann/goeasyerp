@@ -7225,6 +7225,22 @@ tables:
       revoked: "Revoked"
       revoked_at: "Revoked At"
       revoked_by: "Revoked By"
+  document_attachment:
+    caption: "Document Attachment"
+    fields:
+      entry_no: "Entry No."
+      record_id: "Record ID"
+      table_id: "Table ID"
+      table_caption: "Table Caption"
+      file_name: "File Name"
+      file_extension: "File Extension"
+      content_type: "Content Type"
+      file_size: "File Size"
+      file_hash: "File Hash"
+      content: "Content"
+      description: "Description"
+      attached_by: "Attached By"
+      attached_at: "Attached At"
   bulk_delete_log:
     caption: "Bulk Delete Log"
     fields:

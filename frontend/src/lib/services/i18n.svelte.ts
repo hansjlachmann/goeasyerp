@@ -199,7 +199,8 @@ export const BTN = {
 	PDF: 'BTN_PDF',
 	CLOSE: 'BTN_CLOSE',
 	SHOW_ENTRIES: 'BTN_SHOW_ENTRIES', // an error's details (the G/L entries that do not balance)
-	EXPORT: 'BTN_EXPORT'
+	EXPORT: 'BTN_EXPORT',
+	DOWNLOAD: 'BTN_DOWNLOAD'
 } as const;
 
 export const LOGIN = {
@@ -320,8 +321,23 @@ export const PICTURE = {
 	DELETE_CONFIRM: 'PICTURE_DELETE_CONFIRM'
 } as const;
 
+export const ATTACH = {
+	NONE: 'ATTACH_NONE',
+	COUNT: 'ATTACH_COUNT',
+	COUNT_ONE: 'ATTACH_COUNT_ONE',
+	UPLOAD: 'ATTACH_UPLOAD',
+	FILE_NAME: 'ATTACH_FILE_NAME',
+	SIZE: 'ATTACH_SIZE',
+	BY: 'ATTACH_BY',
+	AT: 'ATTACH_AT',
+	DELETE_TITLE: 'ATTACH_DELETE_TITLE',
+	DELETE_CONFIRM: 'ATTACH_DELETE_CONFIRM',
+	UPLOADING: 'ATTACH_UPLOADING'
+} as const;
+
 export const CARD = {
 	SAVE_FIRST: 'CARD_SAVE_FIRST', // a subpage of a record that is not saved yet
+	SAVE_FIRST_FILES: 'CARD_SAVE_FIRST_FILES', // the attachments of a record that is not saved yet
 	NO_RECORD: 'CARD_NO_RECORD',
 	SELECT_OR_CREATE: 'CARD_SELECT_OR_CREATE',
 	CREATE_NEW: 'CARD_CREATE_NEW',

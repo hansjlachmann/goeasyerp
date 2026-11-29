@@ -811,6 +811,14 @@ func (t *TransportMethod) Delete(runTrigger bool) bool {
 				return false
 			}
 		}
+		// The rows that belong to the record (RecordID fields with on_owner_delete: delete,
+		// e.g. its attachments) go with it, in the delete's transaction
+		if t.temp == nil && recordid.HasOwnedFields() {
+			if err := recordid.DeleteOwned(t.db, t.dbType, t.company, t, false); err != nil {
+				t.triggerErr = err
+				return false
+			}
+		}
 	}
 
 	return t.rec().Delete()

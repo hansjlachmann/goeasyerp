@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fileActionPath, openFile } from '#lib/utils/fileAction.js';
 	import { rootFontScale, scaledWidth, watchRootLayout } from '#lib/utils/fontScale.js';
 	import type { PageDefinition, Field } from '#lib/types/pages.js';
 	import { navigationQuery, type NavigationQuery } from '#lib/utils/recordNavigation.js';
@@ -912,7 +913,7 @@
 	// runs on the list's filters
 	function menuItemDisabled(item: Action): boolean {
 		if (item.enabled === false) return true;
-		return !!(item.run_object || item.run_page || item.run_page_field) && !runsOnListFilters(item.run_object) && !selectedRecord;
+		return !!(item.run_object || item.run_page || item.run_page_field || item.file_url) && !runsOnListFilters(item.run_object) && !selectedRecord;
 	}
 
 	// The page's own actions (top level): buttons; their menu buttons' items are menu items
@@ -1018,6 +1019,12 @@
 		const action = allActions().find(a => a.name === actionName);
 		if (action?.run_object) {
 			await handleRunObject(action.run_object);
+			return;
+		}
+		// file_url: the selected row's file from the server, saved or shown over the list
+		if (action?.file_url) {
+			const path = fileActionPath(action.file_url, selectedRecord);
+			if (path) await openFile(path, !!action.file_preview);
 			return;
 		}
 		// run_page: open the page, filtered to the selected row when the action names a filter

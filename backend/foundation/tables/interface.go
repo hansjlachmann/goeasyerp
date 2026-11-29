@@ -134,6 +134,11 @@ type FieldInfo struct {
 	ReadOnly bool
 	// DecimalPlaces (YAML decimal_places, classic DecimalPlaces): "min:max" digits shown
 	DecimalPlaces string
+	// AnyContent (BLOB fields, YAML content: any): any file, stored byte for byte and served
+	// as a download (foundation/blobfile); false: a picture (re-encoded)
+	AnyContent bool
+	// MaxSize (content: any, YAML max_size): the largest file in bytes; 0 the request limit
+	MaxSize int
 }
 
 // LookupColumnInfo defines a column to display in the lookup dropdown

@@ -1357,6 +1357,10 @@ pages:
       total_usage_cost: "I alt – Kostpris i alt"
       total_inv_profit: "I alt – Avance"
       total_inv_profit_pct: "I alt – Avancepct."
+  document_attachments:
+    caption: "Vedhæftede dokumenter"
+    fields:
+      record: "Post"
   bulk_deletes:
     caption: "Massesletninger"
   api_tokens:

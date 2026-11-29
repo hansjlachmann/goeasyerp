@@ -5,7 +5,7 @@
 	import Modal from './Modal.svelte';
 	import Button from './Button.svelte';
 	import { t, BTN, DLG } from '#lib/services/i18n.svelte.js';
-	import { printPreview, printPdf, downloadPdf, closePreview } from '#lib/utils/printout.js';
+	import { printPreview, printPdf, downloadPdf, downloadBlob, closePreview } from '#lib/utils/printout.js';
 
 	const preview = $derived($printPreview);
 
@@ -19,14 +19,28 @@
 	<Modal open={true} size="expanded" onclose={close}>
 		<div class="print-preview">
 			<div class="preview-bar">
-				<h3 class="preview-title">{t(DLG.PRINT_PREVIEW)} – {preview.filename}</h3>
-				<div class="preview-actions">
-					<Button variant="primary" onclick={() => printPdf(preview.blob)}>{t(BTN.PRINT)}</Button>
-					<Button variant="secondary" onclick={() => downloadPdf(preview.blob, preview.filename)}>{t(BTN.PDF)}</Button>
-					<Button variant="secondary" onclick={close}>{t(BTN.CLOSE)}</Button>
-				</div>
+				{#if preview.file}
+					<!-- an attached file (PDF or picture): its name, saved as it is -->
+					<h3 class="preview-title">{preview.filename}</h3>
+					<div class="preview-actions">
+						<Button variant="primary" onclick={() => downloadBlob(preview.blob, preview.filename)}>{t(BTN.DOWNLOAD)}</Button>
+						<Button variant="secondary" onclick={close}>{t(BTN.CLOSE)}</Button>
+					</div>
+				{:else}
+					<h3 class="preview-title">{t(DLG.PRINT_PREVIEW)} – {preview.filename}</h3>
+					<div class="preview-actions">
+						<Button variant="primary" onclick={() => printPdf(preview.blob)}>{t(BTN.PRINT)}</Button>
+						<Button variant="secondary" onclick={() => downloadPdf(preview.blob, preview.filename)}>{t(BTN.PDF)}</Button>
+						<Button variant="secondary" onclick={close}>{t(BTN.CLOSE)}</Button>
+					</div>
+				{/if}
 			</div>
-			<iframe class="preview-frame" src={preview.url} title={preview.filename}></iframe>
+			{#if preview.file && preview.blob.type !== 'application/pdf'}
+				<!-- a picture: sandboxed (the browser's PDF viewer does not run in a sandbox) -->
+				<iframe class="preview-frame" src={preview.url} title={preview.filename} sandbox=""></iframe>
+			{:else}
+				<iframe class="preview-frame" src={preview.url} title={preview.filename}></iframe>
+			{/if}
 		</div>
 	</Modal>
 {/if}

@@ -805,7 +805,7 @@ func (t *User) renameReferences(field string, oldValue, newValue interface{}) er
 		condValue  int
 	}
 	references := map[string][]reference{
-		"user_id": {{"API_Token", true, "user_id", "", 0}, {"Bank_Account_Ledger_Entry", false, "user_id", "", 0}, {"BOM_Register", false, "user_id", "", 0}, {"Bulk_Delete_Log", true, "user_id", "", 0}, {"Change_Log_Entry", true, "user_id", "", 0}, {"Check_Ledger_Entry", false, "user_id", "", 0}, {"Customer Ledger Entry", false, "user_id", "", 0}, {"Date_Compr_Register", false, "user_id", "", 0}, {"FA_Journal_Setup", false, "user_id", "", 0}, {"FA_Register", false, "user_id", "", 0}, {"FA_Ledger_Entry", false, "user_id", "", 0}, {"G_L_Budget_Entry", false, "user_id", "", 0}, {"G_L_Entry", false, "user_id", "", 0}, {"G_L_Register", false, "user_id", "", 0}, {"Ins_Coverage_Ledger_Entry", false, "user_id", "", 0}, {"Insurance_Register", false, "user_id", "", 0}, {"Issued_Fin_Charge_Memo_Header", false, "user_id", "", 0}, {"Issued_Reminder_Header", false, "user_id", "", 0}, {"Item_Ledger_Entry", false, "user_id", "", 0}, {"Item_Register", false, "user_id", "", 0}, {"Job_Queue", false, "user_id", "", 0}, {"Maintenance_Ledger_Entry", false, "user_id", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "user_id", "", 0}, {"Printer_Selection", true, "user_id", "", 0}, {"Project_Budget_Entry", false, "user_id", "", 0}, {"Project_Ledger_Entry", false, "user_id", "", 0}, {"Project_Register", false, "user_id", "", 0}, {"Refused_Posting", false, "user_id", "", 0}, {"Reminder_Fin_Charge_Entry", false, "user_id", "", 0}, {"Res_Ledger_Entry", false, "user_id", "", 0}, {"Resource_Register", false, "user_id", "", 0}, {"Security_Event", true, "user_id", "", 0}, {"Setup_Checklist_Line", false, "responsible_id", "", 0}, {"Tax_Entry", false, "user_id", "", 0}, {"User_Personalization", true, "user_id", "", 0}, {"User_Setup", false, "user_id", "", 0}, {"User_Theme", true, "user_id", "", 0}, {"User_Time_Register", false, "user_id", "", 0}, {"User_Member", true, "user_id", "", 0}, {"Vendor Ledger Entry", false, "user_id", "", 0}},
+		"user_id": {{"API_Token", true, "user_id", "", 0}, {"Bank_Account_Ledger_Entry", false, "user_id", "", 0}, {"BOM_Register", false, "user_id", "", 0}, {"Bulk_Delete_Log", true, "user_id", "", 0}, {"Change_Log_Entry", true, "user_id", "", 0}, {"Check_Ledger_Entry", false, "user_id", "", 0}, {"Customer Ledger Entry", false, "user_id", "", 0}, {"Date_Compr_Register", false, "user_id", "", 0}, {"Document_Attachment", false, "attached_by", "", 0}, {"FA_Journal_Setup", false, "user_id", "", 0}, {"FA_Register", false, "user_id", "", 0}, {"FA_Ledger_Entry", false, "user_id", "", 0}, {"G_L_Budget_Entry", false, "user_id", "", 0}, {"G_L_Entry", false, "user_id", "", 0}, {"G_L_Register", false, "user_id", "", 0}, {"Ins_Coverage_Ledger_Entry", false, "user_id", "", 0}, {"Insurance_Register", false, "user_id", "", 0}, {"Issued_Fin_Charge_Memo_Header", false, "user_id", "", 0}, {"Issued_Reminder_Header", false, "user_id", "", 0}, {"Item_Ledger_Entry", false, "user_id", "", 0}, {"Item_Register", false, "user_id", "", 0}, {"Job_Queue", false, "user_id", "", 0}, {"Maintenance_Ledger_Entry", false, "user_id", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "user_id", "", 0}, {"Printer_Selection", true, "user_id", "", 0}, {"Project_Budget_Entry", false, "user_id", "", 0}, {"Project_Ledger_Entry", false, "user_id", "", 0}, {"Project_Register", false, "user_id", "", 0}, {"Refused_Posting", false, "user_id", "", 0}, {"Reminder_Fin_Charge_Entry", false, "user_id", "", 0}, {"Res_Ledger_Entry", false, "user_id", "", 0}, {"Resource_Register", false, "user_id", "", 0}, {"Security_Event", true, "user_id", "", 0}, {"Setup_Checklist_Line", false, "responsible_id", "", 0}, {"Tax_Entry", false, "user_id", "", 0}, {"User_Personalization", true, "user_id", "", 0}, {"User_Setup", false, "user_id", "", 0}, {"User_Theme", true, "user_id", "", 0}, {"User_Time_Register", false, "user_id", "", 0}, {"User_Member", true, "user_id", "", 0}, {"Vendor Ledger Entry", false, "user_id", "", 0}},
 	}
 	var companies []string
 	rows, err := t.db.Query(`SELECT name FROM "Company"`)
@@ -854,6 +854,14 @@ func (t *User) Delete(runTrigger bool) bool {
 			fmt.Printf("Error: OnDelete trigger failed: %v\n", err)
 			t.triggerErr = err
 			return false
+		}
+		// The rows that belong to the record (RecordID fields with on_owner_delete: delete,
+		// e.g. its attachments) go with it, in the delete's transaction
+		if t.temp == nil && recordid.HasOwnedFields() {
+			if err := recordid.DeleteOwned(t.db, t.dbType, t.company, t, true); err != nil {
+				t.triggerErr = err
+				return false
+			}
 		}
 	}
 

@@ -138,6 +138,15 @@ type Field struct {
 	// checks and ValidateField reject a value that is not one (foundation/dateformula), and
 	// business logic calculates with it: system.CalcDate(string(rec.Due_date_calculation), d)
 	DateFormula bool `yaml:"date_formula"`
+	// Content (BLOB fields): what the field may hold — "picture" (the default: PNG/JPEG/WebP,
+	// decoded, re-encoded and scaled) or "any" (any file, stored byte for byte, served as a
+	// download — foundation/blobfile)
+	Content string `yaml:"content"`
+	// MaxSize (content: any): the largest file in bytes (0: the request body limit)
+	MaxSize int `yaml:"max_size"`
+	// OnOwnerDelete (RecordID fields): "delete" — a record this field refers to takes the rows
+	// that refer to it along when it is deleted with its triggers (recordid.DeleteOwned)
+	OnOwnerDelete string `yaml:"on_owner_delete"`
 	// Editable: false (classic Editable=No) — the pages show the field read-only and the API
 	// keeps its stored value; business logic (Go) can still set it
 	Editable *bool `yaml:"editable"`
@@ -506,7 +515,13 @@ func prepareRecordIDFields(def *TableDef) error {
 	for i := range def.Table.Fields {
 		f := &def.Table.Fields[i]
 		if f.Type != "RecordID" {
+			if f.OnOwnerDelete != "" {
+				return fmt.Errorf("field %s: on_owner_delete is for RecordID fields", f.Name)
+			}
 			continue
+		}
+		if f.OnOwnerDelete != "" && f.OnOwnerDelete != "delete" {
+			return fmt.Errorf("field %s: on_owner_delete must be delete, not %q", f.Name, f.OnOwnerDelete)
 		}
 		if f.PrimaryKey || f.FlowField || f.FlowFilter {
 			return fmt.Errorf("field %s: a RecordID field cannot be a key field, FlowField or FlowFilter", f.Name)
@@ -1260,6 +1275,14 @@ func validateFieldProperties(def *TableDef) error {
 					return fmt.Errorf("field %s: validation min %v / max %v", f.Name, v.Min, v.Max)
 				}
 			}
+		}
+		switch {
+		case f.Content != "" && f.Type != "[]byte":
+			return fmt.Errorf("field %s: content is for BLOB fields ([]byte)", f.Name)
+		case f.Content != "" && f.Content != "picture" && f.Content != "any":
+			return fmt.Errorf("field %s: content must be picture or any, not %q", f.Name, f.Content)
+		case f.MaxSize != 0 && (f.Content != "any" || f.MaxSize < 0):
+			return fmt.Errorf("field %s: max_size (bytes, above 0) needs content: any", f.Name)
 		}
 		if f.DecimalPlaces != "" {
 			lo, hi, ok := strings.Cut(f.DecimalPlaces, ":")
@@ -3007,6 +3030,14 @@ func (t *{{ .StructName }}) Delete(runTrigger bool) bool {
 			}
 		}
 {{- end }}
+		// The rows that belong to the record (RecordID fields with on_owner_delete: delete,
+		// e.g. its attachments) go with it, in the delete's transaction
+		if t.temp == nil && recordid.HasOwnedFields() {
+			if err := recordid.DeleteOwned(t.db, t.dbType, t.company, t, {{ .Table.Global }}); err != nil {
+				t.triggerErr = err
+				return false
+			}
+		}
 	}
 
 	return t.rec().Delete()
@@ -3842,6 +3873,12 @@ var {{ lowerFirst .StructName }}Fields = &tables.TableFields{
 {{- if .Masked }}
 				Masked:     true,
 {{- end }}
+{{- if eq .Content "any" }}
+				AnyContent: true,
+{{- end }}
+{{- if .MaxSize }}
+				MaxSize:    {{ .MaxSize }},
+{{- end }}
 			},
 			Kind:    {{ fieldKind . }},
 			Trigger: "OnValidate_{{ upperFirst .Name }}",
@@ -4128,6 +4165,20 @@ func TableIDByName(name string) (int, bool) {
 	return id, ok
 }
 
+// registryNames are the tables' registry names (the table API's and the permissions') by number
+var registryNames = map[int]string{
+{{- range . }}
+	{{ .StructName }}TableID: "{{ or .Table.APIName .Table.Name }}",
+{{- end }}
+}
+
+// RegistryNameByID returns a table's registry name by its number — the name the table API and
+// the permissions use (an attachment's table)
+func RegistryNameByID(tableID int) (string, bool) {
+	name, ok := registryNames[tableID]
+	return name, ok
+}
+
 // tableFieldsByID describes a table's fields by its number (RecordID's Display)
 func tableFieldsByID(tableID int) (*tables.TableFields, bool) {
 	rec, ok := NewRecordByID(tableID)
@@ -4149,7 +4200,7 @@ func init() {
 {{- range $t := . }}
 {{- range $t.Table.Fields }}
 {{- if .RecordID }}
-	recordid.RegisterField(recordid.Field{Table: {{ $t.StructName }}TableName, Column: "{{ .DBName }}", Global: {{ $t.Table.Global }}})
+	recordid.RegisterField(recordid.Field{Table: {{ $t.StructName }}TableName, Column: "{{ .DBName }}", Global: {{ $t.Table.Global }}{{ if eq .OnOwnerDelete "delete" }}, DeleteWithOwner: true{{ end }}})
 {{- end }}
 {{- end }}
 {{- end }}

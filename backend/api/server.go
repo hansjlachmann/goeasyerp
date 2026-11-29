@@ -141,6 +141,7 @@ func (s *Server) Setup() {
 	// Initialize handlers
 	sessionHandler := handlers.NewSessionHandler()
 	tablesHandler := handlers.NewTablesHandlerFull(s.db, s.dbType, s.companyInit)
+	handlers.NewAttachmentsHandler(s.db, s.dbType).Register(api)
 	pagesHandler := handlers.NewPagesHandler()
 	preferencesHandler := handlers.NewPreferencesHandlerWithDBType(s.db, s.dbType)
 	themesHandler := handlers.NewThemesHandler(s.db, s.dbType)
@@ -195,6 +196,7 @@ func (s *Server) Setup() {
 	tables.Post("/validate", tablesHandler.ValidateField)
 	tables.Post("/init", tablesHandler.InitRecord)
 	// Pictures (BLOB fields): served, uploaded (re-encoded) and removed one record at a time
+	tables.Get("/blob/:field/:id/preview", tablesHandler.GetBlobPreview)
 	tables.Get("/blob/:field/:id", tablesHandler.GetBlob)
 	tables.Put("/blob/:field/:id", tablesHandler.PutBlob)
 	tables.Delete("/blob/:field/:id", tablesHandler.DeleteBlob)

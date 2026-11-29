@@ -186,7 +186,7 @@ func TestRenameUpdatesRecordIDs(t *testing.T) {
 }
 
 // A temporary record's rename changes no stored RecordID; a reference that cannot follow
-// (its table is gone) makes the rename fail and roll back (before the renames above)
+// (its column is missing) makes the rename fail and roll back (before the renames above)
 func checkTemporaryAndFailure(t *testing.T, d renameDB) {
 	temp := gtables.NewVendor(ftables.DBSource(d.db, "alpha", d.dbType))
 	if err := temp.InitTemporary(d.db, "alpha", d.dbType); err != nil {
@@ -200,7 +200,12 @@ func checkTemporaryAndFailure(t *testing.T, d renameDB) {
 		t.Errorf("a temporary rename changed references: %s", got)
 	}
 
-	missing := recordid.Field{Table: "No_Such_Table", Column: "ref"}
+	// a table of the field without its column: the update fails (a missing table is skipped —
+	// it holds no references)
+	if _, err := d.db.Exec(`CREATE TABLE "alpha$Broken_Ref_Test" (id INTEGER PRIMARY KEY)`); err != nil {
+		t.Fatal(err)
+	}
+	missing := recordid.Field{Table: "Broken_Ref_Test", Column: "ref"}
 	recordid.RegisterField(missing)
 	defer recordid.UnregisterField(missing)
 	r, err := recordRefOn(d, gtables.VendorTableID)

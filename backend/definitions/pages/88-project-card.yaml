@@ -62,6 +62,11 @@ page:
         fields:
           - source: picture
 
+      # the files attached to the record (Document Attachment, by its RecordID)
+      - name: Attachments
+        caption: Attachments
+        attachments: true
+
   actions:
     - name: Back to List
       caption: Back to List

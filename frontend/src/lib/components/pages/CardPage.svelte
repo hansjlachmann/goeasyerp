@@ -24,6 +24,8 @@
 	import { api } from '#lib/services/api.js';
 	import { t, ERR, MSG, LIST, CARD, HOME } from '#lib/services/i18n.svelte.js';
 	import PictureField from './PictureField.svelte';
+	import AttachmentsPart from './AttachmentsPart.svelte';
+	import { fileActionPath, openFile } from '#lib/utils/fileAction.js';
 	import PeriodGrid from './PeriodGrid.svelte';
 	import MatrixGrid from './MatrixGrid.svelte';
 	import { handleFieldEnterKey, getFieldControls, arrowLeavesField, fieldInDirection, focusField, type ArrowDirection } from '#lib/utils/fieldNavigation.js';
@@ -478,6 +480,9 @@
 			pageNav.open(runPageUrl(action));
 		} else if (action.run_object) {
 			handleRunObject(action.run_object);
+		} else if (action.file_url) {
+			const path = fileActionPath(action.file_url, record);
+			if (path) openFile(path, !!action.file_preview);
 		} else if (!action.items) {
 			handleAction(action.name);
 		}
@@ -846,7 +851,7 @@
 					.sort((a: any, b: any) => a.order - b.order)
 					.map((item: any) => item.field)
 			}))
-			.filter(section => section.fields.length > 0 || !!section.subpage || !!section.period_grid || !!section.matrix);
+			.filter(section => section.fields.length > 0 || !!section.subpage || !!section.period_grid || !!section.matrix || !!section.attachments);
 	});
 
 	// Open customize modal
@@ -1031,6 +1036,16 @@
 							/>
 						{:else}
 							<p class="subpage-empty">{t(CARD.SAVE_FIRST)}</p>
+						{/if}
+					{:else if section.attachments}
+						<!-- The files attached to the record (Document Attachment) -->
+						{#if !checkIsNewRecord() && savedRecord}
+							<AttachmentsPart
+								table={page.page.source_table}
+								recordKey={getRecordId(savedRecord, primaryKeyField, getPrimaryKeyFields(page)) ?? ''}
+							/>
+						{:else}
+							<p class="subpage-empty">{t(CARD.SAVE_FIRST_FILES)}</p>
 						{/if}
 					{:else if section.subpage}
 						{@const sub = section.subpage}

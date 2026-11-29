@@ -28,6 +28,10 @@
           "description": "CaptionClass (classic CaptionClass): the caption expression the field's caption is resolved with, \"<area>,<arguments>\" — \"1,<kind>,<n>\" a dimension field (the company's name for dimension n), \"3,<text>\" a free text (i18n/captionclass.go)",
           "type": "string"
         },
+        "content": {
+          "description": "Content (BLOB fields): what the field may hold — \"picture\" (the default: PNG/JPEG/WebP, decoded, re-encoded and scaled) or \"any\" (any file, stored byte for byte, served as a download — foundation/blobfile)",
+          "type": "string"
+        },
         "date_formula": {
           "description": "DateFormula: a types.Code field that holds a date formula (\"30D\", \"1M+CM\"); the field checks and ValidateField reject a value that is not one (foundation/dateformula), and business logic calculates with it: system.CalcDate(string(rec.Due_date_calculation), d)",
           "type": "boolean"
@@ -74,12 +78,20 @@
           "description": "Masked (ExtendedDatatype Masked): a secret that can be set through the API but is never read back — responses carry tables.MaskedValue when it has a value (e.g. SMTP_Setup.password); not usable in filters, sorting, search or lookup columns",
           "type": "boolean"
         },
+        "max_size": {
+          "description": "MaxSize (content: any): the largest file in bytes (0: the request body limit)",
+          "type": "integer"
+        },
         "name": {
           "type": "string"
         },
         "no": {
           "description": "Field number (field ID): unique in the table, never changed or reused",
           "type": "integer"
+        },
+        "on_owner_delete": {
+          "description": "OnOwnerDelete (RecordID fields): \"delete\" — a record this field refers to takes the rows that refer to it along when it is deleted with its triggers (recordid.DeleteOwned)",
+          "type": "string"
         },
         "options": {
           "description": "For Option type fields (enum values)",

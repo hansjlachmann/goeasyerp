@@ -82,6 +82,7 @@ export interface PreviewItem {
 	url: string;
 	blob: Blob;
 	filename: string;
+	file?: boolean; // an attached file, not a printout: titled by its name, Download instead of PDF
 }
 
 /** The preview shown over the page (PrintPreview.svelte in the root layout) */

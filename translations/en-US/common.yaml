@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    download: "Download"
     amount_by_period: "Amount by Period"
     from_history: "From History"
     import_or_export_budget: "Import or Export Budget"
@@ -359,6 +360,7 @@ common:
 
   # Card page sections (page YAML section name in snake case)
   sections:
+    attachments: "Attachments"
     # Payments and checks
     check: "Check"
     # Statistics pages
@@ -449,6 +451,7 @@ common:
 
   # Menu items
   menu:
+    document_attachments: "Document Attachments"
     drop_shipment_status: "Drop Shipment Status"
     project_list: "Project List"
     project_register: "Project Register"

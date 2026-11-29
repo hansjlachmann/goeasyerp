@@ -15,6 +15,13 @@
           "description": "Enabled: actions are enabled unless the YAML says enabled: false (a missing value is omitted from the JSON; a plain bool sent false and disabled such actions and their shortcuts)",
           "type": "boolean"
         },
+        "file_preview": {
+          "type": "boolean"
+        },
+        "file_url": {
+          "description": "FileURL (optional): the action gets a file from the server for the selected row and saves it — a path under /api/ with {field} replaced by the row's values (\"/api/attachments/{entry_no}/download\"); with FilePreview the file is shown in a window over the page instead (PDF, pictures)",
+          "type": "string"
+        },
         "image": {
           "description": "Image: the button's icon — a name of the frontend's action icon set (frontend/src/lib/components/icons/actionIcons.ts: New, Edit, Delete, Post, Print, …); without one the button shows a bullet point",
           "type": "string"
@@ -571,6 +578,10 @@
       "additionalProperties": false,
       "description": "Section represents a section/group on a Card page",
       "properties": {
+        "attachments": {
+          "description": "Attachments: instead of fields, the section shows the files attached to the card's record (Document Attachment, linked by its RecordID: upload, download, preview, delete)",
+          "type": "boolean"
+        },
         "caption": {
           "type": "string"
         },

@@ -1,0 +1,52 @@
+page:
+  id: 1173
+  type: List
+  name: Document Attachments
+  source_table: Document_Attachment
+  caption: Document Attachments
+  editable: false   # files are attached and deleted on the cards (or through /api/attachments)
+
+  layout:
+    repeater:
+      fields:
+        - source: entry_no
+          width: 90
+        - source: table_id
+          width: 90
+        - source: table_caption
+          width: 180
+        - source: record
+          width: 240
+          calculated: true          # the record as people read it (page trigger)
+          type: types.Text
+        - source: file_name
+          width: 260
+        - source: file_extension
+          width: 80
+        - source: content_type
+          width: 160
+        - source: file_size
+          width: 110
+        - source: description
+          width: 240
+        - source: attached_by
+          width: 120
+        - source: attached_at
+          width: 160
+        - source: record_id
+          width: 200
+        - source: file_hash
+          width: 200
+
+  actions:
+    - name: Download
+      caption: Download
+      image: Export
+      promoted: true
+      file_url: /api/attachments/{entry_no}/download
+    - name: Preview
+      caption: Preview
+      image: Search
+      promoted: true
+      file_url: /api/attachments/{entry_no}/preview
+      file_preview: true
