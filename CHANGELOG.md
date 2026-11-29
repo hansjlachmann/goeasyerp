@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.200](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.199...v0.1.200) (2026-11-29)
+
+
+### Features
+
+* RecordRef, FieldRef and RecordID ([cbc7784](https://github.com/hansjlachmann/goeasyerp/commit/cbc778413ea7f6c605bfaba0668296f2d6e6121c))
+
 ## [0.1.199](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.198...v0.1.199) (2026-11-29)
 
 
