@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.199](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.198...v0.1.199) (2026-11-29)
+
+
+### Features
+
+* API tokens for integration users ([6a4e75f](https://github.com/hansjlachmann/goeasyerp/commit/6a4e75f8517fd6dc21fc2673af0911dab1317a25))
+
 ## [0.1.198](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.197...v0.1.198) (2026-11-27)
 
 
