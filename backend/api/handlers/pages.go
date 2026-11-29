@@ -351,18 +351,7 @@ func captionKey(name string) string {
 // key an earlier one has gets a number ("Qty. Disc. + Cust./Item Disc." and "Qty. Disc. *
 // Cust./Item Disc." → qty_disc_cust_item_disc, qty_disc_cust_item_disc_2)
 func optionKeys(values []string) []string {
-	keys := make([]string, len(values))
-	seen := map[string]int{}
-	for i, value := range values {
-		key := captionKey(value)
-		if key != "" {
-			if seen[key]++; seen[key] > 1 {
-				key = fmt.Sprintf("%s_%d", key, seen[key])
-			}
-		}
-		keys[i] = key
-	}
-	return keys
+	return i18n.OptionKeys(values)
 }
 
 // normalizePageName converts "Customer Card" to "customer_card"

@@ -96,6 +96,7 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/extensions"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/flowfilter"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recordid"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/sift"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
@@ -1354,6 +1355,14 @@ func (t *PurchCrMemoHdr) Modify(runTrigger bool) bool {
 	case tables.NothingToSave:
 		return true
 	}
+	// Fields of type RecordID that refer to the renamed record follow (not a temporary record's)
+	if keyChanged && t.temp == nil && t.oldValues != nil && recordid.HasFields() {
+		if err := recordid.RenameRecord(t.db, t.dbType, t.company, t, t.oldValues, false); err != nil {
+			fmt.Printf("Error: Failed to rename RecordID references to Purch_Cr_Memo_Hdr: %v\n", err)
+			t.triggerErr = err
+			return false
+		}
+	}
 	// The stored record now matches the current values (including a renamed key)
 	if t.oldValues != nil {
 		t.StoreOldValues()
@@ -1695,6 +1704,12 @@ func (t *PurchCrMemoHdr) ValidateField(fieldName string, value interface{}) erro
 // ========================================
 // Classic record functions
 // ========================================
+
+// TableFields describes the table's fields (number, name, type, options, relation, key):
+// RecordRef, FieldRef and RecordID work with any table through it
+func (t *PurchCrMemoHdr) TableFields() *tables.TableFields {
+	return purchCrMemoHdrFields
+}
 
 // FieldValue returns the value of a stored field by its number (FlowFields are not stored)
 func (t *PurchCrMemoHdr) FieldValue(no int) (any, bool) {

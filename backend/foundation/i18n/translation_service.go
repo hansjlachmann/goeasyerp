@@ -431,3 +431,22 @@ func Key(name string) string {
 	}
 	return strings.TrimSuffix(b.String(), "_")
 }
+
+// OptionKeys are the translation keys of an option field's values (Key); a value whose key an
+// earlier one has gets a number ("Qty. Disc. + Cust./Item Disc." and "Qty. Disc. * Cust./Item
+// Disc." → qty_disc_cust_item_disc, qty_disc_cust_item_disc_2)
+func OptionKeys(values []string) []string {
+	keys := make([]string, len(values))
+	seen := map[string]int{}
+	for i, value := range values {
+		key := Key(value)
+		if key != "" {
+			seen[key]++
+			if seen[key] > 1 {
+				key = fmt.Sprintf("%s_%d", key, seen[key])
+			}
+		}
+		keys[i] = key
+	}
+	return keys
+}

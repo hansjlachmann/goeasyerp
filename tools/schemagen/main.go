@@ -70,7 +70,7 @@ var skipped = map[string]bool{"app": true}
 // enums: the values a property takes (definition name . property)
 var enums = map[string][]interface{}{
 	"TableField.type": {"types.Code", "types.Text", "types.Decimal", "types.Date", "types.DateTime", "int", "int64",
-		"bool", "Option", "[]byte", "float64", "string", "time.Time"},
+		"bool", "Option", "[]byte", "float64", "string", "time.Time", "RecordID"},
 	"TableField.calc_formula":                     {"Sum", "Count", "Lookup", "Exist", "Average", "Min", "Max"},
 	"TableFlowFilter.type":                        {"const", "field", "filter", "field_filter", "language"},
 	"TableTableDef_table.refuse_delete_when_used": {"all", "current"},

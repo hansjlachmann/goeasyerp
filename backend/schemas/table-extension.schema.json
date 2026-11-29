@@ -135,7 +135,8 @@
             "[]byte",
             "float64",
             "string",
-            "time.Time"
+            "time.Time",
+            "RecordID"
           ],
           "type": "string"
         },

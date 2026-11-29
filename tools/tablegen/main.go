@@ -107,6 +107,10 @@ type Field struct {
 	FlowField         bool           `yaml:"flow_field"`   // For FlowFields (calculated fields)
 	CalcFormula       string         `yaml:"calc_formula"` // Sum, Count, Lookup, Exist, Average, Min, Max
 	SourceTable       string         `yaml:"source_table"` // Table to calculate from
+	// RecordID (derived from type: RecordID): the field holds a reference to one record of any
+	// table (foundation/recordid) — stored as a text of recordid.MaxLength with an index of its
+	// own, and a rename of the record updates it
+	RecordID bool `yaml:"-"`
 	// SourceGlobal (derived): the source table is global — its name has no company prefix
 	// (Object, Object Translation)
 	SourceGlobal bool         `yaml:"-"`
@@ -484,8 +488,50 @@ func parseYAML(filename string) (*TableDef, error) {
 			def.Table.Fields[i].DBName = toSnakeCase(def.Table.Fields[i].Name)
 		}
 	}
+	if err := prepareRecordIDFields(&def); err != nil {
+		return nil, err
+	}
 
 	return &def, nil
+}
+
+// recordIDLength is the length of a RecordID field (recordid.MaxLength)
+const recordIDLength = 500
+
+// prepareRecordIDFields turns the fields of type RecordID into what they are stored as: a
+// text of recordIDLength with an index of its own (a rename finds the references by it). Such
+// a field is not a key, FlowField or FlowFilter; in a global table it is not updated by the
+// rename of a company table's record (a RecordID does not say which company) — a warning.
+func prepareRecordIDFields(def *TableDef) error {
+	for i := range def.Table.Fields {
+		f := &def.Table.Fields[i]
+		if f.Type != "RecordID" {
+			continue
+		}
+		if f.PrimaryKey || f.FlowField || f.FlowFilter {
+			return fmt.Errorf("field %s: a RecordID field cannot be a key field, FlowField or FlowFilter", f.Name)
+		}
+		if f.Length != 0 && f.Length != recordIDLength {
+			return fmt.Errorf("field %s: a RecordID field has the length %d", f.Name, recordIDLength)
+		}
+		if f.DBName == "" {
+			f.DBName = toSnakeCase(f.Name)
+		}
+		f.Type, f.Length, f.RecordID = "types.Text", recordIDLength, true
+		if def.Table.Global {
+			fmt.Printf("  ⚠ %s.%s: a RecordID field in a global table is not updated when a company table's record is renamed\n", def.Table.Name, f.Name)
+		}
+		indexed := false
+		for _, k := range def.Table.Keys {
+			if len(k.Fields) > 0 && k.Fields[0] == f.Name {
+				indexed = true
+			}
+		}
+		if !indexed {
+			def.Table.Keys = append(def.Table.Keys, Key{Name: "recordid_" + f.Name, Fields: []string{f.Name}})
+		}
+	}
+	return nil
 }
 
 // prepareTemplateData creates template data from table definition
@@ -2042,6 +2088,7 @@ import (
 	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/extensions"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recordid"
 {{- if .UsesFlowFilter }}
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/flowfilter"
 {{- end }}
@@ -2833,6 +2880,14 @@ func (t *{{ .StructName }}) Modify(runTrigger bool) bool {
 		}
 	}
 {{- end }}
+	// Fields of type RecordID that refer to the renamed record follow (not a temporary record's)
+	if keyChanged && t.temp == nil && t.oldValues != nil && recordid.HasFields() {
+		if err := recordid.RenameRecord(t.db, t.dbType, t.company, t, t.oldValues, {{ .Table.Global }}); err != nil {
+			fmt.Printf("Error: Failed to rename RecordID references to {{ .Table.Name }}: %v\n", err)
+			t.triggerErr = err
+			return false
+		}
+	}
 	// The stored record now matches the current values (including a renamed key)
 	if t.oldValues != nil {
 		t.StoreOldValues()
@@ -3278,6 +3333,12 @@ func (t *{{ .StructName }}) ValidateField(fieldName string, value interface{}) e
 // ========================================
 // Classic record functions
 // ========================================
+
+// TableFields describes the table's fields (number, name, type, options, relation, key):
+// RecordRef, FieldRef and RecordID work with any table through it
+func (t *{{ .StructName }}) TableFields() *tables.TableFields {
+	return {{ lowerFirst .StructName }}Fields
+}
 
 // FieldValue returns the value of a stored field by its number (FlowFields are not stored)
 func (t *{{ .StructName }}) FieldValue(no int) (any, bool) {
@@ -4019,6 +4080,8 @@ import (
 	"strings"
 
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/database"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recordid"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recref"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 )
 
@@ -4036,6 +4099,60 @@ func NewRecords() map[int]tables.Table {
 		{{ .StructName }}TableID: &{{ .StructName }}{},
 {{- end }}
 	}
+}
+
+// NewRecordByID returns a new record of the table with the number (RecordRef)
+func NewRecordByID(tableID int) (tables.Table, bool) {
+	switch tableID {
+{{- range . }}
+	case {{ .StructName }}TableID:
+		return &{{ .StructName }}{}, true
+{{- end }}
+	}
+	return nil, false
+}
+
+// tableIDs are the tables' numbers by name (the registry name, and the YAML name)
+var tableIDs = map[string]int{
+{{- range . }}
+	"{{ or .Table.APIName .Table.Name }}": {{ .StructName }}TableID,
+{{- if and .Table.APIName (ne .Table.APIName .Table.Name) }}
+	"{{ .Table.Name }}": {{ .StructName }}TableID,
+{{- end }}
+{{- end }}
+}
+
+// TableIDByName returns a table's number by its name (RecordRef)
+func TableIDByName(name string) (int, bool) {
+	id, ok := tableIDs[name]
+	return id, ok
+}
+
+// tableFieldsByID describes a table's fields by its number (RecordID's Display)
+func tableFieldsByID(tableID int) (*tables.TableFields, bool) {
+	rec, ok := NewRecordByID(tableID)
+	if !ok {
+		return nil, false
+	}
+	described, ok := rec.(interface{ TableFields() *tables.TableFields })
+	if !ok {
+		return nil, false
+	}
+	return described.TableFields(), true
+}
+
+// RecordRef and RecordID find the tables here; the fields of type RecordID are registered
+// so a rename updates the references they hold
+func init() {
+	recordid.RegisterTables(tableFieldsByID)
+	recref.RegisterTables(NewRecordByID, TableIDByName)
+{{- range $t := . }}
+{{- range $t.Table.Fields }}
+{{- if .RecordID }}
+	recordid.RegisterField(recordid.Field{Table: {{ $t.StructName }}TableName, Column: "{{ .DBName }}", Global: {{ $t.Table.Global }}})
+{{- end }}
+{{- end }}
+{{- end }}
 }
 
 // RegisterTableFactory registers a table factory by name (tests)

@@ -71,6 +71,7 @@ import (
 	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/extensions"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recordid"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/sift"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
@@ -1221,6 +1222,14 @@ func (t *MaintenanceLedgerEntry) Modify(runTrigger bool) bool {
 			return false
 		}
 	}
+	// Fields of type RecordID that refer to the renamed record follow (not a temporary record's)
+	if keyChanged && t.temp == nil && t.oldValues != nil && recordid.HasFields() {
+		if err := recordid.RenameRecord(t.db, t.dbType, t.company, t, t.oldValues, false); err != nil {
+			fmt.Printf("Error: Failed to rename RecordID references to Maintenance_Ledger_Entry: %v\n", err)
+			t.triggerErr = err
+			return false
+		}
+	}
 	// The stored record now matches the current values (including a renamed key)
 	if t.oldValues != nil {
 		t.StoreOldValues()
@@ -1550,6 +1559,12 @@ func (t *MaintenanceLedgerEntry) ValidateField(fieldName string, value interface
 // ========================================
 // Classic record functions
 // ========================================
+
+// TableFields describes the table's fields (number, name, type, options, relation, key):
+// RecordRef, FieldRef and RecordID work with any table through it
+func (t *MaintenanceLedgerEntry) TableFields() *tables.TableFields {
+	return maintenanceLedgerEntryFields
+}
 
 // FieldValue returns the value of a stored field by its number (FlowFields are not stored)
 func (t *MaintenanceLedgerEntry) FieldValue(no int) (any, bool) {

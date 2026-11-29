@@ -500,3 +500,70 @@ releases from 0.1.195 have them):
 # yaml-language-server: $schema=https://raw.githubusercontent.com/hansjlachmann/goeasyerp/v0.1.195/backend/schemas/page-extension.schema.json
 ```
 
+
+## 13. RecordRef, FieldRef and RecordID
+
+Code that must work with any table — copy, export or check the records of a table it is given
+by number — uses a **RecordRef** (`backend/foundation/recref`): a record of a table chosen at run
+time. Its **FieldRefs** read and set the fields by number. A **RecordID**
+(`backend/foundation/recordid`) names one exact record, and a field of type RecordID stores it.
+
+**RecordRef.** `recref.Open(db, dbType, company, tableID)` or `recref.OpenByName(…, name)` opens a
+table; then the classic functions: `Number`, `Name`, `Caption`, `Get(recordID)`,
+`GetByKey(values…)` (the key values in key order), `Init`, `SetFilter(fieldNo, expr)`,
+`SetRange(fieldNo, from, to)`, `Reset`, `FindSet`/`Next`, `FindFirst`, `IsEmpty`, `Count`,
+`Insert`/`Modify`/`Delete(runTrigger)` (refused: `TriggerError()`), `Rename(newKey…)`,
+`RecordID()`, `FieldCount`, `FieldIndex(i)` (1-based, in field-number order), `Field(no)`,
+`FieldByName(name)`, `FieldExists(no)`, `KeyFields()` (the key field numbers in key order) and
+`Table()` (the record underneath). `Rename` outside a transaction runs in one of its own, so a
+reference that cannot follow undoes it.
+
+**FieldRef.** `Number`, `Name`, `Caption`, `Type`, `Length`, `Class` (`recref.Normal`,
+`FlowField`, `FlowFilter`), `IsKey`, `OptionMembers`, `Relation` (the related table's number, 0
+without one), `Value()`, `SetValue(v) error`, `Validate(v) error` (the field's checks and its
+OnValidate trigger), `CalcField()`, `SetFilter(expr)`, `SetRange(from, to)`. A value has the
+field's type or a plain Go value that is one — a `string` for a Code, Text, Date (ISO) or Decimal
+field, an `int` for an Integer or Option field (an option also by its name); anything else is an
+error, and nothing is set.
+
+```go
+// Summary (an example): the fields 1 and 2 of every record of a table,
+// given by its number — e.g. the code and description of a setup table
+func (c *SetupSummary) Summary(tableID int) ([]string, error) {
+	ref, err := recref.Open(c.db, c.dbType, c.company, tableID)
+	if err != nil {
+		return nil, err
+	}
+	defer ref.Close()
+	if !ref.FieldExists(1) || !ref.FieldExists(2) {
+		return nil, fmt.Errorf("table %d has no fields 1 and 2", tableID)
+	}
+	var lines []string
+	for found := ref.FindSet(); found; found = ref.Next() {
+		lines = append(lines, fmt.Sprint(ref.Field(1).Value(), "  ", ref.Field(2).Value()))
+	}
+	return lines, nil
+}
+```
+
+**RecordID.** `recordid.Format(rec)` is a record's RecordID, `RecordRef.RecordID()` the same.
+Its text — `String()`, also what a RecordID field stores — is `<table id>:<v1>|<v2>|…`, one
+canonical form per record: Purchase Header (38) invoice 1023 is `38:2|1023` (an option by its
+number). A code is trimmed and upper case, a date `YYYY-MM-DD` (a closing date `C2026-12-31`), a
+decimal its shortest exact form (`1.5`), a boolean `0`/`1`; `%`, `|` and `:` in a value are
+percent-encoded. `recordid.Parse(text)` reads it back, `TableID()`, `KeyValues()` (the key values
+as texts), `IsZero()` (blank), `Display(language)` for people: "Purchase Header: Invoice, 1023".
+Never build one from `GetPrimaryKeyValue()`: it gives the first key field only.
+
+**RecordID fields.** A table field with `type: RecordID` in its YAML is a text of 500 characters
+with an index of its own; it cannot be a key field, FlowField or FlowFilter. When the record a
+RecordID field names is renamed — `Rename`, or a changed key and `Modify` — the field gets the new
+RecordID in the same transaction (a failure fails the rename); a temporary record's rename
+changes nothing. A company table's record is updated in the RecordID fields of its company; a
+global table's record in every company and in the global tables. A RecordID field in a global
+table does not follow a company record's rename — a RecordID does not say which company the
+record is in (tablegen warns). Not yet handled: posting (a document moved to the posted tables
+with a new number) and deleting the record a RecordID names.
+
+RecordRef needs the database connection, which an app's code does not get (the app audit
+refuses it): RecordRef and RecordID are for the base application's code for now.

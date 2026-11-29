@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/database"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recordid"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recref"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 )
 
@@ -548,6 +550,839 @@ func NewRecords() map[int]tables.Table {
 		VendorLedgerEntryTableID:         &VendorLedgerEntry{},
 		WorkTypeTableID:                  &WorkType{},
 	}
+}
+
+// NewRecordByID returns a new record of the table with the number (RecordRef)
+func NewRecordByID(tableID int) (tables.Table, bool) {
+	switch tableID {
+	case AccSchedColumnTableID:
+		return &AccSchedColumn{}, true
+	case AccSchedColumnLayoutNameTableID:
+		return &AccSchedColumnLayoutName{}, true
+	case AccScheduleLineTableID:
+		return &AccScheduleLine{}, true
+	case AccScheduleNameTableID:
+		return &AccScheduleName{}, true
+	case AccountingPeriodTableID:
+		return &AccountingPeriod{}, true
+	case APITokenTableID:
+		return &APIToken{}, true
+	case AppAuditExceptionTableID:
+		return &AppAuditException{}, true
+	case AppBuildTableID:
+		return &AppBuild{}, true
+	case AppBuildSetupTableID:
+		return &AppBuildSetup{}, true
+	case AppPackageTableID:
+		return &AppPackage{}, true
+	case ApplicationAreaLineTableID:
+		return &ApplicationAreaLine{}, true
+	case AreaTableID:
+		return &Area{}, true
+	case BankAccReconciliationTableID:
+		return &BankAccReconciliation{}, true
+	case BankAccReconciliationLineTableID:
+		return &BankAccReconciliationLine{}, true
+	case BankAccountTableID:
+		return &BankAccount{}, true
+	case BankAccountPostingGroupTableID:
+		return &BankAccountPostingGroup{}, true
+	case BankAccountStatementTableID:
+		return &BankAccountStatement{}, true
+	case BankAccountStatementLineTableID:
+		return &BankAccountStatementLine{}, true
+	case BankAccountLedgerEntryTableID:
+		return &BankAccountLedgerEntry{}, true
+	case BinTableID:
+		return &Bin{}, true
+	case BOMComponentTableID:
+		return &BOMComponent{}, true
+	case BOMJournalBatchTableID:
+		return &BOMJournalBatch{}, true
+	case BOMJournalLineTableID:
+		return &BOMJournalLine{}, true
+	case BOMJournalTemplateTableID:
+		return &BOMJournalTemplate{}, true
+	case BOMLedgerEntryTableID:
+		return &BOMLedgerEntry{}, true
+	case BOMRegisterTableID:
+		return &BOMRegister{}, true
+	case BulkDeleteLogTableID:
+		return &BulkDeleteLog{}, true
+	case BusinessUnitTableID:
+		return &BusinessUnit{}, true
+	case ChangeLogEntryTableID:
+		return &ChangeLogEntry{}, true
+	case ChangeLogSetupTableID:
+		return &ChangeLogSetup{}, true
+	case ChangeLogSetupFieldTableID:
+		return &ChangeLogSetupField{}, true
+	case ChangeLogSetupTableTableID:
+		return &ChangeLogSetupTable{}, true
+	case CheckLedgerEntryTableID:
+		return &CheckLedgerEntry{}, true
+	case CommentLineTableID:
+		return &CommentLine{}, true
+	case CompanyTableID:
+		return &Company{}, true
+	case CompanyInformationTableID:
+		return &CompanyInformation{}, true
+	case CountryRegionTableID:
+		return &CountryRegion{}, true
+	case CurrencyTableID:
+		return &Currency{}, true
+	case CurrencyExchangeRateTableID:
+		return &CurrencyExchangeRate{}, true
+	case CurrencyForFinChargeTermsTableID:
+		return &CurrencyForFinChargeTerms{}, true
+	case CurrencyForReminderLevelTableID:
+		return &CurrencyForReminderLevel{}, true
+	case CustInvoiceDiscTableID:
+		return &CustInvoiceDisc{}, true
+	case CustItemDiscountTableID:
+		return &CustItemDiscount{}, true
+	case CustomerLedgerEntryTableID:
+		return &CustomerLedgerEntry{}, true
+	case CustomerTableID:
+		return &Customer{}, true
+	case CustomerBankAccountTableID:
+		return &CustomerBankAccount{}, true
+	case CustomerDiscountGroupTableID:
+		return &CustomerDiscountGroup{}, true
+	case CustomerPostingGroupTableID:
+		return &CustomerPostingGroup{}, true
+	case DateComprRegisterTableID:
+		return &DateComprRegister{}, true
+	case DepreciationBookTableID:
+		return &DepreciationBook{}, true
+	case DepreciationTableHeaderTableID:
+		return &DepreciationTableHeader{}, true
+	case DepreciationTableLineTableID:
+		return &DepreciationTableLine{}, true
+	case Dimension1TableID:
+		return &Dimension1{}, true
+	case Dimension2TableID:
+		return &Dimension2{}, true
+	case DocumentEntryTableID:
+		return &DocumentEntry{}, true
+	case EntryApplicationTableID:
+		return &EntryApplication{}, true
+	case EntryApplicationGLTableID:
+		return &EntryApplicationGL{}, true
+	case EntryExitPointTableID:
+		return &EntryExitPoint{}, true
+	case EntrySummaryTableID:
+		return &EntrySummary{}, true
+	case ExchRateAdjmtRegTableID:
+		return &ExchRateAdjmtReg{}, true
+	case ExtendedTextHeaderTableID:
+		return &ExtendedTextHeader{}, true
+	case ExtendedTextLineTableID:
+		return &ExtendedTextLine{}, true
+	case FAAllocationTableID:
+		return &FAAllocation{}, true
+	case FAClassTableID:
+		return &FAClass{}, true
+	case FADepreciationBookTableID:
+		return &FADepreciationBook{}, true
+	case FAJournalBatchTableID:
+		return &FAJournalBatch{}, true
+	case FAJournalLineTableID:
+		return &FAJournalLine{}, true
+	case FAJournalSetupTableID:
+		return &FAJournalSetup{}, true
+	case FAJournalTemplateTableID:
+		return &FAJournalTemplate{}, true
+	case FALocationTableID:
+		return &FALocation{}, true
+	case FAPostingGroupTableID:
+		return &FAPostingGroup{}, true
+	case FAPostingTypeSetupTableID:
+		return &FAPostingTypeSetup{}, true
+	case FAReclassJournalBatchTableID:
+		return &FAReclassJournalBatch{}, true
+	case FAReclassJournalLineTableID:
+		return &FAReclassJournalLine{}, true
+	case FAReclassJournalTemplateTableID:
+		return &FAReclassJournalTemplate{}, true
+	case FARegisterTableID:
+		return &FARegister{}, true
+	case FASetupTableID:
+		return &FASetup{}, true
+	case FASubclassTableID:
+		return &FASubclass{}, true
+	case FALedgerEntryTableID:
+		return &FALedgerEntry{}, true
+	case FinChargeCommentLineTableID:
+		return &FinChargeCommentLine{}, true
+	case FinanceChargeMemoHeaderTableID:
+		return &FinanceChargeMemoHeader{}, true
+	case FinanceChargeMemoLineTableID:
+		return &FinanceChargeMemoLine{}, true
+	case FinanceChargeTermsTableID:
+		return &FinanceChargeTerms{}, true
+	case FinanceChargeTextTableID:
+		return &FinanceChargeText{}, true
+	case FixedAssetTableID:
+		return &FixedAsset{}, true
+	case GLAccountNetChangeTableID:
+		return &GLAccountNetChange{}, true
+	case GLBudgetEntryTableID:
+		return &GLBudgetEntry{}, true
+	case GLBudgetNameTableID:
+		return &GLBudgetName{}, true
+	case GenBusinessPostingGroupTableID:
+		return &GenBusinessPostingGroup{}, true
+	case GenJnlAllocationTableID:
+		return &GenJnlAllocation{}, true
+	case GenJournalBatchTableID:
+		return &GenJournalBatch{}, true
+	case GenJournalLineTableID:
+		return &GenJournalLine{}, true
+	case GenJournalTemplateTableID:
+		return &GenJournalTemplate{}, true
+	case GenProductPostingGroupTableID:
+		return &GenProductPostingGroup{}, true
+	case GeneralLedgerSetupTableID:
+		return &GeneralLedgerSetup{}, true
+	case GeneralPostingSetupTableID:
+		return &GeneralPostingSetup{}, true
+	case GLAccountTableID:
+		return &GLAccount{}, true
+	case GLEntryTableID:
+		return &GLEntry{}, true
+	case GLRegisterTableID:
+		return &GLRegister{}, true
+	case InsCoverageLedgerEntryTableID:
+		return &InsCoverageLedgerEntry{}, true
+	case InstalledAppTableID:
+		return &InstalledApp{}, true
+	case InsuranceTableID:
+		return &Insurance{}, true
+	case InsuranceJournalBatchTableID:
+		return &InsuranceJournalBatch{}, true
+	case InsuranceJournalLineTableID:
+		return &InsuranceJournalLine{}, true
+	case InsuranceJournalTemplateTableID:
+		return &InsuranceJournalTemplate{}, true
+	case InsuranceRegisterTableID:
+		return &InsuranceRegister{}, true
+	case InsuranceTypeTableID:
+		return &InsuranceType{}, true
+	case IntrastatJnlBatchTableID:
+		return &IntrastatJnlBatch{}, true
+	case IntrastatJnlLineTableID:
+		return &IntrastatJnlLine{}, true
+	case IntrastatJnlTemplateTableID:
+		return &IntrastatJnlTemplate{}, true
+	case InventoryPostingGroupTableID:
+		return &InventoryPostingGroup{}, true
+	case InventorySetupTableID:
+		return &InventorySetup{}, true
+	case IssuedFinChargeMemoHeaderTableID:
+		return &IssuedFinChargeMemoHeader{}, true
+	case IssuedFinChargeMemoLineTableID:
+		return &IssuedFinChargeMemoLine{}, true
+	case IssuedReminderHeaderTableID:
+		return &IssuedReminderHeader{}, true
+	case IssuedReminderLineTableID:
+		return &IssuedReminderLine{}, true
+	case ItemTableID:
+		return &Item{}, true
+	case ItemApplicationEntryTableID:
+		return &ItemApplicationEntry{}, true
+	case ItemDiscountGroupTableID:
+		return &ItemDiscountGroup{}, true
+	case ItemJournalBatchTableID:
+		return &ItemJournalBatch{}, true
+	case ItemJournalLineTableID:
+		return &ItemJournalLine{}, true
+	case ItemJournalTemplateTableID:
+		return &ItemJournalTemplate{}, true
+	case ItemLedgerEntryTableID:
+		return &ItemLedgerEntry{}, true
+	case ItemPriceTableID:
+		return &ItemPrice{}, true
+	case ItemPriceChangeTableID:
+		return &ItemPriceChange{}, true
+	case ItemPurchQtyDiscTableID:
+		return &ItemPurchQtyDisc{}, true
+	case ItemRegisterTableID:
+		return &ItemRegister{}, true
+	case ItemSalesQtyDiscTableID:
+		return &ItemSalesQtyDisc{}, true
+	case ItemTranslationTableID:
+		return &ItemTranslation{}, true
+	case ItemUnitOfMeasureTableID:
+		return &ItemUnitOfMeasure{}, true
+	case ItemVariantTableID:
+		return &ItemVariant{}, true
+	case ItemVendorTableID:
+		return &ItemVendor{}, true
+	case JobQueueTableID:
+		return &JobQueue{}, true
+	case JobQueueEntryTableID:
+		return &JobQueueEntry{}, true
+	case LanguageTableID:
+		return &Language{}, true
+	case LocationTableID:
+		return &Location{}, true
+	case MainAssetComponentTableID:
+		return &MainAssetComponent{}, true
+	case MainMenuTextTableID:
+		return &MainMenuText{}, true
+	case MaintenanceTableID:
+		return &Maintenance{}, true
+	case MaintenanceRegistrationTableID:
+		return &MaintenanceRegistration{}, true
+	case MaintenanceLedgerEntryTableID:
+		return &MaintenanceLedgerEntry{}, true
+	case MenuTableID:
+		return &Menu{}, true
+	case NoSeriesTableID:
+		return &NoSeries{}, true
+	case NoSeriesLineTableID:
+		return &NoSeriesLine{}, true
+	case NoSeriesRelationshipTableID:
+		return &NoSeriesRelationship{}, true
+	case ObjectTableID:
+		return &Object{}, true
+	case ObjectTranslationTableID:
+		return &ObjectTranslation{}, true
+	case OrderAddressTableID:
+		return &OrderAddress{}, true
+	case PaymentMethodTableID:
+		return &PaymentMethod{}, true
+	case PaymentTermsTableID:
+		return &PaymentTerms{}, true
+	case PermissionTableID:
+		return &Permission{}, true
+	case PhaseTableID:
+		return &Phase{}, true
+	case PhysInventoryLedgerEntryTableID:
+		return &PhysInventoryLedgerEntry{}, true
+	case PostCodeTableID:
+		return &PostCode{}, true
+	case PriceGroupTableID:
+		return &PriceGroup{}, true
+	case PrinterSelectionTableID:
+		return &PrinterSelection{}, true
+	case ProjectTableID:
+		return &Project{}, true
+	case ProjectBudgetEntryTableID:
+		return &ProjectBudgetEntry{}, true
+	case ProjectBudgetLineTableID:
+		return &ProjectBudgetLine{}, true
+	case ProjectJournalBatchTableID:
+		return &ProjectJournalBatch{}, true
+	case ProjectJournalLineTableID:
+		return &ProjectJournalLine{}, true
+	case ProjectJournalQuantityTableID:
+		return &ProjectJournalQuantity{}, true
+	case ProjectJournalTemplateTableID:
+		return &ProjectJournalTemplate{}, true
+	case ProjectLedgerEntryTableID:
+		return &ProjectLedgerEntry{}, true
+	case ProjectPostingGroupTableID:
+		return &ProjectPostingGroup{}, true
+	case ProjectRegisterTableID:
+		return &ProjectRegister{}, true
+	case ProjectsSetupTableID:
+		return &ProjectsSetup{}, true
+	case PurchCommentLineTableID:
+		return &PurchCommentLine{}, true
+	case PurchCrMemoHdrTableID:
+		return &PurchCrMemoHdr{}, true
+	case PurchCrMemoLineTableID:
+		return &PurchCrMemoLine{}, true
+	case PurchInvHeaderTableID:
+		return &PurchInvHeader{}, true
+	case PurchInvLineTableID:
+		return &PurchInvLine{}, true
+	case PurchRcptHeaderTableID:
+		return &PurchRcptHeader{}, true
+	case PurchRcptLineTableID:
+		return &PurchRcptLine{}, true
+	case PurchaseHeaderTableID:
+		return &PurchaseHeader{}, true
+	case PurchaseLineTableID:
+		return &PurchaseLine{}, true
+	case PurchasesPayablesSetupTableID:
+		return &PurchasesPayablesSetup{}, true
+	case ReasonCodeTableID:
+		return &ReasonCode{}, true
+	case RefusedPostingTableID:
+		return &RefusedPosting{}, true
+	case ReminderCommentLineTableID:
+		return &ReminderCommentLine{}, true
+	case ReminderFinChargeEntryTableID:
+		return &ReminderFinChargeEntry{}, true
+	case ReminderHeaderTableID:
+		return &ReminderHeader{}, true
+	case ReminderLevelTableID:
+		return &ReminderLevel{}, true
+	case ReminderLineTableID:
+		return &ReminderLine{}, true
+	case ReminderTermsTableID:
+		return &ReminderTerms{}, true
+	case ReminderTextTableID:
+		return &ReminderText{}, true
+	case ReportSelectionsTableID:
+		return &ReportSelections{}, true
+	case ReqWkshTemplateTableID:
+		return &ReqWkshTemplate{}, true
+	case RequisitionLineTableID:
+		return &RequisitionLine{}, true
+	case RequisitionMethodTableID:
+		return &RequisitionMethod{}, true
+	case RequisitionWkshNameTableID:
+		return &RequisitionWkshName{}, true
+	case ResCapacityEntryTableID:
+		return &ResCapacityEntry{}, true
+	case ResJournalBatchTableID:
+		return &ResJournalBatch{}, true
+	case ResJournalLineTableID:
+		return &ResJournalLine{}, true
+	case ResJournalTemplateTableID:
+		return &ResJournalTemplate{}, true
+	case ResLedgerEntryTableID:
+		return &ResLedgerEntry{}, true
+	case ReservationEntryTableID:
+		return &ReservationEntry{}, true
+	case ReservationSetupTableID:
+		return &ReservationSetup{}, true
+	case ResourceTableID:
+		return &Resource{}, true
+	case ResourceCostTableID:
+		return &ResourceCost{}, true
+	case ResourceGroupTableID:
+		return &ResourceGroup{}, true
+	case ResourcePriceTableID:
+		return &ResourcePrice{}, true
+	case ResourcePriceChangeTableID:
+		return &ResourcePriceChange{}, true
+	case ResourceRegisterTableID:
+		return &ResourceRegister{}, true
+	case ResourcesSetupTableID:
+		return &ResourcesSetup{}, true
+	case RoundingMethodTableID:
+		return &RoundingMethod{}, true
+	case SalesCommentLineTableID:
+		return &SalesCommentLine{}, true
+	case SalesCrMemoHeaderTableID:
+		return &SalesCrMemoHeader{}, true
+	case SalesCrMemoLineTableID:
+		return &SalesCrMemoLine{}, true
+	case SalesHeaderTableID:
+		return &SalesHeader{}, true
+	case SalesInvoiceHeaderTableID:
+		return &SalesInvoiceHeader{}, true
+	case SalesInvoiceLineTableID:
+		return &SalesInvoiceLine{}, true
+	case SalesLineTableID:
+		return &SalesLine{}, true
+	case SalesReceivablesSetupTableID:
+		return &SalesReceivablesSetup{}, true
+	case SalesShipmentHeaderTableID:
+		return &SalesShipmentHeader{}, true
+	case SalesShipmentLineTableID:
+		return &SalesShipmentLine{}, true
+	case SalespersonPurchaserTableID:
+		return &SalespersonPurchaser{}, true
+	case SecurityEventTableID:
+		return &SecurityEvent{}, true
+	case SetupChecklistCommentTableID:
+		return &SetupChecklistComment{}, true
+	case SetupChecklistLineTableID:
+		return &SetupChecklistLine{}, true
+	case ShipToAddressTableID:
+		return &ShipToAddress{}, true
+	case ShipmentMethodTableID:
+		return &ShipmentMethod{}, true
+	case ShippingAgentTableID:
+		return &ShippingAgent{}, true
+	case SMTPSetupTableID:
+		return &SMTPSetup{}, true
+	case SourceCodeTableID:
+		return &SourceCode{}, true
+	case SourceCodeSetupTableID:
+		return &SourceCodeSetup{}, true
+	case StandardTextTableID:
+		return &StandardText{}, true
+	case StepTableID:
+		return &Step{}, true
+	case TariffNumberTableID:
+		return &TariffNumber{}, true
+	case TaskTableID:
+		return &Task{}, true
+	case TaxAreaTableID:
+		return &TaxArea{}, true
+	case TaxAreaLineTableID:
+		return &TaxAreaLine{}, true
+	case TaxBusinessPostingGroupTableID:
+		return &TaxBusinessPostingGroup{}, true
+	case TaxDetailTableID:
+		return &TaxDetail{}, true
+	case TaxEntryTableID:
+		return &TaxEntry{}, true
+	case TaxGroupTableID:
+		return &TaxGroup{}, true
+	case TaxJurisdictionTableID:
+		return &TaxJurisdiction{}, true
+	case TaxPostingSetupTableID:
+		return &TaxPostingSetup{}, true
+	case TaxProductPostingGroupTableID:
+		return &TaxProductPostingGroup{}, true
+	case TaxStatementLineTableID:
+		return &TaxStatementLine{}, true
+	case TaxStatementNameTableID:
+		return &TaxStatementName{}, true
+	case TaxStatementTemplateTableID:
+		return &TaxStatementTemplate{}, true
+	case TerritoryTableID:
+		return &Territory{}, true
+	case ThemeTableID:
+		return &Theme{}, true
+	case ThemeAssetTableID:
+		return &ThemeAsset{}, true
+	case TransactionSpecificationTableID:
+		return &TransactionSpecification{}, true
+	case TransactionTypeTableID:
+		return &TransactionType{}, true
+	case TransportMethodTableID:
+		return &TransportMethod{}, true
+	case UnitOfMeasureTableID:
+		return &UnitOfMeasure{}, true
+	case UnitOfMeasureTranslationTableID:
+		return &UnitOfMeasureTranslation{}, true
+	case UserTableID:
+		return &User{}, true
+	case UserPersonalizationTableID:
+		return &UserPersonalization{}, true
+	case UserPreferencesTableID:
+		return &UserPreferences{}, true
+	case UserSetupTableID:
+		return &UserSetup{}, true
+	case UserThemeTableID:
+		return &UserTheme{}, true
+	case UserTimeRegisterTableID:
+		return &UserTimeRegister{}, true
+	case UserMemberTableID:
+		return &UserMember{}, true
+	case UserRoleTableID:
+		return &UserRole{}, true
+	case VendorTableID:
+		return &Vendor{}, true
+	case VendorBankAccountTableID:
+		return &VendorBankAccount{}, true
+	case VendorInvoiceDiscTableID:
+		return &VendorInvoiceDisc{}, true
+	case VendorPostingGroupTableID:
+		return &VendorPostingGroup{}, true
+	case VendorLedgerEntryTableID:
+		return &VendorLedgerEntry{}, true
+	case WorkTypeTableID:
+		return &WorkType{}, true
+	}
+	return nil, false
+}
+
+// tableIDs are the tables' numbers by name (the registry name, and the YAML name)
+var tableIDs = map[string]int{
+	"Acc_Sched_Column":              AccSchedColumnTableID,
+	"Acc_Sched_Column_Layout_Name":  AccSchedColumnLayoutNameTableID,
+	"Acc_Schedule_Line":             AccScheduleLineTableID,
+	"Acc_Schedule_Name":             AccScheduleNameTableID,
+	"Accounting_Period":             AccountingPeriodTableID,
+	"API_Token":                     APITokenTableID,
+	"App_Audit_Exception":           AppAuditExceptionTableID,
+	"App_Build":                     AppBuildTableID,
+	"App_Build_Setup":               AppBuildSetupTableID,
+	"App_Package":                   AppPackageTableID,
+	"Application_Area_Line":         ApplicationAreaLineTableID,
+	"Area":                          AreaTableID,
+	"Bank_Acc_Reconciliation":       BankAccReconciliationTableID,
+	"Bank_Acc_Reconciliation_Line":  BankAccReconciliationLineTableID,
+	"Bank_Account":                  BankAccountTableID,
+	"Bank_Account_Posting_Group":    BankAccountPostingGroupTableID,
+	"Bank_Account_Statement":        BankAccountStatementTableID,
+	"Bank_Account_Statement_Line":   BankAccountStatementLineTableID,
+	"Bank_Account_Ledger_Entry":     BankAccountLedgerEntryTableID,
+	"Bin":                           BinTableID,
+	"BOM_Component":                 BOMComponentTableID,
+	"BOM_Journal_Batch":             BOMJournalBatchTableID,
+	"BOM_Journal_Line":              BOMJournalLineTableID,
+	"BOM_Journal_Template":          BOMJournalTemplateTableID,
+	"BOM_Ledger_Entry":              BOMLedgerEntryTableID,
+	"BOM_Register":                  BOMRegisterTableID,
+	"Bulk_Delete_Log":               BulkDeleteLogTableID,
+	"Business_Unit":                 BusinessUnitTableID,
+	"Change_Log_Entry":              ChangeLogEntryTableID,
+	"Change_Log_Setup":              ChangeLogSetupTableID,
+	"Change_Log_Setup_Field":        ChangeLogSetupFieldTableID,
+	"Change_Log_Setup_Table":        ChangeLogSetupTableTableID,
+	"Check_Ledger_Entry":            CheckLedgerEntryTableID,
+	"Comment_Line":                  CommentLineTableID,
+	"Company":                       CompanyTableID,
+	"Company_Information":           CompanyInformationTableID,
+	"Country_Region":                CountryRegionTableID,
+	"Currency":                      CurrencyTableID,
+	"Currency_Exchange_Rate":        CurrencyExchangeRateTableID,
+	"Currency_for_Fin_Charge_Terms": CurrencyForFinChargeTermsTableID,
+	"Currency_for_Reminder_Level":   CurrencyForReminderLevelTableID,
+	"Cust_Invoice_Disc":             CustInvoiceDiscTableID,
+	"Cust_Item_Discount":            CustItemDiscountTableID,
+	"Customer_ledger_entry":         CustomerLedgerEntryTableID,
+	"Customer Ledger Entry":         CustomerLedgerEntryTableID,
+	"Customer":                      CustomerTableID,
+	"Customer_Bank_Account":         CustomerBankAccountTableID,
+	"Customer_Discount_Group":       CustomerDiscountGroupTableID,
+	"Customer_Posting_Group":        CustomerPostingGroupTableID,
+	"Date_Compr_Register":           DateComprRegisterTableID,
+	"Depreciation_Book":             DepreciationBookTableID,
+	"Depreciation_Table_Header":     DepreciationTableHeaderTableID,
+	"Depreciation_Table_Line":       DepreciationTableLineTableID,
+	"Dimension_1":                   Dimension1TableID,
+	"Dimension_2":                   Dimension2TableID,
+	"Document_Entry":                DocumentEntryTableID,
+	"Entry_Application":             EntryApplicationTableID,
+	"Entry_Application_GL":          EntryApplicationGLTableID,
+	"Entry_Exit_Point":              EntryExitPointTableID,
+	"Entry_Summary":                 EntrySummaryTableID,
+	"Exch_Rate_Adjmt_Reg":           ExchRateAdjmtRegTableID,
+	"Extended_Text_Header":          ExtendedTextHeaderTableID,
+	"Extended_Text_Line":            ExtendedTextLineTableID,
+	"FA_Allocation":                 FAAllocationTableID,
+	"FA_Class":                      FAClassTableID,
+	"FA_Depreciation_Book":          FADepreciationBookTableID,
+	"FA_Journal_Batch":              FAJournalBatchTableID,
+	"FA_Journal_Line":               FAJournalLineTableID,
+	"FA_Journal_Setup":              FAJournalSetupTableID,
+	"FA_Journal_Template":           FAJournalTemplateTableID,
+	"FA_Location":                   FALocationTableID,
+	"FA_Posting_Group":              FAPostingGroupTableID,
+	"FA_Posting_Type_Setup":         FAPostingTypeSetupTableID,
+	"FA_Reclass_Journal_Batch":      FAReclassJournalBatchTableID,
+	"FA_Reclass_Journal_Line":       FAReclassJournalLineTableID,
+	"FA_Reclass_Journal_Template":   FAReclassJournalTemplateTableID,
+	"FA_Register":                   FARegisterTableID,
+	"FA_Setup":                      FASetupTableID,
+	"FA_Subclass":                   FASubclassTableID,
+	"FA_Ledger_Entry":               FALedgerEntryTableID,
+	"Fin_Charge_Comment_Line":       FinChargeCommentLineTableID,
+	"Finance_Charge_Memo_Header":    FinanceChargeMemoHeaderTableID,
+	"Finance_Charge_Memo_Line":      FinanceChargeMemoLineTableID,
+	"Finance_Charge_Terms":          FinanceChargeTermsTableID,
+	"Finance_Charge_Text":           FinanceChargeTextTableID,
+	"Fixed_Asset":                   FixedAssetTableID,
+	"G_L_Account_Net_Change":        GLAccountNetChangeTableID,
+	"G_L_Budget_Entry":              GLBudgetEntryTableID,
+	"G_L_Budget_Name":               GLBudgetNameTableID,
+	"Gen_Business_Posting_Group":    GenBusinessPostingGroupTableID,
+	"Gen_Jnl_Allocation":            GenJnlAllocationTableID,
+	"Gen_Journal_Batch":             GenJournalBatchTableID,
+	"Gen_Journal_Line":              GenJournalLineTableID,
+	"Gen_Journal_Template":          GenJournalTemplateTableID,
+	"Gen_Product_Posting_Group":     GenProductPostingGroupTableID,
+	"General_Ledger_Setup":          GeneralLedgerSetupTableID,
+	"General_Posting_Setup":         GeneralPostingSetupTableID,
+	"G_L_Account":                   GLAccountTableID,
+	"G_L_Entry":                     GLEntryTableID,
+	"G_L_Register":                  GLRegisterTableID,
+	"Ins_Coverage_Ledger_Entry":     InsCoverageLedgerEntryTableID,
+	"Installed_App":                 InstalledAppTableID,
+	"Insurance":                     InsuranceTableID,
+	"Insurance_Journal_Batch":       InsuranceJournalBatchTableID,
+	"Insurance_Journal_Line":        InsuranceJournalLineTableID,
+	"Insurance_Journal_Template":    InsuranceJournalTemplateTableID,
+	"Insurance_Register":            InsuranceRegisterTableID,
+	"Insurance_Type":                InsuranceTypeTableID,
+	"Intrastat_Jnl_Batch":           IntrastatJnlBatchTableID,
+	"Intrastat_Jnl_Line":            IntrastatJnlLineTableID,
+	"Intrastat_Jnl_Template":        IntrastatJnlTemplateTableID,
+	"Inventory_Posting_Group":       InventoryPostingGroupTableID,
+	"Inventory_Setup":               InventorySetupTableID,
+	"Issued_Fin_Charge_Memo_Header": IssuedFinChargeMemoHeaderTableID,
+	"Issued_Fin_Charge_Memo_Line":   IssuedFinChargeMemoLineTableID,
+	"Issued_Reminder_Header":        IssuedReminderHeaderTableID,
+	"Issued_Reminder_Line":          IssuedReminderLineTableID,
+	"Item":                          ItemTableID,
+	"Item_Application_Entry":        ItemApplicationEntryTableID,
+	"Item_Discount_Group":           ItemDiscountGroupTableID,
+	"Item_Journal_Batch":            ItemJournalBatchTableID,
+	"Item_Journal_Line":             ItemJournalLineTableID,
+	"Item_Journal_Template":         ItemJournalTemplateTableID,
+	"Item_Ledger_Entry":             ItemLedgerEntryTableID,
+	"Item_Price":                    ItemPriceTableID,
+	"Item_Price_Change":             ItemPriceChangeTableID,
+	"Item_Purch_Qty_Disc":           ItemPurchQtyDiscTableID,
+	"Item_Register":                 ItemRegisterTableID,
+	"Item_Sales_Qty_Disc":           ItemSalesQtyDiscTableID,
+	"Item_Translation":              ItemTranslationTableID,
+	"Item_Unit_of_Measure":          ItemUnitOfMeasureTableID,
+	"Item_Variant":                  ItemVariantTableID,
+	"Item_Vendor":                   ItemVendorTableID,
+	"Job_Queue":                     JobQueueTableID,
+	"Job_Queue_Entry":               JobQueueEntryTableID,
+	"Language":                      LanguageTableID,
+	"Location":                      LocationTableID,
+	"Main_Asset_Component":          MainAssetComponentTableID,
+	"Main_Menu_Text":                MainMenuTextTableID,
+	"Maintenance":                   MaintenanceTableID,
+	"Maintenance_Registration":      MaintenanceRegistrationTableID,
+	"Maintenance_Ledger_Entry":      MaintenanceLedgerEntryTableID,
+	"Menu":                          MenuTableID,
+	"No_Series":                     NoSeriesTableID,
+	"No_Series_Line":                NoSeriesLineTableID,
+	"No_Series_Relationship":        NoSeriesRelationshipTableID,
+	"Object":                        ObjectTableID,
+	"Object Translation":            ObjectTranslationTableID,
+	"Order_Address":                 OrderAddressTableID,
+	"Payment_Method":                PaymentMethodTableID,
+	"Payment_terms":                 PaymentTermsTableID,
+	"Payment Terms":                 PaymentTermsTableID,
+	"Permission":                    PermissionTableID,
+	"Phase":                         PhaseTableID,
+	"Phys_Inventory_Ledger_Entry":   PhysInventoryLedgerEntryTableID,
+	"Post_Code":                     PostCodeTableID,
+	"Price_Group":                   PriceGroupTableID,
+	"Printer_Selection":             PrinterSelectionTableID,
+	"Project":                       ProjectTableID,
+	"Project_Budget_Entry":          ProjectBudgetEntryTableID,
+	"Project_Budget_Line":           ProjectBudgetLineTableID,
+	"Project_Journal_Batch":         ProjectJournalBatchTableID,
+	"Project_Journal_Line":          ProjectJournalLineTableID,
+	"Project_Journal_Quantity":      ProjectJournalQuantityTableID,
+	"Project_Journal_Template":      ProjectJournalTemplateTableID,
+	"Project_Ledger_Entry":          ProjectLedgerEntryTableID,
+	"Project_Posting_Group":         ProjectPostingGroupTableID,
+	"Project_Register":              ProjectRegisterTableID,
+	"Projects_Setup":                ProjectsSetupTableID,
+	"Purch_Comment_Line":            PurchCommentLineTableID,
+	"Purch_Cr_Memo_Hdr":             PurchCrMemoHdrTableID,
+	"Purch_Cr_Memo_Line":            PurchCrMemoLineTableID,
+	"Purch_Inv_Header":              PurchInvHeaderTableID,
+	"Purch_Inv_Line":                PurchInvLineTableID,
+	"Purch_Rcpt_Header":             PurchRcptHeaderTableID,
+	"Purch_Rcpt_Line":               PurchRcptLineTableID,
+	"Purchase_Header":               PurchaseHeaderTableID,
+	"Purchase_Line":                 PurchaseLineTableID,
+	"Purchases_Payables_Setup":      PurchasesPayablesSetupTableID,
+	"Reason_Code":                   ReasonCodeTableID,
+	"Refused_Posting":               RefusedPostingTableID,
+	"Reminder_Comment_Line":         ReminderCommentLineTableID,
+	"Reminder_Fin_Charge_Entry":     ReminderFinChargeEntryTableID,
+	"Reminder_Header":               ReminderHeaderTableID,
+	"Reminder_Level":                ReminderLevelTableID,
+	"Reminder_Line":                 ReminderLineTableID,
+	"Reminder_Terms":                ReminderTermsTableID,
+	"Reminder_Text":                 ReminderTextTableID,
+	"Report_Selections":             ReportSelectionsTableID,
+	"Req_Wksh_Template":             ReqWkshTemplateTableID,
+	"Requisition_Line":              RequisitionLineTableID,
+	"Requisition_Method":            RequisitionMethodTableID,
+	"Requisition_Wksh_Name":         RequisitionWkshNameTableID,
+	"Res_Capacity_Entry":            ResCapacityEntryTableID,
+	"Res_Journal_Batch":             ResJournalBatchTableID,
+	"Res_Journal_Line":              ResJournalLineTableID,
+	"Res_Journal_Template":          ResJournalTemplateTableID,
+	"Res_Ledger_Entry":              ResLedgerEntryTableID,
+	"Reservation_Entry":             ReservationEntryTableID,
+	"Reservation_Setup":             ReservationSetupTableID,
+	"Resource":                      ResourceTableID,
+	"Resource_Cost":                 ResourceCostTableID,
+	"Resource_Group":                ResourceGroupTableID,
+	"Resource_Price":                ResourcePriceTableID,
+	"Resource_Price_Change":         ResourcePriceChangeTableID,
+	"Resource_Register":             ResourceRegisterTableID,
+	"Resources_Setup":               ResourcesSetupTableID,
+	"Rounding_Method":               RoundingMethodTableID,
+	"Sales_Comment_Line":            SalesCommentLineTableID,
+	"Sales_Cr_Memo_Header":          SalesCrMemoHeaderTableID,
+	"Sales_Cr_Memo_Line":            SalesCrMemoLineTableID,
+	"Sales_Header":                  SalesHeaderTableID,
+	"Sales_Invoice_Header":          SalesInvoiceHeaderTableID,
+	"Sales_Invoice_Line":            SalesInvoiceLineTableID,
+	"Sales_Line":                    SalesLineTableID,
+	"Sales_Receivables_Setup":       SalesReceivablesSetupTableID,
+	"Sales_Shipment_Header":         SalesShipmentHeaderTableID,
+	"Sales_Shipment_Line":           SalesShipmentLineTableID,
+	"Salesperson_Purchaser":         SalespersonPurchaserTableID,
+	"Security_Event":                SecurityEventTableID,
+	"Setup_Checklist_Comment":       SetupChecklistCommentTableID,
+	"Setup_Checklist_Line":          SetupChecklistLineTableID,
+	"Ship_to_Address":               ShipToAddressTableID,
+	"Shipment_Method":               ShipmentMethodTableID,
+	"Shipping_Agent":                ShippingAgentTableID,
+	"SMTP_Setup":                    SMTPSetupTableID,
+	"Source_Code":                   SourceCodeTableID,
+	"Source_Code_Setup":             SourceCodeSetupTableID,
+	"Standard_Text":                 StandardTextTableID,
+	"Step":                          StepTableID,
+	"Tariff_Number":                 TariffNumberTableID,
+	"Task":                          TaskTableID,
+	"Tax_Area":                      TaxAreaTableID,
+	"Tax_Area_Line":                 TaxAreaLineTableID,
+	"Tax_Business_Posting_Group":    TaxBusinessPostingGroupTableID,
+	"Tax_Detail":                    TaxDetailTableID,
+	"Tax_Entry":                     TaxEntryTableID,
+	"Tax_Group":                     TaxGroupTableID,
+	"Tax_Jurisdiction":              TaxJurisdictionTableID,
+	"Tax_Posting_Setup":             TaxPostingSetupTableID,
+	"Tax_Product_Posting_Group":     TaxProductPostingGroupTableID,
+	"Tax_Statement_Line":            TaxStatementLineTableID,
+	"Tax_Statement_Name":            TaxStatementNameTableID,
+	"Tax_Statement_Template":        TaxStatementTemplateTableID,
+	"Territory":                     TerritoryTableID,
+	"Theme":                         ThemeTableID,
+	"Theme_Asset":                   ThemeAssetTableID,
+	"Transaction_Specification":     TransactionSpecificationTableID,
+	"Transaction_Type":              TransactionTypeTableID,
+	"Transport_Method":              TransportMethodTableID,
+	"Unit_of_Measure":               UnitOfMeasureTableID,
+	"Unit_of_Measure_Translation":   UnitOfMeasureTranslationTableID,
+	"User":                          UserTableID,
+	"User_Personalization":          UserPersonalizationTableID,
+	"User_preferences":              UserPreferencesTableID,
+	"User_Preferences":              UserPreferencesTableID,
+	"User_Setup":                    UserSetupTableID,
+	"User_Theme":                    UserThemeTableID,
+	"User_Time_Register":            UserTimeRegisterTableID,
+	"User_Member":                   UserMemberTableID,
+	"User_Role":                     UserRoleTableID,
+	"Vendor":                        VendorTableID,
+	"Vendor_Bank_Account":           VendorBankAccountTableID,
+	"Vendor_Invoice_Disc":           VendorInvoiceDiscTableID,
+	"Vendor_Posting_Group":          VendorPostingGroupTableID,
+	"Vendor_ledger_entry":           VendorLedgerEntryTableID,
+	"Vendor Ledger Entry":           VendorLedgerEntryTableID,
+	"Work_Type":                     WorkTypeTableID,
+}
+
+// TableIDByName returns a table's number by its name (RecordRef)
+func TableIDByName(name string) (int, bool) {
+	id, ok := tableIDs[name]
+	return id, ok
+}
+
+// tableFieldsByID describes a table's fields by its number (RecordID's Display)
+func tableFieldsByID(tableID int) (*tables.TableFields, bool) {
+	rec, ok := NewRecordByID(tableID)
+	if !ok {
+		return nil, false
+	}
+	described, ok := rec.(interface{ TableFields() *tables.TableFields })
+	if !ok {
+		return nil, false
+	}
+	return described.TableFields(), true
+}
+
+// RecordRef and RecordID find the tables here; the fields of type RecordID are registered
+// so a rename updates the references they hold
+func init() {
+	recordid.RegisterTables(tableFieldsByID)
+	recref.RegisterTables(NewRecordByID, TableIDByName)
 }
 
 // RegisterTableFactory registers a table factory by name (tests)
