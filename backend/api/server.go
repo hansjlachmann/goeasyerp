@@ -132,7 +132,7 @@ func (s *Server) Setup() {
 	// a token stays good while its user exists, is active and has not been logged out since
 	s.sessionCache.SetUserCheck(handlers.NewUserCheck(s.db, s.dbType))
 	// each browser tab may work in its own company (X-Company): checked like a company switch
-	s.app.Use(middleware.AuthMiddleware(s.jwtConfig, s.db, s.dbType, s.sessionCache, permLoader, handlers.NewCompanyAccess(s.db, s.dbType)))
+	s.app.Use(middleware.AuthMiddleware(s.jwtConfig, s.db, s.dbType, s.sessionCache, permLoader, handlers.NewCompanyAccess(s.db, s.dbType), handlers.NewAPITokens(s.db, s.dbType)))
 
 	// API routes; every request runs in the user's context (company: the dimension names in the
 	// captions, user: work date and formats)
@@ -154,8 +154,8 @@ func (s *Server) Setup() {
 
 	// Auth routes
 	api.Post("/auth/login", middleware.LoginRateLimit(), authHandler.Login) // Strict limit: brute-force protection
-	api.Post("/auth/logout", authHandler.Logout)
-	api.Post("/auth/password", authHandler.ChangePassword) // the user's own password (S38)
+	api.Post("/auth/logout", middleware.NoAPIToken(), authHandler.Logout)
+	api.Post("/auth/password", middleware.NoAPIToken(), authHandler.ChangePassword) // the user's own password (S38)
 	api.Get("/auth/user", authHandler.GetCurrentUser)
 	// The development endpoint (Extension App development: F5 in VS Code) — only on a server
 	// started for development, never on a database that looks like production
@@ -168,12 +168,12 @@ func (s *Server) Setup() {
 			log.Printf("WARNING: %s=true, but the development endpoint stays off: %s", blapps.EnvDevEndpoint, reason)
 		}
 	}
-	api.Post("/auth/init", authHandler.CreateInitialUser) // the setup token is checked by the login guard (wrong ones lock the address)
+	api.Post("/auth/init", middleware.NoAPIToken(), authHandler.CreateInitialUser) // the setup token is checked by the login guard (wrong ones lock the address)
 	api.Get("/auth/companies", authHandler.ListCompanies)
-	api.Post("/auth/companies", authHandler.CreateCompany)
-	api.Post("/auth/language", authHandler.SetLanguage)
+	api.Post("/auth/companies", middleware.NoAPIToken(), authHandler.CreateCompany)
+	api.Post("/auth/language", middleware.NoAPIToken(), authHandler.SetLanguage)
 	api.Get("/auth/languages", authHandler.GetLanguages)
-	api.Post("/auth/company", authHandler.SetCompany)
+	api.Post("/auth/company", middleware.NoAPIToken(), authHandler.SetCompany)
 
 	// Session routes
 	api.Get("/session", sessionHandler.GetSession)

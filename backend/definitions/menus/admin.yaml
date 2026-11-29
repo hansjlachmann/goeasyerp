@@ -864,6 +864,8 @@ menu:
         page_id: 903
       - name: "Permissions"
         page_id: 905
+      - name: "API Tokens"
+        page_id: 918
       - name: "Objects"
         page_id: 908
       - separator: true

@@ -254,6 +254,7 @@ tables:
       password: "Password"
       last_login: "Last Login"
       sessions_valid_from: "Sessions Valid From"
+      api_only: "API Only"
 
   # Language (Table 8)
   language:
@@ -7206,6 +7207,24 @@ tables:
         first_user: "First User"
         setup_token_refused: "Setup Token Refused"
         administration: "Administration"
+        token_created: "Token Created"
+        token_revoked: "Token Revoked"
+        token_refused: "Token Refused"
+  api_token:
+    caption: "API Token"
+    fields:
+      token_id: "Token ID"
+      user_id: "User ID"
+      company: "Company"
+      description: "Description"
+      token_hash: "Token Hash"
+      created_at: "Created At"
+      created_by: "Created By"
+      expires_at: "Expires At"
+      last_used_at: "Last Used At"
+      revoked: "Revoked"
+      revoked_at: "Revoked At"
+      revoked_by: "Revoked By"
   bulk_delete_log:
     caption: "Bulk Delete Log"
     fields:

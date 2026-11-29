@@ -68,7 +68,7 @@ func renameDatabases(t *testing.T) []renameDB {
 	for _, d := range out {
 		for _, tbl := range []interface {
 			CreateTableWithDBType(database.Executor, string, database.DBType) error
-		}{&gtables.Company{}, &gtables.UserMember{}, &gtables.BulkDeleteLog{}} {
+		}{&gtables.Company{}, &gtables.UserMember{}, &gtables.BulkDeleteLog{}, &gtables.APIToken{}} {
 			if err := tbl.CreateTableWithDBType(d.db, "", d.dbType); err != nil {
 				t.Fatalf("%s: create global table: %v", d.dbType, err)
 			}

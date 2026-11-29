@@ -100,7 +100,15 @@ table:
       caption: Sessions Valid From
       description: Tokens issued before this time are no longer accepted (log out, deactivated, password set by an administrator)
       editable: false
-     
+
+    # an integration user (n8n, an MCP server): works only with API tokens (routine 910), never
+    # logs in through the login page
+    - name: api_only
+      no: 11
+      type: bool
+      db_name: api_only
+      caption: API Only
+      description: The user works only through API tokens and cannot log in on the login page
 
   keys:
     - name: Primary

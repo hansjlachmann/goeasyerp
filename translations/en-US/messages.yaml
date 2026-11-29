@@ -485,6 +485,13 @@ messages:
   APP_DISABLED: "%1 is disabled. Its data is kept; enable it again to use it."
   # Extension apps: install/uninstall (Installed Apps)
   APP_INSTALL_TITLE: "Install App"
+  API_TOKEN_CREATE_TITLE: "Create API Token"
+  API_TOKEN_USER: "User ID"
+  API_TOKEN_COMPANY: "Company"
+  API_TOKEN_DESCRIPTION: "Description"
+  API_TOKEN_EXPIRES: "Expires At"
+  API_TOKEN_CREATED: "Copy the token now; it is not shown again:\n\n%1\n\nThe outside program sends it as the header Authorization: Bearer <token>."
+  API_TOKEN_REVOKE_CONFIRM: "Revoke API token %1 of user %2? Programs using it are refused from now on."
   APP_INSTALL_REPOSITORY: "Repository (https://github.com/owner/repo)"
   APP_INSTALL_VERSION: "Version (tag)"
   APP_INSTALL_FOLDER: "Folder of application.yaml"

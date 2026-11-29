@@ -45,6 +45,13 @@ const (
 	ErrOwnUserRowsOnly        ErrorCode = "ERR_OWN_USER_ROWS_ONLY"
 	ErrNoCompanyAccess        ErrorCode = "ERR_NO_COMPANY_ACCESS"
 	ErrAppAuditSuperOnly      ErrorCode = "ERR_APP_AUDIT_SUPER_ONLY"
+	ErrAPITokenSuperOnly      ErrorCode = "ERR_API_TOKEN_SUPER_ONLY"
+	ErrAPITokenInvalid        ErrorCode = "ERR_API_TOKEN_INVALID"
+	ErrAPITokenSuperUser      ErrorCode = "ERR_API_TOKEN_SUPER_USER"
+	ErrAPITokenUserInactive   ErrorCode = "ERR_API_TOKEN_USER_INACTIVE"
+	ErrAPITokenExpiry         ErrorCode = "ERR_API_TOKEN_EXPIRY"
+	ErrAPITokenRevoked        ErrorCode = "ERR_API_TOKEN_REVOKED"
+	ErrAPITokenNotHere        ErrorCode = "ERR_API_TOKEN_NOT_HERE"
 	ErrSMTPSetupSuperOnly     ErrorCode = "ERR_SMTP_SETUP_SUPER_ONLY"
 	ErrSMTPServerNotAllowed   ErrorCode = "ERR_SMTP_SERVER_NOT_ALLOWED"
 	ErrChangeLogSuperOnly     ErrorCode = "ERR_CHANGE_LOG_SUPER_ONLY"
@@ -587,6 +594,44 @@ func DateComprGLFilter(filter string) *AppError {
 // AppAuditSuperOnly: only a SUPER user approves a finding of the app audit (S55)
 func AppAuditSuperOnly() *AppError {
 	return &AppError{Code: ErrAppAuditSuperOnly}
+}
+
+// APITokenSuperOnly: only a SUPER user makes, revokes or changes API tokens
+func APITokenSuperOnly() *AppError {
+	return &AppError{Code: ErrAPITokenSuperOnly}
+}
+
+// APITokenInvalid: a bearer token that is refused (one message whatever the reason, so the
+// answer does not tell an outsider which tokens exist; the reason is in the security event)
+func APITokenInvalid() *AppError {
+	return &AppError{Code: ErrAPITokenInvalid}
+}
+
+// APITokenSuperUser: no API token for a user with the role SUPER (a token is for an
+// integration, not for administration)
+func APITokenSuperUser(userID string) *AppError {
+	return &AppError{Code: ErrAPITokenSuperUser, Params: []string{userID}}
+}
+
+// APITokenUserInactive: no API token for a user that is not active
+func APITokenUserInactive(userID string) *AppError {
+	return &AppError{Code: ErrAPITokenUserInactive, Params: []string{userID}}
+}
+
+// APITokenExpiry: a token's last day must be after today
+func APITokenExpiry() *AppError {
+	return &AppError{Code: ErrAPITokenExpiry}
+}
+
+// APITokenRevoked: the token is revoked already
+func APITokenRevoked(tokenID string) *AppError {
+	return &AppError{Code: ErrAPITokenRevoked, Params: []string{tokenID}}
+}
+
+// APITokenNotHere: a request with an API token cannot switch company, log out or change a
+// password (the token is bound to its company and the user has no browser session)
+func APITokenNotHere() *AppError {
+	return &AppError{Code: ErrAPITokenNotHere}
 }
 
 // SMTPSetupSuperOnly: only a SUPER user changes where the server sends mail (S49)

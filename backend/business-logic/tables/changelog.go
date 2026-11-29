@@ -27,7 +27,7 @@ import (
 // while the change log is activated and the table has no line in Change Log Setup (Table): the
 // tables where a change matters for security or money
 var defaultChangeLogTables = []int{
-	gtables.UserTableID, gtables.UserMemberTableID, gtables.UserRoleTableID, gtables.PermissionTableID,
+	gtables.UserTableID, gtables.APITokenTableID, gtables.UserMemberTableID, gtables.UserRoleTableID, gtables.PermissionTableID,
 	gtables.CompanyTableID, gtables.InstalledAppTableID, gtables.AppBuildSetupTableID, gtables.SMTPSetupTableID,
 	gtables.BankAccountTableID, gtables.VendorBankAccountTableID, gtables.CustomerBankAccountTableID,
 	gtables.GeneralPostingSetupTableID, gtables.TaxPostingSetupTableID,
@@ -41,7 +41,8 @@ var defaultChangeLogTables = []int{
 // defaultSkippedFields are fields of the default tables that change on their own (every login
 // and log out) and are not recorded by the defaults
 var defaultSkippedFields = map[int]map[string]bool{
-	gtables.UserTableID: {"last_login": true, "sessions_valid_from": true},
+	gtables.UserTableID:     {"last_login": true, "sessions_valid_from": true},
+	gtables.APITokenTableID: {"last_used_at": true},
 }
 
 // changeLogReload: how often the setup is read again (other servers' changes)

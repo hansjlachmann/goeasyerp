@@ -22,6 +22,7 @@
 //	OnValidate_Created_at(rec *gtables.User) error
 //	OnValidate_Last_login(rec *gtables.User) error
 //	OnValidate_Sessions_valid_from(rec *gtables.User) error
+//	OnValidate_Api_only(rec *gtables.User) error
 package tables
 
 import (
@@ -53,6 +54,7 @@ type User struct {
 	Created_at          types.DateTime `db:"created_at"`
 	Last_login          types.DateTime `db:"last_login"`
 	Sessions_valid_from types.DateTime `db:"sessions_valid_from"`
+	Api_only            bool           `db:"api_only"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -105,6 +107,7 @@ var User_FieldNo = struct {
 	Created_at          int
 	Last_login          int
 	Sessions_valid_from int
+	Api_only            int
 }{
 	User_id:             1,
 	User_name:           2,
@@ -116,6 +119,7 @@ var User_FieldNo = struct {
 	Created_at:          8,
 	Last_login:          9,
 	Sessions_valid_from: 10,
+	Api_only:            11,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -448,7 +452,8 @@ func GetUserTableSchema() string {
 		active INTEGER DEFAULT true,
 		created_at TEXT,
 		last_login TEXT,
-		sessions_valid_from TEXT
+		sessions_valid_from TEXT,
+		api_only INTEGER
 	`
 }
 
@@ -464,7 +469,8 @@ func GetUserPostgresTableSchema() string {
 		active BOOLEAN DEFAULT true,
 		created_at TIMESTAMP,
 		last_login TIMESTAMP,
-		sessions_valid_from TIMESTAMP
+		sessions_valid_from TIMESTAMP,
+		api_only BOOLEAN
 	`
 }
 
@@ -790,7 +796,7 @@ func (t *User) renameReferences(field string, oldValue, newValue interface{}) er
 		condValue  int
 	}
 	references := map[string][]reference{
-		"user_id": {{"Bank_Account_Ledger_Entry", false, "user_id", "", 0}, {"BOM_Register", false, "user_id", "", 0}, {"Bulk_Delete_Log", true, "user_id", "", 0}, {"Change_Log_Entry", true, "user_id", "", 0}, {"Check_Ledger_Entry", false, "user_id", "", 0}, {"Customer Ledger Entry", false, "user_id", "", 0}, {"Date_Compr_Register", false, "user_id", "", 0}, {"FA_Journal_Setup", false, "user_id", "", 0}, {"FA_Register", false, "user_id", "", 0}, {"FA_Ledger_Entry", false, "user_id", "", 0}, {"G_L_Budget_Entry", false, "user_id", "", 0}, {"G_L_Entry", false, "user_id", "", 0}, {"G_L_Register", false, "user_id", "", 0}, {"Ins_Coverage_Ledger_Entry", false, "user_id", "", 0}, {"Insurance_Register", false, "user_id", "", 0}, {"Issued_Fin_Charge_Memo_Header", false, "user_id", "", 0}, {"Issued_Reminder_Header", false, "user_id", "", 0}, {"Item_Ledger_Entry", false, "user_id", "", 0}, {"Item_Register", false, "user_id", "", 0}, {"Job_Queue", false, "user_id", "", 0}, {"Maintenance_Ledger_Entry", false, "user_id", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "user_id", "", 0}, {"Printer_Selection", true, "user_id", "", 0}, {"Project_Budget_Entry", false, "user_id", "", 0}, {"Project_Ledger_Entry", false, "user_id", "", 0}, {"Project_Register", false, "user_id", "", 0}, {"Refused_Posting", false, "user_id", "", 0}, {"Reminder_Fin_Charge_Entry", false, "user_id", "", 0}, {"Res_Ledger_Entry", false, "user_id", "", 0}, {"Resource_Register", false, "user_id", "", 0}, {"Security_Event", true, "user_id", "", 0}, {"Setup_Checklist_Line", false, "responsible_id", "", 0}, {"Tax_Entry", false, "user_id", "", 0}, {"User_Personalization", true, "user_id", "", 0}, {"User_Setup", false, "user_id", "", 0}, {"User_Theme", true, "user_id", "", 0}, {"User_Time_Register", false, "user_id", "", 0}, {"User_Member", true, "user_id", "", 0}, {"Vendor Ledger Entry", false, "user_id", "", 0}},
+		"user_id": {{"API_Token", true, "user_id", "", 0}, {"Bank_Account_Ledger_Entry", false, "user_id", "", 0}, {"BOM_Register", false, "user_id", "", 0}, {"Bulk_Delete_Log", true, "user_id", "", 0}, {"Change_Log_Entry", true, "user_id", "", 0}, {"Check_Ledger_Entry", false, "user_id", "", 0}, {"Customer Ledger Entry", false, "user_id", "", 0}, {"Date_Compr_Register", false, "user_id", "", 0}, {"FA_Journal_Setup", false, "user_id", "", 0}, {"FA_Register", false, "user_id", "", 0}, {"FA_Ledger_Entry", false, "user_id", "", 0}, {"G_L_Budget_Entry", false, "user_id", "", 0}, {"G_L_Entry", false, "user_id", "", 0}, {"G_L_Register", false, "user_id", "", 0}, {"Ins_Coverage_Ledger_Entry", false, "user_id", "", 0}, {"Insurance_Register", false, "user_id", "", 0}, {"Issued_Fin_Charge_Memo_Header", false, "user_id", "", 0}, {"Issued_Reminder_Header", false, "user_id", "", 0}, {"Item_Ledger_Entry", false, "user_id", "", 0}, {"Item_Register", false, "user_id", "", 0}, {"Job_Queue", false, "user_id", "", 0}, {"Maintenance_Ledger_Entry", false, "user_id", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "user_id", "", 0}, {"Printer_Selection", true, "user_id", "", 0}, {"Project_Budget_Entry", false, "user_id", "", 0}, {"Project_Ledger_Entry", false, "user_id", "", 0}, {"Project_Register", false, "user_id", "", 0}, {"Refused_Posting", false, "user_id", "", 0}, {"Reminder_Fin_Charge_Entry", false, "user_id", "", 0}, {"Res_Ledger_Entry", false, "user_id", "", 0}, {"Resource_Register", false, "user_id", "", 0}, {"Security_Event", true, "user_id", "", 0}, {"Setup_Checklist_Line", false, "responsible_id", "", 0}, {"Tax_Entry", false, "user_id", "", 0}, {"User_Personalization", true, "user_id", "", 0}, {"User_Setup", false, "user_id", "", 0}, {"User_Theme", true, "user_id", "", 0}, {"User_Time_Register", false, "user_id", "", 0}, {"User_Member", true, "user_id", "", 0}, {"Vendor Ledger Entry", false, "user_id", "", 0}},
 	}
 	var companies []string
 	rows, err := t.db.Query(`SELECT name FROM "Company"`)
@@ -1477,6 +1483,7 @@ func (t *User) Init() {
 	t.Created_at = *new(types.DateTime)
 	t.Last_login = *new(types.DateTime)
 	t.Sessions_valid_from = *new(types.DateTime)
+	t.Api_only = *new(bool)
 	t.applyDefaults()
 }
 
@@ -1559,6 +1566,8 @@ func (t *User) fieldRef(i int) any {
 		return &t.Last_login
 	case 9:
 		return &t.Sessions_valid_from
+	case 10:
+		return &t.Api_only
 	}
 	return nil
 }
@@ -1711,6 +1720,20 @@ var userFields = &tables.TableFields{
 			},
 			Kind:    tables.KindDateTime,
 			Trigger: "OnValidate_Sessions_valid_from",
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         11,
+				Name:       "api_only",
+				Type:       tables.FieldTypeBoolean,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindBool,
+			Trigger: "OnValidate_Api_only",
 		},
 	},
 }

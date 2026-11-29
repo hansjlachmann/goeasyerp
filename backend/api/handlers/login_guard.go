@@ -223,3 +223,36 @@ var dummyHash = sync.OnceValue(func() []byte {
 func checkDummyPassword(password string) {
 	_ = bcrypt.CompareHashAndPassword(dummyHash(), []byte(password))
 }
+
+// apiTokenGuardID: the guard counts failed API token attempts under this ID (not a user ID:
+// a user ID has no control characters)
+const apiTokenGuardID = "\x00API TOKEN"
+
+// APITokenGuard counts failed API token attempts per address in the login guard: an address
+// with loginMaxFailures failures within loginFailureWindow is locked for loginLockout. Only the
+// address's own lock applies — the brake over every address would let a guesser stop the
+// integrations elsewhere.
+type APITokenGuard struct{ guard *loginGuard }
+
+// NewAPITokenGuard: the server's guard for API tokens
+func NewAPITokenGuard() APITokenGuard { return APITokenGuard{guard: logins} }
+
+// Locked: the address is locked for API tokens
+func (t APITokenGuard) Locked(address string) bool {
+	g := t.guard
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	f := g.failures[loginAddressKey(apiTokenGuardID, address)]
+	return f != nil && g.now().Before(f.lockedUntil)
+}
+
+// Failed counts a refused token from the address
+func (t APITokenGuard) Failed(address string) { t.guard.failed(apiTokenGuardID, address) }
+
+// Succeeded clears the address's failures (a valid token)
+func (t APITokenGuard) Succeeded(address string) {
+	g := t.guard
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	delete(g.failures, loginAddressKey(apiTokenGuardID, address))
+}

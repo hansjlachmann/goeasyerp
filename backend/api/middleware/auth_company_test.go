@@ -29,7 +29,7 @@ func TestAuthMiddlewareCompanyGone(t *testing.T) {
 	cache := NewSessionCache()
 	defer cache.Stop()
 	app := fiber.New()
-	app.Use(AuthMiddleware(config, db, database.DBTypeSQLite, cache, nil, nil))
+	app.Use(AuthMiddleware(config, db, database.DBTypeSQLite, cache, nil, nil, nil))
 	app.Get("/", func(c *fiber.Ctx) error {
 		if sess, _ := c.Locals("session").(*session.Session); sess != nil {
 			return c.SendString(sess.GetCompany())
@@ -117,7 +117,7 @@ func TestAuthMiddlewareTabCompany(t *testing.T) {
 	defer cache.Stop()
 	access := func(userID, company string) bool { return company != "secret" }
 	app := fiber.New()
-	app.Use(AuthMiddleware(config, db, database.DBTypeSQLite, cache, nil, access))
+	app.Use(AuthMiddleware(config, db, database.DBTypeSQLite, cache, nil, access, nil))
 	app.Get("/", func(c *fiber.Ctx) error {
 		if sess, _ := c.Locals("session").(*session.Session); sess != nil {
 			return c.SendString(sess.GetCompany())

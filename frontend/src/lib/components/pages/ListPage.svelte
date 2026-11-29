@@ -4355,7 +4355,7 @@
 				{/if}
 				<div class="flex-1">
 					<h3 class="text-lg font-semibold text-gray-900 dark:text-white">{dialogData.title}</h3>
-					<p class="mt-2 text-gray-600 dark:text-gray-300">{dialogData.message}</p>
+					<p class="mt-2 whitespace-pre-line text-gray-600 select-text [overflow-wrap:anywhere] dark:text-gray-300">{dialogData.message}</p>
 				</div>
 			</div>
 			<div class="mt-6 flex justify-end">

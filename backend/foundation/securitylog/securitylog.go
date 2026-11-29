@@ -33,13 +33,17 @@ const (
 	FirstUser                        // the first user was made with the setup token
 	SetupTokenRefused                // a first-user request with a wrong setup token
 	Administration                   // an action only SUPER users may take (apps, companies)
+	TokenCreated                     // a SUPER user created an API token
+	TokenRevoked                     // a SUPER user revoked an API token
+	TokenRefused                     // a request with an API token that is not valid
 )
 
 // kindNames are the option values of the table (and the log lines)
 var kindNames = []string{
 	"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused",
 	"Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed",
-	"First User", "Setup Token Refused", "Administration",
+	"First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked",
+	"Token Refused",
 }
 
 // Names are the kinds' names in option order (a test checks them against the table)

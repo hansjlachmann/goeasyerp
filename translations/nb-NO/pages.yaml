@@ -1359,6 +1359,8 @@ pages:
       total_inv_profit_pct: "Totalt – Fortjeneste %"
   bulk_deletes:
     caption: "Massesletting"
+  api_tokens:
+    caption: "API-tokener"
   security_events:
     caption: "Sikkerhetshendelser"
   change_log_setup:

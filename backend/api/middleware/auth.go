@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"fmt"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/apitoken"
 	"log"
 	"os"
 	"strings"
@@ -276,9 +277,18 @@ func tabCompany(c *fiber.Ctx) string {
 // AuthMiddleware reads the JWT cookie, loads/creates a session, and stores it in c.Locals("session").
 // The session's company is the tab's when it sends one (checked with access the first time),
 // else the token's.
-func AuthMiddleware(config JWTConfig, db *sql.DB, dbType database.DBType, cache *SessionCache, permLoader PermissionLoader, access CompanyAccess) fiber.Handler {
+//
+// Without a cookie a request may bring an API token ("Authorization: Bearer gee_…", tokens set):
+// see apitoken.go. A cookie wins when a request brings both.
+func AuthMiddleware(config JWTConfig, db *sql.DB, dbType database.DBType, cache *SessionCache, permLoader PermissionLoader, access CompanyAccess, tokens *APITokens) fiber.Handler {
 	return func(c *fiber.Ctx) error {
 		cookie := c.Cookies(config.CookieName)
+		if cookie == "" && tokens != nil {
+			token, ok := apitoken.FromHeader(c.Get(fiber.HeaderAuthorization))
+			if ok {
+				return authenticateAPIToken(c, token, config, db, dbType, cache, permLoader, access, tokens)
+			}
+		}
 		if cookie == "" {
 			// No cookie — unauthenticated request
 			c.Locals("session", (*session.Session)(nil))

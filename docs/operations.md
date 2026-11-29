@@ -464,6 +464,52 @@ every restart). Set it once (`openssl rand -hex 32`); changing it logs everyone 
 `OPENERP_ENCRYPTION_KEY` too (next section), so `JWT_SECRET` can be changed without touching
 the stored secrets — Rotating the secrets below has the steps.
 
+## Integration users and API tokens
+
+Outside programs (an n8n workflow, later an MCP server) call the API without the login page.
+They send an API token in the header `Authorization: Bearer gee_…`. A token belongs to one user
+and one company. It can do exactly what that user's roles allow in that company, nothing more.
+
+Set one up through the existing pages (Administration):
+
+1. **Role** (User Roles): create the role `INTEGRATION` (role codes are at most 20 characters
+   and stored in capitals), description "Outside tools: n8n and Claude (MCP)".
+2. **Permissions**: give the role only what the integration needs. For a workflow that enters
+   purchase invoices: read on `Vendor` and `G_L_Account`, read and insert on `Purchase_Header`
+   and `Purchase_Line`.
+3. **User** (Users → User Card): create the user `N8N` and tick **API Only**. An API-only user
+   cannot log in on the login page (it gets the wrong-password answer, and a Login Failed
+   security event says "API-only user").
+4. **Membership** (User Members): user `N8N`, role `INTEGRATION`, company `<company>`.
+5. **Token** (API Tokens → Create API Token, SUPER users only): pick the user and the company,
+   give a description and the expiry (a year by default). The token is shown **once**; copy it
+   into the program's credential store (in n8n: HTTP Header Auth, name `Authorization`, value
+   `Bearer gee_…`). Only the SHA-256 of its secret is stored, so it cannot be shown again.
+6. **Try it**:
+   ```bash
+   curl -H "Authorization: Bearer gee_…" https://erp.example.com/api/tables/Vendor/list
+   ```
+
+Rules:
+- A token works only in its company. A request whose `X-Company` header names another company
+  is refused (409). A token cannot switch company, log out, change a password or change the
+  language (403).
+- No token for a user with the role SUPER, and a token whose user has become SUPER in its company
+  is refused: tokens are for integrations, not for administration.
+- A refused token (unknown, wrong secret, revoked, expired, user not active, user removed from
+  the company) answers 401 and is a **Token Refused** security event with the reason. Ten failed
+  tokens from one address within 15 minutes lock that address for API tokens for 15 minutes
+  (429). Creating and revoking tokens are **Token Created** / **Token Revoked** events. The
+  token itself is never logged.
+- Tokens are never changed. To replace one, create a new token, put it into the program, then
+  **Revoke API Token** on the old one. A token stops working the day after its expiry date.
+- **Last Used At** shows when the token was last used (written at most once a minute).
+- The answers have the table API's format (`{"success": …, "data": …}`). A trigger that asks a question answers
+  409 with the question in `X-App-Question`; send the request again with the answers in
+  `X-App-Answers` (`1` yes, `0` no, comma-separated). Notes come in the `X-App-Notes` header.
+- A token request does not use cookies and is counted by the rate limit per address
+  (300 requests a minute).
+
 ## Where the server sends mail (SMTP Setup)
 
 Only SUPER users may change SMTP Setup. Its SMTP server is never an address that reaches the

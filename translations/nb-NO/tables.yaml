@@ -254,6 +254,7 @@ tables:
       password: "Passord"
       last_login: "Siste pålogging"
       sessions_valid_from: "Økter gyldige fra"
+      api_only: "Bare API"
 
   # Language (Table 8)
   language:
@@ -7206,6 +7207,24 @@ tables:
         first_user: "Første bruker"
         setup_token_refused: "Oppsettsnøkkel avvist"
         administration: "Administrasjon"
+        token_created: "Token opprettet"
+        token_revoked: "Token tilbakekalt"
+        token_refused: "Token avvist"
+  api_token:
+    caption: "API-token"
+    fields:
+      token_id: "Token-ID"
+      user_id: "Bruker-ID"
+      company: "Selskap"
+      description: "Beskrivelse"
+      token_hash: "Token-hash"
+      created_at: "Opprettet den"
+      created_by: "Opprettet av"
+      expires_at: "Utløper"
+      last_used_at: "Sist brukt"
+      revoked: "Tilbakekalt"
+      revoked_at: "Tilbakekalt den"
+      revoked_by: "Tilbakekalt av"
   bulk_delete_log:
     caption: "Logg over massesletting"
     fields:

@@ -1,0 +1,98 @@
+table:
+  id: 2000000160
+  name: "API_Token"
+  caption: API Token
+  global: true               # one company's token is still kept when another company is deleted
+  posted: true               # written by routine 910 only; the table API does not insert, change, delete or rename
+  description: "API Token: an outside program (an integration) sends 'Authorization: Bearer gee_<token id>_<secret>' and works as the token's user in the token's company, with that user's permissions there. Only the SHA-256 of the secret is stored; the token is shown once when routine 910 creates it. Tokens are never changed, only revoked."
+  lookup_page_id: 918
+  fields:
+    # the public part of the token (gee_<token id>_…): finds the row
+    - name: token_id
+      no: 1
+      type: types.Code
+      db_name: token_id
+      length: 20
+      primary_key: true
+
+    - name: user_id
+      no: 2
+      type: types.Code
+      db_name: user_id
+      length: 50
+      required: true
+      table_relation:
+        table: User
+        field: user_id
+
+    # the token works in this company only
+    - name: company
+      no: 3
+      type: types.Text
+      db_name: company
+      length: 100
+      required: true
+      table_relation:
+        table: Company
+        field: name
+
+    - name: description
+      no: 4
+      type: types.Text
+      db_name: description
+      length: 100
+
+    # the SHA-256 of the secret, hex — never the secret
+    - name: token_hash
+      no: 5
+      type: types.Text
+      db_name: token_hash
+      length: 64
+      sensitive: true
+
+    - name: created_at
+      no: 6
+      type: types.DateTime
+      db_name: created_at
+
+    - name: created_by
+      no: 7
+      type: types.Code
+      db_name: created_by
+      length: 50
+
+    # the token is refused after this day
+    - name: expires_at
+      no: 8
+      type: types.Date
+      db_name: expires_at
+      required: true
+
+    # written at most once a minute per token (not in the change log)
+    - name: last_used_at
+      no: 9
+      type: types.DateTime
+      db_name: last_used_at
+
+    - name: revoked
+      no: 10
+      type: bool
+      db_name: revoked
+
+    - name: revoked_at
+      no: 11
+      type: types.DateTime
+      db_name: revoked_at
+
+    - name: revoked_by
+      no: 12
+      type: types.Code
+      db_name: revoked_by
+      length: 50
+
+  keys:
+    - name: Primary
+      fields: [token_id]
+      clustered: true
+    - name: User
+      fields: [user_id]

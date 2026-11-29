@@ -485,6 +485,13 @@ messages:
   APP_DISABLED: "%1 er deaktivert. Dataene beholdes; aktiver den igjen for å bruke den."
   # Extension apps: install/uninstall (Installed Apps)
   APP_INSTALL_TITLE: "Installer app"
+  API_TOKEN_CREATE_TITLE: "Opprett API-token"
+  API_TOKEN_USER: "Bruker-ID"
+  API_TOKEN_COMPANY: "Selskap"
+  API_TOKEN_DESCRIPTION: "Beskrivelse"
+  API_TOKEN_EXPIRES: "Utløper"
+  API_TOKEN_CREATED: "Kopier tokenet nå; det vises ikke igjen:\n\n%1\n\nProgrammet sender det som overskriften Authorization: Bearer <token>."
+  API_TOKEN_REVOKE_CONFIRM: "Tilbakekalle API-token %1 for bruker %2? Programmer som bruker det, avvises fra nå av."
   APP_INSTALL_REPOSITORY: "Repository (https://github.com/eier/repo)"
   APP_INSTALL_VERSION: "Versjon (tag)"
   APP_INSTALL_FOLDER: "Mappe for application.yaml"

@@ -1359,6 +1359,8 @@ pages:
       total_inv_profit_pct: "Total – Profit %"
   bulk_deletes:
     caption: "Bulk Deletes"
+  api_tokens:
+    caption: "API Tokens"
   security_events:
     caption: "Security Events"
   change_log_setup:

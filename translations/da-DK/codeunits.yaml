@@ -266,6 +266,8 @@ codeunits:
     caption: "Kontrol af finansbalancen"
   "909":
     caption: "Advarsler om sikkerhedshændelser"
+  "910":
+    caption: "API-tokens"
   "906":
     caption: "Vis bogføring"
   "907":

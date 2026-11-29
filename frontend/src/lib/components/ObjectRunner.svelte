@@ -264,7 +264,7 @@
 	<Modal open={true} onclose={closeDialog}>
 		<div class="p-6">
 			<h3 class="text-lg font-semibold text-gray-900 dark:text-white">{d.title}</h3>
-			<p class="mt-2 text-gray-600 dark:text-gray-300" class:text-red-600={d.type === 'error'}>{d.message}</p>
+			<p class="mt-2 whitespace-pre-line text-gray-600 select-text [overflow-wrap:anywhere] dark:text-gray-300" class:text-red-600={d.type === 'error'}>{d.message}</p>
 			<div class="mt-6 flex justify-end">
 				<button
 					class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500"

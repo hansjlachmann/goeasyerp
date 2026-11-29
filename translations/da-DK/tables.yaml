@@ -250,10 +250,11 @@ tables:
       language: "Sprog"
       menu: "Menu"
       active: "Aktiv"
-      created_at: "Oprettet"
+      created_at: "Oprettet den"
       password: "Adgangskode"
       last_login: "Seneste login"
       sessions_valid_from: "Sessioner gyldige fra"
+      api_only: "Kun API"
 
   # Language (Table 8)
   language:
@@ -7206,6 +7207,24 @@ tables:
         first_user: "Første bruger"
         setup_token_refused: "Opsætningsnøgle afvist"
         administration: "Administration"
+        token_created: "Token oprettet"
+        token_revoked: "Token tilbagekaldt"
+        token_refused: "Token afvist"
+  api_token:
+    caption: "API-token"
+    fields:
+      token_id: "Token-id"
+      user_id: "Bruger-id"
+      company: "Virksomhed"
+      description: "Beskrivelse"
+      token_hash: "Token-hash"
+      created_at: "Oprettet den"
+      created_by: "Oprettet af"
+      expires_at: "Udløber"
+      last_used_at: "Sidst brugt"
+      revoked: "Tilbagekaldt"
+      revoked_at: "Tilbagekaldt den"
+      revoked_by: "Tilbagekaldt af"
   bulk_delete_log:
     caption: "Log over massesletning"
     fields:

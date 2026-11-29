@@ -1,0 +1,46 @@
+page:
+  id: 918
+  type: List
+  name: API Tokens
+  source_table: API_Token
+  caption: API Tokens
+  editable: false   # tokens are made and revoked by routine 910 (SUPER only), never edited
+
+  layout:
+    repeater:
+      fields:
+        - source: token_id
+          width: 160
+        - source: user_id
+          width: 120
+        - source: company
+          width: 130
+        - source: description
+          width: 250
+        - source: created_at
+          width: 160
+        - source: created_by
+          width: 110
+        - source: expires_at
+          width: 100
+        - source: last_used_at
+          width: 160
+        - source: revoked
+          width: 80
+        - source: revoked_at
+          width: 160
+        - source: revoked_by
+          width: 110
+
+  actions:
+    # the token is shown once, in the routine's message
+    - name: Create API Token
+      caption: Create API Token
+      image: New
+      promoted: true
+      run_object: codeunit:910
+    - name: Revoke API Token
+      caption: Revoke API Token
+      image: Cancel
+      promoted: true
+      run_object: table:API_Token.Revoke
