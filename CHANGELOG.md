@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.202](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.201...v0.1.202) (2026-11-30)
+
+
+### Features
+
+* vendor and purchase reports; Vendor Statistics with the outstanding orders ([3886cb6](https://github.com/hansjlachmann/goeasyerp/commit/3886cb65df95ee32edb02925d9ff5b05195d181d))
+
 ## [0.1.201](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.200...v0.1.201) (2026-11-30)
 
 
