@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.203](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.202...v0.1.203) (2026-11-30)
+
+
+### Features
+
+* customer, sales and salesperson reports; Customer - Payment Receipt on Customer Ledger Entries ([d0b4f66](https://github.com/hansjlachmann/goeasyerp/commit/d0b4f662aa4173a62f2d6edb13f32a71b2fbb379))
+* general ledger and bank reports; Acc. Schedule Overview drilldown; Direct Posting checked at posting ([99f8566](https://github.com/hansjlachmann/goeasyerp/commit/99f8566e43c6664333691a3c971460b1dad3cea7))
+
 ## [0.1.202](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.201...v0.1.202) (2026-11-30)
 
 
