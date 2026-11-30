@@ -16,6 +16,128 @@ reports:
       ONLY_BEFORE_OR_AFTER: "It is only possible to create new fiscal years before or after the existing ones."
   "294":
     caption: "Get Project Usage"
+  "305":
+    caption: "Vendor - Summary Aging"
+    texts:
+      TITLE: "Vendor - Summary Aging"
+      AS_OF: "As of"
+      BALANCE: "Balance"
+      DUE_FROM: "Due from"
+      NAME: "Name"
+      NOT_DUE: "Not Due"
+      OLDER: "Older"
+      OVERDUE_1: "Overdue 1"
+      OVERDUE_2: "Overdue 2"
+      OVERDUE_3: "Overdue 3"
+  "307":
+    caption: "Vendor - Order Summary"
+    texts:
+      TITLE: "Vendor - Order Summary"
+      AFTER: "After"
+      BEFORE: "Before"
+      NAME: "Name"
+      OUTSTANDING_LCY: "Outstanding (LCY)"
+      PERIOD_1: "Period 1"
+      PERIOD_2: "Period 2"
+      PERIOD_3: "Period 3"
+  "308":
+    caption: "Vendor - Order Detail"
+    texts:
+      TITLE: "Vendor - Order Detail"
+      DIRECT_UNIT_COST: "Direct Unit Cost"
+      EXPECTED_RECEIPT_DATE: "Expected Receipt Date"
+      ORDER_NO: "Order No."
+      OUTSTANDING_LCY: "Outstanding (LCY)"
+      OUTSTANDING_QUANTITY: "Outstanding Quantity"
+      VENDOR_TOTAL: "Vendor total"
+  "310":
+    caption: "Vendor - Labels"
+    texts:
+      TITLE: "Vendor - Labels"
+  "311":
+    caption: "Vendor - Top 10 List"
+    options:
+      show: "Show"
+      no_of_vendors: "Number of Vendors"
+    texts:
+      TITLE: "Vendor - Top 10 List"
+      BALANCE_LCY: "Balance (LCY)"
+      NAME: "Name"
+      PCT: "% of Total"
+      PURCHASES_LCY: "Purchases (LCY)"
+      RANK: "Rank"
+      RANKED_BY: "Ranked by"
+      TOTAL_ALL: "Total of all vendors"
+      TOTAL_TOP: "Total of the vendors listed"
+  "312":
+    caption: "Purchase Statistics"
+    texts:
+      TITLE: "Purchase Statistics"
+      INV_DISCOUNTS_LCY: "Invoice Discounts (LCY)"
+      PERIOD_STARTING: "Period starting"
+      PMT_DISCOUNTS_LCY: "Payment Discounts (LCY)"
+      PURCHASES_LCY: "Purchases (LCY)"
+  "313":
+    caption: "Vendor/Item Purchases"
+    texts:
+      TITLE: "Vendor/Item Purchases"
+      AMOUNT: "Amount"
+      DISCOUNT_AMOUNT: "Discount Amount"
+      INVOICED_QUANTITY: "Invoiced Quantity"
+      VENDOR_TOTAL: "Vendor total"
+  "317":
+    caption: "Vendor Register"
+    texts:
+      TITLE: "Vendor Register"
+      AMOUNT: "Amount"
+      AMOUNT_LCY: "Amount (LCY)"
+      DOCUMENT_TYPE: "Document Type"
+      ENTRY_NO: "Entry No."
+      NAME: "Name"
+      REGISTER_TOTAL: "Register total"
+      VENDOR_NO: "Vendor No."
+  "320":
+    caption: "Vendor Item Catalog"
+    texts:
+      TITLE: "Vendor Item Catalog"
+      CURRENCY: "Currency"
+      DIRECT_UNIT_COST: "Direct Unit Cost"
+      LAST_DIRECT_COST: "Last Direct Cost"
+      LEAD_TIME: "Lead Time"
+      STARTING_DATE: "Starting Date"
+      VENDOR_ITEM_NO: "Vendor Item No."
+  "321":
+    caption: "Vendor - Balance to Date"
+    texts:
+      TITLE: "Vendor - Balance to Date"
+      AMOUNT_LCY: "Amount (LCY)"
+      BALANCE_ON: "Balance on"
+      DOCUMENT_TYPE: "Document Type"
+      DUE_DATE: "Due Date"
+      REMAINING_AT_DATE: "Remaining on the date"
+      VENDOR_TOTAL: "Vendor total"
+  "329":
+    caption: "Vendor - Trial Balance"
+    texts:
+      TITLE: "Vendor - Trial Balance"
+      BEGINNING_BALANCE: "Beginning Balance"
+      CREDIT_AMOUNT: "Credit Amount"
+      DEBIT_AMOUNT: "Debit Amount"
+      ENDING_BALANCE: "Ending Balance"
+      NAME: "Name"
+  "411":
+    caption: "Vendor - Payment Receipt"
+    texts:
+      TITLE: "Vendor - Payment Receipt"
+      AMOUNT: "Amount"
+      DOCUMENT_TYPE: "Document Type"
+      ORIGINAL_AMOUNT: "Original Amount"
+      PAYMENT_DATE: "Payment Date"
+      PAYMENT_NO: "Payment No."
+      REMAINING_AMOUNT: "Remaining Amount"
+      SETTLES: "The payment settles:"
+      VENDOR_DOCUMENT_NO: "Vendor's Document No."
+      VENDOR_NO: "Vendor No."
   "790":
     caption: "Calculate Inventory"
     options:
@@ -175,6 +297,11 @@ reports:
       retain_maintenance_code: "Retain Maintenance Code"
       retain_quantity: "Retain Totals: Quantity"
     texts:
+      ENTER_STARTING_DATE: "Enter the Starting Date."
+      ENTER_ENDING_DATE: "Enter the Ending Date."
+      ENTER_PERIOD_LENGTH: "Enter the Period Length."
+      PERIOD_LENGTH_POSITIVE: "The Period Length must move the date forward (e.g. 30D, 1M)."
+      PERIOD_LENGTH_TERM: "The Period Length must be a number of days, weeks, months, quarters or years (e.g. 30D, 1M)."
       # the sales document printouts (204, 205, 210): comments and the tax in the totals
       COMMENTS: "Comments"
       TAX_VAT: "VAT"

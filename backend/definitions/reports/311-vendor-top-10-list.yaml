@@ -1,0 +1,62 @@
+# Report 311 Vendor - Top 10 List: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 311
+  name: Vendor - Top 10 List
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Ranking
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 124, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 124}
+            - {value: today, x: 126, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 126, y: 4, width: 50, align: right}
+            - {page_no: true, x: 176, y: 4, width: 10, align: right}
+            - {value: user_id, x: 126, y: 8, width: 60, align: right}
+        - type: header
+          height: 5
+          elements:
+            - {text: RANKED_BY, x: 0, y: 0, width: 30}
+            - {value: ranked_by, x: 30, y: 0, width: 80}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 186, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: RANK, x: 0, y: 1, width: 16, bold: true, wrap: true}
+            - {text: NO, x: 17, y: 1, width: 20, bold: true, wrap: true}
+            - {text: NAME, x: 38, y: 1, width: 67, bold: true, wrap: true}
+            - {text: PURCHASES_LCY, x: 106, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {text: BALANCE_LCY, x: 137, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {text: PCT, x: 168, y: 1, width: 18, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 4.2
+          elements:
+            - {value: rank, x: 0, y: 0, width: 8, align: right}
+            - {value: vendor_no, x: 17, y: 0, width: 20}
+            - {value: vendor_name, x: 38, y: 0, width: 67}
+            - {value: purchases_lcy, x: 106, y: 0, width: 30, align: right}
+            - {value: balance_lcy, x: 137, y: 0, width: 30, align: right}
+            - {value: pct, x: 168, y: 0, width: 18, align: right, decimal_places: "1:1"}
+        - type: footer
+          height: 13
+          elements:
+            - {line: true, x: 106, y: 1, width: 80}
+            - {text: TOTAL_TOP, x: 35, y: 2, width: 70, bold: true}
+            - {value: total_top, x: 137, y: 2, width: 30, align: right, bold: true}
+            - {value: total_top_pct, x: 168, y: 2, width: 18, align: right, bold: true, decimal_places: "1:1"}
+            - {text: TOTAL_ALL, x: 35, y: 7, width: 70}
+            - {value: total_all, x: 137, y: 7, width: 30, align: right}

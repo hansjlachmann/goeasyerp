@@ -24,8 +24,8 @@ func init() {
 		vend := gtables.NewVendor(rec)
 		vend.No = rec.No
 		_ = vend.SetFlowFilter("date_filter", ".."+currentDate.String())
-		vend.CalcFields("balance_lcy", "balance_due_lcy")
-		page.SetValue("total_lcy", vend.Balance_lcy)
+		vend.CalcFields("balance_lcy", "balance_due_lcy", "outstanding_orders_lcy", "amt_rcd_not_invoiced_lcy")
+		page.SetValue("total_lcy", vend.Balance_lcy.Add(vend.Outstanding_orders_lcy).Add(vend.Amt_rcd_not_invoiced_lcy))
 		page.SetValue("balance_due_to_date_lcy", vend.Balance_due_lcy)
 
 		for i, column := range statisticsColumns {

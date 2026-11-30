@@ -16,6 +16,128 @@ reports:
       ONLY_BEFORE_OR_AFTER: "Du kan kun oprette nye regnskabsår før eller efter de eksisterende."
   "294":
     caption: "Hent projektforbrug"
+  "305":
+    caption: "Kreditor - aldersfordeling, oversigt"
+    texts:
+      TITLE: "Kreditor - aldersfordeling, oversigt"
+      AS_OF: "Pr."
+      BALANCE: "Saldo"
+      DUE_FROM: "Forfaldet fra"
+      NAME: "Navn"
+      NOT_DUE: "Ikke forfaldet"
+      OLDER: "Ældre"
+      OVERDUE_1: "Forfaldet 1"
+      OVERDUE_2: "Forfaldet 2"
+      OVERDUE_3: "Forfaldet 3"
+  "307":
+    caption: "Kreditor - ordreoversigt"
+    texts:
+      TITLE: "Kreditor - ordreoversigt"
+      AFTER: "Efter"
+      BEFORE: "Før"
+      NAME: "Navn"
+      OUTSTANDING_LCY: "Restbeløb (RV)"
+      PERIOD_1: "Periode 1"
+      PERIOD_2: "Periode 2"
+      PERIOD_3: "Periode 3"
+  "308":
+    caption: "Kreditor - ordredetaljer"
+    texts:
+      TITLE: "Kreditor - ordredetaljer"
+      DIRECT_UNIT_COST: "Direkte enhedskost"
+      EXPECTED_RECEIPT_DATE: "Forventet modtagelsesdato"
+      ORDER_NO: "Ordrenr."
+      OUTSTANDING_LCY: "Restbeløb (RV)"
+      OUTSTANDING_QUANTITY: "Restantal"
+      VENDOR_TOTAL: "I alt kreditor"
+  "310":
+    caption: "Kreditor - etiketter"
+    texts:
+      TITLE: "Kreditor - etiketter"
+  "311":
+    caption: "Kreditor - top 10-liste"
+    options:
+      show: "Vis"
+      no_of_vendors: "Antal kreditorer"
+    texts:
+      TITLE: "Kreditor - top 10-liste"
+      BALANCE_LCY: "Saldo (RV)"
+      NAME: "Navn"
+      PCT: "% af total"
+      PURCHASES_LCY: "Køb (RV)"
+      RANK: "Placering"
+      RANKED_BY: "Rangeret efter"
+      TOTAL_ALL: "I alt for alle kreditorer"
+      TOTAL_TOP: "I alt for kreditorerne på listen"
+  "312":
+    caption: "Købsstatistik"
+    texts:
+      TITLE: "Købsstatistik"
+      INV_DISCOUNTS_LCY: "Fakturarabatter (RV)"
+      PERIOD_STARTING: "Periode fra"
+      PMT_DISCOUNTS_LCY: "Kontantrabatter (RV)"
+      PURCHASES_LCY: "Køb (RV)"
+  "313":
+    caption: "Kreditor/vare-køb"
+    texts:
+      TITLE: "Kreditor/vare-køb"
+      AMOUNT: "Beløb"
+      DISCOUNT_AMOUNT: "Rabatbeløb"
+      INVOICED_QUANTITY: "Faktureret antal"
+      VENDOR_TOTAL: "I alt kreditor"
+  "317":
+    caption: "Kreditorjournal"
+    texts:
+      TITLE: "Kreditorjournal"
+      AMOUNT: "Beløb"
+      AMOUNT_LCY: "Beløb (RV)"
+      DOCUMENT_TYPE: "Bilagstype"
+      ENTRY_NO: "Løbenr."
+      NAME: "Navn"
+      REGISTER_TOTAL: "I alt journal"
+      VENDOR_NO: "Kreditornr."
+  "320":
+    caption: "Kreditorens varekatalog"
+    texts:
+      TITLE: "Kreditorens varekatalog"
+      CURRENCY: "Valuta"
+      DIRECT_UNIT_COST: "Direkte enhedskost"
+      LAST_DIRECT_COST: "Sidste direkte kost"
+      LEAD_TIME: "Leveringstid"
+      STARTING_DATE: "Startdato"
+      VENDOR_ITEM_NO: "Kreditors varenr."
+  "321":
+    caption: "Kreditor - saldo til dato"
+    texts:
+      TITLE: "Kreditor - saldo til dato"
+      AMOUNT_LCY: "Beløb (RV)"
+      BALANCE_ON: "Saldo pr."
+      DOCUMENT_TYPE: "Bilagstype"
+      DUE_DATE: "Forfaldsdato"
+      REMAINING_AT_DATE: "Restbeløb på datoen"
+      VENDOR_TOTAL: "I alt kreditor"
+  "329":
+    caption: "Kreditor - balance"
+    texts:
+      TITLE: "Kreditor - balance"
+      BEGINNING_BALANCE: "Primosaldo"
+      CREDIT_AMOUNT: "Kreditbeløb"
+      DEBIT_AMOUNT: "Debetbeløb"
+      ENDING_BALANCE: "Ultimosaldo"
+      NAME: "Navn"
+  "411":
+    caption: "Kreditor - betalingskvittering"
+    texts:
+      TITLE: "Kreditor - betalingskvittering"
+      AMOUNT: "Beløb"
+      DOCUMENT_TYPE: "Bilagstype"
+      ORIGINAL_AMOUNT: "Oprindeligt beløb"
+      PAYMENT_DATE: "Betalingsdato"
+      PAYMENT_NO: "Betalingsnr."
+      REMAINING_AMOUNT: "Restbeløb"
+      SETTLES: "Betalingen dækker:"
+      VENDOR_DOCUMENT_NO: "Kreditors bilagsnr."
+      VENDOR_NO: "Kreditornr."
   "790":
     caption: "Beregn lager"
     options:
@@ -175,6 +297,11 @@ reports:
       retain_maintenance_code: "Bevar Vedligeholdelseskode"
       retain_quantity: "Bevar totaler: Antal"
     texts:
+      ENTER_STARTING_DATE: "Angiv startdatoen."
+      ENTER_ENDING_DATE: "Angiv slutdatoen."
+      ENTER_PERIOD_LENGTH: "Angiv periodelængden."
+      PERIOD_LENGTH_POSITIVE: "Periodelængden skal flytte datoen fremad (f.eks. 30D, 1M)."
+      PERIOD_LENGTH_TERM: "Periodelængden skal være et antal dage, uger, måneder, kvartaler eller år (f.eks. 30D, 1M)."
       # the sales document printouts (204, 205, 210): comments and the tax in the totals
       COMMENTS: "Bemærkninger"
       TAX_VAT: "moms"

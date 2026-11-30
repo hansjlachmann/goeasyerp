@@ -1,0 +1,51 @@
+# Report 411 Vendor - Payment Receipt: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 411
+  name: Vendor - Payment Receipt
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: VendorLedgerEntry
+      sections:
+        - type: body
+          height: 70
+          elements:
+            - {lines: company_address, x: 106, y: 0, width: 80}
+            - {text: TITLE, x: 0, y: 0, width: 100, bold: true, size: 12}
+            - {lines: vendor_address, x: 0, y: 12, width: 90}
+            - {text: PAYMENT_NO, x: 106, y: 40, width: 40}
+            - {field: document_no, x: 146, y: 40, width: 40, align: right}
+            - {text: PAYMENT_DATE, x: 106, y: 45, width: 40}
+            - {field: posting_date, x: 146, y: 45, width: 40, align: right}
+            - {text: VENDOR_NO, x: 106, y: 50, width: 40}
+            - {field: vendor_no, x: 146, y: 50, width: 40, align: right}
+            - {text: AMOUNT, x: 106, y: 55, width: 30, bold: true}
+            - {value: currency, x: 136, y: 55, width: 10, bold: true}
+            - {value: payment_amount, x: 146, y: 55, width: 40, align: right, bold: true}
+            - {text: SETTLES, x: 0, y: 64, width: 120, bold: true}
+
+    - name: AppliedEntry
+      sections:
+        - type: header
+          height: 7
+          elements:
+            - {text: POSTING_DATE, x: 0, y: 1, width: 22, bold: true}
+            - {text: DOCUMENT_TYPE, x: 23, y: 1, width: 26, bold: true}
+            - {text: DOCUMENT_NO, x: 50, y: 1, width: 26, bold: true}
+            - {text: VENDOR_DOCUMENT_NO, x: 77, y: 1, width: 40, bold: true}
+            - {text: ORIGINAL_AMOUNT, x: 118, y: 1, width: 34, align: right, bold: true}
+            - {text: REMAINING_AMOUNT, x: 153, y: 1, width: 33, align: right, bold: true}
+            - {line: true, x: 0, y: 5.5}
+        - type: body
+          height: 4.2
+          elements:
+            - {field: posting_date, x: 0, y: 0, width: 22}
+            - {field: document_type, x: 23, y: 0, width: 26}
+            - {field: document_no, x: 50, y: 0, width: 26}
+            - {field: external_document_no, x: 77, y: 0, width: 40}
+            - {value: applied_amount, x: 118, y: 0, width: 34, align: right}
+            - {value: applied_remaining, x: 153, y: 0, width: 33, align: right, blank_zero: true}

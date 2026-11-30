@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    payment_receipt: "Payment Receipt"
     download: "Download"
     amount_by_period: "Amount by Period"
     from_history: "From History"
@@ -453,6 +454,18 @@ common:
 
   # Menu items
   menu:
+    vendor_summary_aging: "Vendor - Summary Aging"
+    vendor_order_summary: "Vendor - Order Summary"
+    vendor_order_detail: "Vendor - Order Detail"
+    vendor_labels: "Vendor - Labels"
+    vendor_top_10_list: "Vendor - Top 10 List"
+    purchase_statistics: "Purchase Statistics"
+    vendor_item_purchases: "Vendor/Item Purchases"
+    vendor_register: "Vendor Register"
+    vendor_item_catalog: "Vendor Item Catalog"
+    vendor_balance_to_date: "Vendor - Balance to Date"
+    vendor_trial_balance: "Vendor - Trial Balance"
+    vendor_payment_receipt: "Vendor - Payment Receipt"
     document_attachments: "Document Attachments"
     drop_shipment_status: "Drop Shipment Status"
     project_list: "Project List"

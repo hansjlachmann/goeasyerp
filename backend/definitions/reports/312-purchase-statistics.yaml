@@ -1,0 +1,92 @@
+# Report 312 Purchase Statistics: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 312
+  name: Purchase Statistics
+  page:
+    size: A4
+    orientation: landscape
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Vendor
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 140, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 140}
+            - {value: today, x: 213, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 213, y: 4, width: 50, align: right}
+            - {page_no: true, x: 263, y: 4, width: 10, align: right}
+            - {value: user_id, x: 213, y: 8, width: 60, align: right}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 273, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: PERIOD_STARTING, x: 0, y: 1, width: 55, bold: true}
+            - {value: period_start_1, x: 56, y: 1, width: 34, align: right, bold: true}
+            - {value: period_start_2, x: 92, y: 1, width: 34, align: right, bold: true}
+            - {value: period_start_3, x: 128, y: 1, width: 34, align: right, bold: true}
+            - {value: period_start_4, x: 164, y: 1, width: 34, align: right, bold: true}
+            - {value: period_start_5, x: 200, y: 1, width: 34, align: right, bold: true}
+            - {text: TOTAL, x: 236, y: 1, width: 34, align: right, bold: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 18
+          elements:
+            - {field: "no", x: 0, y: 0, width: 22, bold: true}
+            - {field: name, x: 23, y: 0, width: 120, bold: true}
+            - {text: PURCHASES_LCY, x: 8, y: 4.6, width: 47}
+            - {value: purchases_0, x: 56, y: 4.6, width: 34, align: right}
+            - {value: purchases_1, x: 92, y: 4.6, width: 34, align: right}
+            - {value: purchases_2, x: 128, y: 4.6, width: 34, align: right}
+            - {value: purchases_3, x: 164, y: 4.6, width: 34, align: right}
+            - {value: purchases_4, x: 200, y: 4.6, width: 34, align: right}
+            - {value: purchases_5, x: 236, y: 4.6, width: 34, align: right}
+            - {text: INV_DISCOUNTS_LCY, x: 8, y: 8.8, width: 47}
+            - {value: inv_discounts_0, x: 56, y: 8.8, width: 34, align: right}
+            - {value: inv_discounts_1, x: 92, y: 8.8, width: 34, align: right}
+            - {value: inv_discounts_2, x: 128, y: 8.8, width: 34, align: right}
+            - {value: inv_discounts_3, x: 164, y: 8.8, width: 34, align: right}
+            - {value: inv_discounts_4, x: 200, y: 8.8, width: 34, align: right}
+            - {value: inv_discounts_5, x: 236, y: 8.8, width: 34, align: right}
+            - {text: PMT_DISCOUNTS_LCY, x: 8, y: 13.0, width: 47}
+            - {value: pmt_discounts_0, x: 56, y: 13.0, width: 34, align: right}
+            - {value: pmt_discounts_1, x: 92, y: 13.0, width: 34, align: right}
+            - {value: pmt_discounts_2, x: 128, y: 13.0, width: 34, align: right}
+            - {value: pmt_discounts_3, x: 164, y: 13.0, width: 34, align: right}
+            - {value: pmt_discounts_4, x: 200, y: 13.0, width: 34, align: right}
+            - {value: pmt_discounts_5, x: 236, y: 13.0, width: 34, align: right}
+        - type: footer
+          height: 20
+          elements:
+            - {line: true, x: 56, y: 1}
+            - {text: TOTAL, x: 0, y: 2, width: 50, bold: true}
+            - {text: PURCHASES_LCY, x: 8, y: 6.2, width: 47, bold: true}
+            - {value: total_purchases_0, x: 56, y: 6.2, width: 34, align: right, bold: true}
+            - {value: total_purchases_1, x: 92, y: 6.2, width: 34, align: right, bold: true}
+            - {value: total_purchases_2, x: 128, y: 6.2, width: 34, align: right, bold: true}
+            - {value: total_purchases_3, x: 164, y: 6.2, width: 34, align: right, bold: true}
+            - {value: total_purchases_4, x: 200, y: 6.2, width: 34, align: right, bold: true}
+            - {value: total_purchases_5, x: 236, y: 6.2, width: 34, align: right, bold: true}
+            - {text: INV_DISCOUNTS_LCY, x: 8, y: 10.4, width: 47, bold: true}
+            - {value: total_inv_discounts_0, x: 56, y: 10.4, width: 34, align: right, bold: true}
+            - {value: total_inv_discounts_1, x: 92, y: 10.4, width: 34, align: right, bold: true}
+            - {value: total_inv_discounts_2, x: 128, y: 10.4, width: 34, align: right, bold: true}
+            - {value: total_inv_discounts_3, x: 164, y: 10.4, width: 34, align: right, bold: true}
+            - {value: total_inv_discounts_4, x: 200, y: 10.4, width: 34, align: right, bold: true}
+            - {value: total_inv_discounts_5, x: 236, y: 10.4, width: 34, align: right, bold: true}
+            - {text: PMT_DISCOUNTS_LCY, x: 8, y: 14.6, width: 47, bold: true}
+            - {value: total_pmt_discounts_0, x: 56, y: 14.6, width: 34, align: right, bold: true}
+            - {value: total_pmt_discounts_1, x: 92, y: 14.6, width: 34, align: right, bold: true}
+            - {value: total_pmt_discounts_2, x: 128, y: 14.6, width: 34, align: right, bold: true}
+            - {value: total_pmt_discounts_3, x: 164, y: 14.6, width: 34, align: right, bold: true}
+            - {value: total_pmt_discounts_4, x: 200, y: 14.6, width: 34, align: right, bold: true}
+            - {value: total_pmt_discounts_5, x: 236, y: 14.6, width: 34, align: right, bold: true}

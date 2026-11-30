@@ -1,0 +1,74 @@
+# Report 313 Vendor/Item Purchases: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 313
+  name: Vendor/Item Purchases
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Vendor
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 124, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 124}
+            - {value: today, x: 126, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 126, y: 4, width: 50, align: right}
+            - {page_no: true, x: 176, y: 4, width: 10, align: right}
+            - {value: user_id, x: 126, y: 8, width: 60, align: right}
+        - type: header
+          print_if: period_text
+          height: 5
+          elements:
+            - {text: PERIOD, x: 0, y: 0, width: 25}
+            - {value: period_text, x: 25, y: 0, width: 161}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 186, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: ITEM_NO, x: 0, y: 1, width: 22, bold: true, wrap: true}
+            - {text: DESCRIPTION, x: 23, y: 1, width: 70, bold: true, wrap: true}
+            - {text: INVOICED_QUANTITY, x: 94, y: 1, width: 28, align: right, bold: true, wrap: true}
+            - {text: AMOUNT, x: 123, y: 1, width: 32, align: right, bold: true, wrap: true}
+            - {text: DISCOUNT_AMOUNT, x: 156, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 6
+          elements:
+            - {field: "no", x: 0, y: 1, width: 22, bold: true}
+            - {field: name, x: 23, y: 1, width: 120, bold: true}
+        - type: footer
+          height: 8
+          elements:
+            - {line: true, x: 123, y: 1, width: 63}
+            - {text: TOTAL, x: 23, y: 2, width: 70, bold: true}
+            - {value: total_amount, x: 123, y: 2, width: 32, align: right, bold: true}
+            - {value: total_discount, x: 156, y: 2, width: 30, align: right, bold: true}
+
+    - name: ItemLine
+      sections:
+        - type: body
+          height: 4.2
+          elements:
+            - {value: item_no, x: 0, y: 0, width: 22}
+            - {value: description, x: 23, y: 0, width: 70}
+            - {value: quantity, x: 94, y: 0, width: 28, align: right, decimal_places: "0:5"}
+            - {value: amount, x: 123, y: 0, width: 32, align: right}
+            - {value: discount, x: 156, y: 0, width: 30, align: right, blank_zero: true}
+        - type: footer
+          height: 6
+          elements:
+            - {line: true, x: 123, y: 0.5, width: 63}
+            - {text: VENDOR_TOTAL, x: 23, y: 1.5, width: 70}
+            - {value: vendor_amount, x: 123, y: 1.5, width: 32, align: right}
+            - {value: vendor_discount, x: 156, y: 1.5, width: 30, align: right}

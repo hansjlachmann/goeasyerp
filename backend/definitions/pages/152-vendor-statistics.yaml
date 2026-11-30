@@ -17,6 +17,8 @@ page:
           - source: name
           - source: balance_lcy
             drilldown: 29
+          - source: outstanding_orders_lcy
+          - source: amt_rcd_not_invoiced_lcy
           - source: total_lcy
             calculated: true
             type: types.Decimal

@@ -16,6 +16,128 @@ reports:
       ONLY_BEFORE_OR_AFTER: "Du kan bare opprette nye regnskapsår før eller etter de eksisterende."
   "294":
     caption: "Hent prosjektforbruk"
+  "305":
+    caption: "Leverandør - aldersfordeling, sammendrag"
+    texts:
+      TITLE: "Leverandør - aldersfordeling, sammendrag"
+      AS_OF: "Per"
+      BALANCE: "Saldo"
+      DUE_FROM: "Forfalt fra"
+      NAME: "Navn"
+      NOT_DUE: "Ikke forfalt"
+      OLDER: "Eldre"
+      OVERDUE_1: "Forfalt 1"
+      OVERDUE_2: "Forfalt 2"
+      OVERDUE_3: "Forfalt 3"
+  "307":
+    caption: "Leverandør - ordresammendrag"
+    texts:
+      TITLE: "Leverandør - ordresammendrag"
+      AFTER: "Etter"
+      BEFORE: "Før"
+      NAME: "Navn"
+      OUTSTANDING_LCY: "Restbeløp (NOK)"
+      PERIOD_1: "Periode 1"
+      PERIOD_2: "Periode 2"
+      PERIOD_3: "Periode 3"
+  "308":
+    caption: "Leverandør - ordredetaljer"
+    texts:
+      TITLE: "Leverandør - ordredetaljer"
+      DIRECT_UNIT_COST: "Direkte enhetskost"
+      EXPECTED_RECEIPT_DATE: "Forventet mottaksdato"
+      ORDER_NO: "Ordrenr."
+      OUTSTANDING_LCY: "Restbeløp (NOK)"
+      OUTSTANDING_QUANTITY: "Antall til rest"
+      VENDOR_TOTAL: "Sum leverandør"
+  "310":
+    caption: "Leverandør - etiketter"
+    texts:
+      TITLE: "Leverandør - etiketter"
+  "311":
+    caption: "Leverandør - topp 10-liste"
+    options:
+      show: "Vis"
+      no_of_vendors: "Antall leverandører"
+    texts:
+      TITLE: "Leverandør - topp 10-liste"
+      BALANCE_LCY: "Saldo (NOK)"
+      NAME: "Navn"
+      PCT: "% av totalt"
+      PURCHASES_LCY: "Innkjøp (NOK)"
+      RANK: "Plass"
+      RANKED_BY: "Rangert etter"
+      TOTAL_ALL: "Totalt for alle leverandører"
+      TOTAL_TOP: "Totalt for leverandørene på listen"
+  "312":
+    caption: "Innkjøpsstatistikk"
+    texts:
+      TITLE: "Innkjøpsstatistikk"
+      INV_DISCOUNTS_LCY: "Fakturarabatter (NOK)"
+      PERIOD_STARTING: "Periode fra"
+      PMT_DISCOUNTS_LCY: "Kontantrabatter (NOK)"
+      PURCHASES_LCY: "Innkjøp (NOK)"
+  "313":
+    caption: "Leverandør/vare-innkjøp"
+    texts:
+      TITLE: "Leverandør/vare-innkjøp"
+      AMOUNT: "Beløp"
+      DISCOUNT_AMOUNT: "Rabattbeløp"
+      INVOICED_QUANTITY: "Fakturert antall"
+      VENDOR_TOTAL: "Sum leverandør"
+  "317":
+    caption: "Leverandørjournal"
+    texts:
+      TITLE: "Leverandørjournal"
+      AMOUNT: "Beløp"
+      AMOUNT_LCY: "Beløp (NOK)"
+      DOCUMENT_TYPE: "Bilagstype"
+      ENTRY_NO: "Løpenr."
+      NAME: "Navn"
+      REGISTER_TOTAL: "Sum journal"
+      VENDOR_NO: "Leverandørnr."
+  "320":
+    caption: "Leverandørens varekatalog"
+    texts:
+      TITLE: "Leverandørens varekatalog"
+      CURRENCY: "Valuta"
+      DIRECT_UNIT_COST: "Direkte enhetskost"
+      LAST_DIRECT_COST: "Siste direkte kost"
+      LEAD_TIME: "Leveringstid"
+      STARTING_DATE: "Startdato"
+      VENDOR_ITEM_NO: "Leverandørens varenr."
+  "321":
+    caption: "Leverandør - saldo til dato"
+    texts:
+      TITLE: "Leverandør - saldo til dato"
+      AMOUNT_LCY: "Beløp (NOK)"
+      BALANCE_ON: "Saldo per"
+      DOCUMENT_TYPE: "Bilagstype"
+      DUE_DATE: "Forfallsdato"
+      REMAINING_AT_DATE: "Restbeløp på datoen"
+      VENDOR_TOTAL: "Sum leverandør"
+  "329":
+    caption: "Leverandør - saldobalanse"
+    texts:
+      TITLE: "Leverandør - saldobalanse"
+      BEGINNING_BALANCE: "Inngående saldo"
+      CREDIT_AMOUNT: "Kreditbeløp"
+      DEBIT_AMOUNT: "Debetbeløp"
+      ENDING_BALANCE: "Utgående saldo"
+      NAME: "Navn"
+  "411":
+    caption: "Leverandør - betalingsbekreftelse"
+    texts:
+      TITLE: "Leverandør - betalingsbekreftelse"
+      AMOUNT: "Beløp"
+      DOCUMENT_TYPE: "Bilagstype"
+      ORIGINAL_AMOUNT: "Opprinnelig beløp"
+      PAYMENT_DATE: "Betalingsdato"
+      PAYMENT_NO: "Betalingsnr."
+      REMAINING_AMOUNT: "Restbeløp"
+      SETTLES: "Betalingen gjelder:"
+      VENDOR_DOCUMENT_NO: "Leverandørens bilagsnr."
+      VENDOR_NO: "Leverandørnr."
   "790":
     caption: "Beregn lager"
     options:
@@ -175,6 +297,11 @@ reports:
       retain_maintenance_code: "Behold Vedlikeholdskode"
       retain_quantity: "Behold totaler: Antall"
     texts:
+      ENTER_STARTING_DATE: "Angi startdatoen."
+      ENTER_ENDING_DATE: "Angi sluttdatoen."
+      ENTER_PERIOD_LENGTH: "Angi periodelengden."
+      PERIOD_LENGTH_POSITIVE: "Periodelengden må flytte datoen fremover (f.eks. 30D, 1M)."
+      PERIOD_LENGTH_TERM: "Periodelengden må være et antall dager, uker, måneder, kvartaler eller år (f.eks. 30D, 1M)."
       # the sales document printouts (204, 205, 210): comments and the tax in the totals
       COMMENTS: "Merknader"
       TAX_VAT: "MVA"

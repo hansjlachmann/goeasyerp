@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    payment_receipt: "Betalingsbekreftelse"
     download: "Last ned"
     amount_by_period: "Beløp per periode"
     from_history: "Fra historikk"
@@ -453,6 +454,18 @@ common:
 
   # Menu items
   menu:
+    vendor_summary_aging: "Leverandør - aldersfordeling, sammendrag"
+    vendor_order_summary: "Leverandør - ordresammendrag"
+    vendor_order_detail: "Leverandør - ordredetaljer"
+    vendor_labels: "Leverandør - etiketter"
+    vendor_top_10_list: "Leverandør - topp 10-liste"
+    purchase_statistics: "Innkjøpsstatistikk"
+    vendor_item_purchases: "Leverandør/vare-innkjøp"
+    vendor_register: "Leverandørjournal"
+    vendor_item_catalog: "Leverandørens varekatalog"
+    vendor_balance_to_date: "Leverandør - saldo til dato"
+    vendor_trial_balance: "Leverandør - saldobalanse"
+    vendor_payment_receipt: "Leverandør - betalingsbekreftelse"
     document_attachments: "Dokumentvedlegg"
     drop_shipment_status: "Status for direkteleveringer"
     project_list: "Prosjektliste"

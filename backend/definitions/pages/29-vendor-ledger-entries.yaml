@@ -95,3 +95,9 @@ page:
       image: Navigate
       promoted: true
       run_object: table:Vendor_ledger_entry.AppliedEntries
+
+    # Report 411 Vendor - Payment Receipt for the payment under the cursor (ContextTable)
+    - name: Payment Receipt
+      caption: Payment Receipt
+      image: Print
+      run_object: report:411

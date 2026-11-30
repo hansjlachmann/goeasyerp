@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    payment_receipt: "Betalingskvittering"
     download: "Hent"
     amount_by_period: "Beløb pr. periode"
     from_history: "Fra historik"
@@ -453,6 +454,18 @@ common:
 
   # Menu items
   menu:
+    vendor_summary_aging: "Kreditor - aldersfordeling, oversigt"
+    vendor_order_summary: "Kreditor - ordreoversigt"
+    vendor_order_detail: "Kreditor - ordredetaljer"
+    vendor_labels: "Kreditor - etiketter"
+    vendor_top_10_list: "Kreditor - top 10-liste"
+    purchase_statistics: "Købsstatistik"
+    vendor_item_purchases: "Kreditor/vare-køb"
+    vendor_register: "Kreditorjournal"
+    vendor_item_catalog: "Kreditorens varekatalog"
+    vendor_balance_to_date: "Kreditor - saldo til dato"
+    vendor_trial_balance: "Kreditor - balance"
+    vendor_payment_receipt: "Kreditor - betalingskvittering"
     document_attachments: "Vedhæftede dokumenter"
     drop_shipment_status: "Status for direkte leveringer"
     project_list: "Projektliste"
