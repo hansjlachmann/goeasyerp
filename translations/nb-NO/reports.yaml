@@ -1,6 +1,60 @@
 # Norwegian report texts: reports.<id>.caption, .options.<name>, .texts.<key>
 
 reports:
+  "5":
+    caption: "Fordringer-gjeld"
+    texts:
+      TITLE: "Fordringer-gjeld"
+      AFTER: "Etter"
+      BEFORE: "Før"
+      CUMULATIVE: "Akkumulert"
+      CUST_BALANCES_DUE: "Forfalt fra kunder"
+      DUE_FROM: "Forfall fra"
+      DUE_TO: "Forfall til"
+      RECEIVABLES_PAYABLES: "Fordringer-gjeld"
+      VENDOR_BALANCES_DUE: "Forfalt til leverandører"
+  "8":
+    caption: "Budsjett"
+    texts:
+      TITLE: "Budsjett"
+      BUDGET: "Budsjett"
+      NAME: "Navn"
+  "10":
+    caption: "Saldobalanse ved årsavslutning"
+    options:
+      fiscal_year_starting_date: "Regnskapsårets startdato"
+    texts:
+      TITLE: "Saldobalanse ved årsavslutning"
+      AFTER_CLOSING: "Etter avslutning"
+      BEFORE_CLOSING: "Før avslutning"
+      CLOSING_ENTRIES: "Avslutningsposter"
+      FISCAL_YEAR: "Regnskapsår"
+      NAME: "Navn"
+      TO: "til"
+      TOTAL_POSTING: "Sum bokføringskontoer"
+  "36":
+    caption: "Regnskapsårssaldo"
+    texts:
+      TITLE: "Regnskapsårssaldo"
+      BALANCE_BEFORE: "Saldo før perioden"
+      CREDIT_AMOUNT: "Kreditbeløp"
+      DEBIT_AMOUNT: "Debetbeløp"
+      ENDING_BALANCE: "Utgående saldo"
+      NAME: "Navn"
+      TOTAL_POSTING: "Sum bokføringskontoer"
+      YEAR_TO_DATE: "Hittil i regnskapsåret"
+  "37":
+    caption: "Saldosammenligning - forrige år"
+    texts:
+      TITLE: "Saldosammenligning - forrige år"
+      BALANCE_AT_DATE: "Saldo til dato"
+      COMPARED_WITH: "Sammenlignet med"
+      DIFFERENCE: "Differanse"
+      LAST_YEAR: "I fjor"
+      NAME: "Navn"
+      NET_CHANGE: "Bevegelse"
+      PCT: "%"
+      THIS_YEAR: "I år"
   "93":
     caption: "Opprett regnskapsår"
     options:
@@ -277,6 +331,23 @@ reports:
       SETTLES: "Betalingen gjelder:"
       VENDOR_DOCUMENT_NO: "Leverandørens bilagsnr."
       VENDOR_NO: "Leverandørnr."
+  "503":
+    caption: "Valutasaldo"
+    options:
+      valuation_date: "Verdsettelsesdato"
+    texts:
+      TITLE: "Valutasaldo"
+      BANK_ACCOUNTS: "Bankkontoer"
+      CURRENCY: "Valuta"
+      DIFFERENCE: "Differanse"
+      ENTER_VALUATION_DATE: "Angi verdsettelsesdatoen."
+      LCY_AT_RATE: "Til kursen (NOK)"
+      LCY_POSTED: "Bokført (NOK)"
+      NET_BALANCE: "Nettosaldo"
+      PAYABLES: "Gjeld"
+      RECEIVABLES: "Fordringer"
+      TOTAL_LCY: "Totalt (NOK)"
+      VALUATION_DATE: "Verdsettelsesdato"
   "790":
     caption: "Beregn lager"
     options:
@@ -556,6 +627,22 @@ reports:
     caption: "Datokomprimer leverandørposter"
     texts:
       WINDOW: "Datokomprimerer leverandørposter...\n\nLeverandørnr.        #1##########\nDato                 #2######\n\nAntall nye poster    #3######\nAntall slettet       #4######"
+  "1405":
+    caption: "Bankkonto - etiketter"
+    texts:
+      TITLE: "Bankkonto - etiketter"
+  "1406":
+    caption: "Bankkonto - sjekkdetaljer"
+    texts:
+      TITLE: "Bankkonto - sjekkdetaljer"
+      AMOUNT: "Beløp"
+      BAL_ACCOUNT_NO: "Motkontonr."
+      BAL_ACCOUNT_TYPE: "Motkontotype"
+      BANK_TOTAL: "Sum bankkonto"
+      CHECK_DATE: "Sjekkdato"
+      CHECK_NO: "Sjekknr."
+      ENTRY_STATUS: "Poststatus"
+      ORIGINAL_STATUS: "Opprinnelig status"
   "1498":
     caption: "Datokomprimer bankkontoposter"
     texts:

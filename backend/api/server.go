@@ -146,7 +146,7 @@ func (s *Server) Setup() {
 	preferencesHandler := handlers.NewPreferencesHandlerWithDBType(s.db, s.dbType)
 	themesHandler := handlers.NewThemesHandler(s.db, s.dbType)
 	authHandler := handlers.NewAuthHandlerFull(s.db, s.dbType, s.companyInit, s.jwtConfig, s.sessionCache)
-	handlers.InitSetupToken(s.db) // S37: the first user needs it
+	handlers.InitSetupToken(s.db)                              // S37: the first user needs it
 	tablesHandler.OnCompanyChanged(authHandler.CompanyChanged) // renamed/deleted company: sessions follow
 
 	// Translation routes
@@ -211,12 +211,13 @@ func (s *Server) Setup() {
 
 	// Page routes
 	api.Get("/pages/:id", pagesHandler.GetPage)
-	api.Post("/pages/:id/drilldown", handlers.PageDrilldown)                                               // a FlowField's drilldown: its page and filters
-	api.Post("/pages/:id/field-states", handlers.NewPageTriggersHandler(s.db, s.dbType).FieldStates)       // page triggers (OnAfterGetRecord)
-	api.Post("/pages/:id/period-grid", handlers.NewPageTriggersHandler(s.db, s.dbType).PeriodGrid)         // a card section of periods (FlowFields per period)
-	api.Post("/pages/:id/matrix", handlers.NewPageTriggersHandler(s.db, s.dbType).Matrix)                  // a card section of records against periods
-	api.Post("/pages/:id/matrix/validate", handlers.NewPageTriggersHandler(s.db, s.dbType).MatrixValidate) // a value entered into a matrix cell
-	api.Post("/pages/:id/open", handlers.NewPageTriggersHandler(s.db, s.dbType).OpenPage)                  // OnOpenPage: the page's filters
+	api.Post("/pages/:id/drilldown", handlers.PageDrilldown)                                                 // a FlowField's drilldown: its page and filters
+	api.Post("/pages/:id/field-states", handlers.NewPageTriggersHandler(s.db, s.dbType).FieldStates)         // page triggers (OnAfterGetRecord)
+	api.Post("/pages/:id/period-grid", handlers.NewPageTriggersHandler(s.db, s.dbType).PeriodGrid)           // a card section of periods (FlowFields per period)
+	api.Post("/pages/:id/matrix", handlers.NewPageTriggersHandler(s.db, s.dbType).Matrix)                    // a card section of records against periods
+	api.Post("/pages/:id/matrix/validate", handlers.NewPageTriggersHandler(s.db, s.dbType).MatrixValidate)   // a value entered into a matrix cell
+	api.Post("/pages/:id/matrix/drilldown", handlers.NewPageTriggersHandler(s.db, s.dbType).MatrixDrilldown) // what a calculated matrix cell opens
+	api.Post("/pages/:id/open", handlers.NewPageTriggersHandler(s.db, s.dbType).OpenPage)                    // OnOpenPage: the page's filters
 	api.Get("/menu", pagesHandler.GetMenu)
 
 	// Preferences routes

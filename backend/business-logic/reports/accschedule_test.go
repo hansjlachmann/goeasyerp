@@ -124,3 +124,63 @@ func TestAccSchedInsertAccounts(t *testing.T) {
 }
 
 func itoa(i int) string { return types.NewDecimalFromInt(int64(i)).String() }
+
+// A cell of the overview opens the entries behind it: a line of posting accounts in the actual
+// column the G/L entries of its Totaling in the period (they add up to the cell), in the budget
+// column the budget entries; a formula line nothing
+func TestAccSchedCellDrilldown(t *testing.T) {
+	src := listCompany(t)
+	workDate := system.WorkDate()
+	period := accsched.FindFiscalYear(src, workDate).String() + ".." + workDate.String()
+	name := gtables.NewAccScheduleName(src)
+	mustOK(t, name.GetOrError(types.Code("INCOME")))
+	line := gtables.NewAccScheduleLine(src)
+	line.SetRange("schedule_name", types.Code("INCOME"))
+	line.SetRange("totaling_type", gtables.AccScheduleLine_Totaling_type.PostingAccounts)
+	mustOK(t, line.SetFlowFilter("date_filter", period))
+	if !line.FindFirst() {
+		t.Fatal("INCOME has no line of posting accounts")
+	}
+
+	drilldown, err := accsched.CellDrilldown(name, line, 0)
+	mustOK(t, err)
+	if drilldown == nil || drilldown.PageID != accsched.GLEntriesPageID {
+		t.Fatalf("actual column: %+v", drilldown)
+	}
+	glEntry := gtables.NewGLEntry(src)
+	for _, f := range drilldown.Filters {
+		glEntry.SetFilter(f.Field, f.Expression)
+	}
+	mustOK(t, glEntry.CalcSums("amount"))
+	column := gtables.NewAccSchedColumn(src)
+	column.SetRange("column_layout_name", name.Default_column_layout)
+	column.FindFirst()
+	cell, err := accsched.New(src).CalcCell(accsched.LineFilters(line), line, column)
+	mustOK(t, err)
+	if line.Sign_control == gtables.AccScheduleLine_Sign_control.Reverse {
+		cell = cell.Neg()
+	}
+	if glEntry.Amount.IsZero() || !glEntry.Amount.Round(2).Equal(cell.Round(2)) {
+		t.Errorf("the entries of %s add up to %s, the cell is %s (filters %+v)", line.Row_no, glEntry.Amount, cell, drilldown.Filters)
+	}
+
+	// the budget column: the budget entries
+	drilldown, err = accsched.CellDrilldown(name, line, 1)
+	mustOK(t, err)
+	if drilldown == nil || drilldown.PageID != accsched.GLBudgetEntriesPageID {
+		t.Errorf("budget column: %+v", drilldown)
+	}
+
+	// a formula line: nothing
+	formula := gtables.NewAccScheduleLine(src)
+	formula.SetRange("schedule_name", types.Code("INCOME"))
+	formula.SetRange("totaling_type", gtables.AccScheduleLine_Totaling_type.Formula)
+	mustOK(t, formula.SetFlowFilter("date_filter", period))
+	if formula.FindFirst() {
+		drilldown, err = accsched.CellDrilldown(name, formula, 0)
+		mustOK(t, err)
+		if drilldown != nil {
+			t.Errorf("formula line %s opens %+v", formula.Row_no, drilldown)
+		}
+	}
+}

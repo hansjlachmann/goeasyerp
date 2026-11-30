@@ -1,0 +1,72 @@
+# Report 5 Receivables-Payables: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 5
+  name: Receivables-Payables
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Period
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 124, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 124}
+            - {value: today, x: 126, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 126, y: 4, width: 50, align: right}
+            - {page_no: true, x: 176, y: 4, width: 10, align: right}
+            - {value: user_id, x: 126, y: 8, width: 60, align: right}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: DUE_FROM, x: 0, y: 1, width: 22, bold: true, wrap: true}
+            - {text: DUE_TO, x: 24, y: 1, width: 22, bold: true, wrap: true}
+            - {text: CUST_BALANCES_DUE, x: 50, y: 1, width: 32, align: right, bold: true, wrap: true}
+            - {text: VENDOR_BALANCES_DUE, x: 84, y: 1, width: 32, align: right, bold: true, wrap: true}
+            - {text: RECEIVABLES_PAYABLES, x: 118, y: 1, width: 32, align: right, bold: true, wrap: true}
+            - {text: CUMULATIVE, x: 152, y: 1, width: 34, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          print_if: is_before
+          height: 4.2
+          elements:
+            - {text: BEFORE, x: 0, y: 0, width: 22}
+            - {value: period_to, x: 24, y: 0, width: 22}
+            - {value: amount_0, x: 50, y: 0, width: 32, align: right}
+            - {value: amount_1, x: 84, y: 0, width: 32, align: right}
+            - {value: amount_2, x: 118, y: 0, width: 32, align: right}
+            - {value: cumulative, x: 152, y: 0, width: 34, align: right}
+        - type: body
+          print_if: is_after
+          height: 4.2
+          elements:
+            - {value: period_from, x: 0, y: 0, width: 22}
+            - {text: AFTER, x: 24, y: 0, width: 22}
+            - {value: amount_0, x: 50, y: 0, width: 32, align: right}
+            - {value: amount_1, x: 84, y: 0, width: 32, align: right}
+            - {value: amount_2, x: 118, y: 0, width: 32, align: right}
+            - {value: cumulative, x: 152, y: 0, width: 34, align: right}
+        - type: body
+          print_if: is_period
+          height: 4.2
+          elements:
+            - {value: period_from, x: 0, y: 0, width: 22}
+            - {value: period_to, x: 24, y: 0, width: 22}
+            - {value: amount_0, x: 50, y: 0, width: 32, align: right}
+            - {value: amount_1, x: 84, y: 0, width: 32, align: right}
+            - {value: amount_2, x: 118, y: 0, width: 32, align: right}
+            - {value: cumulative, x: 152, y: 0, width: 34, align: right}
+        - type: footer
+          height: 8
+          elements:
+            - {line: true, x: 50, y: 1, width: 136}
+            - {text: TOTAL, x: 0, y: 2, width: 46, bold: true}
+            - {value: total_0, x: 50, y: 2, width: 32, align: right, bold: true}
+            - {value: total_1, x: 84, y: 2, width: 32, align: right, bold: true}
+            - {value: total_2, x: 118, y: 2, width: 32, align: right, bold: true}

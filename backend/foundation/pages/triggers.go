@@ -506,6 +506,57 @@ func OnMatrixCalculate[C, R any](pageID int, fn func(card C, rows R) ([]MatrixCo
 	}
 }
 
+// MatrixFilter is a filter of the page a matrix cell opens: a field and its filter expression
+type MatrixFilter struct {
+	Field      string `json:"field"`
+	Expression string `json:"expression"`
+}
+
+// MatrixDrilldown is what a calculated matrix's cell opens: a page and its filters (nil or
+// PageID 0: the cell has nothing to show)
+type MatrixDrilldown struct {
+	PageID  int            `json:"page_id"`
+	Filters []MatrixFilter `json:"filters"`
+}
+
+var matrixCellDrilldown = map[int]func(card, row any, column int) (*MatrixDrilldown, error){}
+
+// OnMatrixCellDrilldown registers what a cell of a page's calculated matrix (cell_drilldown)
+// opens: card is the card's record, row the row's record with the matrix's filters and period
+// set, column the cell's column (0-based, as OnMatrixCalculate returned them). One per page.
+func OnMatrixCellDrilldown[C, R any](pageID int, fn func(card C, row R, column int) (*MatrixDrilldown, error)) {
+	triggersMu.Lock()
+	defer triggersMu.Unlock()
+	matrixCellDrilldown[pageID] = func(card, row any, column int) (*MatrixDrilldown, error) {
+		c, ok1 := card.(C)
+		r, ok2 := row.(R)
+		if !ok1 || !ok2 {
+			var wantC C
+			var wantR R
+			return nil, fmt.Errorf("page %d: OnMatrixCellDrilldown takes %T and %T, got %T and %T", pageID, wantC, wantR, card, row)
+		}
+		return fn(c, r, column)
+	}
+}
+
+// HasMatrixCellDrilldown reports whether a page has an OnMatrixCellDrilldown trigger
+func HasMatrixCellDrilldown(pageID int) bool {
+	triggersMu.RLock()
+	defer triggersMu.RUnlock()
+	return matrixCellDrilldown[pageID] != nil
+}
+
+// RunMatrixCellDrilldown runs a page's OnMatrixCellDrilldown trigger
+func RunMatrixCellDrilldown(pageID int, card, row any, column int) (*MatrixDrilldown, error) {
+	triggersMu.RLock()
+	fn := matrixCellDrilldown[pageID]
+	triggersMu.RUnlock()
+	if fn == nil {
+		return nil, fmt.Errorf("page %d has no OnMatrixCellDrilldown trigger", pageID)
+	}
+	return fn(card, row, column)
+}
+
 // HasMatrixCalculate reports whether a page has an OnMatrixCalculate trigger
 func HasMatrixCalculate(pageID int) bool {
 	triggersMu.RLock()

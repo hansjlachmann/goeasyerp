@@ -419,6 +419,10 @@
           "description": "CardDateFilter: a calculated matrix whose rows have no date filter (the dimension values of one G/L account) puts its period into this FlowFilter of the card record instead",
           "type": "string"
         },
+        "cell_drilldown": {
+          "description": "CellDrilldown: a calculated matrix's cell opens the page and filters the page's OnMatrixCellDrilldown trigger gives for it (an account schedule's cell: the G/L or budget entries of the line's accounts in the column's period) — Show Entries, Alt+↓, a click",
+          "type": "boolean"
+        },
         "closing_entries": {
           "description": "ClosingEntries: the matrix offers Closing Entries Include/Exclude (the G/L balance views): a period ends at its closing date, Exclude leaves out the fiscal years' closing dates",
           "type": "boolean"

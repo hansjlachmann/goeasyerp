@@ -19,4 +19,7 @@ func init() {
 	pages.OnMatrixCalculate(accsched.OverviewPageID, func(accSchedName *gtables.AccScheduleName, accSchedLine *gtables.AccScheduleLine) ([]pages.MatrixColumn, map[string][]string, error) {
 		return accsched.Overview(accSchedName, accSchedLine)
 	})
+	pages.OnMatrixCellDrilldown(accsched.OverviewPageID, func(accSchedName *gtables.AccScheduleName, accSchedLine *gtables.AccScheduleLine, column int) (*pages.MatrixDrilldown, error) {
+		return accsched.CellDrilldown(accSchedName, accSchedLine, column)
+	})
 }

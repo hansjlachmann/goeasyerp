@@ -1,0 +1,92 @@
+# Report 8 Budget: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 8
+  name: Budget
+  page:
+    size: A4
+    orientation: landscape
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 7
+  data_items:
+    - name: GLAccount
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 140, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 140}
+            - {value: today, x: 213, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 213, y: 4, width: 50, align: right}
+            - {page_no: true, x: 263, y: 4, width: 10, align: right}
+            - {value: user_id, x: 213, y: 8, width: 60, align: right}
+        - type: header
+          print_if: budget_filter_text
+          height: 5
+          elements:
+            - {text: BUDGET, x: 0, y: 0, width: 25}
+            - {value: budget_filter_text, x: 25, y: 0, width: 120}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 273, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: NO, x: 0, y: 1, width: 12, bold: true}
+            - {text: NAME, x: 13, y: 1, width: 45, bold: true}
+            - {value: period_start_1, x: 59.0, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_2, x: 75.5, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_3, x: 92.0, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_4, x: 108.5, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_5, x: 125.0, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_6, x: 141.5, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_7, x: 158.0, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_8, x: 174.5, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_9, x: 191.0, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_10, x: 207.5, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_11, x: 224.0, y: 1, width: 16, align: right, bold: true}
+            - {value: period_start_12, x: 240.5, y: 1, width: 16, align: right, bold: true}
+            - {text: TOTAL, x: 257.0, y: 1, width: 16, align: right, bold: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          print_if: is_total
+          height: 4.2
+          elements:
+            - {field: "no", x: 0, y: 0, width: 12, bold: true}
+            - {value: name, x: 13, y: 0, width: 45, bold: true}
+            - {value: amount_0, x: 59.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_1, x: 75.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_2, x: 92.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_3, x: 108.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_4, x: 125.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_5, x: 141.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_6, x: 158.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_7, x: 174.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_8, x: 191.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_9, x: 207.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_10, x: 224.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_11, x: 240.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+            - {value: amount_12, x: 257.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true, bold: true}
+        - type: body
+          print_unless: is_total
+          height: 4.2
+          elements:
+            - {field: "no", x: 0, y: 0, width: 12}
+            - {value: name, x: 13, y: 0, width: 45}
+            - {value: amount_0, x: 59.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_1, x: 75.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_2, x: 92.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_3, x: 108.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_4, x: 125.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_5, x: 141.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_6, x: 158.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_7, x: 174.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_8, x: 191.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_9, x: 207.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_10, x: 224.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_11, x: 240.5, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}
+            - {value: amount_12, x: 257.0, y: 0, width: 16, align: right, decimal_places: "0:0", blank_zero: true}

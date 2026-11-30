@@ -3,6 +3,7 @@ package handlers
 import (
 	"database/sql"
 	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/gofiber/fiber/v2"
@@ -193,6 +194,7 @@ func TestCalculatedMatrix(t *testing.T) {
 		return c.Next()
 	})
 	app.Post("/api/pages/:id/matrix", NewPageTriggersHandler(db, database.DBTypeSQLite).Matrix)
+	app.Post("/api/pages/:id/matrix/drilldown", NewPageTriggersHandler(db, database.DBTypeSQLite).MatrixDrilldown)
 	overview := func(step int) (columns []interface{}, rows []interface{}, period map[string]interface{}) {
 		t.Helper()
 		status, out := sendJSON(t, app, "POST", "/api/pages/490/matrix", fmt.Sprintf(
@@ -217,6 +219,18 @@ func TestCalculatedMatrix(t *testing.T) {
 	_, rows, period = overview(-1)
 	if v := rows[0].(map[string]interface{})["values"].([]interface{})[0]; v != "" || period["start"] != "2026-02-01" {
 		t.Errorf("February: %v (%v), want blank", v, period)
+	}
+
+	// the cell opens the G/L entries of the line's account in March
+	status, out := sendJSON(t, app, "POST", "/api/pages/490/matrix/drilldown",
+		`{"section": "Overview", "record": {"name": "S", "default_column_layout": "L"}, "view_by": 2, "date": "2026-03-01", "key": "S,10000", "column": 0}`)
+	if status != 200 {
+		t.Fatalf("drilldown: %d %v", status, out)
+	}
+	data := out["data"].(map[string]interface{})
+	got := fmt.Sprint(data["filters"])
+	if data["page_id"] != float64(20) || !strings.Contains(got, "expression:3100 field:gl_account_no") || !strings.Contains(got, "2026-03-01..2026-03-31") {
+		t.Errorf("drilldown %v", data)
 	}
 }
 

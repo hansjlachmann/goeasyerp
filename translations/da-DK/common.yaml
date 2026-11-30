@@ -454,6 +454,14 @@ common:
 
   # Menu items
   menu:
+    receivables_payables: "Tilgodehavender-gæld"
+    budget: "Budget"
+    closing_trial_balance: "Råbalance ved årsafslutning"
+    fiscal_year_balance: "Regnskabsårssaldo"
+    balance_comp_prev_year: "Saldosammenligning - forrige år"
+    foreign_currency_balance: "Valutasaldo"
+    bank_account_labels: "Bankkonto - etiketter"
+    bank_account_check_details: "Bankkonto - checkdetaljer"
     customer_register: "Debitorjournal"
     customer_summary_aging: "Debitor - aldersfordeling, oversigt"
     customer_order_summary: "Debitor - ordreoversigt"

@@ -1,0 +1,78 @@
+# Report 36 Fiscal Year Balance: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 36
+  name: Fiscal Year Balance
+  page:
+    size: A4
+    orientation: landscape
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: GLAccount
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 140, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 140}
+            - {value: today, x: 213, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 213, y: 4, width: 50, align: right}
+            - {page_no: true, x: 263, y: 4, width: 10, align: right}
+            - {value: user_id, x: 213, y: 8, width: 60, align: right}
+        - type: header
+          print_if: period_text
+          height: 5
+          elements:
+            - {text: PERIOD, x: 0, y: 0, width: 25}
+            - {value: period_text, x: 25, y: 0, width: 248}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 273, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: NO, x: 0, y: 1, width: 18, bold: true}
+            - {text: NAME, x: 19, y: 1, width: 80, bold: true}
+            - {text: BALANCE_BEFORE, x: 100, y: 1, width: 33, align: right, bold: true, wrap: true}
+            - {text: DEBIT_AMOUNT, x: 135, y: 1, width: 33, align: right, bold: true, wrap: true}
+            - {text: CREDIT_AMOUNT, x: 170, y: 1, width: 33, align: right, bold: true, wrap: true}
+            - {text: YEAR_TO_DATE, x: 205, y: 1, width: 33, align: right, bold: true, wrap: true}
+            - {text: ENDING_BALANCE, x: 240, y: 1, width: 33, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          print_if: is_total
+          height: 4.2
+          elements:
+            - {field: "no", x: 0, y: 0, width: 18, bold: true}
+            - {value: name, x: 19, y: 0, width: 80, bold: true}
+            - {value: amount_0, x: 100, y: 0, width: 33, align: right, blank_zero: true, bold: true}
+            - {value: amount_1, x: 135, y: 0, width: 33, align: right, blank_zero: true, bold: true}
+            - {value: amount_2, x: 170, y: 0, width: 33, align: right, blank_zero: true, bold: true}
+            - {value: amount_3, x: 205, y: 0, width: 33, align: right, blank_zero: true, bold: true}
+            - {value: amount_4, x: 240, y: 0, width: 33, align: right, blank_zero: true, bold: true}
+        - type: body
+          print_unless: is_total
+          height: 4.2
+          elements:
+            - {field: "no", x: 0, y: 0, width: 18}
+            - {value: name, x: 19, y: 0, width: 80}
+            - {value: amount_0, x: 100, y: 0, width: 33, align: right, blank_zero: true}
+            - {value: amount_1, x: 135, y: 0, width: 33, align: right, blank_zero: true}
+            - {value: amount_2, x: 170, y: 0, width: 33, align: right, blank_zero: true}
+            - {value: amount_3, x: 205, y: 0, width: 33, align: right, blank_zero: true}
+            - {value: amount_4, x: 240, y: 0, width: 33, align: right, blank_zero: true}
+        - type: footer
+          height: 8
+          elements:
+            - {line: true, x: 100, y: 1, width: 173}
+            - {text: TOTAL_POSTING, x: 19, y: 2, width: 80, bold: true}
+            - {value: total_0, x: 100, y: 2, width: 33, align: right, bold: true}
+            - {value: total_1, x: 135, y: 2, width: 33, align: right, bold: true}
+            - {value: total_2, x: 170, y: 2, width: 33, align: right, bold: true}
+            - {value: total_3, x: 205, y: 2, width: 33, align: right, bold: true}
+            - {value: total_4, x: 240, y: 2, width: 33, align: right, bold: true}

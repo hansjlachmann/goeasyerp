@@ -1,6 +1,60 @@
 # English (US) report texts: reports.<id>.caption, .options.<name>, .texts.<key>
 
 reports:
+  "5":
+    caption: "Receivables-Payables"
+    texts:
+      TITLE: "Receivables-Payables"
+      AFTER: "After"
+      BEFORE: "Before"
+      CUMULATIVE: "Accumulated"
+      CUST_BALANCES_DUE: "Cust. Balances Due"
+      DUE_FROM: "Due from"
+      DUE_TO: "Due to"
+      RECEIVABLES_PAYABLES: "Receivables-Payables"
+      VENDOR_BALANCES_DUE: "Vendor Balances Due"
+  "8":
+    caption: "Budget"
+    texts:
+      TITLE: "Budget"
+      BUDGET: "Budget"
+      NAME: "Name"
+  "10":
+    caption: "Closing Trial Balance"
+    options:
+      fiscal_year_starting_date: "Fiscal Year Starting Date"
+    texts:
+      TITLE: "Closing Trial Balance"
+      AFTER_CLOSING: "After Closing"
+      BEFORE_CLOSING: "Before Closing"
+      CLOSING_ENTRIES: "Closing Entries"
+      FISCAL_YEAR: "Fiscal year"
+      NAME: "Name"
+      TO: "to"
+      TOTAL_POSTING: "Total of the posting accounts"
+  "36":
+    caption: "Fiscal Year Balance"
+    texts:
+      TITLE: "Fiscal Year Balance"
+      BALANCE_BEFORE: "Balance before the Period"
+      CREDIT_AMOUNT: "Credit Amount"
+      DEBIT_AMOUNT: "Debit Amount"
+      ENDING_BALANCE: "Ending Balance"
+      NAME: "Name"
+      TOTAL_POSTING: "Total of the posting accounts"
+      YEAR_TO_DATE: "Fiscal Year to Date"
+  "37":
+    caption: "Balance Comp. - Prev. Year"
+    texts:
+      TITLE: "Balance Comp. - Prev. Year"
+      BALANCE_AT_DATE: "Balance at Date"
+      COMPARED_WITH: "Compared with"
+      DIFFERENCE: "Difference"
+      LAST_YEAR: "Last Year"
+      NAME: "Name"
+      NET_CHANGE: "Net Change"
+      PCT: "%"
+      THIS_YEAR: "This Year"
   "93":
     caption: "Create Fiscal Year"
     options:
@@ -277,6 +331,23 @@ reports:
       SETTLES: "The payment settles:"
       VENDOR_DOCUMENT_NO: "Vendor's Document No."
       VENDOR_NO: "Vendor No."
+  "503":
+    caption: "Foreign Currency Balance"
+    options:
+      valuation_date: "Valuation Date"
+    texts:
+      TITLE: "Foreign Currency Balance"
+      BANK_ACCOUNTS: "Bank Accounts"
+      CURRENCY: "Currency"
+      DIFFERENCE: "Difference"
+      ENTER_VALUATION_DATE: "Enter the Valuation Date."
+      LCY_AT_RATE: "At the Rate (LCY)"
+      LCY_POSTED: "Posted (LCY)"
+      NET_BALANCE: "Net Balance"
+      PAYABLES: "Payables"
+      RECEIVABLES: "Receivables"
+      TOTAL_LCY: "Total (LCY)"
+      VALUATION_DATE: "Valuation Date"
   "790":
     caption: "Calculate Inventory"
     options:
@@ -556,6 +627,22 @@ reports:
     caption: "Date Compress Vendor Ledger"
     texts:
       WINDOW: "Date compressing vendor ledger entries...\n\nVendor No.           #1##########\nDate                 #2######\n\nNo. of new entries   #3######\nNo. of entries del.  #4######"
+  "1405":
+    caption: "Bank Account - Labels"
+    texts:
+      TITLE: "Bank Account - Labels"
+  "1406":
+    caption: "Bank Account - Check Details"
+    texts:
+      TITLE: "Bank Account - Check Details"
+      AMOUNT: "Amount"
+      BAL_ACCOUNT_NO: "Bal. Account No."
+      BAL_ACCOUNT_TYPE: "Bal. Account Type"
+      BANK_TOTAL: "Bank account total"
+      CHECK_DATE: "Check Date"
+      CHECK_NO: "Check No."
+      ENTRY_STATUS: "Entry Status"
+      ORIGINAL_STATUS: "Original Status"
   "1498":
     caption: "Date Compress Bank Acc. Ledger"
     texts:

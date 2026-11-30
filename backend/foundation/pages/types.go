@@ -194,7 +194,11 @@ type Matrix struct {
 	CardDateFilter string `yaml:"card_date_filter,omitempty" json:"card_date_filter,omitempty"`
 	// NoPeriods: a calculated matrix whose columns are not periods (Items by Bin: the bins) — no
 	// View by, no previous/next
-	NoPeriods              bool              `yaml:"no_periods,omitempty" json:"no_periods,omitempty"`
+	NoPeriods bool `yaml:"no_periods,omitempty" json:"no_periods,omitempty"`
+	// CellDrilldown: a calculated matrix's cell opens the page and filters the page's
+	// OnMatrixCellDrilldown trigger gives for it (an account schedule's cell: the G/L or budget
+	// entries of the line's accounts in the column's period) — Show Entries, Alt+↓, a click
+	CellDrilldown          bool              `yaml:"cell_drilldown,omitempty" json:"cell_drilldown,omitempty"`
 	RowFilters             map[string]string `yaml:"row_filters,omitempty" json:"row_filters,omitempty"`
 	Drilldown              int               `yaml:"drilldown,omitempty" json:"drilldown,omitempty"`
 	DrilldownRowField      string            `yaml:"drilldown_row_field,omitempty" json:"drilldown_row_field,omitempty"`

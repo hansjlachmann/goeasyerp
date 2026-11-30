@@ -454,6 +454,14 @@ common:
 
   # Menu items
   menu:
+    receivables_payables: "Receivables-Payables"
+    budget: "Budget"
+    closing_trial_balance: "Closing Trial Balance"
+    fiscal_year_balance: "Fiscal Year Balance"
+    balance_comp_prev_year: "Balance Comp. - Prev. Year"
+    foreign_currency_balance: "Foreign Currency Balance"
+    bank_account_labels: "Bank Account - Labels"
+    bank_account_check_details: "Bank Account - Check Details"
     customer_register: "Customer Register"
     customer_summary_aging: "Customer - Summary Aging"
     customer_order_summary: "Customer - Order Summary"

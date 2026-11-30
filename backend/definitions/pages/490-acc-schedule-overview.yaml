@@ -27,6 +27,8 @@ page:
         matrix:
           table: Acc_Schedule_Line
           calculated: true
+          # a cell opens the G/L (or budget) entries behind it (accsched.CellDrilldown)
+          cell_drilldown: true
           row_filters:
             schedule_name: name
           date_filter: date_filter

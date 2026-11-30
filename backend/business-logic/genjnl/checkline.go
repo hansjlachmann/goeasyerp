@@ -97,6 +97,10 @@ func (c *GenJnlCheckLine) RunCheck(rec *gtables.GenJournalLine) error {
 	if rec.Account_no != "" {
 		switch rec.Account_type {
 		case gtables.GenJournalLine_Account_type.GLAccount:
+			err = checkGLAccount(rec, rec.Account_no)
+			if err != nil {
+				return err
+			}
 			if rec.Gen_bus_posting_group != "" || rec.Gen_prod_posting_group != "" ||
 				rec.Tax_bus_posting_group != "" || rec.Tax_prod_posting_group != "" {
 				err = rec.TestField("gen_posting_type")
@@ -146,6 +150,10 @@ func (c *GenJnlCheckLine) RunCheck(rec *gtables.GenJournalLine) error {
 	if rec.Bal_account_no != "" {
 		switch rec.Bal_account_type {
 		case gtables.GenJournalLine_Bal_account_type.GLAccount:
+			err = checkGLAccount(rec, rec.Bal_account_no)
+			if err != nil {
+				return err
+			}
 			if rec.Bal_gen_bus_posting_group != "" || rec.Bal_gen_prod_posting_group != "" {
 				err = rec.TestField("bal_gen_posting_type")
 				if err != nil {
@@ -337,4 +345,16 @@ func errorIfNegativeAmt(rec *gtables.GenJournalLine) error {
 		return apperrors.JnlMustBePositive(jnlLine, "amount")
 	}
 	return nil
+}
+
+// checkGLAccount: the line's G/L account (or balancing account) as it is now — a posting account,
+// not blocked, and allowing direct posting for a line the user entered in a journal (the same
+// rule as when the account is entered; an account changed since must not be posted to)
+func checkGLAccount(rec *gtables.GenJournalLine, glAccNo types.Code) error {
+	glAcc := gtables.NewGLAccount(rec)
+	err := glAcc.GetOrError(glAccNo)
+	if err != nil {
+		return err
+	}
+	return tables.CheckGenJnlLineGLAcc(rec, glAcc)
 }

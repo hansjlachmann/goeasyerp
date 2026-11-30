@@ -162,6 +162,27 @@ func TestPostUnbalancedBatch(t *testing.T) {
 	}
 }
 
+// A journal line is checked again when it is posted: its G/L account (and balancing account)
+// must still allow direct posting
+func TestPostDirectPostingChanged(t *testing.T) {
+	src := demoCompany(t)
+	addLine(t, src, "GENERAL", "DEFAULT", lineSpec{lineNo: 10000, docNo: "G00001", accNo: "1210", amount: "10", balNo: "1230"})
+	for _, no := range []string{"1210", "1230"} {
+		glAcc := gtables.NewGLAccount(src)
+		must(t, glAcc.GetOrError(types.Code(no)))
+		glAcc.Direct_posting = false
+		must(t, glAcc.ModifyOrError(false))
+		_, err := postBatch(t, src, "GENERAL", "DEFAULT")
+		if err == nil || !strings.Contains(err.Error(), "Direct Posting") {
+			t.Fatalf("account %s without Direct Posting posted: %v", no, err)
+		}
+		glAcc.Direct_posting = true
+		must(t, glAcc.ModifyOrError(false))
+	}
+	_, err := postBatch(t, src, "GENERAL", "DEFAULT")
+	must(t, err)
+}
+
 // The posting date must be within the allowed posting dates (User Setup, else G/L Setup)
 func TestPostDateNotAllowed(t *testing.T) {
 	src := demoCompany(t)

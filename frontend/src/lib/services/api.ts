@@ -399,6 +399,21 @@ export const api = {
 		return { columns: data.columns ?? [], rows: data.rows ?? [], date: data.date ?? '', period: data.period };
 	},
 
+	// What a calculated matrix's cell opens (the row's key, the column, the matrix's period):
+	// a page and its filters (page_id 0: nothing)
+	async matrixDrilldown(
+		pageId: number,
+		request: MatrixRequest & { key: string; column: number }
+	): Promise<{ page_id: number; filters: TableFilter[] }> {
+		const response = await fetch(`${API_BASE}/pages/${pageId}/matrix/drilldown`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(request)
+		});
+		const data = await handleApiResponse<{ page_id: number; filters: TableFilter[] }>(response, `matrix cell of page ${pageId}`);
+		return { page_id: data.page_id ?? 0, filters: data.filters ?? [] };
+	},
+
 	// A value typed into a matrix cell (the row's key, the column's period)
 	async matrixValidate(
 		pageId: number,

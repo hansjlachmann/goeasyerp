@@ -1,0 +1,73 @@
+# Report 1406 Bank Account - Check Details: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 1406
+  name: Bank Account - Check Details
+  page:
+    size: A4
+    orientation: landscape
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: BankAccount
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 140, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 140}
+            - {value: today, x: 213, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 213, y: 4, width: 50, align: right}
+            - {page_no: true, x: 263, y: 4, width: 10, align: right}
+            - {value: user_id, x: 213, y: 8, width: 60, align: right}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 273, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: CHECK_DATE, x: 0, y: 1, width: 20, bold: true, wrap: true}
+            - {text: CHECK_NO, x: 21, y: 1, width: 24, bold: true, wrap: true}
+            - {text: DESCRIPTION, x: 46, y: 1, width: 60, bold: true, wrap: true}
+            - {text: BAL_ACCOUNT_TYPE, x: 107, y: 1, width: 26, bold: true, wrap: true}
+            - {text: BAL_ACCOUNT_NO, x: 134, y: 1, width: 22, bold: true, wrap: true}
+            - {text: AMOUNT, x: 157, y: 1, width: 28, align: right, bold: true, wrap: true}
+            - {text: ENTRY_STATUS, x: 187, y: 1, width: 32, bold: true, wrap: true}
+            - {text: ORIGINAL_STATUS, x: 220, y: 1, width: 32, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 6
+          elements:
+            - {field: "no", x: 0, y: 1, width: 20, bold: true}
+            - {field: name, x: 21, y: 1, width: 120, bold: true}
+            - {field: currency_code, x: 157, y: 1, width: 28, align: right, bold: true}
+        - type: footer
+          height: 8
+          elements:
+            - {line: true, x: 157, y: 1, width: 28}
+            - {text: TOTAL, x: 46, y: 2, width: 60, bold: true}
+            - {value: total, x: 157, y: 2, width: 28, align: right, bold: true}
+
+    - name: CheckLedgerEntry
+      sections:
+        - type: body
+          height: 4.2
+          elements:
+            - {field: check_date, x: 0, y: 0, width: 20}
+            - {field: check_no, x: 21, y: 0, width: 24}
+            - {field: description, x: 46, y: 0, width: 60}
+            - {field: bal_account_type, x: 107, y: 0, width: 26}
+            - {field: bal_account_no, x: 134, y: 0, width: 22}
+            - {field: amount, x: 157, y: 0, width: 28, align: right}
+            - {field: entry_status, x: 187, y: 0, width: 32}
+            - {field: original_entry_status, x: 220, y: 0, width: 32}
+        - type: footer
+          height: 6
+          elements:
+            - {line: true, x: 157, y: 0.5, width: 28}
+            - {text: BANK_TOTAL, x: 46, y: 1.5, width: 60}
+            - {value: bank_total, x: 157, y: 1.5, width: 28, align: right}

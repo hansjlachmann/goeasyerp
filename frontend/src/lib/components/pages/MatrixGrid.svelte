@@ -372,6 +372,10 @@
 	// Show Entries: the drilldown page filtered to the row, the column's dates, the card record
 	// and the user's filters
 	function drilldown(rowIndex = selRow, colIndex = selCol) {
+		if (matrix.cell_drilldown) {
+			cellDrilldown(rowIndex, colIndex);
+			return;
+		}
 		if (!matrix.drilldown || !ondrilldown || rowIndex < 0 || colIndex < 0) return;
 		const row = rows[rowIndex];
 		const column = columns[colIndex];
@@ -400,6 +404,17 @@
 			if (expression && f.drilldown_filter_field) filters.push({ field: f.drilldown_filter_field, expression });
 		}
 		ondrilldown(matrix.drilldown, filters);
+	}
+
+	// A calculated matrix's cell (cell_drilldown): the server works out what it opens
+	async function cellDrilldown(rowIndex: number, colIndex: number) {
+		if (!ondrilldown || rowIndex < 0 || colIndex < 0) return;
+		try {
+			const result = await api.matrixDrilldown(pageId, { ...request(0), key: rows[rowIndex].key, column: colIndex });
+			if (result.page_id) ondrilldown(result.page_id, result.filters);
+		} catch (e) {
+			error = e instanceof Error ? e.message : String(e);
+		}
 	}
 </script>
 
@@ -471,7 +486,7 @@
 			<button type="button" class="choice" title={t(PERIOD.NEXT)} aria-label={t(PERIOD.NEXT)} onclick={() => move(1)}>›</button>
 		</div>
 		{/if}
-		{#if matrix.drilldown && ondrilldown}
+		{#if (matrix.drilldown || matrix.cell_drilldown) && ondrilldown}
 			<div class="control-group">
 				<button type="button" class="choice" disabled={selRow < 0 || selCol < 0} onclick={() => drilldown()}>{t(PERIOD.SHOW_ENTRIES)}</button>
 			</div>

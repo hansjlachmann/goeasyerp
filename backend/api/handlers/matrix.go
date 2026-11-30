@@ -68,6 +68,8 @@ type matrixRequest struct {
 	ColumnFilters map[string]string `json:"column_filters"`
 	// ClosingEntries: 0 Include, 1 Exclude (a matrix with closing_entries)
 	ClosingEntries int `json:"closing_entries"`
+	// Column: the cell's column of a calculated matrix's drilldown (row Key, the period of Date)
+	Column int `json:"column"`
 }
 
 // matrixContext is a matrix request checked: the section, the rows' table and a record of it
@@ -489,6 +491,71 @@ func (m *matrixContext) calculated(c *fiber.Ctx) error {
 		"columns": columns, "rows": rows, "date": period.Start.String(),
 		"period": matrixColumn{Start: period.Start.String(), End: period.End.String(), Name: period.Name},
 	}))
+}
+
+// MatrixDrilldown handles POST /api/pages/:id/matrix/drilldown: what a cell of a calculated
+// matrix with cell_drilldown opens — the row Key in the period of Date (as the matrix returned
+// it), column Column — from the page's OnMatrixCellDrilldown trigger: {"page_id", "filters"}
+// (page_id 0: nothing to show)
+func (h *PageTriggersHandler) MatrixDrilldown(c *fiber.Ctx) error {
+	m, err := h.openMatrix(c)
+	if m == nil {
+		return err
+	}
+	none := map[string]interface{}{"page_id": 0, "filters": []pages.MatrixFilter{}}
+	if !m.matrix.Calculated || !m.matrix.CellDrilldown || !pages.HasMatrixCellDrilldown(m.pageID) {
+		return c.JSON(apitypes.NewSuccessResponse(none))
+	}
+	viewBy := periods.PeriodType(m.req.ViewBy)
+	if viewBy < periods.Day || viewBy > periods.AccountingPeriod {
+		viewBy = periods.Month
+	}
+	date, _ := types.NewDateFromString(m.req.Date)
+	if date.IsZero() {
+		date = system.WorkDate()
+	}
+	period, found := periods.FindDate(m.src, "", date, viewBy)
+	if !found {
+		return c.JSON(apitypes.NewSuccessResponse(none))
+	}
+	rec, err := m.rowRecord(m.src)
+	if err == nil && m.matrix.DateFilter != "" {
+		err = rec.SetFlowFilter(m.matrix.DateFilter, m.calculatedDateFilter(period))
+	}
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(apitypes.NewErrorResponse(errorMessage(err, m.language)))
+	}
+	card, err := m.cardRecord(m.src, m.calculatedDateFilter(period))
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(apitypes.NewErrorResponse(errorMessage(err, m.language)))
+	}
+	// the row of the key among the matrix's rows (its filters kept); read into memory, so no
+	// cursor stays open while the trigger reads (one connection on SQLite)
+	buffered, ok := rec.(interface{ FindSetBuffered() bool })
+	if !ok {
+		return c.JSON(apitypes.NewSuccessResponse(none))
+	}
+	rowFound := false
+	for more := buffered.FindSetBuffered(); more; more = rec.Next() {
+		if ftables.KeyString(rec) == m.req.Key {
+			rowFound = true
+			break
+		}
+	}
+	if !rowFound {
+		return c.JSON(apitypes.NewSuccessResponse(none))
+	}
+	drilldown, err := pages.RunMatrixCellDrilldown(m.pageID, card, rec, m.req.Column)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(apitypes.NewErrorResponse(errorMessage(err, m.language)))
+	}
+	if drilldown == nil || drilldown.PageID == 0 {
+		return c.JSON(apitypes.NewSuccessResponse(none))
+	}
+	if drilldown.Filters == nil {
+		drilldown.Filters = []pages.MatrixFilter{}
+	}
+	return c.JSON(apitypes.NewSuccessResponse(drilldown))
 }
 
 // rowActions: the actions that work on the selected matrix row — a card section's matrix

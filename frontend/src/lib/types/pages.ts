@@ -95,6 +95,7 @@ export interface Matrix {
 	drilldown_date_field?: string;
 	drilldown_record_filters?: Record<string, string>; // drilldown page field → card record field
 	calculated?: boolean; // columns and cells from the page's trigger, for one period
+	cell_drilldown?: boolean; // a calculated matrix's cell opens what the page's trigger gives for it
 	view_as?: boolean; // a calculated matrix offers View as Net Change / Balance at Date
 	closing_entries?: boolean; // offers Closing Entries Include / Exclude (the G/L balance views)
 	no_periods?: boolean; // a calculated matrix without periods (Items by Bin): no View by, no previous/next

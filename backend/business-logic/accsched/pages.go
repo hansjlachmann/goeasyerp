@@ -1,6 +1,8 @@
 package accsched
 
 import (
+	"strings"
+
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/pages"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
 	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
@@ -15,6 +17,8 @@ const (
 	ColumnLayoutNamesPageID = 488 // Acc. Sched. Column Layout Names
 	ColumnLayoutPageID      = 489 // Account Schedule Column Layout
 	OverviewPageID          = 490 // Acc. Schedule Overview
+	GLEntriesPageID         = 20  // General Ledger Entries
+	GLBudgetEntriesPageID   = 120 // G/L Budget Entries
 	AccountScheduleReportID = 25  // Account Schedule (the printout)
 )
 
@@ -59,21 +63,12 @@ func UseAddRptCurrFilter(expression string) bool {
 // dimensions, the budget); a column formula with a percent shows a percent, a division by zero
 // and a line without totaling nothing, an underline a line
 func Overview(accSchedName *gtables.AccScheduleName, accSchedLine *gtables.AccScheduleLine) ([]pages.MatrixColumn, map[string][]string, error) {
-	currentColumnName, err := OpenColumns(accSchedLine, accSchedName.Default_column_layout)
+	columns, err := overviewColumns(accSchedName, accSchedLine)
 	if err != nil {
 		return nil, nil, err
 	}
-	var columns []*gtables.AccSchedColumn
 	var headers []pages.MatrixColumn
-	accSchedColumn := gtables.NewAccSchedColumn(accSchedLine)
-	accSchedColumn.SetRange("column_layout_name", currentColumnName)
-	for found := accSchedColumn.FindSetBuffered(); found; found = accSchedColumn.Next() {
-		if accSchedColumn.Show == gtables.AccSchedColumn_Show.Never {
-			continue
-		}
-		column := gtables.NewAccSchedColumn(accSchedLine)
-		column.Copy(accSchedColumn)
-		columns = append(columns, column)
+	for _, column := range columns {
 		headers = append(headers, pages.MatrixColumn{Name: column.Column_header.String(),
 			DecimalPlaces: DecimalPlaces(column), Percent: IsPercentColumn(column)})
 	}
@@ -98,6 +93,99 @@ func Overview(accSchedName *gtables.AccScheduleName, accSchedLine *gtables.AccSc
 		values[ftables.KeyString(line)] = row
 	}
 	return headers, values, nil
+}
+
+// overviewColumns: the columns of the overview — the column layout's columns not Never shown
+func overviewColumns(accSchedName *gtables.AccScheduleName, accSchedLine *gtables.AccScheduleLine) ([]*gtables.AccSchedColumn, error) {
+	currentColumnName, err := OpenColumns(accSchedLine, accSchedName.Default_column_layout)
+	if err != nil {
+		return nil, err
+	}
+	var columns []*gtables.AccSchedColumn
+	accSchedColumn := gtables.NewAccSchedColumn(accSchedLine)
+	accSchedColumn.SetRange("column_layout_name", currentColumnName)
+	for found := accSchedColumn.FindSetBuffered(); found; found = accSchedColumn.Next() {
+		if accSchedColumn.Show == gtables.AccSchedColumn_Show.Never {
+			continue
+		}
+		column := gtables.NewAccSchedColumn(accSchedLine)
+		column.Copy(accSchedColumn)
+		columns = append(columns, column)
+	}
+	return columns, nil
+}
+
+// CellDrilldown: the entries behind a cell of the overview (page 490) — the G/L entries (page
+// 20), or the budget entries (page 120) of a budget column, of the line's accounts in the
+// column's period and dimension filters (and the budget filter). A line of posting accounts
+// filters the entries on its Totaling, a line of total accounts on their totalings. A formula
+// line or column, an underline and a line without totaling have no entries (nil).
+func CellDrilldown(accSchedName *gtables.AccScheduleName, line *gtables.AccScheduleLine, columnIndex int) (*pages.MatrixDrilldown, error) {
+	if line.Totaling == "" {
+		return nil, nil
+	}
+	totalingType := gtables.AccScheduleLine_Totaling_type
+	if line.Totaling_type != totalingType.PostingAccounts && line.Totaling_type != totalingType.TotalAccounts {
+		return nil, nil
+	}
+	columns, err := overviewColumns(accSchedName, line)
+	if err != nil {
+		return nil, err
+	}
+	if columnIndex < 0 || columnIndex >= len(columns) {
+		return nil, nil
+	}
+	column := columns[columnIndex]
+	if column.Column_type == gtables.AccSchedColumn_Column_type.Formula {
+		return nil, nil
+	}
+	// the cell's period and filters as the calculation sets them
+	m := New(line)
+	_, err = m.CalcCell(LineFilters(line), line, column)
+	if err != nil {
+		return nil, err
+	}
+	glAcc := gtables.NewGLAccount(line)
+	err = m.SetGLAccRowFilters(glAcc, line)
+	if err != nil {
+		return nil, err
+	}
+	zero, err := m.SetGLAccColumnFilters(glAcc, line.Calculate, column)
+	if err != nil || zero {
+		return nil, err
+	}
+	accountFilter := line.Totaling.String()
+	if line.Totaling_type == totalingType.TotalAccounts {
+		var totalings []string
+		for found := glAcc.FindSetBuffered(); found; found = glAcc.Next() {
+			if glAcc.Totaling != "" {
+				totalings = append(totalings, glAcc.Totaling.String())
+			}
+		}
+		if len(totalings) == 0 {
+			return nil, nil
+		}
+		accountFilter = strings.Join(totalings, "|")
+	}
+	drilldown := &pages.MatrixDrilldown{PageID: GLEntriesPageID}
+	dateField := "posting_date"
+	if column.Ledger_entry_type == gtables.AccSchedColumn_Ledger_entry_type.GLBudgetEntries {
+		drilldown.PageID = GLBudgetEntriesPageID
+		dateField = "date"
+		if glAcc.Budget_filter != "" {
+			drilldown.Filters = append(drilldown.Filters, pages.MatrixFilter{Field: "budget_name", Expression: glAcc.Budget_filter})
+		}
+	}
+	drilldown.Filters = append(drilldown.Filters,
+		pages.MatrixFilter{Field: "gl_account_no", Expression: accountFilter},
+		pages.MatrixFilter{Field: dateField, Expression: glAcc.Date_filter})
+	if glAcc.Dimension_1_filter != "" {
+		drilldown.Filters = append(drilldown.Filters, pages.MatrixFilter{Field: "dimension_1_code", Expression: glAcc.Dimension_1_filter})
+	}
+	if glAcc.Dimension_2_filter != "" {
+		drilldown.Filters = append(drilldown.Filters, pages.MatrixFilter{Field: "dimension_2_code", Expression: glAcc.Dimension_2_filter})
+	}
+	return drilldown, nil
 }
 
 // CellText: a line's cell in a column as shown — the value rounded by the column's Rounding

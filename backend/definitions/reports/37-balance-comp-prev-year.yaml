@@ -1,0 +1,85 @@
+# Report 37 Balance Comp. - Prev. Year: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 37
+  name: Balance Comp. - Prev. Year
+  page:
+    size: A4
+    orientation: landscape
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: GLAccount
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 140, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 140}
+            - {value: today, x: 213, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 213, y: 4, width: 50, align: right}
+            - {page_no: true, x: 263, y: 4, width: 10, align: right}
+            - {value: user_id, x: 213, y: 8, width: 60, align: right}
+        - type: header
+          print_if: period_text
+          height: 5
+          elements:
+            - {text: PERIOD, x: 0, y: 0, width: 25}
+            - {value: period_text, x: 25, y: 0, width: 248}
+        - type: header
+          print_if: prev_period_text
+          height: 5
+          elements:
+            - {text: COMPARED_WITH, x: 0, y: 0, width: 32}
+            - {value: prev_period_text, x: 32, y: 0, width: 120}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 273, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 13
+          elements:
+            - {text: NO, x: 0, y: 5, width: 16, bold: true}
+            - {text: NAME, x: 17, y: 5, width: 60, bold: true}
+            - {text: NET_CHANGE, x: 78, y: 1, width: 95, align: center, bold: true}
+            - {text: BALANCE_AT_DATE, x: 175, y: 1, width: 95, align: center, bold: true}
+            - {text: THIS_YEAR, x: 78, y: 5, width: 26, align: right, bold: true}
+            - {text: LAST_YEAR, x: 105, y: 5, width: 26, align: right, bold: true}
+            - {text: DIFFERENCE, x: 132, y: 5, width: 26, align: right, bold: true}
+            - {text: PCT, x: 159, y: 5, width: 14, align: right, bold: true}
+            - {text: THIS_YEAR, x: 175, y: 5, width: 26, align: right, bold: true}
+            - {text: LAST_YEAR, x: 202, y: 5, width: 26, align: right, bold: true}
+            - {text: DIFFERENCE, x: 229, y: 5, width: 26, align: right, bold: true}
+            - {text: PCT, x: 256, y: 5, width: 14, align: right, bold: true}
+            - {line: true, x: 0, y: 11}
+        - type: body
+          print_if: is_total
+          height: 4.2
+          elements:
+            - {field: "no", x: 0, y: 0, width: 16, bold: true}
+            - {value: name, x: 17, y: 0, width: 60, bold: true}
+            - {value: amount_0, x: 78, y: 0, width: 26, align: right, blank_zero: true, bold: true}
+            - {value: amount_1, x: 105, y: 0, width: 26, align: right, blank_zero: true, bold: true}
+            - {value: amount_2, x: 132, y: 0, width: 26, align: right, blank_zero: true, bold: true}
+            - {value: amount_3, x: 159, y: 0, width: 14, align: right, blank_zero: true, decimal_places: "1:1", bold: true}
+            - {value: amount_4, x: 175, y: 0, width: 26, align: right, blank_zero: true, bold: true}
+            - {value: amount_5, x: 202, y: 0, width: 26, align: right, blank_zero: true, bold: true}
+            - {value: amount_6, x: 229, y: 0, width: 26, align: right, blank_zero: true, bold: true}
+            - {value: amount_7, x: 256, y: 0, width: 14, align: right, blank_zero: true, decimal_places: "1:1", bold: true}
+        - type: body
+          print_unless: is_total
+          height: 4.2
+          elements:
+            - {field: "no", x: 0, y: 0, width: 16}
+            - {value: name, x: 17, y: 0, width: 60}
+            - {value: amount_0, x: 78, y: 0, width: 26, align: right, blank_zero: true}
+            - {value: amount_1, x: 105, y: 0, width: 26, align: right, blank_zero: true}
+            - {value: amount_2, x: 132, y: 0, width: 26, align: right, blank_zero: true}
+            - {value: amount_3, x: 159, y: 0, width: 14, align: right, blank_zero: true, decimal_places: "1:1"}
+            - {value: amount_4, x: 175, y: 0, width: 26, align: right, blank_zero: true}
+            - {value: amount_5, x: 202, y: 0, width: 26, align: right, blank_zero: true}
+            - {value: amount_6, x: 229, y: 0, width: 26, align: right, blank_zero: true}
+            - {value: amount_7, x: 256, y: 0, width: 14, align: right, blank_zero: true, decimal_places: "1:1"}

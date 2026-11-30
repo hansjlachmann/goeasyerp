@@ -182,7 +182,7 @@ func (genJournalLineLogic) OnValidate_Account_no(rec *gtables.GenJournalLine) er
 		if err != nil {
 			return err
 		}
-		err = checkGenJnlLineGLAcc(rec, glAcc)
+		err = CheckGenJnlLineGLAcc(rec, glAcc)
 		if err != nil {
 			return err
 		}
@@ -416,7 +416,7 @@ func (genJournalLineLogic) OnValidate_Bal_account_no(rec *gtables.GenJournalLine
 		if err != nil {
 			return err
 		}
-		err = checkGenJnlLineGLAcc(rec, glAcc)
+		err = CheckGenJnlLineGLAcc(rec, glAcc)
 		if err != nil {
 			return err
 		}
@@ -1146,9 +1146,9 @@ func UpdateGenJnlLineSource(rec *gtables.GenJournalLine) {
 	}
 }
 
-// checkGenJnlLineGLAcc: a posting account that is not blocked; on a journal line it must
+// CheckGenJnlLineGLAcc: a posting account that is not blocked; on a journal line it must
 // allow direct posting (not system-created lines, not closing dates) — CheckGLAcc
-func checkGenJnlLineGLAcc(rec *gtables.GenJournalLine, glAcc *gtables.GLAccount) error {
+func CheckGenJnlLineGLAcc(rec *gtables.GenJournalLine, glAcc *gtables.GLAccount) error {
 	err := CheckGLAcc(glAcc)
 	if err != nil {
 		return err
