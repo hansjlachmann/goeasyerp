@@ -454,6 +454,19 @@ common:
 
   # Menu items
   menu:
+    customer_register: "Debitorjournal"
+    customer_summary_aging: "Debitor - aldersfordeling, oversigt"
+    customer_order_summary: "Debitor - ordreoversigt"
+    customer_order_detail: "Debitor - ordredetaljer"
+    customer_labels: "Debitor - etiketter"
+    customer_top_10_list: "Debitor - top 10-liste"
+    sales_statistics: "Salgsstatistik"
+    customer_item_sales: "Debitor/vare-salg"
+    salesperson_sales_statistics: "Sælger - salgsstatistik"
+    salesperson_commission: "Sælger - provision"
+    customer_balance_to_date: "Debitor - saldo til dato"
+    customer_trial_balance: "Debitor - balance"
+    customer_payment_receipt: "Debitor - betalingskvittering"
     vendor_summary_aging: "Kreditor - aldersfordeling, oversigt"
     vendor_order_summary: "Kreditor - ordreoversigt"
     vendor_order_detail: "Kreditor - ordredetaljer"

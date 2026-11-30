@@ -14,6 +14,145 @@ reports:
       CANNOT_CHANGE_START: "Når du har opprettet det nye regnskapsåret, kan du ikke endre startdatoen.\n\n"
       CONFIRM_CREATE: "Vil du opprette regnskapsåret?"
       ONLY_BEFORE_OR_AFTER: "Du kan bare opprette nye regnskapsår før eller etter de eksisterende."
+  "103":
+    caption: "Kundejournal"
+    texts:
+      TITLE: "Kundejournal"
+      AMOUNT: "Beløp"
+      AMOUNT_LCY: "Beløp (NOK)"
+      CUSTOMER_NO: "Kundenr."
+      DOCUMENT_TYPE: "Bilagstype"
+      ENTRY_NO: "Løpenr."
+      NAME: "Navn"
+      REGISTER_TOTAL: "Sum journal"
+  "105":
+    caption: "Kunde - aldersfordeling, sammendrag"
+    texts:
+      TITLE: "Kunde - aldersfordeling, sammendrag"
+      AS_OF: "Per"
+      BALANCE: "Saldo"
+      DUE_FROM: "Forfalt fra"
+      NAME: "Navn"
+      NOT_DUE: "Ikke forfalt"
+      OLDER: "Eldre"
+      OVERDUE_1: "Forfalt 1"
+      OVERDUE_2: "Forfalt 2"
+      OVERDUE_3: "Forfalt 3"
+  "107":
+    caption: "Kunde - ordresammendrag"
+    texts:
+      TITLE: "Kunde - ordresammendrag"
+      AFTER: "Etter"
+      BEFORE: "Før"
+      NAME: "Navn"
+      OUTSTANDING_LCY: "Restbeløp (NOK)"
+      PERIOD_1: "Periode 1"
+      PERIOD_2: "Periode 2"
+      PERIOD_3: "Periode 3"
+  "108":
+    caption: "Kunde - ordredetaljer"
+    texts:
+      TITLE: "Kunde - ordredetaljer"
+      CUSTOMER_TOTAL: "Sum kunde"
+      ORDER_NO: "Ordrenr."
+      OUTSTANDING_LCY: "Restbeløp (NOK)"
+      OUTSTANDING_QUANTITY: "Antall til rest"
+      SHIPMENT_DATE: "Leveringsdato"
+      UNIT_PRICE: "Enhetspris"
+  "110":
+    caption: "Kunde - etiketter"
+    texts:
+      TITLE: "Kunde - etiketter"
+  "111":
+    caption: "Kunde - topp 10-liste"
+    options:
+      show: "Vis"
+      no_of_customers: "Antall kunder"
+    texts:
+      TITLE: "Kunde - topp 10-liste"
+      BALANCE_LCY: "Saldo (NOK)"
+      NAME: "Navn"
+      PCT: "% av totalt"
+      RANK: "Plass"
+      RANKED_BY: "Rangert etter"
+      SALES_LCY: "Salg (NOK)"
+      TOTAL_ALL: "Totalt for alle kunder"
+      TOTAL_TOP: "Totalt for kundene på listen"
+  "112":
+    caption: "Salgsstatistikk"
+    texts:
+      TITLE: "Salgsstatistikk"
+      INV_DISCOUNTS_LCY: "Fakturarabatter (NOK)"
+      PERIOD_STARTING: "Periode fra"
+      PMT_DISCOUNTS_LCY: "Kontantrabatter (NOK)"
+      PROFIT_LCY: "Fortjeneste (NOK)"
+      SALES_LCY: "Salg (NOK)"
+  "113":
+    caption: "Kunde/vare-salg"
+    texts:
+      TITLE: "Kunde/vare-salg"
+      AMOUNT: "Beløp"
+      CUSTOMER_TOTAL: "Sum kunde"
+      DISCOUNT_AMOUNT: "Rabattbeløp"
+      INVOICED_QUANTITY: "Fakturert antall"
+      PROFIT: "Fortjeneste"
+  "114":
+    caption: "Selger - salgsstatistikk"
+    texts:
+      TITLE: "Selger - salgsstatistikk"
+      CODE: "Kode"
+      INV_DISCOUNTS_LCY: "Fakturarabatter (NOK)"
+      NAME: "Navn"
+      PMT_DISCOUNTS_LCY: "Kontantrabatter (NOK)"
+      PROFIT_LCY: "Fortjeneste (NOK)"
+      PROFIT_PCT: "Fortjeneste %"
+      SALES_LCY: "Salg (NOK)"
+      TO: "til"
+  "115":
+    caption: "Selger - provisjon"
+    texts:
+      TITLE: "Selger - provisjon"
+      COMMISSION_PCT: "Provisjon %"
+      CUSTOMER_NO: "Kundenr."
+      DOCUMENT_TYPE: "Bilagstype"
+      PROFIT_COMMISSION: "Provisjon av fortjeneste"
+      PROFIT_LCY: "Fortjeneste (NOK)"
+      SALESPERSON_TOTAL: "Sum selger"
+      SALES_COMMISSION: "Provisjon av salg"
+      SALES_LCY: "Salg (NOK)"
+      TO: "til"
+  "121":
+    caption: "Kunde - saldo til dato"
+    texts:
+      TITLE: "Kunde - saldo til dato"
+      AMOUNT_LCY: "Beløp (NOK)"
+      BALANCE_ON: "Saldo per"
+      CUSTOMER_TOTAL: "Sum kunde"
+      DOCUMENT_TYPE: "Bilagstype"
+      DUE_DATE: "Forfallsdato"
+      REMAINING_AT_DATE: "Restbeløp på datoen"
+  "129":
+    caption: "Kunde - saldobalanse"
+    texts:
+      TITLE: "Kunde - saldobalanse"
+      BEGINNING_BALANCE: "Inngående saldo"
+      CREDIT_AMOUNT: "Kreditbeløp"
+      DEBIT_AMOUNT: "Debetbeløp"
+      ENDING_BALANCE: "Utgående saldo"
+      NAME: "Navn"
+  "212":
+    caption: "Kunde - betalingskvittering"
+    texts:
+      TITLE: "Kunde - betalingskvittering"
+      AMOUNT: "Beløp"
+      CUSTOMER_NO: "Kundenr."
+      DOCUMENT_TYPE: "Bilagstype"
+      EXTERNAL_DOCUMENT_NO: "Deres bilagsnr."
+      ORIGINAL_AMOUNT: "Opprinnelig beløp"
+      PAYMENT_DATE: "Betalingsdato"
+      PAYMENT_NO: "Betalingsnr."
+      REMAINING_AMOUNT: "Restbeløp"
+      SETTLES: "Betalingen gjelder:"
   "294":
     caption: "Hent prosjektforbruk"
   "305":

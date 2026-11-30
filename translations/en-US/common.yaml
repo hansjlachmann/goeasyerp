@@ -454,6 +454,19 @@ common:
 
   # Menu items
   menu:
+    customer_register: "Customer Register"
+    customer_summary_aging: "Customer - Summary Aging"
+    customer_order_summary: "Customer - Order Summary"
+    customer_order_detail: "Customer - Order Detail"
+    customer_labels: "Customer - Labels"
+    customer_top_10_list: "Customer - Top 10 List"
+    sales_statistics: "Sales Statistics"
+    customer_item_sales: "Customer/Item Sales"
+    salesperson_sales_statistics: "Salesperson - Sales Statistics"
+    salesperson_commission: "Salesperson - Commission"
+    customer_balance_to_date: "Customer - Balance to Date"
+    customer_trial_balance: "Customer - Trial Balance"
+    customer_payment_receipt: "Customer - Payment Receipt"
     vendor_summary_aging: "Vendor - Summary Aging"
     vendor_order_summary: "Vendor - Order Summary"
     vendor_order_detail: "Vendor - Order Detail"

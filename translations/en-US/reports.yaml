@@ -14,6 +14,145 @@ reports:
       CANNOT_CHANGE_START: "Once you create the new fiscal year you cannot change its starting date.\n\n"
       CONFIRM_CREATE: "Do you want to create the fiscal year?"
       ONLY_BEFORE_OR_AFTER: "It is only possible to create new fiscal years before or after the existing ones."
+  "103":
+    caption: "Customer Register"
+    texts:
+      TITLE: "Customer Register"
+      AMOUNT: "Amount"
+      AMOUNT_LCY: "Amount (LCY)"
+      CUSTOMER_NO: "Customer No."
+      DOCUMENT_TYPE: "Document Type"
+      ENTRY_NO: "Entry No."
+      NAME: "Name"
+      REGISTER_TOTAL: "Register total"
+  "105":
+    caption: "Customer - Summary Aging"
+    texts:
+      TITLE: "Customer - Summary Aging"
+      AS_OF: "As of"
+      BALANCE: "Balance"
+      DUE_FROM: "Due from"
+      NAME: "Name"
+      NOT_DUE: "Not Due"
+      OLDER: "Older"
+      OVERDUE_1: "Overdue 1"
+      OVERDUE_2: "Overdue 2"
+      OVERDUE_3: "Overdue 3"
+  "107":
+    caption: "Customer - Order Summary"
+    texts:
+      TITLE: "Customer - Order Summary"
+      AFTER: "After"
+      BEFORE: "Before"
+      NAME: "Name"
+      OUTSTANDING_LCY: "Outstanding (LCY)"
+      PERIOD_1: "Period 1"
+      PERIOD_2: "Period 2"
+      PERIOD_3: "Period 3"
+  "108":
+    caption: "Customer - Order Detail"
+    texts:
+      TITLE: "Customer - Order Detail"
+      CUSTOMER_TOTAL: "Customer total"
+      ORDER_NO: "Order No."
+      OUTSTANDING_LCY: "Outstanding (LCY)"
+      OUTSTANDING_QUANTITY: "Outstanding Quantity"
+      SHIPMENT_DATE: "Shipment Date"
+      UNIT_PRICE: "Unit Price"
+  "110":
+    caption: "Customer - Labels"
+    texts:
+      TITLE: "Customer - Labels"
+  "111":
+    caption: "Customer - Top 10 List"
+    options:
+      show: "Show"
+      no_of_customers: "Number of Customers"
+    texts:
+      TITLE: "Customer - Top 10 List"
+      BALANCE_LCY: "Balance (LCY)"
+      NAME: "Name"
+      PCT: "% of Total"
+      RANK: "Rank"
+      RANKED_BY: "Ranked by"
+      SALES_LCY: "Sales (LCY)"
+      TOTAL_ALL: "Total of all customers"
+      TOTAL_TOP: "Total of the customers listed"
+  "112":
+    caption: "Sales Statistics"
+    texts:
+      TITLE: "Sales Statistics"
+      INV_DISCOUNTS_LCY: "Invoice Discounts (LCY)"
+      PERIOD_STARTING: "Period starting"
+      PMT_DISCOUNTS_LCY: "Payment Discounts (LCY)"
+      PROFIT_LCY: "Profit (LCY)"
+      SALES_LCY: "Sales (LCY)"
+  "113":
+    caption: "Customer/Item Sales"
+    texts:
+      TITLE: "Customer/Item Sales"
+      AMOUNT: "Amount"
+      CUSTOMER_TOTAL: "Customer total"
+      DISCOUNT_AMOUNT: "Discount Amount"
+      INVOICED_QUANTITY: "Invoiced Quantity"
+      PROFIT: "Profit"
+  "114":
+    caption: "Salesperson - Sales Statistics"
+    texts:
+      TITLE: "Salesperson - Sales Statistics"
+      CODE: "Code"
+      INV_DISCOUNTS_LCY: "Invoice Discounts (LCY)"
+      NAME: "Name"
+      PMT_DISCOUNTS_LCY: "Payment Discounts (LCY)"
+      PROFIT_LCY: "Profit (LCY)"
+      PROFIT_PCT: "Profit %"
+      SALES_LCY: "Sales (LCY)"
+      TO: "to"
+  "115":
+    caption: "Salesperson - Commission"
+    texts:
+      TITLE: "Salesperson - Commission"
+      COMMISSION_PCT: "Commission %"
+      CUSTOMER_NO: "Customer No."
+      DOCUMENT_TYPE: "Document Type"
+      PROFIT_COMMISSION: "Commission on Profit"
+      PROFIT_LCY: "Profit (LCY)"
+      SALESPERSON_TOTAL: "Salesperson total"
+      SALES_COMMISSION: "Commission on Sales"
+      SALES_LCY: "Sales (LCY)"
+      TO: "to"
+  "121":
+    caption: "Customer - Balance to Date"
+    texts:
+      TITLE: "Customer - Balance to Date"
+      AMOUNT_LCY: "Amount (LCY)"
+      BALANCE_ON: "Balance on"
+      CUSTOMER_TOTAL: "Customer total"
+      DOCUMENT_TYPE: "Document Type"
+      DUE_DATE: "Due Date"
+      REMAINING_AT_DATE: "Remaining on the date"
+  "129":
+    caption: "Customer - Trial Balance"
+    texts:
+      TITLE: "Customer - Trial Balance"
+      BEGINNING_BALANCE: "Beginning Balance"
+      CREDIT_AMOUNT: "Credit Amount"
+      DEBIT_AMOUNT: "Debit Amount"
+      ENDING_BALANCE: "Ending Balance"
+      NAME: "Name"
+  "212":
+    caption: "Customer - Payment Receipt"
+    texts:
+      TITLE: "Customer - Payment Receipt"
+      AMOUNT: "Amount"
+      CUSTOMER_NO: "Customer No."
+      DOCUMENT_TYPE: "Document Type"
+      EXTERNAL_DOCUMENT_NO: "Your Document No."
+      ORIGINAL_AMOUNT: "Original Amount"
+      PAYMENT_DATE: "Payment Date"
+      PAYMENT_NO: "Payment No."
+      REMAINING_AMOUNT: "Remaining Amount"
+      SETTLES: "The payment settles:"
   "294":
     caption: "Get Project Usage"
   "305":

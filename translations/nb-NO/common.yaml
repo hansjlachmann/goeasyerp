@@ -454,6 +454,19 @@ common:
 
   # Menu items
   menu:
+    customer_register: "Kundejournal"
+    customer_summary_aging: "Kunde - aldersfordeling, sammendrag"
+    customer_order_summary: "Kunde - ordresammendrag"
+    customer_order_detail: "Kunde - ordredetaljer"
+    customer_labels: "Kunde - etiketter"
+    customer_top_10_list: "Kunde - topp 10-liste"
+    sales_statistics: "Salgsstatistikk"
+    customer_item_sales: "Kunde/vare-salg"
+    salesperson_sales_statistics: "Selger - salgsstatistikk"
+    salesperson_commission: "Selger - provisjon"
+    customer_balance_to_date: "Kunde - saldo til dato"
+    customer_trial_balance: "Kunde - saldobalanse"
+    customer_payment_receipt: "Kunde - betalingskvittering"
     vendor_summary_aging: "Leverandør - aldersfordeling, sammendrag"
     vendor_order_summary: "Leverandør - ordresammendrag"
     vendor_order_detail: "Leverandør - ordredetaljer"

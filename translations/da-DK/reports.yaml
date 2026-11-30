@@ -14,6 +14,145 @@ reports:
       CANNOT_CHANGE_START: "Når du har oprettet det nye regnskabsår, kan du ikke ændre startdatoen.\n\n"
       CONFIRM_CREATE: "Vil du oprette regnskabsåret?"
       ONLY_BEFORE_OR_AFTER: "Du kan kun oprette nye regnskabsår før eller efter de eksisterende."
+  "103":
+    caption: "Debitorjournal"
+    texts:
+      TITLE: "Debitorjournal"
+      AMOUNT: "Beløb"
+      AMOUNT_LCY: "Beløb (RV)"
+      CUSTOMER_NO: "Debitornr."
+      DOCUMENT_TYPE: "Bilagstype"
+      ENTRY_NO: "Løbenr."
+      NAME: "Navn"
+      REGISTER_TOTAL: "I alt journal"
+  "105":
+    caption: "Debitor - aldersfordeling, oversigt"
+    texts:
+      TITLE: "Debitor - aldersfordeling, oversigt"
+      AS_OF: "Pr."
+      BALANCE: "Saldo"
+      DUE_FROM: "Forfaldet fra"
+      NAME: "Navn"
+      NOT_DUE: "Ikke forfaldet"
+      OLDER: "Ældre"
+      OVERDUE_1: "Forfaldet 1"
+      OVERDUE_2: "Forfaldet 2"
+      OVERDUE_3: "Forfaldet 3"
+  "107":
+    caption: "Debitor - ordreoversigt"
+    texts:
+      TITLE: "Debitor - ordreoversigt"
+      AFTER: "Efter"
+      BEFORE: "Før"
+      NAME: "Navn"
+      OUTSTANDING_LCY: "Restbeløb (RV)"
+      PERIOD_1: "Periode 1"
+      PERIOD_2: "Periode 2"
+      PERIOD_3: "Periode 3"
+  "108":
+    caption: "Debitor - ordredetaljer"
+    texts:
+      TITLE: "Debitor - ordredetaljer"
+      CUSTOMER_TOTAL: "I alt debitor"
+      ORDER_NO: "Ordrenr."
+      OUTSTANDING_LCY: "Restbeløb (RV)"
+      OUTSTANDING_QUANTITY: "Restantal"
+      SHIPMENT_DATE: "Afsendelsesdato"
+      UNIT_PRICE: "Enhedspris"
+  "110":
+    caption: "Debitor - etiketter"
+    texts:
+      TITLE: "Debitor - etiketter"
+  "111":
+    caption: "Debitor - top 10-liste"
+    options:
+      show: "Vis"
+      no_of_customers: "Antal debitorer"
+    texts:
+      TITLE: "Debitor - top 10-liste"
+      BALANCE_LCY: "Saldo (RV)"
+      NAME: "Navn"
+      PCT: "% af total"
+      RANK: "Placering"
+      RANKED_BY: "Rangeret efter"
+      SALES_LCY: "Salg (RV)"
+      TOTAL_ALL: "I alt for alle debitorer"
+      TOTAL_TOP: "I alt for debitorerne på listen"
+  "112":
+    caption: "Salgsstatistik"
+    texts:
+      TITLE: "Salgsstatistik"
+      INV_DISCOUNTS_LCY: "Fakturarabatter (RV)"
+      PERIOD_STARTING: "Periode fra"
+      PMT_DISCOUNTS_LCY: "Kontantrabatter (RV)"
+      PROFIT_LCY: "Avance (RV)"
+      SALES_LCY: "Salg (RV)"
+  "113":
+    caption: "Debitor/vare-salg"
+    texts:
+      TITLE: "Debitor/vare-salg"
+      AMOUNT: "Beløb"
+      CUSTOMER_TOTAL: "I alt debitor"
+      DISCOUNT_AMOUNT: "Rabatbeløb"
+      INVOICED_QUANTITY: "Faktureret antal"
+      PROFIT: "Avance"
+  "114":
+    caption: "Sælger - salgsstatistik"
+    texts:
+      TITLE: "Sælger - salgsstatistik"
+      CODE: "Kode"
+      INV_DISCOUNTS_LCY: "Fakturarabatter (RV)"
+      NAME: "Navn"
+      PMT_DISCOUNTS_LCY: "Kontantrabatter (RV)"
+      PROFIT_LCY: "Avance (RV)"
+      PROFIT_PCT: "Avance %"
+      SALES_LCY: "Salg (RV)"
+      TO: "til"
+  "115":
+    caption: "Sælger - provision"
+    texts:
+      TITLE: "Sælger - provision"
+      COMMISSION_PCT: "Provision %"
+      CUSTOMER_NO: "Debitornr."
+      DOCUMENT_TYPE: "Bilagstype"
+      PROFIT_COMMISSION: "Provision af avance"
+      PROFIT_LCY: "Avance (RV)"
+      SALESPERSON_TOTAL: "I alt sælger"
+      SALES_COMMISSION: "Provision af salg"
+      SALES_LCY: "Salg (RV)"
+      TO: "til"
+  "121":
+    caption: "Debitor - saldo til dato"
+    texts:
+      TITLE: "Debitor - saldo til dato"
+      AMOUNT_LCY: "Beløb (RV)"
+      BALANCE_ON: "Saldo pr."
+      CUSTOMER_TOTAL: "I alt debitor"
+      DOCUMENT_TYPE: "Bilagstype"
+      DUE_DATE: "Forfaldsdato"
+      REMAINING_AT_DATE: "Restbeløb på datoen"
+  "129":
+    caption: "Debitor - balance"
+    texts:
+      TITLE: "Debitor - balance"
+      BEGINNING_BALANCE: "Primosaldo"
+      CREDIT_AMOUNT: "Kreditbeløb"
+      DEBIT_AMOUNT: "Debetbeløb"
+      ENDING_BALANCE: "Ultimosaldo"
+      NAME: "Navn"
+  "212":
+    caption: "Debitor - betalingskvittering"
+    texts:
+      TITLE: "Debitor - betalingskvittering"
+      AMOUNT: "Beløb"
+      CUSTOMER_NO: "Debitornr."
+      DOCUMENT_TYPE: "Bilagstype"
+      EXTERNAL_DOCUMENT_NO: "Jeres bilagsnr."
+      ORIGINAL_AMOUNT: "Oprindeligt beløb"
+      PAYMENT_DATE: "Betalingsdato"
+      PAYMENT_NO: "Betalingsnr."
+      REMAINING_AMOUNT: "Restbeløb"
+      SETTLES: "Betalingen dækker:"
   "294":
     caption: "Hent projektforbrug"
   "305":

@@ -1,0 +1,27 @@
+# Report 110 Customer - Labels: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 110
+  name: Customer - Labels
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 10, bottom: 10, left: 6, right: 6}
+  font_size: 8
+  data_items:
+    - name: Customer
+      sections:
+        - type: body
+          print_if: row_full
+          height: 37
+          elements:
+            - {lines: label_1, x: 0, y: 3, width: 64}
+            - {lines: label_2, x: 68, y: 3, width: 64}
+            - {lines: label_3, x: 136, y: 3, width: 64}
+        - type: footer
+          print_if: last_row
+          height: 37
+          elements:
+            - {lines: label_1, x: 0, y: 3, width: 64}
+            - {lines: label_2, x: 68, y: 3, width: 64}
+            - {lines: label_3, x: 136, y: 3, width: 64}

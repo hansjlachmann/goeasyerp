@@ -1,0 +1,75 @@
+# Report 121 Customer - Balance to Date: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 121
+  name: Customer - Balance to Date
+  page:
+    size: A4
+    orientation: landscape
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Customer
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 140, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 140}
+            - {value: today, x: 213, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 213, y: 4, width: 50, align: right}
+            - {page_no: true, x: 263, y: 4, width: 10, align: right}
+            - {value: user_id, x: 213, y: 8, width: 60, align: right}
+        - type: header
+          height: 5
+          elements:
+            - {text: BALANCE_ON, x: 0, y: 0, width: 25}
+            - {value: ending_date, x: 25, y: 0, width: 30}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 273, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: POSTING_DATE, x: 0, y: 1, width: 20, bold: true, wrap: true}
+            - {text: DOCUMENT_TYPE, x: 21, y: 1, width: 31, bold: true, wrap: true}
+            - {text: DOCUMENT_NO, x: 53, y: 1, width: 26, bold: true, wrap: true}
+            - {text: DESCRIPTION, x: 80, y: 1, width: 73, bold: true, wrap: true}
+            - {text: DUE_DATE, x: 154, y: 1, width: 20, bold: true, wrap: true}
+            - {text: AMOUNT_LCY, x: 175, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {text: REMAINING_AT_DATE, x: 206, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 6
+          elements:
+            - {field: "no", x: 0, y: 1, width: 20, bold: true}
+            - {field: name, x: 21, y: 1, width: 130, bold: true}
+        - type: footer
+          height: 8
+          elements:
+            - {line: true, x: 206, y: 1, width: 30}
+            - {text: TOTAL, x: 73, y: 2, width: 80, bold: true}
+            - {value: total, x: 206, y: 2, width: 30, align: right, bold: true}
+
+    - name: CustLedgerEntry
+      sections:
+        - type: body
+          height: 4.2
+          elements:
+            - {field: posting_date, x: 0, y: 0, width: 20}
+            - {field: document_type, x: 21, y: 0, width: 31}
+            - {field: document_no, x: 53, y: 0, width: 26}
+            - {field: description, x: 80, y: 0, width: 73}
+            - {field: due_date, x: 154, y: 0, width: 20}
+            - {field: amount_lcy, x: 175, y: 0, width: 30, align: right}
+            - {value: remaining_at_date, x: 206, y: 0, width: 30, align: right}
+        - type: footer
+          height: 6
+          elements:
+            - {line: true, x: 206, y: 0.5, width: 30}
+            - {text: CUSTOMER_TOTAL, x: 73, y: 1.5, width: 80}
+            - {value: customer_total, x: 206, y: 1.5, width: 30, align: right}
