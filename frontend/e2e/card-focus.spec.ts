@@ -121,8 +121,20 @@ test("Tab, wrap-around, section toggle and focus guard on a Sales Order card", a
   await test.step("Tab past the last field wraps to the first, Shift+Tab back", async () => {
     const first = await focusField(page, "first");
     const last = await focusField(page, "last");
-    await page.keyboard.press("Tab");
-    await expect.poll(async () => (await active(page)).id).toBe(first);
+    // the Attachments part after the last section takes the cursor first (its buttons and
+    // files), then Tab wraps to the first field
+    let wrapped = false;
+    for (let i = 0; i < 20 && !wrapped; i++) {
+      await page.keyboard.press("Tab");
+      const inAttachments = await page.evaluate(
+        () => !!document.activeElement?.closest(".attachments-part"),
+      );
+      if (!inAttachments) {
+        await expect.poll(async () => (await active(page)).id).toBe(first);
+        wrapped = true;
+      }
+    }
+    expect(wrapped).toBe(true);
     await page.keyboard.press("Shift+Tab");
     await expect.poll(async () => (await active(page)).id).toBe(last);
   });

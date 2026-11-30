@@ -10,6 +10,13 @@ updates:
     groups:
       frontend-minor:
         update-types: [minor, patch]
+    ignore:
+      # @types/node follows the project's Node.js 22; TypeScript the range SvelteKit accepts
+      # (a major TypeScript arrives when SvelteKit supports it)
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     open-pull-requests-limit: 5
 
   - package-ecosystem: gomod
