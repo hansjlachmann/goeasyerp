@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    phys_inventory_list: "Phys. Inventory List"
     payment_receipt: "Payment Receipt"
     download: "Download"
     amount_by_period: "Amount by Period"
@@ -454,6 +455,20 @@ common:
 
   # Menu items
   menu:
+    inventory_transaction_detail: "Inventory - Transaction Detail"
+    inventory_availability_plan: "Inventory - Availability Plan"
+    inventory_order_details: "Inventory Order Details"
+    inventory_purchase_orders: "Inventory Purchase Orders"
+    inventory_top_10_list: "Inventory - Top 10 List"
+    inventory_sales_statistics: "Inventory - Sales Statistics"
+    inventory_customer_sales: "Inventory - Customer Sales"
+    inventory_vendor_purchases: "Inventory - Vendor Purchases"
+    price_list: "Price List"
+    inventory_cost_and_price_list: "Inventory - Cost and Price List"
+    inventory_reorders: "Inventory - Reorders"
+    inventory_sales_back_orders: "Inventory - Sales Back Orders"
+    phys_inventory_list: "Phys. Inventory List"
+    item_age_composition: "Item Age Composition"
     receivables_payables: "Receivables-Payables"
     budget: "Budget"
     closing_trial_balance: "Closing Trial Balance"

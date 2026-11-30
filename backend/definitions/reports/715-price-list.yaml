@@ -1,0 +1,68 @@
+# Report 715 Price List: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 715
+  name: Price List
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Item
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 124, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 124}
+            - {value: today, x: 126, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 126, y: 4, width: 50, align: right}
+            - {page_no: true, x: 176, y: 4, width: 10, align: right}
+            - {value: user_id, x: 126, y: 8, width: 60, align: right}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 186, wrap: true}
+        - type: header
+          height: 14
+          elements:
+            - {text: PRICE_DATE, x: 0, y: 0, width: 35}
+            - {value: price_date, x: 35, y: 0, width: 40}
+            - {text: CUSTOMER, x: 0, y: 4.5, width: 35}
+            - {value: customer_no, x: 35, y: 4.5, width: 25}
+            - {value: customer_name, x: 61, y: 4.5, width: 100}
+            - {text: PRICE_GROUP, x: 0, y: 9, width: 35}
+            - {value: price_group_code, x: 35, y: 9, width: 25}
+            - {text: CURRENCY, x: 90, y: 9, width: 25}
+            - {value: currency_code, x: 115, y: 9, width: 25}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: NO, x: 0, y: 1, width: 22, bold: true, wrap: true}
+            - {text: DESCRIPTION, x: 23, y: 1, width: 85, bold: true, wrap: true}
+            - {text: UNIT_OF_MEASURE, x: 109, y: 1, width: 22, bold: true, wrap: true}
+            - {text: MINIMUM_QUANTITY, x: 132, y: 1, width: 24, align: right, bold: true, wrap: true}
+            - {text: UNIT_PRICE, x: 157, y: 1, width: 29, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 4.6
+          elements:
+            - {field: "no", x: 0, y: 0.2, width: 22}
+            - {field: description, x: 23, y: 0.2, width: 85}
+            - {field: base_unit_of_measure, x: 109, y: 0.2, width: 22}
+            - {value: unit_price, x: 157, y: 0.2, width: 29, align: right}
+
+    - name: QtyDiscount
+      sections:
+        - type: body
+          height: 4.2
+          elements:
+            - {text: QUANTITY_DISCOUNT, x: 23, y: 0, width: 50}
+            - {field: discount_percent, x: 74, y: 0, width: 16, align: right}
+            - {text: PCT, x: 91, y: 0, width: 6}
+            - {field: minimum_quantity, x: 132, y: 0, width: 24, align: right, decimal_places: "0:5"}
+            - {value: discounted_price, x: 157, y: 0, width: 29, align: right}

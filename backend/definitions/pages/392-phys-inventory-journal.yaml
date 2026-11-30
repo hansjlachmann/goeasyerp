@@ -183,6 +183,13 @@ page:
           shortcut: Ctrl+Alt+F9
           run_object: "table:Item_Journal_Line.PreviewPosting"
 
+    # The batch as a counting sheet (report 722 Phys. Inventory List, the journal as its context)
+    - name: Phys. Inventory List
+      caption: Phys. Inventory List
+      image: Print
+      run_object: report:722
+      promoted: true
+
     # Fill the batch with the items' quantities on inventory (report 790, the journal as its context)
     - name: Calculate Inventory
       caption: Calculate Inventory

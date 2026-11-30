@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    phys_inventory_list: "Optællingsliste"
     payment_receipt: "Betalingskvittering"
     download: "Hent"
     amount_by_period: "Beløb pr. periode"
@@ -454,6 +455,20 @@ common:
 
   # Menu items
   menu:
+    inventory_transaction_detail: "Lager - transaktionsdetaljer"
+    inventory_availability_plan: "Lager - disponeringsplan"
+    inventory_order_details: "Lager - ordredetaljer"
+    inventory_purchase_orders: "Lager - købsordrer"
+    inventory_top_10_list: "Lager - top 10-liste"
+    inventory_sales_statistics: "Lager - salgsstatistik"
+    inventory_customer_sales: "Lager - salg pr. debitor"
+    inventory_vendor_purchases: "Lager - køb pr. kreditor"
+    price_list: "Prisliste"
+    inventory_cost_and_price_list: "Lager - kost- og prisliste"
+    inventory_reorders: "Lager - genbestillinger"
+    inventory_sales_back_orders: "Lager - restordrer salg"
+    phys_inventory_list: "Optællingsliste"
+    item_age_composition: "Varealder"
     receivables_payables: "Tilgodehavender-gæld"
     budget: "Budget"
     closing_trial_balance: "Råbalance ved årsafslutning"

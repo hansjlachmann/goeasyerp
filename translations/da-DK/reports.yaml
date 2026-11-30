@@ -348,6 +348,170 @@ reports:
       RECEIVABLES: "Tilgodehavender"
       TOTAL_LCY: "I alt (RV)"
       VALUATION_DATE: "Værdiansættelsesdato"
+  "706":
+    caption: "Lager - transaktionsdetaljer"
+    texts:
+      TITLE: "Lager - transaktionsdetaljer"
+      ENTRY_NO: "Løbenr."
+      INVENTORY: "Lager"
+      INVENTORY_AFTER: "Lager efter perioden"
+      INVENTORY_BEFORE: "Lager før perioden"
+      INVOICED_QUANTITY: "Faktureret antal"
+      LOCATION_CODE: "Lokationskode"
+  "707":
+    caption: "Lager - disponeringsplan"
+    options:
+      starting_date: "Startdato"
+      period_length: "Periodelængde"
+    texts:
+      TITLE: "Lager - disponeringsplan"
+      AFTER: "Efter"
+      BEFORE: "Før"
+      GROSS_REQUIREMENT: "Bruttobehov"
+      INVENTORY: "Lager"
+      ITEM: "Vare"
+      PROJECTED_BALANCE: "Forventet disponibel saldo"
+      SCHEDULED_RECEIPT: "Planlagt modtagelse"
+  "708":
+    caption: "Lager - ordredetaljer"
+    texts:
+      TITLE: "Lager - ordredetaljer"
+      CUSTOMER_NO: "Debitornr."
+      ITEM_TOTAL: "I alt vare"
+      LINE_DISCOUNT_PCT: "Linjerabat %"
+      OUTSTANDING_AMOUNT_LCY: "Restbeløb (RV)"
+      OUTSTANDING_QUANTITY: "Restantal"
+      SHIPMENT_DATE: "Afsendelsesdato"
+  "709":
+    caption: "Lager - købsordrer"
+    texts:
+      TITLE: "Lager - købsordrer"
+      DIRECT_UNIT_COST: "Købspris"
+      EXPECTED_RECEIPT_DATE: "Forventet modtagelsesdato"
+      ITEM_TOTAL: "I alt vare"
+      LINE_DISCOUNT_PCT: "Linjerabat %"
+      OUTSTANDING_AMOUNT_LCY: "Restbeløb (RV)"
+      OUTSTANDING_QUANTITY: "Restantal"
+      VENDOR_NO: "Kreditornr."
+  "711":
+    caption: "Lager - top 10-liste"
+    options:
+      show: "Vis"
+      no_of_items: "Antal varer"
+    texts:
+      TITLE: "Lager - top 10-liste"
+      INVENTORY: "Lager"
+      PCT: "%"
+      RANK: "Rangering"
+      RANKED_BY: "Rangeret efter"
+      SALES_LCY: "Salg (RV)"
+      TOTAL_ALL: "I alt alle varer"
+      TOTAL_TOP: "I alt de viste varer"
+  "712":
+    caption: "Lager - salgsstatistik"
+    texts:
+      TITLE: "Lager - salgsstatistik"
+      BASE_UNIT_OF_MEASURE: "Basisenhed"
+      PROFIT: "Avance"
+      PROFIT_PCT: "Avance %"
+      SALES_LCY: "Salg (RV)"
+      SALES_QTY: "Salg (antal)"
+  "713":
+    caption: "Lager - salg pr. debitor"
+    texts:
+      TITLE: "Lager - salg pr. debitor"
+      AMOUNT: "Beløb"
+      CUSTOMER_NO: "Debitornr."
+      DISCOUNT_AMOUNT: "Rabatbeløb"
+      INVOICED_QUANTITY: "Faktureret antal"
+      ITEM_TOTAL: "I alt vare"
+      NAME: "Navn"
+      PROFIT: "Avance"
+  "714":
+    caption: "Lager - køb pr. kreditor"
+    texts:
+      TITLE: "Lager - køb pr. kreditor"
+      AMOUNT: "Beløb"
+      DISCOUNT_AMOUNT: "Rabatbeløb"
+      INVOICED_QUANTITY: "Faktureret antal"
+      ITEM_TOTAL: "I alt vare"
+      NAME: "Navn"
+      VENDOR_NO: "Kreditornr."
+  "715":
+    caption: "Prisliste"
+    options:
+      date: "Dato"
+      customer_no: "Debitornr."
+      price_group_code: "Prisgruppe"
+      currency_code: "Valutakode"
+    texts:
+      TITLE: "Prisliste"
+      CURRENCY: "Valuta"
+      CUSTOMER: "Debitor"
+      MINIMUM_QUANTITY: "Minimumsantal"
+      PCT: "%"
+      PRICE_DATE: "Priser pr."
+      PRICE_GROUP: "Prisgruppe"
+      QUANTITY_DISCOUNT: "Antalsrabat"
+  "716":
+    caption: "Lager - kost- og prisliste"
+    texts:
+      TITLE: "Lager - kost- og prisliste"
+      BASE_UNIT_OF_MEASURE: "Basisenhed"
+      COSTING_METHOD: "Kostmetode"
+      LAST_DIRECT_COST: "Sidste købspris"
+      PROFIT_PCT: "Avance %"
+      STANDARD_COST: "Standardkostpris"
+  "717":
+    caption: "Lager - genbestillinger"
+    texts:
+      TITLE: "Lager - genbestillinger"
+      AVAILABLE: "Disponibel"
+      BASE_UNIT_OF_MEASURE: "Basisenhed"
+      INVENTORY: "Lager"
+      QTY_ON_PURCH_ORDER: "Antal i købsordre"
+      QTY_ON_SALES_ORDER: "Antal i salgsordre"
+      QTY_TO_ORDER: "Antal at bestille"
+      REORDER_POINT: "Bestillingspunkt"
+      VENDOR_NO: "Kreditornr."
+  "718":
+    caption: "Lager - restordrer salg"
+    texts:
+      TITLE: "Lager - restordrer salg"
+      AS_OF: "Pr."
+      CUSTOMER_NO: "Debitornr."
+      DAYS_LATE: "Dage forsinket"
+      INVENTORY: "Lager"
+      NAME: "Navn"
+      OUTSTANDING_AMOUNT_LCY: "Restbeløb (RV)"
+      OUTSTANDING_QUANTITY: "Restantal"
+      SHIPMENT_DATE: "Afsendelsesdato"
+  "722":
+    caption: "Optællingsliste"
+    options:
+      show_calculated_qty: "Vis antal (beregnet)"
+    texts:
+      TITLE: "Optællingsliste"
+      BIN_CODE: "Placering"
+      LOCATION_CODE: "Lokation"
+      QTY_CALCULATED: "Antal (beregnet)"
+      QTY_COUNTED: "Optalt antal"
+      SHELF_BIN_NO: "Hyldenr."
+  "724":
+    caption: "Varealder"
+    options:
+      ending_date: "Alder pr."
+      show: "Vis"
+    texts:
+      TITLE: "Varealder"
+      AGED_AS_OF: "Alder pr."
+      BASE_UNIT_OF_MEASURE: "Basisenhed"
+      DAYS_0_30: "0-30 dage"
+      DAYS_31_60: "31-60 dage"
+      DAYS_61_90: "61-90 dage"
+      DAYS_OVER_90: "Over 90 dage"
+      SHOWN_AS: "Vist som"
+      VALUE: "Værdi"
   "790":
     caption: "Beregn lager"
     options:

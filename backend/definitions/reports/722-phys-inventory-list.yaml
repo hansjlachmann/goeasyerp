@@ -1,0 +1,52 @@
+# Report 722 Phys. Inventory List: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 722
+  name: Phys. Inventory List
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: ItemJournalLine
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 124, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 124}
+            - {value: today, x: 126, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 126, y: 4, width: 50, align: right}
+            - {page_no: true, x: 176, y: 4, width: 10, align: right}
+            - {value: user_id, x: 126, y: 8, width: 60, align: right}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 186, wrap: true}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: ITEM_NO, x: 0, y: 1, width: 20, bold: true, wrap: true}
+            - {text: DESCRIPTION, x: 21, y: 1, width: 60, bold: true, wrap: true}
+            - {text: LOCATION_CODE, x: 82, y: 1, width: 16, bold: true, wrap: true}
+            - {text: BIN_CODE, x: 99, y: 1, width: 16, bold: true, wrap: true}
+            - {text: SHELF_BIN_NO, x: 116, y: 1, width: 16, bold: true, wrap: true}
+            - {text: UNIT_OF_MEASURE, x: 133, y: 1, width: 13, bold: true, wrap: true}
+            - {text: QTY_CALCULATED, x: 147, y: 1, width: 19, align: right, bold: true, wrap: true}
+            - {text: QTY_COUNTED, x: 167, y: 1, width: 19, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 6
+          elements:
+            - {field: item_no, x: 0, y: 1, width: 20}
+            - {field: description, x: 21, y: 1, width: 60}
+            - {field: location_code, x: 82, y: 1, width: 16}
+            - {field: bin_code, x: 99, y: 1, width: 16}
+            - {value: shelf_bin_no, x: 116, y: 1, width: 16}
+            - {value: unit_of_measure, x: 133, y: 1, width: 13}
+            - {field: qty_calculated, x: 147, y: 1, width: 19, align: right, decimal_places: "0:5", print_if: show_calculated_qty}
+            - {line: true, x: 168, y: 5, width: 18}
