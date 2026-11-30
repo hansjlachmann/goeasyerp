@@ -68,6 +68,7 @@ page:
           - source: gen_bus_posting_group
           - source: tax_area_code
           - source: tax_liable
+          - source: prices_including_tax
           - source: invoice_disc_code
 
       - name: Shipping

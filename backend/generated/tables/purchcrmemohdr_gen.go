@@ -44,6 +44,7 @@
 //	OnValidate_Currency_code(rec *gtables.PurchCrMemoHdr) error
 //	OnValidate_Currency_factor(rec *gtables.PurchCrMemoHdr) error
 //	OnValidate_Invoice_disc_code(rec *gtables.PurchCrMemoHdr) error
+//	OnValidate_Prices_including_tax(rec *gtables.PurchCrMemoHdr) error
 //	OnValidate_Language_code(rec *gtables.PurchCrMemoHdr) error
 //	OnValidate_Purchaser_code(rec *gtables.PurchCrMemoHdr) error
 //	OnValidate_Order_no(rec *gtables.PurchCrMemoHdr) error
@@ -159,6 +160,7 @@ type PurchCrMemoHdr struct {
 	Currency_code            types.Code    `db:"currency_code"`
 	Currency_factor          types.Decimal `db:"currency_factor"`
 	Invoice_disc_code        types.Code    `db:"invoice_disc_code"`
+	Prices_including_tax     bool          `db:"prices_including_tax"`
 	Language_code            types.Code    `db:"language_code"`
 	Purchaser_code           types.Code    `db:"purchaser_code"`
 	Order_no                 types.Code    `db:"order_no"`
@@ -299,6 +301,7 @@ var PurchCrMemoHdr_FieldNo = struct {
 	Currency_code            int
 	Currency_factor          int
 	Invoice_disc_code        int
+	Prices_including_tax     int
 	Language_code            int
 	Purchaser_code           int
 	Order_no                 int
@@ -374,6 +377,7 @@ var PurchCrMemoHdr_FieldNo = struct {
 	Currency_code:            32,
 	Currency_factor:          33,
 	Invoice_disc_code:        37,
+	Prices_including_tax:     35,
 	Language_code:            41,
 	Purchaser_code:           43,
 	Order_no:                 44,
@@ -944,6 +948,7 @@ func GetPurchCrMemoHdrTableSchema() string {
 		currency_code TEXT(10),
 		currency_factor TEXT,
 		invoice_disc_code TEXT(20),
+		prices_including_tax INTEGER,
 		language_code TEXT(10),
 		purchaser_code TEXT(10),
 		order_no TEXT(20),
@@ -1024,6 +1029,7 @@ func GetPurchCrMemoHdrPostgresTableSchema() string {
 		currency_code VARCHAR(10),
 		currency_factor NUMERIC,
 		invoice_disc_code VARCHAR(20),
+		prices_including_tax BOOLEAN,
 		language_code VARCHAR(10),
 		purchaser_code VARCHAR(10),
 		order_no VARCHAR(20),
@@ -2116,6 +2122,7 @@ func (t *PurchCrMemoHdr) Init() {
 	t.Currency_code = *new(types.Code)
 	t.Currency_factor = *new(types.Decimal)
 	t.Invoice_disc_code = *new(types.Code)
+	t.Prices_including_tax = *new(bool)
 	t.Language_code = *new(types.Code)
 	t.Purchaser_code = *new(types.Code)
 	t.Order_no = *new(types.Code)
@@ -2282,88 +2289,90 @@ func (t *PurchCrMemoHdr) fieldRef(i int) any {
 	case 31:
 		return &t.Invoice_disc_code
 	case 32:
-		return &t.Language_code
+		return &t.Prices_including_tax
 	case 33:
-		return &t.Purchaser_code
+		return &t.Language_code
 	case 34:
-		return &t.Order_no
+		return &t.Purchaser_code
 	case 35:
-		return &t.Comment
+		return &t.Order_no
 	case 36:
-		return &t.No_printed
+		return &t.Comment
 	case 37:
-		return &t.Amount
+		return &t.No_printed
 	case 38:
-		return &t.Amount_including_tax
+		return &t.Amount
 	case 39:
-		return &t.Applies_to_doc_type
+		return &t.Amount_including_tax
 	case 40:
-		return &t.Applies_to_doc_no
+		return &t.Applies_to_doc_type
 	case 41:
-		return &t.Vendor_order_no
+		return &t.Applies_to_doc_no
 	case 42:
-		return &t.Vendor_shipment_no
+		return &t.Vendor_order_no
 	case 43:
-		return &t.Vendor_invoice_no
+		return &t.Vendor_shipment_no
 	case 44:
-		return &t.Vendor_cr_memo_no
+		return &t.Vendor_invoice_no
 	case 45:
-		return &t.Vat_registration_no
+		return &t.Vendor_cr_memo_no
 	case 46:
-		return &t.Reason_code
+		return &t.Vat_registration_no
 	case 47:
-		return &t.Gen_bus_posting_group
+		return &t.Reason_code
 	case 48:
-		return &t.Buy_from_vendor_name
+		return &t.Gen_bus_posting_group
 	case 49:
-		return &t.Buy_from_vendor_name_2
+		return &t.Buy_from_vendor_name
 	case 50:
-		return &t.Buy_from_address
+		return &t.Buy_from_vendor_name_2
 	case 51:
-		return &t.Buy_from_address_2
+		return &t.Buy_from_address
 	case 52:
-		return &t.Buy_from_city
+		return &t.Buy_from_address_2
 	case 53:
-		return &t.Buy_from_contact
+		return &t.Buy_from_city
 	case 54:
-		return &t.Pay_to_post_code
+		return &t.Buy_from_contact
 	case 55:
-		return &t.Pay_to_state
+		return &t.Pay_to_post_code
 	case 56:
-		return &t.Pay_to_country_code
+		return &t.Pay_to_state
 	case 57:
-		return &t.Buy_from_post_code
+		return &t.Pay_to_country_code
 	case 58:
-		return &t.Buy_from_state
+		return &t.Buy_from_post_code
 	case 59:
-		return &t.Buy_from_country_code
+		return &t.Buy_from_state
 	case 60:
-		return &t.Ship_to_post_code
+		return &t.Buy_from_country_code
 	case 61:
-		return &t.Ship_to_state
+		return &t.Ship_to_post_code
 	case 62:
-		return &t.Ship_to_country_code
+		return &t.Ship_to_state
 	case 63:
-		return &t.Order_address_code
+		return &t.Ship_to_country_code
 	case 64:
-		return &t.Document_date
+		return &t.Order_address_code
 	case 65:
-		return &t.Payment_method_code
+		return &t.Document_date
 	case 66:
-		return &t.No_series
+		return &t.Payment_method_code
 	case 67:
-		return &t.Pre_assigned_no
+		return &t.No_series
 	case 68:
-		return &t.User_id
+		return &t.Pre_assigned_no
 	case 69:
-		return &t.Source_code
+		return &t.User_id
 	case 70:
-		return &t.Tax_area_code
+		return &t.Source_code
 	case 71:
-		return &t.Tax_liable
+		return &t.Tax_area_code
 	case 72:
-		return &t.Tax_bus_posting_group
+		return &t.Tax_liable
 	case 73:
+		return &t.Tax_bus_posting_group
+	case 74:
 		return &t.Project_no
 	}
 	return nil
@@ -2835,6 +2844,20 @@ var purchCrMemoHdrFields = &tables.TableFields{
 			Kind:     tables.KindCode,
 			Trigger:  "OnValidate_Invoice_disc_code",
 			Relation: true,
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         35,
+				Name:       "prices_including_tax",
+				Type:       tables.FieldTypeBoolean,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindBool,
+			Trigger: "OnValidate_Prices_including_tax",
 		},
 		{
 			Info: tables.FieldInfo{

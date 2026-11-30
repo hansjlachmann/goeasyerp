@@ -132,6 +132,10 @@ func (p *SalesPost) Run(salesHeader *gtables.SalesHeader) error {
 		if err != nil {
 			return err
 		}
+		err = p.postBalancingEntry()
+		if err != nil {
+			return err
+		}
 	}
 	err = p.finalize()
 	if err != nil {
@@ -293,7 +297,8 @@ func (p *SalesPost) qtysToPost(salesLine *gtables.SalesLine) (qtyToShip, qtyToSh
 }
 
 // insertPostedHeaders writes the posted shipment and the posted invoice or credit memo headers
-// (the document's fields, the posted numbers) with the document's comments
+// (the document's fields, the posted numbers) with the document's comments — an order's only
+// with the setup's Copy Comments Order to Shpt. / Order to Invoice
 func (p *SalesPost) insertPostedHeaders() error {
 	salesHeader := p.salesHeader
 	isOrder := salesHeader.Document_type == gtables.SalesHeader_Document_type.Order
@@ -313,9 +318,11 @@ func (p *SalesPost) insertPostedHeaders() error {
 		if err != nil {
 			return err
 		}
-		err = p.copyComments(gtables.SalesCommentLine_Document_type.Shipment, p.salesShptHeader.No)
-		if err != nil {
-			return err
+		if !isOrder || p.salesSetup.Copy_comments_order_to_shpt {
+			err = p.copyComments(gtables.SalesCommentLine_Document_type.Shipment, p.salesShptHeader.No)
+			if err != nil {
+				return err
+			}
 		}
 		p.ShipmentNo = p.salesShptHeader.No
 	}
@@ -360,6 +367,9 @@ func (p *SalesPost) insertPostedHeaders() error {
 		return err
 	}
 	p.InvoiceNo = p.salesInvHeader.No
+	if isOrder && !p.salesSetup.Copy_comments_order_to_invoice {
+		return nil
+	}
 	return p.copyComments(gtables.SalesCommentLine_Document_type.PostedInvoice, p.salesInvHeader.No)
 }
 
@@ -985,12 +995,80 @@ func (p *SalesPost) postCustomerEntry() error {
 	genJnlLine.Due_date = salesHeader.Due_date
 	genJnlLine.Pmt_discount_date = salesHeader.Pmt_discount_date
 	genJnlLine.Payment_discount_percent = salesHeader.Payment_discount_percent
+	paymentMethod, err := p.balancingPaymentMethod()
+	if err != nil {
+		return err
+	}
+	if paymentMethod != nil {
+		// paid at once in full: no payment discount to give
+		genJnlLine.Pmt_discount_date = types.Date{}
+		genJnlLine.Payment_discount_percent = types.Decimal{}
+	}
 	genJnlLine.Applies_to_doc_type = gtables.GenJournalLineApplies_to_doc_type(salesHeader.Applies_to_doc_type)
 	genJnlLine.Applies_to_doc_no = salesHeader.Applies_to_doc_no
 	genJnlLine.Applies_to_id = salesHeader.Applies_to_id
 	if onCustomerEntry != nil {
 		onCustomerEntry(genJnlLine)
 	}
+	return p.genJnlPostLine.RunWithoutCheck(genJnlLine)
+}
+
+// balancingPaymentMethod: the document's payment method when it has a balancing account (the
+// document is paid at once), else nil
+func (p *SalesPost) balancingPaymentMethod() (*gtables.PaymentMethod, error) {
+	if p.salesHeader.Payment_method_code == "" {
+		return nil, nil
+	}
+	paymentMethod := gtables.NewPaymentMethod(p.salesHeader)
+	err := paymentMethod.GetOrError(p.salesHeader.Payment_method_code)
+	if err != nil {
+		return nil, err
+	}
+	if paymentMethod.Bal_account_no == "" {
+		return nil, nil
+	}
+	return paymentMethod, nil
+}
+
+// postBalancingEntry: a document whose payment method has a balancing account is paid at once —
+// the customer's entry is closed by a payment (an invoice) or a refund (a credit memo, document
+// type blank) of the same amount against that G/L or bank account, applied to it
+func (p *SalesPost) postBalancingEntry() error {
+	salesHeader := p.salesHeader
+	paymentMethod, err := p.balancingPaymentMethod()
+	if err != nil {
+		return err
+	}
+	if paymentMethod == nil {
+		return nil
+	}
+	totalFCY := p.totals.FCY()
+	totalLCY := p.totals.LCY()
+	genJnlLine := p.newGenJnlLine()
+	genJnlLine.Account_type = gtables.GenJournalLine_Account_type.Customer
+	genJnlLine.Account_no = salesHeader.Bill_to_customer_no
+	if p.genJnlLineDocType == gtables.GenJournalLine_Document_type.CreditMemo {
+		genJnlLine.Document_type = gtables.GenJournalLine_Document_type.Blank
+		genJnlLine.Applies_to_doc_type = gtables.GenJournalLine_Applies_to_doc_type.CreditMemo
+	} else {
+		genJnlLine.Document_type = gtables.GenJournalLine_Document_type.Payment
+		genJnlLine.Applies_to_doc_type = gtables.GenJournalLine_Applies_to_doc_type.Invoice
+	}
+	genJnlLine.Applies_to_doc_no = p.genJnlLineDocNo
+	genJnlLine.Amount = totalFCY.Amount_including_tax.Mul(p.sign).Neg()
+	genJnlLine.Amount_lcy = totalLCY.Amount_including_tax.Mul(p.sign).Neg()
+	genJnlLine.Source_currency_code = salesHeader.Currency_code
+	genJnlLine.Source_currency_amount = genJnlLine.Amount
+	genJnlLine.Salespers_purch_code = salesHeader.Salesperson_code
+	genJnlLine.Posting_group = salesHeader.Customer_posting_group
+	genJnlLine.Dimension_1_code = salesHeader.Dimension_1_code
+	genJnlLine.Dimension_2_code = salesHeader.Dimension_2_code
+	genJnlLine.Due_date = salesHeader.Due_date
+	genJnlLine.Bal_account_type = gtables.GenJournalLine_Bal_account_type.GLAccount
+	if paymentMethod.Bal_account_type == gtables.PaymentMethod_Bal_account_type.BankAccount {
+		genJnlLine.Bal_account_type = gtables.GenJournalLine_Bal_account_type.BankAccount
+	}
+	genJnlLine.Bal_account_no = paymentMethod.Bal_account_no
 	return p.genJnlPostLine.RunWithoutCheck(genJnlLine)
 }
 

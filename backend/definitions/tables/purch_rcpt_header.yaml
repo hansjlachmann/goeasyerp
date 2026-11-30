@@ -290,6 +290,11 @@ table:
           - source: city
             width: 250
 
+    - name: prices_including_tax
+      no: 35
+      type: bool
+      db_name: prices_including_tax
+
     - name: language_code
       no: 41
       type: types.Code

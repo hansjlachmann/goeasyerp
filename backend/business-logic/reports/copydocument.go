@@ -687,6 +687,9 @@ func (r *copyPurchDocument) copyPurchLine(run *Run, fromPurchLine *gtables.Purch
 				if fromPurchLine.Type != gtables.PurchaseLine_Type.Item {
 					err = r.fromPurchHeader.TestField("currency_code", r.purchHeader.Currency_code)
 					if err == nil {
+						err = r.fromPurchHeader.TestField("prices_including_tax", r.purchHeader.Prices_including_tax)
+					}
+					if err == nil {
 						err = purchLine.Validate("direct_unit_cost", fromPurchLine.Direct_unit_cost)
 					}
 					if err == nil {

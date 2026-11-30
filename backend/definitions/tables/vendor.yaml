@@ -340,6 +340,11 @@ table:
       db_name: application_method
       options: ["Manual", "Apply to Oldest"]
 
+    - name: prices_including_tax
+      no: 82
+      type: bool
+      db_name: prices_including_tax
+
     - name: fax_no
       no: 84
       type: types.Text

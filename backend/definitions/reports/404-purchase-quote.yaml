@@ -76,7 +76,7 @@ report:
             - {field: unit_of_measure_code, x: 22, y: 0, width: 14}
             - {field: description, x: 37, y: 0, width: 75, wrap: true}
             - {field: quantity, x: 113, y: 0, width: 20, align: right, blank_zero: true}
-            - {field: direct_unit_cost, x: 133, y: 0, width: 25, align: right, blank_zero: true, decimal_places: "2:5"}
+            - {value: direct_unit_cost, x: 133, y: 0, width: 25, align: right, blank_zero: true, decimal_places: "2:5"}
             - {value: amount_excl_inv_disc, x: 158, y: 0, width: 25, align: right, blank_zero: true}
         - type: body
           print_if: description_2

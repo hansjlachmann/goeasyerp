@@ -68,6 +68,8 @@ func (r *purchInvoice) Definition() *Definition {
 						return nil
 					}),
 					OnAfterGetRecord: Trigger(func(rec *gtables.PurchInvLine, run *Run) error {
+						run.SetValue("direct_unit_cost", purchCostExclTax(rec.Direct_unit_cost, rec.Tax_percent, r.purchInvHeader.Prices_including_tax && !rec.Use_tax &&
+							rec.Tax_calculation_type != gtables.PurchInvLine_Tax_calculation_type.FullVAT))
 						run.SetValue("amount_excl_inv_disc", rec.Amount.Add(rec.Inv_discount_amount))
 						run.SetValue("description_2", rec.Description_2.String())
 						return nil
@@ -146,6 +148,8 @@ func (r *purchCrMemo) Definition() *Definition {
 						return nil
 					}),
 					OnAfterGetRecord: Trigger(func(rec *gtables.PurchCrMemoLine, run *Run) error {
+						run.SetValue("direct_unit_cost", purchCostExclTax(rec.Direct_unit_cost, rec.Tax_percent, r.purchCrMemoHeader.Prices_including_tax && !rec.Use_tax &&
+							rec.Tax_calculation_type != gtables.PurchCrMemoLine_Tax_calculation_type.FullVAT))
 						run.SetValue("amount_excl_inv_disc", rec.Amount.Add(rec.Inv_discount_amount))
 						run.SetValue("description_2", rec.Description_2.String())
 						return nil

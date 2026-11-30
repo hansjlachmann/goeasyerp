@@ -559,12 +559,11 @@ func (purchaseLineLogic) OnValidate_Line_discount_percent(rec *gtables.PurchaseL
 
 // validatePurchLineDiscountPercent (Line Discount % OnValidate)
 func validatePurchLineDiscountPercent(rec *gtables.PurchaseLine) error {
-	_, currency, err := getPurchHeader(rec)
+	originalAmount, currency, err := calcPurchLineOriginalAmount(rec)
 	if err != nil {
 		return err
 	}
-	lineAmount := system.Round(rec.Quantity.Mul(rec.Direct_unit_cost), currency.Amount_rounding_precision)
-	rec.Line_discount_amount = system.Round(lineAmount.Mul(rec.Line_discount_percent).Div(hundred), currency.Amount_rounding_precision)
+	rec.Line_discount_amount = system.Round(originalAmount.Mul(rec.Line_discount_percent).Div(hundred), currency.Amount_rounding_precision)
 	rec.Inv_discount_amount = types.Decimal{}
 	err = updatePurchLineUnitCost(rec)
 	if err != nil {
@@ -581,7 +580,14 @@ func (purchaseLineLogic) OnValidate_Line_discount_amount(rec *gtables.PurchaseLi
 		return err
 	}
 	if !rec.Direct_unit_cost.IsZero() {
-		rec.Line_discount_percent = system.Round(rec.Line_discount_amount.Div(rec.Quantity).Div(rec.Direct_unit_cost).Mul(hundred), roundPrecision)
+		originalAmount, _, err := calcPurchLineOriginalAmount(rec)
+		if err != nil {
+			return err
+		}
+		rec.Line_discount_percent = types.Decimal{}
+		if !originalAmount.IsZero() {
+			rec.Line_discount_percent = system.Round(rec.Line_discount_amount.Div(originalAmount).Mul(hundred), roundPrecision)
+		}
 	} else {
 		rec.Line_discount_percent = types.Decimal{}
 	}
@@ -879,8 +885,32 @@ func updatePurchLineDirectUnitCost(rec *gtables.PurchaseLine) error {
 		}
 		rec.Direct_unit_cost = system.Round(rec.Direct_unit_cost, currency.Unit_amount_rounding_precision)
 	}
+	if purchLinePricesInclTax(rec, purchHeader) && rec.Tax_calculation_type != gtables.PurchaseLine_Tax_calculation_type.ReverseChargeVAT {
+		// the vendor's costs are without tax: the document's prices include it
+		rec.Direct_unit_cost = system.Round(rec.Direct_unit_cost.Mul(types.NewDecimalFromInt(1).Add(rec.Tax_percent.Div(hundred))), currency.Unit_amount_rounding_precision)
+	}
 	rec.Vendor_item_no = itemVend.Vendor_item_no
 	return nil
+}
+
+// purchLinePricesInclTax: the line's Direct Unit Cost includes the tax — the document's Prices
+// Including Tax, except on a use tax line (the tax is not paid to the vendor)
+func purchLinePricesInclTax(rec *gtables.PurchaseLine, purchHeader *gtables.PurchaseHeader) bool {
+	return purchHeader.Prices_including_tax && !rec.Use_tax
+}
+
+// calcPurchLineOriginalAmount: Quantity × Direct Unit Cost — without the tax when the document's
+// prices include it (Full VAT: as it is) — rounded to the currency
+func calcPurchLineOriginalAmount(rec *gtables.PurchaseLine) (types.Decimal, *gtables.Currency, error) {
+	purchHeader, currency, err := getPurchHeader(rec)
+	if err != nil {
+		return types.Decimal{}, nil, err
+	}
+	originalAmount := rec.Quantity.Mul(rec.Direct_unit_cost)
+	if purchLinePricesInclTax(rec, purchHeader) && rec.Tax_calculation_type != gtables.PurchaseLine_Tax_calculation_type.FullVAT {
+		originalAmount = originalAmount.Div(types.NewDecimalFromInt(1).Add(rec.Tax_percent.Div(hundred)))
+	}
+	return system.Round(originalAmount, currency.Amount_rounding_precision), currency, nil
 }
 
 // updatePurchLineUnitCost (UpdateUnitCost): Unit Cost = the direct unit cost less the line and
@@ -890,14 +920,18 @@ func updatePurchLineDirectUnitCost(rec *gtables.PurchaseLine) error {
 func updatePurchLineUnitCost(rec *gtables.PurchaseLine) error {
 	one := types.NewDecimalFromInt(1)
 	indirect := one.Add(rec.Indirect_cost_percent.Div(hundred))
-	if !rec.Quantity.IsZero() {
-		rec.Unit_cost = rec.Direct_unit_cost.Sub(rec.Line_discount_amount.Add(rec.Inv_discount_amount).Div(rec.Quantity)).Mul(indirect)
-	} else {
-		rec.Unit_cost = rec.Direct_unit_cost.Mul(indirect)
-	}
 	purchHeader, currency, err := getPurchHeader(rec)
 	if err != nil {
 		return err
+	}
+	directUnitCost := rec.Direct_unit_cost
+	if purchLinePricesInclTax(rec, purchHeader) {
+		directUnitCost = directUnitCost.Div(one.Add(rec.Tax_percent.Div(hundred)))
+	}
+	if !rec.Quantity.IsZero() {
+		rec.Unit_cost = directUnitCost.Sub(rec.Line_discount_amount.Add(rec.Inv_discount_amount).Div(rec.Quantity)).Mul(indirect)
+	} else {
+		rec.Unit_cost = directUnitCost.Mul(indirect)
 	}
 	if purchHeader.Currency_code != "" {
 		err = purchHeader.TestField("currency_factor")
@@ -937,7 +971,7 @@ func updatePurchLineUnitCost(rec *gtables.PurchaseLine) error {
 // (VAT % or sales tax of the line's tax area and group — none on the invoice with use tax),
 // Amount Including Tax and the outstanding amounts
 func UpdatePurchLineAmounts(rec *gtables.PurchaseLine) error {
-	purchHeader, currency, err := getPurchHeader(rec)
+	purchHeader, _, err := getPurchHeader(rec)
 	if err != nil {
 		return err
 	}
@@ -945,7 +979,10 @@ func UpdatePurchLineAmounts(rec *gtables.PurchaseLine) error {
 	if err != nil {
 		return err
 	}
-	lineAmount := system.Round(rec.Quantity.Mul(rec.Direct_unit_cost), currency.Amount_rounding_precision)
+	lineAmount, _, err := calcPurchLineOriginalAmount(rec)
+	if err != nil {
+		return err
+	}
 	switch rec.Tax_calculation_type {
 	case gtables.PurchaseLine_Tax_calculation_type.NormalVAT, gtables.PurchaseLine_Tax_calculation_type.ReverseChargeVAT:
 		rec.Amount = lineAmount.Sub(rec.Line_discount_amount).Sub(rec.Inv_discount_amount)

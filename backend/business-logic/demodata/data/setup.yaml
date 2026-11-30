@@ -591,7 +591,7 @@ master_data:
   - table: Payment_Method
     records:
       - {code: CASH, description: Cash payment, bal_account_type: 0, bal_account_no: "1510"}
-      - {code: BANK, description: Bank transfer, bal_account_type: 1, bal_account_no: B010}
+      - {code: BANK, description: Bank transfer}
       - {code: CARD, description: Card payment}
   - table: Shipping_Agent
     records:

@@ -661,7 +661,9 @@ func (c *vatCheck) vatReturn() {
 	// the VAT accounts agree with the VAT payable, apart from the demo's generated G/L history:
 	// it posts VAT on 2330/1440 without tax entries
 	history := c.historyVAT("1440|2330|2345")
-	c.want("row 40 (1440, 2330, 2345) = row 30 + the generated history's VAT", c.row("40", taxstatement.SelectionOpen), payable.Add(history))
+	// row 40 is the accounts' net change, a sum the database adds: SQLite adds floating point
+	// (-3142.8099999999995), PostgreSQL exact decimals — compared in cents
+	c.want("row 40 (1440, 2330, 2345) = row 30 + the generated history's VAT", c.row("40", taxstatement.SelectionOpen).Round(2), payable.Add(history))
 
 	c.want("row 30, closed entries", c.row("30", taxstatement.SelectionClosed), vd("0"))
 	c.want("row 30, open and closed entries", c.row("30", taxstatement.SelectionOpenAndClosed), payable)

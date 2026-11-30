@@ -19,8 +19,9 @@ type SalesPoster interface {
 
 // postDemoSales enters the demo sales documents and posts some of them through the sales
 // posting (codeunit 80): three months of orders shipped and invoiced (some shipped first and
-// invoiced a week later), an invoice and a credit memo applied to an invoice; open quotes, open
-// orders (one shipped in part) and an open invoice. Sold from the main warehouse to the domestic
+// invoiced a week later), an invoice and a credit memo applied to an invoice, a cash sale paid
+// when posted (payment method CASH); open quotes, open orders (one shipped in part) and an open
+// invoice. Sold from the main warehouse to the domestic
 // customers, items and resources at their prices.
 func postDemoSales(src ftables.Source, open func(src ftables.Source) SalesPoster, today time.Time, size Size, counts *Counts, p *progress) error {
 	rng := rand.New(rand.NewSource(seed + 36))
@@ -316,7 +317,61 @@ func postDemoSales(src ftables.Source, open func(src ftables.Source) SalesPoster
 	if err != nil {
 		return err
 	}
-	return postDemoForeignTrade(src, today, post)
+	err = postDemoForeignTrade(src, today, post)
+	if err != nil {
+		return err
+	}
+
+	// a cash sale: an invoice with payment method CASH, paid into the cash account when it is
+	// posted (last, without the random generator, so the other demo documents stay as they are)
+	cashSale := gtables.NewSalesHeader(src)
+	cashSale.Document_type = gtables.SalesHeader_Document_type.Invoice
+	err = cashSale.InsertOrError(true)
+	if err != nil {
+		return err
+	}
+	day := types.NewDateFromTime(today.AddDate(0, 0, -3))
+	for _, step := range []struct {
+		field string
+		value interface{}
+	}{
+		{"sell_to_customer_no", customers[0]},
+		{"posting_date", day},
+		{"document_date", day},
+		{"location_code", types.Code("MAIN")},
+		{"payment_method_code", types.Code("CASH")},
+	} {
+		err = cashSale.Validate(step.field, step.value)
+		if err != nil {
+			return fmt.Errorf("demo cash sale %s: %w", step.field, err)
+		}
+	}
+	err = cashSale.ModifyOrError(true)
+	if err != nil {
+		return err
+	}
+	cashLine := gtables.NewSalesLine(src)
+	cashLine.Document_type = gtables.SalesLine_Document_type.Invoice
+	cashLine.Document_no = cashSale.No
+	cashLine.Line_no = 10000
+	for _, step := range []struct {
+		field string
+		value interface{}
+	}{
+		{"type", gtables.SalesLine_Type.Item},
+		{"no", items[0]},
+		{"quantity", types.NewDecimalFromInt(2)},
+	} {
+		err = cashLine.Validate(step.field, step.value)
+		if err != nil {
+			return fmt.Errorf("demo cash sale line %s: %w", step.field, err)
+		}
+	}
+	err = cashLine.InsertOrError(true)
+	if err != nil {
+		return err
+	}
+	return post(cashSale, true, true, today.AddDate(0, 0, -3))
 }
 
 // postDemoForeignTrade: two orders shipped and invoiced to a customer in Denmark (an EU country

@@ -340,6 +340,7 @@ func (purchaseHeaderLogic) OnValidate_Pay_to_vendor_no(rec *gtables.PurchaseHead
 	rec.Pay_to_country_code = vend.Country_code
 	rec.Pay_to_contact = vend.Contact
 	rec.Payment_terms_code = vend.Payment_terms_code
+	rec.Prices_including_tax = vend.Prices_including_tax
 	if rec.Document_type == gtables.PurchaseHeader_Document_type.CreditMemo {
 		rec.Payment_method_code = ""
 	} else {
@@ -697,8 +698,8 @@ func (purchaseHeaderLogic) OnValidate_Transaction_specification(rec *gtables.Pur
 }
 
 // updatePurchLines (UpdatePurchLines): a header field to every line (expected receipt date,
-// dimension 1, dimension 2) or the lines' costs again in a new currency factor. The header is saved
-// first.
+// dimension 1, dimension 2) or the lines' costs again in a new currency factor or with or without
+// the tax (Prices Including Tax). The header is saved first.
 func updatePurchLines(rec *gtables.PurchaseHeader, changedField string) error {
 	if !purchLinesExist(rec) {
 		return nil
@@ -719,6 +720,8 @@ func updatePurchLines(rec *gtables.PurchaseHeader, changedField string) error {
 			if purchLine.Type != gtables.PurchaseLine_Type.Blank {
 				err = purchLine.Validate("direct_unit_cost", purchLine.Direct_unit_cost)
 			}
+		case "prices_including_tax":
+			err = convertPurchLineCostTax(purchLine, rec.Prices_including_tax)
 		case "dimension_1_code":
 			err = purchLine.Validate("dimension_1_code", rec.Dimension_1_code)
 		case "dimension_2_code":
@@ -743,6 +746,43 @@ func updatePurchLines(rec *gtables.PurchaseHeader, changedField string) error {
 		}
 	}
 	return nil
+}
+
+// OnValidate_Prices_including_tax: the lines' direct unit costs are converted to include or
+// exclude their tax, so their amounts stay the same; not once a line is invoiced
+func (purchaseHeaderLogic) OnValidate_Prices_including_tax(rec *gtables.PurchaseHeader) error {
+	xRec := rec.XRec()
+	if rec.Prices_including_tax == xRec.Prices_including_tax {
+		return nil
+	}
+	return updatePurchLines(rec, "prices_including_tax")
+}
+
+// convertPurchLineCostTax: a line's Direct Unit Cost with or without its tax % (not a use tax or
+// Full VAT line, whose cost does not change), rounded to the currency, the amounts again
+func convertPurchLineCostTax(purchLine *gtables.PurchaseLine, inclTax bool) error {
+	if purchLine.Type == gtables.PurchaseLine_Type.Blank {
+		return nil
+	}
+	err := purchLine.TestField("quantity_invoiced", types.Decimal{})
+	if err != nil {
+		return err
+	}
+	directUnitCost := purchLine.Direct_unit_cost
+	if !purchLine.Use_tax && purchLine.Tax_calculation_type != gtables.PurchaseLine_Tax_calculation_type.FullVAT {
+		_, currency, err := getPurchHeader(purchLine)
+		if err != nil {
+			return err
+		}
+		factor := types.NewDecimalFromInt(1).Add(purchLine.Tax_percent.Div(hundred))
+		if inclTax {
+			directUnitCost = directUnitCost.Mul(factor)
+		} else {
+			directUnitCost = directUnitCost.Div(factor)
+		}
+		directUnitCost = system.Round(directUnitCost, currency.Unit_amount_rounding_precision)
+	}
+	return purchLine.Validate("direct_unit_cost", directUnitCost)
 }
 
 // OnValidate_Applies_to_id (field 118): a changed Applies-to ID takes the old one off the pay-to

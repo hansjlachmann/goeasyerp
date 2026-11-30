@@ -4,6 +4,8 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/formataddress"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/purchpost"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/purchprinted"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
 
@@ -77,6 +79,8 @@ func (r *purchDocument) Definition() *Definition {
 						return nil
 					}),
 					OnAfterGetRecord: Trigger(func(rec *gtables.PurchaseLine, run *Run) error {
+						run.SetValue("direct_unit_cost", purchCostExclTax(rec.Direct_unit_cost, rec.Tax_percent, r.purchHeader.Prices_including_tax && !rec.Use_tax &&
+							rec.Tax_calculation_type != gtables.PurchaseLine_Tax_calculation_type.FullVAT))
 						run.SetValue("amount_excl_inv_disc", rec.Amount.Add(rec.Inv_discount_amount))
 						run.SetValue("description_2", rec.Description_2.String())
 						return nil
@@ -112,4 +116,14 @@ func (r *purchDocument) headerOnAfterGetRecord(rec *gtables.PurchaseHeader, run 
 	setCurrencyValue(run, rec, rec.Currency_code)
 	r.headerPrinted(run, rec.No)
 	return nil
+}
+
+// purchCostExclTax: the direct unit cost a purchase printout shows — without the tax when the
+// document's prices include it (inclTax), so each line's cost matches its amount and the totals,
+// which are without the tax with the tax apart
+func purchCostExclTax(directUnitCost, taxPercent types.Decimal, inclTax bool) types.Decimal {
+	if !inclTax {
+		return directUnitCost
+	}
+	return system.Round(directUnitCost.Div(types.NewDecimalFromInt(1).Add(taxPercent.Div(types.NewDecimalFromInt(100)))), types.MustDecimal("0.00001"))
 }

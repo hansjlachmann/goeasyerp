@@ -44,6 +44,7 @@
 //	OnValidate_Payment_method_code(rec *gtables.Vendor) error
 //	OnValidate_Last_date_modified(rec *gtables.Vendor) error
 //	OnValidate_Application_method(rec *gtables.Vendor) error
+//	OnValidate_Prices_including_tax(rec *gtables.Vendor) error
 //	OnValidate_Fax_no(rec *gtables.Vendor) error
 //	OnValidate_Telex_answer_back(rec *gtables.Vendor) error
 //	OnValidate_Vat_registration_no(rec *gtables.Vendor) error
@@ -154,6 +155,7 @@ type Vendor struct {
 	Payment_method_code   types.Code               `db:"payment_method_code"`
 	Last_date_modified    types.Date               `db:"last_date_modified"`
 	Application_method    VendorApplication_method `db:"application_method"`
+	Prices_including_tax  bool                     `db:"prices_including_tax"`
 	Fax_no                types.Text               `db:"fax_no"`
 	Telex_answer_back     types.Text               `db:"telex_answer_back"`
 	Vat_registration_no   types.Text               `db:"vat_registration_no"`
@@ -331,6 +333,7 @@ var Vendor_FieldNo = struct {
 	Payment_method_code         int
 	Last_date_modified          int
 	Application_method          int
+	Prices_including_tax        int
 	Fax_no                      int
 	Telex_answer_back           int
 	Vat_registration_no         int
@@ -411,6 +414,7 @@ var Vendor_FieldNo = struct {
 	Payment_method_code:         47,
 	Last_date_modified:          54,
 	Application_method:          80,
+	Prices_including_tax:        82,
 	Fax_no:                      84,
 	Telex_answer_back:           85,
 	Vat_registration_no:         86,
@@ -909,6 +913,7 @@ func GetVendorTableSchema() string {
 		payment_method_code TEXT(10),
 		last_date_modified TEXT,
 		application_method INTEGER CHECK (application_method >= 0 AND application_method <= 1),
+		prices_including_tax INTEGER,
 		fax_no TEXT(30),
 		telex_answer_back TEXT(20),
 		vat_registration_no TEXT(20),
@@ -990,6 +995,7 @@ func GetVendorPostgresTableSchema() string {
 		payment_method_code VARCHAR(10),
 		last_date_modified TIMESTAMP,
 		application_method INTEGER CHECK (application_method >= 0 AND application_method <= 1),
+		prices_including_tax BOOLEAN,
 		fax_no VARCHAR(30),
 		telex_answer_back VARCHAR(20),
 		vat_registration_no VARCHAR(20),
@@ -2232,6 +2238,7 @@ func (t *Vendor) Init() {
 	t.Payment_method_code = *new(types.Code)
 	t.Last_date_modified = *new(types.Date)
 	t.Application_method = 0
+	t.Prices_including_tax = *new(bool)
 	t.Fax_no = *new(types.Text)
 	t.Telex_answer_back = *new(types.Text)
 	t.Vat_registration_no = *new(types.Text)
@@ -2375,88 +2382,90 @@ func (t *Vendor) fieldRef(i int) any {
 	case 32:
 		return &t.Application_method
 	case 33:
-		return &t.Fax_no
+		return &t.Prices_including_tax
 	case 34:
-		return &t.Telex_answer_back
+		return &t.Fax_no
 	case 35:
-		return &t.Vat_registration_no
+		return &t.Telex_answer_back
 	case 36:
-		return &t.Gen_bus_posting_group
+		return &t.Vat_registration_no
 	case 37:
-		return &t.Picture
+		return &t.Gen_bus_posting_group
 	case 38:
-		return &t.Post_code
+		return &t.Picture
 	case 39:
-		return &t.State
+		return &t.Post_code
 	case 40:
-		return &t.E_mail
+		return &t.State
 	case 41:
-		return &t.Home_page
+		return &t.E_mail
 	case 42:
-		return &t.No_series
+		return &t.Home_page
 	case 43:
-		return &t.Tax_area_code
+		return &t.No_series
 	case 44:
-		return &t.Tax_liable
+		return &t.Tax_area_code
 	case 45:
-		return &t.Tax_bus_posting_group
+		return &t.Tax_liable
 	case 46:
-		return &t.Reserve
+		return &t.Tax_bus_posting_group
 	case 47:
-		return &t.Balance
+		return &t.Reserve
 	case 48:
-		return &t.Balance_lcy
+		return &t.Balance
 	case 49:
-		return &t.Net_change
+		return &t.Balance_lcy
 	case 50:
-		return &t.Net_change_lcy
+		return &t.Net_change
 	case 51:
-		return &t.Purchases_lcy
+		return &t.Net_change_lcy
 	case 52:
-		return &t.Inv_discounts_lcy
+		return &t.Purchases_lcy
 	case 53:
-		return &t.Pmt_discounts_lcy
+		return &t.Inv_discounts_lcy
 	case 54:
-		return &t.Balance_due
+		return &t.Pmt_discounts_lcy
 	case 55:
-		return &t.Balance_due_lcy
+		return &t.Balance_due
 	case 56:
-		return &t.Payments
+		return &t.Balance_due_lcy
 	case 57:
-		return &t.Invoice_amounts
+		return &t.Payments
 	case 58:
-		return &t.Cr_memo_amounts
+		return &t.Invoice_amounts
 	case 59:
-		return &t.Finance_charge_memo_amounts
+		return &t.Cr_memo_amounts
 	case 60:
-		return &t.Payments_lcy
+		return &t.Finance_charge_memo_amounts
 	case 61:
-		return &t.Inv_amounts_lcy
+		return &t.Payments_lcy
 	case 62:
-		return &t.Cr_memo_amounts_lcy
+		return &t.Inv_amounts_lcy
 	case 63:
-		return &t.Fin_charge_memo_amounts_lcy
+		return &t.Cr_memo_amounts_lcy
 	case 64:
-		return &t.Debit_amount
+		return &t.Fin_charge_memo_amounts_lcy
 	case 65:
-		return &t.Credit_amount
+		return &t.Debit_amount
 	case 66:
-		return &t.Debit_amount_lcy
+		return &t.Credit_amount
 	case 67:
-		return &t.Credit_amount_lcy
+		return &t.Debit_amount_lcy
 	case 68:
-		return &t.Reminder_amounts
+		return &t.Credit_amount_lcy
 	case 69:
-		return &t.Reminder_amounts_lcy
+		return &t.Reminder_amounts
 	case 70:
-		return &t.Outstanding_orders
+		return &t.Reminder_amounts_lcy
 	case 71:
-		return &t.Amt_rcd_not_invoiced
+		return &t.Outstanding_orders
 	case 72:
-		return &t.Outstanding_orders_lcy
+		return &t.Amt_rcd_not_invoiced
 	case 73:
-		return &t.Amt_rcd_not_invoiced_lcy
+		return &t.Outstanding_orders_lcy
 	case 74:
+		return &t.Amt_rcd_not_invoiced_lcy
+	case 75:
 		return &t.No_of_ledger_entries
 	}
 	return nil
@@ -2946,6 +2955,20 @@ var vendorFields = &tables.TableFields{
 			Kind:    tables.KindOption,
 			Trigger: "OnValidate_Application_method",
 			Options: []string{"Manual", "Apply to Oldest"},
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         82,
+				Name:       "prices_including_tax",
+				Type:       tables.FieldTypeBoolean,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindBool,
+			Trigger: "OnValidate_Prices_including_tax",
 		},
 		{
 			Info: tables.FieldInfo{
