@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.201](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.200...v0.1.201) (2026-11-30)
+
+
+### Features
+
+* API Endpoints page listing the addresses integrations call ([f688da2](https://github.com/hansjlachmann/goeasyerp/commit/f688da22792666c38a32768a16d9a51791c2cf89))
+* compact table API answers for integrations ([4e0ec17](https://github.com/hansjlachmann/goeasyerp/commit/4e0ec17866393994112c1a28c9b530d6880e32b7))
+
+
+### Bug Fixes
+
+* **ci:** TypeScript 6 and Node 22 types in the frontend; card Tab test passes the attachments ([4091b1b](https://github.com/hansjlachmann/goeasyerp/commit/4091b1b8f088016684129cb1aa1d43457446b016))
+
 ## [0.1.200](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.199...v0.1.200) (2026-11-29)
 
 
