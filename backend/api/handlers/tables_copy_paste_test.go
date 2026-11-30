@@ -5,6 +5,8 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/session"
 )
 
 // List copy/paste: /copy returns the stored fields of the selected records, /insert-many
@@ -68,5 +70,68 @@ func TestCopyAndPasteRecords(t *testing.T) {
 	// Companies are never pasted
 	if out := postJSON(t, app, "/api/tables/Company/insert-many", `{"records":[{"name":"x"}]}`); out["success"] != false {
 		t.Errorf("company paste = %v, want refused", out)
+	}
+}
+
+// Paste with replace (the list's Ctrl+V): a record whose key exists is replaced with the
+// copied values — validated and modified as editing it would —, the others inserted; the
+// first record that fails rolls back all, and replacing needs Modify permission.
+func TestPasteReplacesExistingRecords(t *testing.T) {
+	app := newTablesTestApp(t)
+	postJSON(t, app, "/api/tables/Customer/insert", `{"no":"C01","name":"Anna","city":"Oslo"}`)
+	postJSON(t, app, "/api/tables/Customer/insert", `{"no":"C02","name":"Bjørn","city":"Oslo"}`)
+	customer := func(no string) map[string]interface{} {
+		t.Helper()
+		_, out := getJSON(t, app, "/api/tables/Customer/list")
+		for _, r := range out["data"].(map[string]interface{})["records"].([]interface{}) {
+			rec := r.(map[string]interface{})
+			if rec["no"] == no {
+				return rec
+			}
+		}
+		return nil
+	}
+
+	out := postJSON(t, app, "/api/tables/Customer/insert-many",
+		`{"replace":true,"records":[{"no":"C01","name":"Anna Berg","city":"Bergen"},{"no":"C03","name":"Carl","city":"Oslo"}]}`)
+	data, _ := out["data"].(map[string]interface{})
+	if out["success"] != true || data["inserted"] != float64(1) || data["replaced"] != float64(1) || fmt.Sprint(data["keys"]) != "[C01 C03]" {
+		t.Fatalf("paste with replace = %v", out)
+	}
+	if c := customer("C01"); c["name"] != "Anna Berg" || c["city"] != "Bergen" {
+		t.Errorf("replaced C01 = %v", c)
+	}
+	if customer("C03") == nil {
+		t.Error("C03 not inserted")
+	}
+
+	// A replaced record that fails its checks: nothing is pasted, the record is named
+	out = postJSON(t, app, "/api/tables/Customer/insert-many",
+		`{"replace":true,"records":[{"no":"C04","name":"Dora"},{"no":"C02","name":"Bjørn","gen_bus_posting_group":"NONE"}]}`)
+	msg, _ := out["error"].(string)
+	if out["success"] != false || !strings.Contains(msg, "Record 2 of 2") || customer("C04") != nil {
+		t.Errorf("failed replace = %q (want nothing pasted, record 2 named)", msg)
+	}
+	if c := customer("C02"); c["name"] != "Bjørn" {
+		t.Errorf("C02 changed by a refused paste: %v", c)
+	}
+
+	// Without replace an existing key is still refused
+	out = postJSON(t, app, "/api/tables/Customer/insert-many", `{"records":[{"no":"C01","name":"Anna"}]}`)
+	if out["success"] != false {
+		t.Errorf("paste without replace over C01 = %v, want refused", out)
+	}
+
+	// Insert permission alone: new records are pasted, replacing is refused
+	inserter := newTablesTestAppAs(t, &session.Session{HasRoles: true, Company: "TEST", Language: "en-US",
+		Permissions: map[string]session.TablePermission{"CUSTOMER": {Read: true, Insert: true}}})
+	postJSON(t, inserter, "/api/tables/Customer/insert", `{"no":"C01","name":"Anna","city":"Oslo"}`)
+	out = postJSON(t, inserter, "/api/tables/Customer/insert-many", `{"replace":true,"records":[{"no":"C05","name":"Eva"}]}`)
+	if out["success"] != true {
+		t.Errorf("insert-only paste of a new record = %v", out)
+	}
+	out = postJSON(t, inserter, "/api/tables/Customer/insert-many", `{"replace":true,"records":[{"no":"C01","name":"Anna Berg"}]}`)
+	if msg, _ := out["error"].(string); out["success"] != false || !strings.Contains(strings.ToLower(msg), "modify") {
+		t.Errorf("insert-only paste over C01 = %v, want refused for Modify", out)
 	}
 }

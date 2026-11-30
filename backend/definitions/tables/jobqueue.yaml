@@ -82,16 +82,17 @@ table:
       type: int
       db_name: minutes_between_run
 
-    - name: recurring_job
-      no: 9
-      type: bool
-      db_name: recurring_job
-
     - name: recurrence
       no: 10
       type: Option
       db_name: recurrence
       options: ["Once", "Minutes", "Hourly", "Daily", "Weekly", "Monthly"]
+
+    # Follows Recurrence (validated after it): a recurring job needs a recurrence other than Once
+    - name: recurring_job
+      no: 9
+      type: bool
+      db_name: recurring_job
 
     # One or more addresses separated by ";", checked by OnValidate
     - name: notification_email

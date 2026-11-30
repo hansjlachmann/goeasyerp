@@ -19,6 +19,7 @@ messages:
   MSG_RECORDS_COPIED: "%1 poster kopieret"
   MSG_RECORD_COPIED: "1 post kopieret"
   MSG_RECORDS_PASTED: "%1 poster indsat"
+  MSG_RECORDS_PASTED_REPLACED: "%1 poster indsat (%2 nye, %3 erstattet)"
   MSG_CLIPBOARD_EMPTY: "Der er ingen kopierede poster at indsætte. Markér poster og tryk Ctrl+C først."
   MSG_CLIPBOARD_OTHER_TABLE: "De kopierede poster er fra en anden tabel (%1); de kan kun indsættes i samme tabel."
   MSG_RECORD_SAVED: "Post gemt"
@@ -555,6 +556,7 @@ messages:
   DLG_PASTE_RECORDS_TITLE: "Indsæt poster"
   DLG_PASTE_RECORDS_CONFIRM: "Indsæt de %1 kopierede poster i %2?"
   DLG_PASTE_FROM_COMPANY: "De blev kopieret i virksomheden %1."
+  DLG_PASTE_REPLACES: "Poster, der findes i forvejen, bliver erstattet."
   DLG_DELETE_CONFIRM: "Er du sikker på, at du vil slette denne %1?"
   DLG_CONFIRM_DEFAULT: "Er du sikker?"
 

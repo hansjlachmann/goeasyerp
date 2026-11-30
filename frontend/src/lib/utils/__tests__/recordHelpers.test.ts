@@ -9,6 +9,7 @@ import {
 	getRecordKey,
 	deepCopy,
 	hasRecordChanged,
+	changedFields,
 	hasUserEdits,
 	shouldInsertNewRecord,
 	stripInternalFields,
@@ -323,5 +324,23 @@ describe('row field states', () => {
 	});
 	it('is not sent back', () => {
 		expect(stripInternalFields(row)).toEqual({ no: 'L1' });
+	});
+});
+
+describe('changedFields', () => {
+	it('sends only the fields changed since the record was loaded', () => {
+		const loaded = { no: 'J1', status: 1, description: 'Nightly', _key: 'J1' };
+		const current = { no: 'J1', status: 1, description: 'Nightly run', _key: 'J1' };
+		expect(changedFields(current, loaded)).toEqual({ description: 'Nightly run' });
+	});
+
+	it('treats blank values alike and numbers as numbers', () => {
+		const loaded = { a: null, b: 2, c: '' };
+		const current = { a: '', b: '2', c: undefined };
+		expect(changedFields(current, loaded)).toEqual({});
+	});
+
+	it('keeps a field cleared or set from blank', () => {
+		expect(changedFields({ a: '', b: 'x' }, { a: 'y', b: null })).toEqual({ a: '', b: 'x' });
 	});
 });

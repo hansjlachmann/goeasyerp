@@ -25,7 +25,7 @@
 	import CardPageSkeleton from './CardPageSkeleton.svelte';
 	import ConfirmModal from '../ConfirmModal.svelte';
 	import Modal from '../Modal.svelte';
-	import { getRecordId, getRecordLabel, getPrimaryKeyField, getPrimaryKeyFields, recordKeyText, canInsertNewRecord, deepCopy, applyServerValues } from '#lib/utils/recordHelpers.js';
+	import { getRecordId, getRecordLabel, getPrimaryKeyField, getPrimaryKeyFields, recordKeyText, canInsertNewRecord, deepCopy, applyServerValues, changedFields } from '#lib/utils/recordHelpers.js';
 	import { createNavigationActions } from '#lib/utils/navigationHelpers.js';
 	import { getJson } from '#lib/utils/storage.js';
 	import { syncPageLayout } from '#lib/utils/customizationStorage.js';
@@ -346,6 +346,8 @@
 
 	// Data for the page
 	let record: Record<string, any> = $state({});
+	// The card record as loaded or last saved: a save sends only the fields changed since
+	let cardBaseline: Record<string, any> = {};
 	let records: Array<Record<string, any>> = $state([]);
 
 	// List pages load a window of rows (the visible page plus two pages each way, see
@@ -527,6 +529,7 @@
 				// Load specific record with captions (includes option values and lookups)
 				const result = await api.getRecordWithCaptions(page.page.source_table, cardRecordId);
 				record = result.data;
+				cardBaseline = deepCopy(result.data);
 				// Merge options from the record response (contains enum values)
 				if (result.captions?.options) {
 					options = result.captions.options;
@@ -768,10 +771,15 @@
 		try {
 			if (isExistingRecord && currentRecordId !== undefined) {
 				// Update existing record (only if we successfully loaded an existing record)
+				// Only the fields the user changed: a field changed on the server since the card
+				// loaded it (a job's status the scheduler set) is not written back
+				const changes = changedFields(savedRecord, cardBaseline);
+				if (Object.keys(changes).length === 0) return false;
 				const sentRecord = deepCopy(savedRecord);
-				const modified = await api.modifyRecord(page.page.source_table, currentRecordId, savedRecord);
+				const modified = await api.modifyRecord(page.page.source_table, currentRecordId, changes);
 				// Values a trigger changed (tidied, recalculated) show at once
 				applyServerValues(savedRecord, sentRecord, modified);
+				cardBaseline = deepCopy(savedRecord);
 				// Renamed (key changed, ): address the record by its new key from now on
 				const newRecordId = getRecordId(modified, primaryKeyField, primaryKeyFieldsList);
 				if (newRecordId && newRecordId !== currentRecordId) {
@@ -789,6 +797,7 @@
 				const sentRecord = deepCopy(savedRecord);
 				const insertedRecord = await api.insertRecord(page.page.source_table, savedRecord, page.page.has_new_record_triggers ? page.page.id : undefined);
 				applyServerValues(savedRecord, sentRecord, insertedRecord);
+				cardBaseline = deepCopy(savedRecord);
 				// After successful insert, mark as existing for future saves
 				const newRecordId = getRecordId(insertedRecord, primaryKeyField, primaryKeyFieldsList);
 				isExistingRecord = true;
@@ -923,17 +932,23 @@
 		}
 	}
 
-	// Paste records copied on a list (Ctrl+V): one transaction on the server; when a record
-	// cannot be inserted nothing is, and the message names it. Returns the inserted keys.
+	// Paste records copied on a list (Ctrl+V): one transaction on the server; a record whose
+	// key exists is replaced (classic paste over existing records); when a record cannot be
+	// pasted nothing is, and the message names it. Returns the pasted keys.
 	async function handleListPaste(records: Record<string, unknown>[]): Promise<string[]> {
 		if (!page) return [];
 		try {
 			// In a subpage the pasted lines belong to the card's record: its link values
 			const rows = subpage || openFilters.length > 0 || viewFilters.length > 0 ? records.map((r) => ({ ...r, ...listNewRecordDefaults })) : records;
-			const keys = await api.insertRecords(page.page.source_table, rows);
+			const { keys, inserted, replaced } = await api.insertRecords(page.page.source_table, rows, true);
 			await loadListData();
 			onlineschange?.();
-			toast.success(t(MSG.RECORDS_PASTED, keys.length.toLocaleString(get(currentLanguage))));
+			const locale = get(currentLanguage);
+			toast.success(
+				replaced > 0
+					? t(MSG.RECORDS_PASTED_REPLACED, keys.length.toLocaleString(locale), inserted.toLocaleString(locale), replaced.toLocaleString(locale))
+					: t(MSG.RECORDS_PASTED, keys.length.toLocaleString(locale))
+			);
 			return keys;
 		} catch (err) {
 			toast.error(err instanceof Error && err.message ? err.message : t(ERR.FAILED_SAVE_RECORD));

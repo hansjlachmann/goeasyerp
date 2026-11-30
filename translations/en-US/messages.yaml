@@ -19,6 +19,7 @@ messages:
   MSG_RECORDS_COPIED: "%1 records copied"
   MSG_RECORD_COPIED: "1 record copied"
   MSG_RECORDS_PASTED: "%1 records pasted"
+  MSG_RECORDS_PASTED_REPLACED: "%1 records pasted (%2 new, %3 replaced)"
   MSG_CLIPBOARD_EMPTY: "There are no copied records to paste. Select records and press Ctrl+C first."
   MSG_CLIPBOARD_OTHER_TABLE: "The copied records are from another table (%1); they can only be pasted into the same table."
   MSG_RECORD_SAVED: "Record saved successfully"
@@ -555,6 +556,7 @@ messages:
   DLG_PASTE_RECORDS_TITLE: "Paste Records"
   DLG_PASTE_RECORDS_CONFIRM: "Paste the %1 copied records into %2?"
   DLG_PASTE_FROM_COMPANY: "They were copied in company %1."
+  DLG_PASTE_REPLACES: "Records that already exist are replaced."
   DLG_DELETE_CONFIRM: "Are you sure you want to delete this %1?"
   DLG_CONFIRM_DEFAULT: "Are you sure?"
 

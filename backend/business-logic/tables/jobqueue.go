@@ -101,6 +101,21 @@ func (jobQueueLogic) AddTestEntry(rec *gtables.JobQueue) (fcodeunits.Result, err
 	return result, nil
 }
 
+// OnValidate_Recurring_job: a recurring job needs a recurrence — with Recurrence Once the
+// scheduler puts the job On Hold after its first successful run
+func (jobQueueLogic) OnValidate_Recurring_job(rec *gtables.JobQueue) error {
+	if rec.Recurring_job && rec.Recurrence == gtables.JobQueue_Recurrence.Once {
+		return apperrors.FieldMustNotBeValue(gtables.JobQueueTableName, "recurrence", rec.Recurrence)
+	}
+	return nil
+}
+
+// OnValidate_Recurrence: Recurring Job follows the recurrence (Once: not recurring)
+func (jobQueueLogic) OnValidate_Recurrence(rec *gtables.JobQueue) error {
+	rec.Recurring_job = rec.Recurrence != gtables.JobQueue_Recurrence.Once
+	return nil
+}
+
 // OnValidate_Notification_email checks the notification address list (one or more
 // addresses separated by ";") and stores it tidied up: "a@x.no; b@x.no".
 func (jobQueueLogic) OnValidate_Notification_email(rec *gtables.JobQueue) error {

@@ -309,6 +309,21 @@ export function canInsertNewRecord(
 }
 
 /**
+ * Whether a field's value differs from its original one: null, undefined and '' are the same
+ * (blank), numbers compare as numbers
+ */
+function fieldChanged(currentVal: any, originalVal: any): boolean {
+	const currentEmpty = currentVal == null || currentVal === '';
+	const originalEmpty = originalVal == null || originalVal === '';
+	if (currentEmpty && originalEmpty) return false;
+	if (currentEmpty || originalEmpty) return true;
+	if (typeof currentVal === 'number' || typeof originalVal === 'number') {
+		return Number(currentVal) !== Number(originalVal);
+	}
+	return String(currentVal) !== String(originalVal);
+}
+
+/**
  * Check if a record has changed from its original state
  * Handles type coercion for number/string comparisons
  */
@@ -316,28 +331,24 @@ export function hasRecordChanged(
 	current: Record<string, any>,
 	original: Record<string, any>
 ): boolean {
-	const currentKeys = Object.keys(current);
-	for (const key of currentKeys) {
-		// Skip internal fields
-		if (key.startsWith('_')) continue;
+	return Object.keys(current).some((key) => !key.startsWith('_') && fieldChanged(current[key], original[key]));
+}
 
-		const currentVal = current[key];
-		const originalVal = original[key];
-
-		// Handle null/undefined/empty string as equivalent
-		const currentEmpty = currentVal == null || currentVal === '';
-		const originalEmpty = originalVal == null || originalVal === '';
-		if (currentEmpty && originalEmpty) continue;
-		if (currentEmpty || originalEmpty) return true;
-
-		// Compare values with type coercion for numbers/strings
-		if (typeof currentVal === 'number' || typeof originalVal === 'number') {
-			if (Number(currentVal) !== Number(originalVal)) return true;
-		} else if (String(currentVal) !== String(originalVal)) {
-			return true;
-		}
+/**
+ * The fields of a record that changed from its original state (as loaded or last saved): what
+ * a save of an existing record sends. A field the page did not change is left out, so a value
+ * changed on the server since the page loaded it (a job's status the scheduler set) is not
+ * written back with the page's old value.
+ */
+export function changedFields(
+	current: Record<string, any>,
+	original: Record<string, any>
+): Record<string, any> {
+	const changed: Record<string, any> = {};
+	for (const key of Object.keys(current)) {
+		if (!key.startsWith('_') && fieldChanged(current[key], original[key])) changed[key] = current[key];
 	}
-	return false;
+	return changed;
 }
 
 /**

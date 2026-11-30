@@ -1400,9 +1400,11 @@ func (h *TablesHandler) CopyRecords(c *fiber.Ctx) error {
 }
 
 // InsertRecords inserts several records at once (list paste, Ctrl+V): body {"records":
-// [...]}. One transaction: each record goes through insertOne (validation, relations,
-// OnInsert); the first one that fails rolls back all and is named. Returns the keys of
-// the inserted records.
+// [...], "replace": true}. One transaction: each record goes through insertOne (validation,
+// relations, OnInsert) — with replace a record whose key exists replaces it instead
+// (replaceOne: its changed fields validated, OnModify; needs Modify permission too, as classic
+// paste over existing records); the first one that fails rolls back all and is named. Returns
+// the keys of the pasted records and how many were inserted and replaced.
 // POST /api/tables/:table/insert-many
 func (h *TablesHandler) InsertRecords(c *fiber.Ctx) error {
 	tableName := c.Params("table")
@@ -1415,6 +1417,7 @@ func (h *TablesHandler) InsertRecords(c *fiber.Ctx) error {
 
 	var req struct {
 		Records []map[string]interface{} `json:"records"`
+		Replace bool                     `json:"replace"`
 	}
 	// A company is more than a record (its tables are created with it): never pasted
 	if err := c.BodyParser(&req); err != nil || tableName == "Company" {
@@ -1428,15 +1431,38 @@ func (h *TablesHandler) InsertRecords(c *fiber.Ctx) error {
 	}
 	keys := make([]string, 0, len(req.Records))
 	if len(req.Records) == 0 {
-		return c.JSON(apitypes.NewSuccessResponse(map[string]interface{}{"inserted": 0, "keys": keys}))
+		return c.JSON(apitypes.NewSuccessResponse(map[string]interface{}{"inserted": 0, "replaced": 0, "keys": keys}))
 	}
 
 	tx, err := h.db.Begin()
 	if err != nil {
 		return c.Status(500).JSON(apitypes.NewErrorResponse(err.Error()))
 	}
+	inserted, replaced := 0, 0
 	for i, data := range req.Records {
-		table, status, msg := h.insertOne(tx, tableName, company, language, data, 0)
+		var table ftables.Table
+		var status int
+		var msg string
+		var existing ftables.Table
+		if req.Replace {
+			existing, err = h.existingRecord(tx, tableName, company, data)
+			if err != nil {
+				_ = ftables.Rollback(tx)
+				return c.Status(500).JSON(apitypes.NewErrorResponse(err.Error()))
+			}
+		}
+		if existing != nil {
+			if !sess.HasPermission(tableName, session.PermModify) {
+				_ = ftables.Rollback(tx)
+				return c.Status(403).JSON(apitypes.NewErrorResponse(
+					apperrors.PermissionDenied(string(session.PermModify), tableName).Message(language)))
+			}
+			table, status, msg = h.replaceOne(existing, tableName, language, data, sess)
+			replaced++
+		} else {
+			table, status, msg = h.insertOne(tx, tableName, company, language, data, 0)
+			inserted++
+		}
 		if msg != "" {
 			_ = ftables.Rollback(tx)
 			return c.Status(status).JSON(apitypes.NewErrorResponse(
@@ -1448,7 +1474,80 @@ func (h *TablesHandler) InsertRecords(c *fiber.Ctx) error {
 	if err := ftables.Commit(tx); err != nil {
 		return c.Status(500).JSON(apitypes.NewErrorResponse(errorMessage(err, language)))
 	}
-	return c.JSON(apitypes.NewSuccessResponse(map[string]interface{}{"inserted": len(keys), "keys": keys}))
+	return c.JSON(apitypes.NewSuccessResponse(map[string]interface{}{"inserted": inserted, "replaced": replaced, "keys": keys}))
+}
+
+// existingRecord is the stored record with the primary key of a pasted record, or nil when
+// there is none (a new key, or a blank key OnInsert assigns)
+func (h *TablesHandler) existingRecord(exec database.Executor, tableName, company string, data map[string]interface{}) (ftables.Table, error) {
+	keyFields := pages.GetTableMetadata().GetPrimaryKeyFields(tableName)
+	if len(keyFields) == 0 {
+		return nil, nil
+	}
+	keyValues := make(map[string]interface{}, len(keyFields))
+	for _, field := range keyFields {
+		value, ok := data[field]
+		if !ok {
+			return nil, nil
+		}
+		keyValues[field] = value
+	}
+	probe, err := h.getTableOn(exec, tableName, company)
+	if err != nil {
+		return nil, err
+	}
+	probe.UpdateFromMap(keyValues)
+	lookup, key := fullPrimaryKey(probe)
+	if key == "" && pages.GetTableMetadata().IsAutoKey(tableName) {
+		return nil, nil
+	}
+	existing, err := h.getTableOn(exec, tableName, company)
+	if err != nil {
+		return nil, err
+	}
+	if !existing.Get(lookup) {
+		return nil, nil
+	}
+	return existing, nil
+}
+
+// replaceOne gives a stored record the values of a pasted one, as editing it would (the same
+// steps as ModifyRecord): fields nobody may set are dropped, the changed fields are validated,
+// then Modify with OnModify. The key is the same, so nothing is renamed.
+func (h *TablesHandler) replaceOne(table ftables.Table, tableName, language string, data map[string]interface{}, sess *session.Session) (ftables.Table, int, string) {
+	tableCaption := i18n.GetInstance().TableCaption(tableName, language)
+	if msg := refusePosted(tableName, language); msg != "" {
+		return nil, 403, msg
+	}
+	_, key := fullPrimaryKey(table)
+	if !rowAllowed(table, tableName, sess) {
+		return nil, 404, apperrors.RecordNotFound(tableCaption, key).Message(language)
+	}
+	ftables.DropMaskedPlaceholders(table, data)
+	ftables.DropReadOnlyFields(table, data, false) // editable: false — only business logic sets them
+	dropPostedFields(tableName, data)
+	if err := rejectSensitiveFields(table, data); err != nil {
+		return nil, 400, err.Error()
+	}
+	if err := validateChangedFields(table, tableName, data); err != nil {
+		return nil, 400, errorMessage(err, language)
+	}
+	if tableName == "User" {
+		if password, ok := data["password"].(string); ok && password != "" {
+			if userTable, ok := table.(*gtables.User); ok {
+				if err := tables.SetPassword(userTable, password); err != nil {
+					return nil, 400, errorMessage(err, language)
+				}
+			}
+		}
+	}
+	if !table.Modify(true) {
+		if trigErr := table.TriggerError(); trigErr != nil {
+			return nil, 400, errorMessage(trigErr, language)
+		}
+		return nil, 500, apperrors.ModifyFailed(tableCaption, key).Message(language)
+	}
+	return table, 200, ""
 }
 
 // maxDeleteMany caps one bulk delete: it runs in one transaction, with each record's

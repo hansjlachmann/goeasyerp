@@ -21,8 +21,8 @@
 //	OnValidate_Parameter(rec *gtables.JobQueue) error
 //	OnValidate_Next_start(rec *gtables.JobQueue) error
 //	OnValidate_Minutes_between_run(rec *gtables.JobQueue) error
-//	OnValidate_Recurring_job(rec *gtables.JobQueue) error
 //	OnValidate_Recurrence(rec *gtables.JobQueue) error
+//	OnValidate_Recurring_job(rec *gtables.JobQueue) error
 //	OnValidate_Notification_email(rec *gtables.JobQueue) error
 //	OnValidate_Notify_on(rec *gtables.JobQueue) error
 //	OnValidate_Notification_language(rec *gtables.JobQueue) error
@@ -131,8 +131,8 @@ type JobQueue struct {
 	Parameter             types.Text                 `db:"parameter"`
 	Next_start            types.DateTime             `db:"next_start"`
 	Minutes_between_run   int                        `db:"minutes_between_run"`
-	Recurring_job         bool                       `db:"recurring_job"`
 	Recurrence            JobQueueRecurrence         `db:"recurrence"`
+	Recurring_job         bool                       `db:"recurring_job"`
 	Notification_email    types.Text                 `db:"notification_email"`
 	Notify_on             JobQueueNotify_on          `db:"notify_on"`
 	Notification_language types.Code                 `db:"notification_language"`
@@ -242,8 +242,8 @@ var JobQueue_FieldNo = struct {
 	Parameter             int
 	Next_start            int
 	Minutes_between_run   int
-	Recurring_job         int
 	Recurrence            int
+	Recurring_job         int
 	Notification_email    int
 	Notify_on             int
 	Notification_language int
@@ -259,8 +259,8 @@ var JobQueue_FieldNo = struct {
 	Parameter:             6,
 	Next_start:            7,
 	Minutes_between_run:   8,
-	Recurring_job:         9,
 	Recurrence:            10,
+	Recurring_job:         9,
 	Notification_email:    11,
 	Notify_on:             12,
 	Notification_language: 13,
@@ -604,8 +604,8 @@ func GetJobQueueTableSchema() string {
 		parameter TEXT(2000),
 		next_start TEXT,
 		minutes_between_run INTEGER,
-		recurring_job INTEGER,
 		recurrence INTEGER CHECK (recurrence >= 0 AND recurrence <= 5),
+		recurring_job INTEGER,
 		notification_email TEXT(250),
 		notify_on INTEGER CHECK (notify_on >= 0 AND notify_on <= 2),
 		notification_language TEXT(10),
@@ -626,8 +626,8 @@ func GetJobQueuePostgresTableSchema() string {
 		parameter VARCHAR(2000),
 		next_start TIMESTAMP,
 		minutes_between_run INTEGER,
-		recurring_job BOOLEAN,
 		recurrence INTEGER CHECK (recurrence >= 0 AND recurrence <= 5),
+		recurring_job BOOLEAN,
 		notification_email VARCHAR(250),
 		notify_on INTEGER CHECK (notify_on >= 0 AND notify_on <= 2),
 		notification_language VARCHAR(10),
@@ -1705,8 +1705,8 @@ func (t *JobQueue) Init() {
 	t.Parameter = *new(types.Text)
 	t.Next_start = *new(types.DateTime)
 	t.Minutes_between_run = *new(int)
-	t.Recurring_job = *new(bool)
 	t.Recurrence = 0
+	t.Recurring_job = *new(bool)
 	t.Notification_email = *new(types.Text)
 	t.Notify_on = 0
 	t.Notification_language = *new(types.Code)
@@ -1792,9 +1792,9 @@ func (t *JobQueue) fieldRef(i int) any {
 	case 8:
 		return &t.Minutes_between_run
 	case 9:
-		return &t.Recurring_job
-	case 10:
 		return &t.Recurrence
+	case 10:
+		return &t.Recurring_job
 	case 11:
 		return &t.Notification_email
 	case 12:
@@ -1945,20 +1945,6 @@ var jobQueueFields = &tables.TableFields{
 		},
 		{
 			Info: tables.FieldInfo{
-				No:         9,
-				Name:       "recurring_job",
-				Type:       tables.FieldTypeBoolean,
-				Length:     0,
-				Required:   false,
-				Editable:   true,
-				PrimaryKey: false,
-				FlowField:  false,
-			},
-			Kind:    tables.KindBool,
-			Trigger: "OnValidate_Recurring_job",
-		},
-		{
-			Info: tables.FieldInfo{
 				No:         10,
 				Name:       "recurrence",
 				Type:       tables.FieldTypeOption,
@@ -1971,6 +1957,20 @@ var jobQueueFields = &tables.TableFields{
 			Kind:    tables.KindOption,
 			Trigger: "OnValidate_Recurrence",
 			Options: []string{"Once", "Minutes", "Hourly", "Daily", "Weekly", "Monthly"},
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         9,
+				Name:       "recurring_job",
+				Type:       tables.FieldTypeBoolean,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindBool,
+			Trigger: "OnValidate_Recurring_job",
 		},
 		{
 			Info: tables.FieldInfo{

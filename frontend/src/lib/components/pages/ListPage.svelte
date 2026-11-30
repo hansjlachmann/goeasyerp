@@ -63,7 +63,7 @@
 		type ListSelection
 	} from '#lib/utils/selection.js';
 	import { needsShift, windowOffsetFor, windowSize, type ListWindowRequest } from '#lib/utils/listWindow.js';
-	import { getRecordId, getRecordKey, getPrimaryKeyField, getPrimaryKeyFields, recordKeyText, deepCopy, hasRecordChanged, canInsertNewRecord, hasUserEdits, sameFieldValue, shouldInsertNewRecord, stripInternalFields, findSelectedRecord, applyServerValues, newRecordContext, rowFieldEditable, rowFieldVisible } from '#lib/utils/recordHelpers.js';
+	import { getRecordId, getRecordKey, getPrimaryKeyField, getPrimaryKeyFields, recordKeyText, deepCopy, hasRecordChanged, changedFields, canInsertNewRecord, hasUserEdits, sameFieldValue, shouldInsertNewRecord, stripInternalFields, findSelectedRecord, applyServerValues, newRecordContext, rowFieldEditable, rowFieldVisible } from '#lib/utils/recordHelpers.js';
 
 	interface Props {
 		page: PageDefinition;
@@ -1503,7 +1503,10 @@
 				// Existing record - update it (recordId may be "" for a blank-PK setup record)
 				const _tempId = record._tempId;
 				saveState = 'saving';
-				const savedRecord = await api.modifyRecord(page.page.source_table, recordId, stripInternalFields(record), rowPageId());
+				// Only the row's fields changed since it was loaded or saved (_saved): a field changed
+				// on the server meanwhile is not written back with the list's old value
+				const changes = record._saved ? changedFields(stripInternalFields(record), record._saved) : stripInternalFields(record);
+				const savedRecord = await api.modifyRecord(page.page.source_table, recordId, changes, rowPageId());
 				// Update the row object itself (not by index: the displayed order can differ from
 				// editableRecords, and an await can race with exitToNavigation() clearing it;
 				// updating a detached row is harmless). Keep any _tempId.
@@ -2647,7 +2650,9 @@
 				// The CardPage has a subtle "Saved" indicator in the header
 			} else {
 				// Update existing record
-				const responseData = await api.modifyRecord(page.page.source_table, recordId!, savedRecord);
+				// Only the fields changed since the card was loaded: a field changed on the server
+				// meanwhile (a job's status the scheduler set) is not written back
+				const responseData = await api.modifyRecord(page.page.source_table, recordId!, changedFields(savedRecord, modalOriginalRecord));
 				applyServerValues(savedRecord, sentRecord, responseData);
 
 				// Update the record in the list without full refresh
@@ -3194,8 +3199,9 @@
 	}
 
 	// Ctrl+V: insert the copied records into this table — with the key values the list is
-	// filtered on (e.g. another role), or as they are in another company. One confirmation,
-	// one transaction; the pasted records are selected afterwards.
+	// filtered on (e.g. another role), or as they are in another company; a record whose key
+	// exists is replaced (classic). One confirmation, one transaction; the pasted records are
+	// selected afterwards.
 	function handlePasteRecords() {
 		const clip = loadClipboard();
 		if (!clip || clip.records.length === 0) {
@@ -3210,6 +3216,7 @@
 		const company = get(currentCompany) ?? '';
 		let message = t(DLG.PASTE_RECORDS_CONFIRM, records.length.toLocaleString(locale), page.page.caption);
 		if (clip.company && clip.company !== company) message += ' ' + t(DLG.PASTE_FROM_COMPANY, clip.company);
+		message += ' ' + t(DLG.PASTE_REPLACES);
 		confirm.show(
 			t(DLG.PASTE_RECORDS_TITLE),
 			message,

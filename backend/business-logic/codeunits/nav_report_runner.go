@@ -294,10 +294,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 			if err != nil {
 				log.Printf("[NavReportRunner] Failed to log job queue entry: %v", err)
 			}
-			err = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-			if err != nil {
-				log.Printf("[NavReportRunner] Failed to set job queue status: %v", err)
-			}
 			return fcodeunits.Error(errMsg), nil
 		}
 
@@ -399,10 +395,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				if err != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", err)
 				}
-				err = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if err != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", err)
-				}
 				return fcodeunits.Error(errMsg), nil
 			}
 			zeroProgressPolls++
@@ -416,10 +408,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				err := CreateJobQueueEntry(c.db, c.company, c.dbType, jobQueue, gtables.JobQueueEntry_Status.Error, errMsg, jobStartTime)
 				if err != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", err)
-				}
-				err = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if err != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", err)
 				}
 				return fcodeunits.Error(errMsg), nil
 			}
@@ -497,10 +485,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				if err != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", err)
 				}
-				err = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if err != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", err)
-				}
 				return fcodeunits.Error(errMsg), nil
 			}
 
@@ -518,10 +502,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				if logErr != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", logErr)
 				}
-				logErr = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if logErr != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", logErr)
-				}
 				return fcodeunits.Error(errMsg), nil
 			}
 			log.Printf("[NavReportRunner] Fetching PDF: POST %s with body: %s", pdfURL, string(pdfReqBody))
@@ -533,10 +513,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				logErr := CreateJobQueueEntry(c.db, c.company, c.dbType, jobQueue, gtables.JobQueueEntry_Status.Error, errMsg, jobStartTime)
 				if logErr != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", logErr)
-				}
-				logErr = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if logErr != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", logErr)
 				}
 				return fcodeunits.Error(errMsg), nil
 			}
@@ -551,10 +527,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				if logErr != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", logErr)
 				}
-				logErr = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if logErr != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", logErr)
-				}
 				return fcodeunits.Error(errMsg), nil
 			}
 
@@ -567,10 +539,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				if logErr != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", logErr)
 				}
-				logErr = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if logErr != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", logErr)
-				}
 				return fcodeunits.Error(errMsg), nil
 			}
 
@@ -582,10 +550,6 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 				logErr := CreateJobQueueEntry(c.db, c.company, c.dbType, jobQueue, gtables.JobQueueEntry_Status.Error, errMsg, jobStartTime)
 				if logErr != nil {
 					log.Printf("[NavReportRunner] Failed to log job queue entry: %v", logErr)
-				}
-				logErr = SetJobQueueStatus(c.db, c.company, c.dbType, jobQueue.No, gtables.JobQueue_Status.Error)
-				if logErr != nil {
-					log.Printf("[NavReportRunner] Failed to set job queue status: %v", logErr)
 				}
 				return fcodeunits.Error(errMsg), nil
 			}

@@ -45,6 +45,12 @@ func init() {
 
 func newTablesTestApp(t *testing.T) *fiber.App {
 	t.Helper()
+	return newTablesTestAppAs(t, &session.Session{IsSuper: true, HasRoles: true, Company: "TEST", Language: "en-US"})
+}
+
+// newTablesTestAppAs is newTablesTestApp with the requests made in the given session
+func newTablesTestAppAs(t *testing.T, sess *session.Session) *fiber.App {
+	t.Helper()
 	// Named shared-cache in-memory DB: handlers keep a result set open while running
 	// a second query (e.g. Count), so more than one connection must see the same data
 	db, err := sql.Open("sqlite3", "file:"+t.Name()+"?mode=memory&cache=shared")
@@ -63,7 +69,7 @@ func newTablesTestApp(t *testing.T) *fiber.App {
 	h := NewTablesHandler(db)
 	app := fiber.New()
 	app.Use(func(c *fiber.Ctx) error {
-		c.Locals("session", &session.Session{IsSuper: true, HasRoles: true, Company: "TEST", Language: "en-US"})
+		c.Locals("session", sess)
 		return c.Next()
 	})
 	app.Post("/api/tables/:table/validate", h.ValidateField)

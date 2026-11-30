@@ -172,17 +172,21 @@ export const api = {
 	},
 
 	/**
-	 * Insert several records in one transaction (list Ctrl+V): a record that cannot be
-	 * inserted rolls back all; the error names it. Returns the keys of the inserted records.
+	 * Insert several records in one transaction (list Ctrl+V); with replace a record whose key
+	 * exists is replaced instead (needs Modify permission). A record that cannot be pasted rolls
+	 * back all; the error names it. Returns the keys of the pasted records and the counts.
 	 */
-	async insertRecords(tableName: string, records: Record<string, unknown>[]): Promise<string[]> {
+	async insertRecords(
+		tableName: string,
+		records: Record<string, unknown>[],
+		replace = false
+	): Promise<{ keys: string[]; inserted: number; replaced: number }> {
 		const response = await fetch(`${API_BASE}/tables/${tableName}/insert-many`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ records })
+			body: JSON.stringify({ records, replace })
 		});
-		const data = await handleApiResponse<{ keys: string[] }>(response, `paste ${tableName} records`);
-		return data.keys;
+		return handleApiResponse<{ keys: string[]; inserted: number; replaced: number }>(response, `paste ${tableName} records`);
 	},
 
 	/**

@@ -33,15 +33,3 @@ func CreateJobQueueEntry(db database.Executor, company string, dbType database.D
 
 	return entry.InsertOrError(true)
 }
-
-// SetJobQueueStatus updates the status of a Job Queue record.
-func SetJobQueueStatus(db database.Executor, company string, dbType database.DBType, jobQueueNo types.Code, status gtables.JobQueueStatus) error {
-	var jq gtables.JobQueue
-	jq.InitWithDBType(db, company, dbType)
-	err := jq.GetOrError(jobQueueNo.String())
-	if err != nil {
-		return err
-	}
-	jq.Status = status
-	return jq.ModifyOrError(true)
-}

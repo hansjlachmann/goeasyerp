@@ -36,6 +36,34 @@ func TestJobQueueNotificationEmail(t *testing.T) {
 	}
 }
 
+// Recurring Job follows Recurrence: a recurrence other than Once makes the job recurring, Once
+// does not; ticking Recurring Job while the recurrence is Once is refused (the scheduler puts
+// such a job On Hold after its first run)
+func TestJobQueueRecurringJob(t *testing.T) {
+	var jq gtables.JobQueue
+	jq.InitWithDBType(nil, "TEST", database.DBTypeSQLite)
+
+	err := jq.ValidateField("recurring_job", true)
+	if err == nil || !strings.Contains(err.Error(), "Recurrence must not be Once") {
+		t.Errorf("Recurring Job with Recurrence Once: error %v", err)
+	}
+	if err := jq.ValidateField("recurrence", int(gtables.JobQueue_Recurrence.Daily)); err != nil {
+		t.Fatal(err)
+	}
+	if !jq.Recurring_job {
+		t.Error("Recurrence Daily: the job is not recurring")
+	}
+	if err := jq.ValidateField("recurring_job", true); err != nil {
+		t.Errorf("Recurring Job with Recurrence Daily: %v", err)
+	}
+	if err := jq.ValidateField("recurrence", int(gtables.JobQueue_Recurrence.Once)); err != nil {
+		t.Fatal(err)
+	}
+	if jq.Recurring_job {
+		t.Error("Recurrence Once: the job is still recurring")
+	}
+}
+
 func TestJobQueueNotificationLanguage(t *testing.T) {
 	db := newTestDB(t)
 	var language gtables.Language
