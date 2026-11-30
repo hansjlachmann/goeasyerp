@@ -215,6 +215,7 @@ type Open struct {
 	params    map[string]string
 	filters   []FixedFilter
 	selection *SelectRequest
+	origin    string
 }
 
 // NewOpen returns the page for an OnOpenPage trigger with the given parameters
@@ -234,6 +235,17 @@ func (o *Open) Param(name string) string {
 // SetParam sets a page parameter: the page keeps it (URL), so it opens the same way again
 func (o *Open) SetParam(name, value string) {
 	o.params[strings.ToLower(name)] = value
+}
+
+// Origin returns the address the user's browser reaches the server by (scheme, host and
+// port, e.g. https://erp.example.com) — "" when not known (the page opened from code)
+func (o *Open) Origin() string {
+	return o.origin
+}
+
+// SetOrigin sets the browser's address (the API's OpenPage, from the request)
+func (o *Open) SetOrigin(origin string) {
+	o.origin = origin
 }
 
 // Params returns the page parameters
@@ -313,10 +325,17 @@ func HasOpenTrigger(pageID int) bool {
 // RunOpenPage runs a page's OnOpenPage triggers with its parameters; it stops after a trigger
 // that asked the user to pick a record
 func RunOpenPage(pageID int, rec any, params map[string]string) (*Open, error) {
+	return RunOpenPageFrom(pageID, rec, params, "")
+}
+
+// RunOpenPageFrom runs a page's OnOpenPage triggers as RunOpenPage, telling them the address
+// the browser reaches the server by (Open.Origin)
+func RunOpenPageFrom(pageID int, rec any, params map[string]string, origin string) (*Open, error) {
 	triggersMu.RLock()
 	triggers := openPage[pageID]
 	triggersMu.RUnlock()
 	page := NewOpen(params)
+	page.origin = origin
 	for _, trigger := range triggers {
 		if err := trigger(rec, page); err != nil {
 			return nil, err

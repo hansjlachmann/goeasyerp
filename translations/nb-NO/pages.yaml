@@ -1363,6 +1363,8 @@ pages:
       record: "Post"
   bulk_deletes:
     caption: "Massesletting"
+  api_endpoints:
+    caption: "API-endepunkter"
   api_tokens:
     caption: "API-tokener"
   security_events:

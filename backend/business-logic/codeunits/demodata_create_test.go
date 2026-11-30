@@ -47,6 +47,7 @@ var demoDataNotNeeded = map[string]bool{
 	"Bulk_Delete_Log":      true, // written only by deletes of several records at once
 	"Security_Event":       true, // written only by the server (logins, refusals …)
 	"API_Token":            true, // made by routine 910 for integration users, never by demo data
+	"API_Endpoint":         true, // API Endpoints 919 (temporary)
 	"Change_Log_Setup":     true, // a setup of the installation (on by default without a record)
 	"Change_Log_Entry":     true, // written only by changes of the tables the change log records
 }

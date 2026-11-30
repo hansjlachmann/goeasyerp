@@ -1,0 +1,74 @@
+table:
+  id: 2000000161
+  name: "API_Endpoint"
+  caption: API Endpoint
+  description: "API Endpoint: the addresses an integration (an API token's program) calls — the table API of every table and the document attachments — with their method, the permission they need and what they do; a temporary table, filled by page 919 API Endpoints on every load (nothing is stored)"
+  fields:
+    - name: entry_no
+      no: 1
+      type: int
+      db_name: entry_no
+      primary_key: true
+
+    - name: method
+      no: 2
+      type: types.Code
+      db_name: method
+      length: 10
+
+    # the whole address: the page's Base URL and the path
+    - name: url
+      no: 3
+      type: types.Text
+      db_name: url
+      length: 250
+
+    - name: table_id
+      no: 4
+      type: int
+      db_name: table_id
+
+    # the table's name in the address (its registry name)
+    - name: table_name
+      no: 5
+      type: types.Text
+      db_name: table_name
+      length: 100
+
+    - name: table_caption
+      no: 6
+      type: types.Text
+      db_name: table_caption
+      length: 100
+
+    - name: description
+      no: 7
+      type: types.Text
+      db_name: description
+      length: 250
+
+    # the permission on the table the call needs (attachments: on the record's table, besides
+    # Document Attachment's own)
+    - name: permission
+      no: 8
+      type: Option
+      db_name: permission
+      options: [" ", "Read", "Insert", "Modify", "Delete"]
+
+    # the address in front of every path (the page's header field Base URL)
+    - name: base_url
+      no: 9
+      type: types.Text
+      db_name: base_url
+      length: 250
+
+    # the object type the Table ID header field looks up (1 = Table on page 908 Objects)
+    - name: object_type
+      no: 10
+      type: int
+      db_name: object_type
+
+  keys:
+    - name: Primary
+      fields: [entry_no]
+      clustered: true

@@ -7210,6 +7210,25 @@ tables:
         token_created: "Token oprettet"
         token_revoked: "Token tilbagekaldt"
         token_refused: "Token afvist"
+  api_endpoint:
+    caption: "API-slutpunkt"
+    fields:
+      entry_no: "Løbenr."
+      method: "Metode"
+      url: "URL"
+      table_id: "Tabel-id"
+      table_name: "Tabelnavn"
+      table_caption: "Tabeltekst"
+      description: "Beskrivelse"
+      permission: "Nødvendig tilladelse"
+      base_url: "Grundadresse"
+      object_type: "Objekttype"
+    options:
+      permission:
+        read: "Læs"
+        insert: "Indsæt"
+        modify: "Rediger"
+        delete: "Slet"
   api_token:
     caption: "API-token"
     fields:

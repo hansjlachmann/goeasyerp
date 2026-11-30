@@ -21,6 +21,7 @@ var tableRegistry = map[string]tables.TableFactory{
 	"Acc_Schedule_Line":             func() tables.Table { return &AccScheduleLine{} },
 	"Acc_Schedule_Name":             func() tables.Table { return &AccScheduleName{} },
 	"Accounting_Period":             func() tables.Table { return &AccountingPeriod{} },
+	"API_Endpoint":                  func() tables.Table { return &APIEndpoint{} },
 	"API_Token":                     func() tables.Table { return &APIToken{} },
 	"App_Audit_Exception":           func() tables.Table { return &AppAuditException{} },
 	"App_Build":                     func() tables.Table { return &AppBuild{} },
@@ -291,6 +292,7 @@ func NewRecords() map[int]tables.Table {
 		AccScheduleLineTableID:           &AccScheduleLine{},
 		AccScheduleNameTableID:           &AccScheduleName{},
 		AccountingPeriodTableID:          &AccountingPeriod{},
+		APIEndpointTableID:               &APIEndpoint{},
 		APITokenTableID:                  &APIToken{},
 		AppAuditExceptionTableID:         &AppAuditException{},
 		AppBuildTableID:                  &AppBuild{},
@@ -567,6 +569,8 @@ func NewRecordByID(tableID int) (tables.Table, bool) {
 		return &AccScheduleName{}, true
 	case AccountingPeriodTableID:
 		return &AccountingPeriod{}, true
+	case APIEndpointTableID:
+		return &APIEndpoint{}, true
 	case APITokenTableID:
 		return &APIToken{}, true
 	case AppAuditExceptionTableID:
@@ -1098,6 +1102,7 @@ var tableIDs = map[string]int{
 	"Acc_Schedule_Line":             AccScheduleLineTableID,
 	"Acc_Schedule_Name":             AccScheduleNameTableID,
 	"Accounting_Period":             AccountingPeriodTableID,
+	"API_Endpoint":                  APIEndpointTableID,
 	"API_Token":                     APITokenTableID,
 	"App_Audit_Exception":           AppAuditExceptionTableID,
 	"App_Build":                     AppBuildTableID,
@@ -1377,6 +1382,7 @@ var registryNames = map[int]string{
 	AccScheduleLineTableID:           "Acc_Schedule_Line",
 	AccScheduleNameTableID:           "Acc_Schedule_Name",
 	AccountingPeriodTableID:          "Accounting_Period",
+	APIEndpointTableID:               "API_Endpoint",
 	APITokenTableID:                  "API_Token",
 	AppAuditExceptionTableID:         "App_Audit_Exception",
 	AppBuildTableID:                  "App_Build",

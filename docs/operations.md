@@ -510,6 +510,15 @@ Rules:
 - A token request does not use cookies and is counted by the rate limit per address
   (300 requests a minute).
 
+**API Endpoints** (Administration, or the action on API Tokens) lists the addresses a token can
+call: the table API of every table (list, card, insert, modify, delete — a posted table without
+insert and delete, a setup table without key) and the document attachments, with the method,
+the permission needed and what each does. **Base URL** starts as the address your browser uses;
+type the address the program reaches the server by instead (an internal one, for a program in
+the same network), and every URL starts with it — copy a URL with Ctrl+C. **Table ID** (a
+number or a name, Alt+↓ picks one) shows one table's addresses, with the table also in the
+attachment addresses (`/api/attachments?table=Vendor&key=<key>`).
+
 Reading data (`GET /api/tables/<table>/list` and `GET /api/tables/<table>/card/<key>`):
 - `compact=true` leaves out the `captions` block (captions, field types, options, lookups — what
   the pages need) and, with `fields`, cuts each record down to those fields plus its primary key.

@@ -1363,6 +1363,8 @@ pages:
       record: "Record"
   bulk_deletes:
     caption: "Bulk Deletes"
+  api_endpoints:
+    caption: "API Endpoints"
   api_tokens:
     caption: "API Tokens"
   security_events:

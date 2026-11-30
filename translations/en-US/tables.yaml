@@ -7210,6 +7210,25 @@ tables:
         token_created: "Token Created"
         token_revoked: "Token Revoked"
         token_refused: "Token Refused"
+  api_endpoint:
+    caption: "API Endpoint"
+    fields:
+      entry_no: "Entry No."
+      method: "Method"
+      url: "URL"
+      table_id: "Table ID"
+      table_name: "Table Name"
+      table_caption: "Table Caption"
+      description: "Description"
+      permission: "Permission Needed"
+      base_url: "Base URL"
+      object_type: "Object Type"
+    options:
+      permission:
+        read: "Read"
+        insert: "Insert"
+        modify: "Modify"
+        delete: "Delete"
   api_token:
     caption: "API Token"
     fields:

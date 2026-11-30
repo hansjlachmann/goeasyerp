@@ -140,7 +140,12 @@ func (h *PageTriggersHandler) OpenPage(c *fiber.Ctx) error {
 	fcodeunits.SetCurrentContext(sess.GetUserID(), sess.GetUserName(), sess.GetCompany(), language)
 	fcodeunits.SetCurrentAccess(sess)
 	defer fcodeunits.ClearCurrentContext()
-	open, err := pages.RunOpenPage(pageID, rec, req.Params)
+	// the browser's address (Origin of its request; else the address the request came to)
+	origin := c.Get(fiber.HeaderOrigin)
+	if origin == "" || origin == "null" {
+		origin = c.BaseURL()
+	}
+	open, err := pages.RunOpenPageFrom(pageID, rec, req.Params, origin)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(apitypes.NewErrorResponse(errorMessage(err, language)))
 	}

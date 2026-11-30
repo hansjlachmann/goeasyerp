@@ -1,0 +1,49 @@
+page:
+  id: 919
+  type: List
+  name: API Endpoints
+  source_table: API_Endpoint
+  caption: API Endpoints
+  editable: false
+  source_table_temporary: true   # the addresses are made on every load (OnFindRecords)
+  # the addresses an integration calls with an API token (business-logic/pages/apiendpoints.go):
+  # the table API of every table and the document attachments; Ctrl+C copies a cell's URL
+
+  # Base URL: the address in front of every path (the browser's address at first; another one —
+  # the one an integration reaches the server by — can be typed in; kept in the page's URL only).
+  # Table ID: one table's addresses, its table in the attachment addresses too (blank: all).
+  header_fields:
+    - param: base_url
+      source: base_url
+    - param: table
+      source: table_id
+      lookup_page: 908
+      lookup_field: id
+      lookup_filters:
+        type: object_type   # the tables of Objects (OnOpenPage's fixed filter)
+
+  layout:
+    repeater:
+      fields:
+        - source: method
+          width: 80
+        - source: url
+          width: 480
+        - source: table_id
+          width: 90
+        - source: table_caption
+          width: 200
+        - source: permission
+          width: 100
+        - source: description
+          width: 420
+        - source: table_name
+          width: 200
+          visible: false
+
+  actions:
+    - name: API Tokens
+      caption: API Tokens
+      image: Setup
+      promoted: true
+      run_page: 918

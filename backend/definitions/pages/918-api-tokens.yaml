@@ -44,3 +44,9 @@ page:
       image: Cancel
       promoted: true
       run_object: table:API_Token.Revoke
+    # the addresses an integration calls with a token (page 919)
+    - name: API Endpoints
+      caption: API Endpoints
+      image: Info
+      promoted: true
+      run_page: 919
