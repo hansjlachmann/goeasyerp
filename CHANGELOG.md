@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.205](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.204...v0.1.205) (2026-12-01)
+
+
+### Features
+
+* consolidation in the subsidiary's additional reporting currency ([bdbb39e](https://github.com/hansjlachmann/goeasyerp/commit/bdbb39e4126c7b35097b5616c7df63e99b854e72))
+* the table sync widens a text column whose field length grew ([7e33523](https://github.com/hansjlachmann/goeasyerp/commit/7e3352375dbf2a95e82d11a53c1813b7cb040e43))
+
 ## [0.1.204](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.203...v0.1.204) (2026-12-01)
 
 
