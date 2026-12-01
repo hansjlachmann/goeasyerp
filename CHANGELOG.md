@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.204](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.203...v0.1.204) (2026-12-01)
+
+
+### Features
+
+* inventory reports; Phys. Inventory List on the phys. inventory journal ([2ec0983](https://github.com/hansjlachmann/goeasyerp/commit/2ec09833b4865a7585cb33d89eb93743f1f196e4))
+* resource, fixed asset and VAT register reports; blocked projects refused on lines ([fe868e2](https://github.com/hansjlachmann/goeasyerp/commit/fe868e2f8f86a45cb6f3c5c8f1cfaeb319659288))
+
 ## [0.1.203](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.202...v0.1.203) (2026-11-30)
 
 
