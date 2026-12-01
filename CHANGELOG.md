@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.207](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.206...v0.1.207) (2026-12-01)
+
+
+### Features
+
+* pasting records on a list no longer asks for confirmation ([6e440a7](https://github.com/hansjlachmann/goeasyerp/commit/6e440a77e1643827f3cbaef28cf0b999a5f450fb))
+
 ## [0.1.206](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.205...v0.1.206) (2026-12-01)
 
 
