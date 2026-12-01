@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.208](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.207...v0.1.208) (2026-12-01)
+
+
+### Documentation
+
+* a checklist for securing the server GoEasyERP runs on ([897d211](https://github.com/hansjlachmann/goeasyerp/commit/897d211007b04e5d3db76caf91364e01b566ccf6))
+
 ## [0.1.207](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.206...v0.1.207) (2026-12-01)
 
 
