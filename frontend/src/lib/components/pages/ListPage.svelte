@@ -808,7 +808,9 @@
 						}
 						if (!dialogOpen) openPending();
 					} else {
-						toast.error(syncResult.message || t(ERR.CODEUNIT_FAILED));
+						// an error stays in the dialog until the user closes it (Close or Esc)
+						progressError = syncResult.message || t(ERR.CODEUNIT_FAILED);
+						progressModalOpen = true;
 					}
 				}
 			}, jobSelection, isFunction ? 'function' : isReport ? 'report' : 'codeunit', isFunction ? runObject : undefined, {
@@ -839,12 +841,10 @@
 				markRecords((result as { data?: Record<string, unknown> }).data?.mark);
 			}
 		} catch (err) {
-			// an error with details (the G/L entries of a posting that does not balance) stays in
-			// the dialog with Show Entries; others are a toast
-			if (progressErrorDetails) return;
-			const errMsg = err instanceof Error ? err.message : 'Unknown error';
-			progressModalOpen = false;
-			toast.error(errMsg);
+			// every error stays in the dialog until the user closes it (Close or Esc) — a long job
+			// may fail while nobody watches; one with details has Show Entries too
+			if (!progressError) progressError = err instanceof Error ? err.message : t(ERR.CODEUNIT_FAILED);
+			progressModalOpen = true;
 		}
 	}
 
@@ -4297,7 +4297,7 @@
 	progress={progressValue}
 	error={progressError}
 	errorDetails={progressErrorDetails}
-	onCloseError={progressErrorDetails ? () => { progressModalOpen = false; progressError = ''; progressErrorDetails = null; } : undefined}
+	onCloseError={() => { progressModalOpen = false; progressError = ''; progressErrorDetails = null; }}
 	confirmMode={progressConfirmMode}
 	confirmMessage={progressConfirmMessage}
 	onConfirmResponse={confirmResponseCallback}

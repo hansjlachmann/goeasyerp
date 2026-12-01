@@ -166,7 +166,9 @@
 							if (syncResult.dialog) dialog = syncResult.dialog;
 							else toast.success(syncResult.message || t(MSG.CODEUNIT_SUCCESS));
 						} else {
-							toast.error(syncResult.message || t(ERR.CODEUNIT_FAILED));
+							// an error stays in the dialog until the user closes it (Close or Esc)
+							progressError = syncResult.message || t(ERR.CODEUNIT_FAILED);
+							progressOpen = true;
 						}
 					}
 				},
@@ -195,15 +197,14 @@
 			if (!opens && (!quiet || refresh)) ondone?.(refresh);
 			return resultData;
 		} catch (err) {
-			// an error with details (the G/L entries of a posting that does not balance) stays in
-			// the dialog with Show Entries; others are a toast
-			if (progressErrorDetails) return;
-			progressOpen = false;
-			toast.error(err instanceof Error ? err.message : t(ERR.CODEUNIT_FAILED));
+			// every error stays in the dialog until the user closes it (Close or Esc) — a long job
+			// may fail while nobody watches; one with details has Show Entries too
+			if (!progressError) progressError = err instanceof Error ? err.message : t(ERR.CODEUNIT_FAILED);
+			progressOpen = true;
 		}
 	}
 
-	// closes the dialog of an error with details
+	// closes the dialog of an error
 	function closeError() {
 		progressOpen = false;
 		progressError = '';
@@ -218,7 +219,7 @@
 	progress={progressValue}
 	error={progressError}
 	errorDetails={progressErrorDetails}
-	onCloseError={progressErrorDetails ? closeError : undefined}
+	onCloseError={closeError}
 	confirmMode={confirmMode}
 	confirmMessage={confirmMessage}
 	onConfirmResponse={confirmCallback}
