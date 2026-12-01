@@ -650,9 +650,14 @@ func (salesLineLogic) OnValidate_Price_group_code(rec *gtables.SalesLine) error 
 
 // OnValidate_Work_type_code: a resource's price and cost for the work type, and its unit of
 // measure
-// OnValidate_Project_no: a reserved line keeps its project; the unit price for the project
+// OnValidate_Project_no: not a blocked project; a reserved line keeps its project; the unit price
+// for the project
 func (salesLineLogic) OnValidate_Project_no(rec *gtables.SalesLine) error {
 	err0 := rec.TestField("drop_shipment", false)
+	if err0 != nil {
+		return err0
+	}
+	err0 = TestProjectNotBlocked(rec, rec.Project_no)
 	if err0 != nil {
 		return err0
 	}

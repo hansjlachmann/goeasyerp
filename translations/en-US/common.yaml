@@ -455,6 +455,14 @@ common:
 
   # Menu items
   menu:
+    vat_register: "VAT Register"
+    resource_cost_breakdown: "Resource - Cost Breakdown"
+    resource_statistics: "Resource Statistics"
+    resource_usage: "Resource Usage"
+    resource_price_list: "Resource - Price List"
+    fixed_asset_acquisition_list: "Fixed Asset - Acquisition List"
+    fixed_asset_document_nos: "Fixed Asset Document Nos."
+    fa_posting_group_net_change: "FA Posting Group - Net Change"
     inventory_transaction_detail: "Inventory - Transaction Detail"
     inventory_availability_plan: "Inventory - Availability Plan"
     inventory_order_details: "Inventory Order Details"

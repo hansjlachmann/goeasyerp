@@ -1095,9 +1095,14 @@ func getPurchLineFAPostingGroup(rec *gtables.PurchaseLine) error {
 
 // OnValidate_Fa_posting_type: a fixed asset line posts an acquisition cost or a maintenance (its
 // accounts' posting groups); other lines have none of the FA fields
-// OnValidate_Project_no: not on fixed asset lines; a reserved line keeps its project
+// OnValidate_Project_no: not a blocked project, not on fixed asset lines; a reserved line keeps its
+// project
 func (purchaseLineLogic) OnValidate_Project_no(rec *gtables.PurchaseLine) error {
 	err0 := testPurchLineNotDropShipment(rec, "project_no")
+	if err0 != nil {
+		return err0
+	}
+	err0 = TestProjectNotBlocked(rec, rec.Project_no)
 	if err0 != nil {
 		return err0
 	}

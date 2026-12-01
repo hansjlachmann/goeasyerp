@@ -32,6 +32,19 @@ reports:
       NAME: "Navn"
       TO: "til"
       TOTAL_POSTING: "Sum bokføringskontoer"
+  "13":
+    caption: "Mva.-register"
+    texts:
+      TITLE: "Mva.-register"
+      AMOUNT: "Beløp"
+      BASE: "Grunnlag"
+      BILL_TO_PAY_TO_NO: "Faktura-/betalingsnr."
+      DOCUMENT_TYPE: "Bilagstype"
+      ENTRY_NO: "Løpenr."
+      REGISTER: "Journal"
+      REGISTER_TOTAL: "Sum journal"
+      TAX_BUS_POSTING_GROUP: "Mva.-bokføringsgruppe forretning"
+      TAX_PROD_POSTING_GROUP: "Mva.-bokføringsgruppe produkt"
   "36":
     caption: "Regnskapsårssaldo"
     texts:
@@ -560,6 +573,53 @@ reports:
       PAYMENT_TO_VENDOR: "Betaling til leverandør %1"
       PAYMENT_OF: "Betaling av %1 %2"
       ALREADY_APPLIED: "Utligningsbilagsnr. er allerede utlignet mot %1 %2 for leverandør %3."
+  "1104":
+    caption: "Ressurs - kostfordeling"
+    texts:
+      TITLE: "Ressurs - kostfordeling"
+      DIRECT_COST: "Direkte kost"
+      NO_WORK_TYPE: "(ingen arbeidstype)"
+      PERIOD: "Periode: %1"
+      RESOURCE_TOTAL: "Sum ressurs"
+  "1105":
+    caption: "Ressursstatistikk"
+    texts:
+      TITLE: "Ressursstatistikk"
+      NAME: "Navn"
+      PERIOD: "Periode: %1"
+      PROFIT: "Fortjeneste"
+      PROFIT_PCT: "Fortjeneste %"
+      SALES_PRICE: "Salg (pris)"
+      SALES_QTY: "Salg (antall)"
+      USAGE_COST: "Forbruk (kost)"
+      USAGE_PRICE: "Forbruk (pris)"
+      USAGE_QTY: "Forbruk (antall)"
+  "1106":
+    caption: "Ressursforbruk"
+    texts:
+      TITLE: "Ressursforbruk"
+      BALANCE: "Gjenstående kapasitet"
+      CAPACITY: "Kapasitet"
+      NAME: "Navn"
+      PERIOD: "Periode: %1"
+      USAGE_PCT: "Forbruk %"
+      USAGE_QTY: "Forbruk (antall)"
+  "1115":
+    caption: "Ressurs - prisliste"
+    options:
+      project_no: "Prosjektnr."
+      work_type_code: "Arbeidstype"
+      currency_code: "Valutakode"
+    texts:
+      TITLE: "Ressurs - prisliste"
+      CURRENCY: "Valuta"
+      NAME: "Navn"
+      PRICE_FROM: "Pris fra"
+      PRICE_OF_ALL: "Alle ressurser"
+      PRICE_OF_GROUP: "Ressursgruppe %1"
+      PRICE_OF_PROJECT: "%1, prosjekt %2"
+      PRICE_OF_RESOURCE: "Ressurs"
+      PROJECT: "Prosjekt"
   "1401":
     caption: "Sjekk"
     options:
@@ -1277,6 +1337,45 @@ reports:
     caption: "Datokomprimer ressursposter"
     texts:
       WINDOW: "Datokomprimerer ressursposter...\n\nRessursnr.           #1##########\nDato                 #2######\n\nAntall nye poster    #3######\nAntall slettet       #4######"
+  "5608":
+    caption: "Anleggsmiddel - anskaffelsesliste"
+    options:
+      depreciation_book: "Avskrivningsprofil"
+      starting_date: "Startdato"
+      ending_date: "Sluttdato"
+      include_disposed_assets: "Ta med avhendede anleggsmidler"
+    texts:
+      TITLE: "Anleggsmiddel - anskaffelsesliste"
+      FA_LOCATION: "Anleggslokasjon"
+      PERIOD: "Periode: %1"
+      VENDOR_NO: "Leverandørnr."
+  "5609":
+    caption: "Anleggsmiddel - bilagsnumre"
+    texts:
+      TITLE: "Anleggsmiddel - bilagsnumre"
+      AMOUNT: "Beløp"
+      DEPRECIATION_BOOK: "Avskrivningsprofil"
+      DOCUMENT_NO_ON_TWO_DATES: "Bilagsnr. %1 er brukt på mer enn én bokføringsdato."
+      ENTRY_NO: "Løpenr."
+      FA_NO: "Anleggsnr."
+      FA_POSTING_TYPE: "Anleggsbokføringstype"
+      GAP_BETWEEN: "Det er et hull i nummerserien mellom %1 og %2."
+  "5611":
+    caption: "Anleggsbokføringsgruppe - bevegelse"
+    options:
+      depreciation_book: "Avskrivningsprofil"
+      starting_date: "Startdato"
+      ending_date: "Sluttdato"
+    texts:
+      TITLE: "Anleggsbokføringsgruppe - bevegelse"
+      ACCOUNT_NAME: "Kontonavn"
+      ACCOUNT_NO: "Kontonr."
+      BAL_DISPOSAL: "Mot. avhending"
+      DISPOSAL: "Avhending"
+      FA_POSTING_TYPE: "Anleggsbokføringstype"
+      NET_CHANGE: "Bevegelse"
+      PERIOD: "Periode: %1"
+      POSTING_CATEGORY: "Bokføringskategori"
   "5696":
     caption: "Datokomprimer anleggsposter"
     texts:

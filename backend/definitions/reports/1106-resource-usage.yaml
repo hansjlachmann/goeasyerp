@@ -1,0 +1,62 @@
+# Report 1106 Resource Usage: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 1106
+  name: Resource Usage
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Resource
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 124, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 124}
+            - {value: today, x: 126, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 126, y: 4, width: 50, align: right}
+            - {page_no: true, x: 176, y: 4, width: 10, align: right}
+            - {value: user_id, x: 126, y: 8, width: 60, align: right}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 186, wrap: true}
+        - type: header
+          print_if: period_text
+          height: 5
+          elements:
+            - {value: period_text, x: 0, y: 0, width: 186}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: NO, x: 0, y: 1, width: 20, bold: true, wrap: true}
+            - {text: NAME, x: 21, y: 1, width: 60, bold: true, wrap: true}
+            - {text: CAPACITY, x: 82, y: 1, width: 24, align: right, bold: true, wrap: true}
+            - {text: USAGE_QTY, x: 107, y: 1, width: 24, align: right, bold: true, wrap: true}
+            - {text: BALANCE, x: 132, y: 1, width: 26, align: right, bold: true, wrap: true}
+            - {text: USAGE_PCT, x: 159, y: 1, width: 27, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 4.2
+          elements:
+            - {field: "no", x: 0, y: 0, width: 20}
+            - {field: name, x: 21, y: 0, width: 60}
+            - {field: capacity, x: 82, y: 0, width: 24, align: right, decimal_places: "0:5"}
+            - {field: usage_qty, x: 107, y: 0, width: 24, align: right, decimal_places: "0:5"}
+            - {value: balance, x: 132, y: 0, width: 26, align: right, decimal_places: "0:5"}
+            - {value: usage_pct, x: 159, y: 0, width: 27, align: right, decimal_places: "1:1"}
+        - type: footer
+          height: 7
+          elements:
+            - {line: true, x: 82, y: 0.5, width: 104}
+            - {text: TOTAL, x: 21, y: 1, width: 60, bold: true}
+            - {value: total_capacity, x: 82, y: 1, width: 24, align: right, bold: true, decimal_places: "0:5"}
+            - {value: total_usage, x: 107, y: 1, width: 24, align: right, bold: true, decimal_places: "0:5"}
+            - {value: total_balance, x: 132, y: 1, width: 26, align: right, bold: true, decimal_places: "0:5"}
+            - {value: total_usage_pct, x: 159, y: 1, width: 27, align: right, bold: true, decimal_places: "1:1"}

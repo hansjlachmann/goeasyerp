@@ -65,6 +65,11 @@ func (c *GenJnlCheckLine) RunCheck(rec *gtables.GenJournalLine) error {
 	if err != nil {
 		return err
 	}
+	// a blocked project takes no postings (also a line written before it was blocked)
+	err = tables.TestProjectNotBlocked(rec, rec.Project_no)
+	if err != nil {
+		return err
+	}
 	if isCustVendFA(int(rec.Account_type)) && isCustVendFA(int(rec.Bal_account_type)) {
 		return apperrors.JnlAccountTypes(jnlLine, "account_type", "bal_account_type")
 	}

@@ -32,6 +32,19 @@ reports:
       NAME: "Name"
       TO: "to"
       TOTAL_POSTING: "Total of the posting accounts"
+  "13":
+    caption: "VAT Register"
+    texts:
+      TITLE: "VAT Register"
+      AMOUNT: "Amount"
+      BASE: "Base"
+      BILL_TO_PAY_TO_NO: "Bill-to/Pay-to No."
+      DOCUMENT_TYPE: "Document Type"
+      ENTRY_NO: "Entry No."
+      REGISTER: "Register"
+      REGISTER_TOTAL: "Register total"
+      TAX_BUS_POSTING_GROUP: "VAT Bus. Posting Group"
+      TAX_PROD_POSTING_GROUP: "VAT Prod. Posting Group"
   "36":
     caption: "Fiscal Year Balance"
     texts:
@@ -560,6 +573,53 @@ reports:
       PAYMENT_TO_VENDOR: "Payment to vendor %1"
       PAYMENT_OF: "Payment of %1 %2"
       ALREADY_APPLIED: "Applies-to Doc. No. is already applied to %1 %2 for vendor %3."
+  "1104":
+    caption: "Resource - Cost Breakdown"
+    texts:
+      TITLE: "Resource - Cost Breakdown"
+      DIRECT_COST: "Direct Cost"
+      NO_WORK_TYPE: "(no work type)"
+      PERIOD: "Period: %1"
+      RESOURCE_TOTAL: "Resource total"
+  "1105":
+    caption: "Resource Statistics"
+    texts:
+      TITLE: "Resource Statistics"
+      NAME: "Name"
+      PERIOD: "Period: %1"
+      PROFIT: "Profit"
+      PROFIT_PCT: "Profit %"
+      SALES_PRICE: "Sales (Price)"
+      SALES_QTY: "Sales (Qty.)"
+      USAGE_COST: "Usage (Cost)"
+      USAGE_PRICE: "Usage (Price)"
+      USAGE_QTY: "Usage (Qty.)"
+  "1106":
+    caption: "Resource Usage"
+    texts:
+      TITLE: "Resource Usage"
+      BALANCE: "Capacity Left"
+      CAPACITY: "Capacity"
+      NAME: "Name"
+      PERIOD: "Period: %1"
+      USAGE_PCT: "Usage %"
+      USAGE_QTY: "Usage (Qty.)"
+  "1115":
+    caption: "Resource - Price List"
+    options:
+      project_no: "Project No."
+      work_type_code: "Work Type"
+      currency_code: "Currency Code"
+    texts:
+      TITLE: "Resource - Price List"
+      CURRENCY: "Currency"
+      NAME: "Name"
+      PRICE_FROM: "Price from"
+      PRICE_OF_ALL: "All resources"
+      PRICE_OF_GROUP: "Resource group %1"
+      PRICE_OF_PROJECT: "%1, project %2"
+      PRICE_OF_RESOURCE: "Resource"
+      PROJECT: "Project"
   "1401":
     caption: "Check"
     options:
@@ -1277,6 +1337,45 @@ reports:
     caption: "Date Compress Resource Ledger"
     texts:
       WINDOW: "Date compressing resource ledger entries...\n\nResource No.         #1##########\nDate                 #2######\n\nNo. of new entries   #3######\nNo. of entries del.  #4######"
+  "5608":
+    caption: "Fixed Asset - Acquisition List"
+    options:
+      depreciation_book: "Depreciation Book"
+      starting_date: "Starting Date"
+      ending_date: "Ending Date"
+      include_disposed_assets: "Include Disposed Assets"
+    texts:
+      TITLE: "Fixed Asset - Acquisition List"
+      FA_LOCATION: "FA Location"
+      PERIOD: "Period: %1"
+      VENDOR_NO: "Vendor No."
+  "5609":
+    caption: "Fixed Asset Document Nos."
+    texts:
+      TITLE: "Fixed Asset Document Nos."
+      AMOUNT: "Amount"
+      DEPRECIATION_BOOK: "Depreciation Book"
+      DOCUMENT_NO_ON_TWO_DATES: "Document No. %1 is used on more than one posting date."
+      ENTRY_NO: "Entry No."
+      FA_NO: "FA No."
+      FA_POSTING_TYPE: "FA Posting Type"
+      GAP_BETWEEN: "There is a gap in the number series between %1 and %2."
+  "5611":
+    caption: "FA Posting Group - Net Change"
+    options:
+      depreciation_book: "Depreciation Book"
+      starting_date: "Starting Date"
+      ending_date: "Ending Date"
+    texts:
+      TITLE: "FA Posting Group - Net Change"
+      ACCOUNT_NAME: "Account Name"
+      ACCOUNT_NO: "Account No."
+      BAL_DISPOSAL: "Bal. Disposal"
+      DISPOSAL: "Disposal"
+      FA_POSTING_TYPE: "FA Posting Type"
+      NET_CHANGE: "Net Change"
+      PERIOD: "Period: %1"
+      POSTING_CATEGORY: "Posting Category"
   "5696":
     caption: "Date Compress FA Ledger"
     texts:

@@ -455,6 +455,14 @@ common:
 
   # Menu items
   menu:
+    vat_register: "Momsregister"
+    resource_cost_breakdown: "Ressource - omkostningsfordeling"
+    resource_statistics: "Ressourcestatistik"
+    resource_usage: "Ressourceforbrug"
+    resource_price_list: "Ressource - prisliste"
+    fixed_asset_acquisition_list: "Anlæg - anskaffelsesliste"
+    fixed_asset_document_nos: "Anlæg - bilagsnumre"
+    fa_posting_group_net_change: "Anlægsbogføringsgruppe - bevægelse"
     inventory_transaction_detail: "Lager - transaktionsdetaljer"
     inventory_availability_plan: "Lager - disponeringsplan"
     inventory_order_details: "Lager - ordredetaljer"

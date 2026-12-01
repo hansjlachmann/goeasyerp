@@ -1,0 +1,73 @@
+# Report 1104 Resource - Cost Breakdown: the printed layout (sections per data item, positions in mm from the
+# section's top left corner inside the margins; see business-logic/reports/layout.go)
+report:
+  id: 1104
+  name: Resource - Cost Breakdown
+  page:
+    size: A4
+    orientation: portrait
+    margins: {top: 12, bottom: 12, left: 12, right: 12}
+  font_size: 8
+  data_items:
+    - name: Resource
+      sections:
+        - type: header
+          print_on_every_page: true
+          height: 14
+          elements:
+            - {text: TITLE, x: 0, y: 0, width: 124, bold: true, size: 10}
+            - {value: company_name, x: 0, y: 5, width: 124}
+            - {value: today, x: 126, y: 0, width: 60, align: right}
+            - {text: PAGE, x: 126, y: 4, width: 50, align: right}
+            - {page_no: true, x: 176, y: 4, width: 10, align: right}
+            - {value: user_id, x: 126, y: 8, width: 60, align: right}
+        - type: header
+          print_if: filter_text
+          height: 5
+          elements:
+            - {value: filter_text, x: 0, y: 0, width: 186, wrap: true}
+        - type: header
+          print_if: period_text
+          height: 5
+          elements:
+            - {value: period_text, x: 0, y: 0, width: 186}
+        - type: header
+          print_on_every_page: true
+          height: 9
+          elements:
+            - {text: WORK_TYPE, x: 0, y: 1, width: 25, bold: true, wrap: true}
+            - {text: DESCRIPTION, x: 26, y: 1, width: 70, bold: true, wrap: true}
+            - {text: QUANTITY, x: 97, y: 1, width: 26, align: right, bold: true, wrap: true}
+            - {text: DIRECT_COST, x: 124, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {text: TOTAL_COST, x: 155, y: 1, width: 31, align: right, bold: true, wrap: true}
+            - {line: true, x: 0, y: 7.5}
+        - type: body
+          height: 6
+          elements:
+            - {field: "no", x: 0, y: 1, width: 25, bold: true}
+            - {field: name, x: 26, y: 1, width: 100, bold: true}
+        - type: footer
+          height: 8
+          elements:
+            - {line: true, x: 124, y: 1, width: 62}
+            - {text: TOTAL, x: 26, y: 2, width: 70, bold: true}
+            - {value: total_direct_cost, x: 124, y: 2, width: 30, align: right, bold: true}
+            - {value: total_cost, x: 155, y: 2, width: 31, align: right, bold: true}
+
+    - name: WorkType
+      sections:
+        - type: body
+          height: 4.2
+          elements:
+            - {value: work_type_code, x: 0, y: 0, width: 25}
+            - {value: work_type_description, x: 26, y: 0, width: 70}
+            - {value: quantity, x: 97, y: 0, width: 26, align: right, decimal_places: "0:5"}
+            - {value: direct_cost, x: 124, y: 0, width: 30, align: right}
+            - {value: cost, x: 155, y: 0, width: 31, align: right}
+        - type: footer
+          height: 7
+          elements:
+            - {line: true, x: 124, y: 0.5, width: 62}
+            - {text: RESOURCE_TOTAL, x: 26, y: 1.5, width: 70}
+            - {value: res_direct_cost, x: 124, y: 1.5, width: 30, align: right}
+            - {value: res_total_cost, x: 155, y: 1.5, width: 31, align: right}
