@@ -125,6 +125,13 @@ func (or *ObjectRegistry) InitializeCompanyTablesWithDBType(db *sql.DB, companyN
 				continue
 			}
 
+			// Text columns whose field length grew in the definition (PostgreSQL)
+			err = widenColumns(db, fullTableName, schemaColumns, dbType)
+			if err != nil {
+				failedTables = append(failedTables, fmt.Sprintf("Table %d (%s): %v", tableID, tableDef.GetTableName(), err))
+				continue
+			}
+
 			// Also fix any existing NULL values in TEXT/INTEGER columns
 			var fieldTypes map[string]ftables.FieldType
 			if hasNumbers {
