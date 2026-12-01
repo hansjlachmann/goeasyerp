@@ -84,6 +84,11 @@ func (r *importConsolidationDB) onAfterGetRecord(busUnit *gtables.BusinessUnit, 
 	if err != nil {
 		return err
 	}
+	addCurrency := consolidation.SubsidiaryAddCurrency(run, subsidiary)
+	err = consolidation.CheckDataSource(run, busUnit, addCurrency)
+	if err != nil {
+		return err
+	}
 	c := &consolidation.Consolidation{Src: run, BusUnit: busUnit, DocNo: r.docNo, SourceCode: r.sourceCode,
 		StartDate: r.startDate, EndDate: r.endDate, UseBusUnitDates: true, PerDay: r.perDay, PerDept: r.perDept, PerProj: r.perProj,
 		MapDimension1: func(code types.Code) (types.Code, error) {
@@ -125,6 +130,10 @@ func (r *importConsolidationDB) onAfterGetRecord(busUnit *gtables.BusinessUnit, 
 			if r.perDay {
 				r.window.Update(3, group.PostingDate)
 			}
+			err = consolidation.CheckHistoricalRate(busUnit, acc, group, addCurrency)
+			if err != nil {
+				return err
+			}
 			err = postGroup(c, acc, group)
 			if err != nil {
 				return err
@@ -139,12 +148,10 @@ func (r *importConsolidationDB) onAfterGetRecord(busUnit *gtables.BusinessUnit, 
 	return nil
 }
 
-// postGroup posts a group's debit and credit (Historical Rate: in the additional currency)
+// postGroup posts a group's debit and credit — in the additional currency for a unit whose Data
+// Source is ACY and for an account at the historical rate
 func postGroup(c *consolidation.Consolidation, acc consolidation.SubsidAccount, group *consolidation.Group) error {
-	debit, credit := group.DebitAmount, group.CreditAmount
-	if acc.Method == consolidation.HistoricalRate {
-		debit, credit = group.AcyDebitAmount, group.AcyCreditAmount
-	}
+	debit, credit := group.Amounts(consolidation.UseAcy(c.BusUnit), acc.Method)
 	if !debit.IsZero() {
 		err := c.PostEntry(acc, group, debit)
 		if err != nil {

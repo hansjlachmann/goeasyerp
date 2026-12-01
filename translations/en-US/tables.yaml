@@ -6553,6 +6553,11 @@ tables:
       name: "Name"
       company_name: "Company Name"
       currency_code: "Currency Code"
+      data_source: "Data Source"
+    options:
+      data_source:
+        local_currency_lcy: "Local Currency (LCY)"
+        additional_reporting_currency_acy: "Additional Reporting Currency (ACY)"
   reservation_setup:
     caption: "Reservation Setup"
     fields:

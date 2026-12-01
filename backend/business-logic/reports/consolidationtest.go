@@ -171,6 +171,11 @@ func (r *consolidationTest) checkDatabase(run *Run, busUnit *gtables.BusinessUni
 	if err != nil {
 		return err
 	}
+	addCurrency := consolidation.SubsidiaryAddCurrency(run, subsidiary)
+	err = consolidation.CheckDataSource(run, busUnit, addCurrency)
+	if err != nil {
+		return err
+	}
 	c := &consolidation.Consolidation{BusUnit: busUnit, StartDate: r.startDate, EndDate: r.endDate, UseBusUnitDates: true}
 	subsidGLAcc.SetCurrentKey("no")
 	for found := subsidGLAcc.FindSet(); found; found = subsidGLAcc.Next() {
@@ -179,7 +184,12 @@ func (r *consolidationTest) checkDatabase(run *Run, busUnit *gtables.BusinessUni
 		glEntry.ChangeCompany(subsidiary)
 		glEntry.SetRange("gl_account_no", subsidGLAcc.No)
 		glEntry.SetRange("posting_date", c.PeriodStart(), c.PeriodEnd())
+		acc := consolidation.SubsidAccount{No: subsidGLAcc.No, Method: consolidation.AccountMethod(subsidGLAcc.Consol_currency_val_method, subsidGLAcc.Income_balance)}
 		for _, group := range consolidation.Groups(glEntry, r.perDay, r.perDept, r.perProj) {
+			err = consolidation.CheckHistoricalRate(busUnit, acc, group, addCurrency)
+			if err != nil {
+				return err
+			}
 			amount := group.DebitAmount.Sub(group.CreditAmount)
 			if amount.IsZero() {
 				continue

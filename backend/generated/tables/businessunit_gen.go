@@ -26,6 +26,7 @@
 //	OnValidate_Name(rec *gtables.BusinessUnit) error
 //	OnValidate_Company_name(rec *gtables.BusinessUnit) error
 //	OnValidate_Currency_code(rec *gtables.BusinessUnit) error
+//	OnValidate_Data_source(rec *gtables.BusinessUnit) error
 package tables
 
 import (
@@ -44,24 +45,46 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 )
 
+// ========================================
+// Option Field Type Definitions
+// ========================================
+
+// BusinessUnitData_source represents the data_source option field
+type BusinessUnitData_source int
+
+// String returns the text representation of BusinessUnitData_source
+func (o BusinessUnitData_source) String() string {
+	options := []string{"Local Currency (LCY)", "Additional Reporting Currency (ACY)"}
+	if o >= 0 && int(o) < len(options) {
+		return options[o]
+	}
+	return ""
+}
+
+// IsValid checks if the BusinessUnitData_source value is within valid range
+func (o BusinessUnitData_source) IsValid() bool {
+	return o >= 0 && o < 2
+}
+
 // BusinessUnit represents Table 220: Business_Unit
 // (generated from the table definition). Its business logic — the table and field
 // triggers — is in business-logic/tables, registered with RegisterBusinessUnitLogic.
 type BusinessUnit struct {
-	Code                         types.Code    `db:"code,pk"`
-	Consolidate                  bool          `db:"consolidate"`
-	Consolidation_pct            types.Decimal `db:"consolidation_pct"`
-	Starting_date                types.Date    `db:"starting_date"`
-	Ending_date                  types.Date    `db:"ending_date"`
-	Income_currency_factor       types.Decimal `db:"income_currency_factor"`
-	Balance_currency_factor      types.Decimal `db:"balance_currency_factor"`
-	Exch_rate_loss_acc           types.Code    `db:"exch_rate_loss_acc"`
-	Exch_rate_gains_acc          types.Code    `db:"exch_rate_gains_acc"`
-	Residual_account             types.Code    `db:"residual_account"`
-	Last_balance_currency_factor types.Decimal `db:"last_balance_currency_factor"`
-	Name                         types.Text    `db:"name"`
-	Company_name                 types.Text    `db:"company_name"`
-	Currency_code                types.Code    `db:"currency_code"`
+	Code                         types.Code              `db:"code,pk"`
+	Consolidate                  bool                    `db:"consolidate"`
+	Consolidation_pct            types.Decimal           `db:"consolidation_pct"`
+	Starting_date                types.Date              `db:"starting_date"`
+	Ending_date                  types.Date              `db:"ending_date"`
+	Income_currency_factor       types.Decimal           `db:"income_currency_factor"`
+	Balance_currency_factor      types.Decimal           `db:"balance_currency_factor"`
+	Exch_rate_loss_acc           types.Code              `db:"exch_rate_loss_acc"`
+	Exch_rate_gains_acc          types.Code              `db:"exch_rate_gains_acc"`
+	Residual_account             types.Code              `db:"residual_account"`
+	Last_balance_currency_factor types.Decimal           `db:"last_balance_currency_factor"`
+	Name                         types.Text              `db:"name"`
+	Company_name                 types.Text              `db:"company_name"`
+	Currency_code                types.Code              `db:"currency_code"`
+	Data_source                  BusinessUnitData_source `db:"data_source"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -98,6 +121,19 @@ const BusinessUnitTableID = 220
 const BusinessUnitTableName = "Business_Unit"
 
 // ========================================
+// Option Field Namespaces
+// ========================================
+
+// BusinessUnit_Data_source provides named constants for the data_source option field (FieldName.OptionValue syntax)
+var BusinessUnit_Data_source = struct {
+	LocalCurrencyLCY               BusinessUnitData_source
+	AdditionalReportingCurrencyACY BusinessUnitData_source
+}{
+	LocalCurrencyLCY:               0,
+	AdditionalReportingCurrencyACY: 1,
+}
+
+// ========================================
 // Field numbers (field IDs)
 // ========================================
 
@@ -118,6 +154,7 @@ var BusinessUnit_FieldNo = struct {
 	Name                         int
 	Company_name                 int
 	Currency_code                int
+	Data_source                  int
 }{
 	Code:                         1,
 	Consolidate:                  2,
@@ -133,6 +170,7 @@ var BusinessUnit_FieldNo = struct {
 	Name:                         12,
 	Company_name:                 13,
 	Currency_code:                14,
+	Data_source:                  15,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -484,7 +522,8 @@ func GetBusinessUnitTableSchema() string {
 		last_balance_currency_factor TEXT DEFAULT 1,
 		name TEXT(30),
 		company_name TEXT(100),
-		currency_code TEXT(10)
+		currency_code TEXT(10),
+		data_source INTEGER CHECK (data_source >= 0 AND data_source <= 1)
 	`
 }
 
@@ -504,7 +543,8 @@ func GetBusinessUnitPostgresTableSchema() string {
 		last_balance_currency_factor NUMERIC DEFAULT 1,
 		name VARCHAR(30),
 		company_name VARCHAR(100),
-		currency_code VARCHAR(10)
+		currency_code VARCHAR(10),
+		data_source INTEGER CHECK (data_source >= 0 AND data_source <= 1)
 	`
 }
 
@@ -522,6 +562,12 @@ func (t *BusinessUnit) GetCaption(language string) string {
 func (t *BusinessUnit) GetFieldCaption(fieldName, language string) string {
 	ts := i18n.GetInstance()
 	return ts.FieldCaption("Business_Unit", fieldName, language)
+}
+
+// GetOptionCaption returns the option field value caption in the specified language
+func (t *BusinessUnit) GetOptionCaption(fieldName, optionValue, language string) string {
+	ts := i18n.GetInstance()
+	return ts.OptionCaption("Business_Unit", fieldName, optionValue, language)
 }
 
 // CreateTable creates the Business_Unit table for the specified company (SQLite)
@@ -1540,6 +1586,7 @@ func (t *BusinessUnit) Init() {
 	t.Name = *new(types.Text)
 	t.Company_name = *new(types.Text)
 	t.Currency_code = *new(types.Code)
+	t.Data_source = 0
 	t.applyDefaults()
 }
 
@@ -1630,6 +1677,8 @@ func (t *BusinessUnit) fieldRef(i int) any {
 		return &t.Company_name
 	case 13:
 		return &t.Currency_code
+	case 14:
+		return &t.Data_source
 	}
 	return nil
 }
@@ -1847,6 +1896,21 @@ var businessUnitFields = &tables.TableFields{
 			Trigger:  "OnValidate_Currency_code",
 			Relation: true,
 		},
+		{
+			Info: tables.FieldInfo{
+				No:         15,
+				Name:       "data_source",
+				Type:       tables.FieldTypeOption,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindOption,
+			Trigger: "OnValidate_Data_source",
+			Options: []string{"Local Currency (LCY)", "Additional Reporting Currency (ACY)"},
+		},
 	},
 }
 
@@ -1877,7 +1941,9 @@ func (t *BusinessUnit) GetFlowFields() []string {
 
 // GetOptionFields returns Option field names mapped to their option values
 func (t *BusinessUnit) GetOptionFields() map[string][]string {
-	return map[string][]string{}
+	return map[string][]string{
+		"data_source": {"Local Currency (LCY)", "Additional Reporting Currency (ACY)"},
+	}
 }
 
 // GetTableRelationFields returns fields that have table relations (foreign keys)

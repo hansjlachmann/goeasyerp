@@ -17,16 +17,21 @@ import (
 // dates as YYYY-MM-DD, amounts with a point:
 //
 //	<company> <starting date> <ending date> <per day 0/1> <per dimension 1 0/1> <per dimension 2 0/1>
+//	  [<amounts in the additional reporting currency 1> <its currency code>]
 //	A <G/L account no.> <consol. debit acc.> <consol. credit acc.> <method 1 current, 2 historical, 3 manual rate>
 //	E <G/L account no.> <posting date> <debit amount> <credit amount> <dimension 1 code> <dimension 2 code>
 //
-// An account's A line comes before its E lines.
+// An account's A line comes before its E lines. The header's last two fields are written only
+// for a file in the additional reporting currency; a file without them is in local currency.
 
 // FileHeader is the first line of a consolidation file
 type FileHeader struct {
 	CompanyName              string
 	StartDate, EndDate       types.Date
 	PerDay, PerDept, PerProj bool
+	// AddCurrency: the amounts are in the company's additional reporting currency, CurrencyCode
+	AddCurrency  bool
+	CurrencyCode types.Code
 }
 
 // FileLine is an A line (an account: Account set) or an E line (its entries: Entry set)
@@ -49,7 +54,11 @@ type File struct {
 
 // WriteHeader writes the first line
 func (f *File) WriteHeader(h FileHeader) {
-	f.writeLine(h.CompanyName, h.StartDate.String(), h.EndDate.String(), flag(h.PerDay), flag(h.PerDept), flag(h.PerProj))
+	fields := []string{h.CompanyName, h.StartDate.String(), h.EndDate.String(), flag(h.PerDay), flag(h.PerDept), flag(h.PerProj)}
+	if h.AddCurrency {
+		fields = append(fields, "1", h.CurrencyCode.String())
+	}
+	f.writeLine(fields...)
 }
 
 // WriteAccount writes an A line
@@ -102,8 +111,15 @@ func ReadFile(data []byte) (FileHeader, []FileLine, error) {
 		if first {
 			first = false
 			fields := strings.Split(text, "\t")
-			if len(fields) != 6 {
+			if len(fields) != 6 && len(fields) != 8 {
 				return header, nil, unknownFormat()
+			}
+			if len(fields) == 8 {
+				header.AddCurrency = fields[6] == "1"
+				header.CurrencyCode = types.Code(strings.TrimSpace(fields[7]))
+				if fields[6] != "1" && fields[6] != "0" {
+					return header, nil, unknownFormat()
+				}
 			}
 			header.CompanyName = strings.TrimSpace(fields[0])
 			header.StartDate, _ = types.NewDateFromString(fields[1])

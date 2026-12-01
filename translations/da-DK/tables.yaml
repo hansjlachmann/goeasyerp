@@ -6553,6 +6553,11 @@ tables:
       name: "Navn"
       company_name: "Regnskabsnavn"
       currency_code: "Valutakode"
+      data_source: "Datakilde"
+    options:
+      data_source:
+        local_currency_lcy: "Lokal valuta (RV)"
+        additional_reporting_currency_acy: "Ekstra rapporteringsvaluta"
   reservation_setup:
     caption: "Reservationsopsætning"
     fields:

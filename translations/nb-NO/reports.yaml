@@ -2136,6 +2136,7 @@ reports:
       DIMENSION_1_NOT_HERE: "Dimensjon 1-verdier som ikke finnes i %1, men som er satt opp som konsolideringskoder i (%2)."
       DIMENSION_2_NOT_HERE: "Dimensjon 2-verdier som ikke finnes i %1, men som er satt opp som konsolideringskoder i (%2)."
       TITLE: "Konsolidering - test fil"
+      FILE_DATA_SOURCE: "Beløpene i filen er ikke i valutaen som datakilden til konsernenhet %1 krever. Eksporter filen med eller uten Beløp i tilleggsrapporteringsvaluta slik datakilden sier."
   "16":
     caption: "Konsolideringselimineringer"
     options:
@@ -2247,6 +2248,7 @@ reports:
       transfer_per_day: "Overfør per dag"
       transfer_per_dimension_1: "Overfør per Dimensjon 1"
       transfer_per_dimension_2: "Overfør per Dimensjon 2"
+      amounts_in_add_currency: "Beløp i tilleggsrapporteringsvaluta"
     texts:
       OPTIONS: "Alternativer"
       PAGE: "Side"
@@ -2265,6 +2267,8 @@ reports:
       DIFFERENT_METHODS: "Én %1 har en annen %2 enn en annen, i selskapet %3. Kontroller %4 og %5. Begge konsolideres til %6."
       WINDOW: "Behandler kontoplanen...\n\nNr.             #1##########\nDato            #2######"
       FILE_NAME: "Konsolidering %1.txt"
+      NO_ADD_CURRENCY: "Økonomioppsettet har ingen tilleggsrapporteringsvaluta å eksportere beløpene i."
+      HISTORICAL_NO_ADD_CURRENCY: "Finanskonto %1 verdsettes til historisk kurs, som konsoliderer beløpene i tilleggsrapporteringsvalutaen. Angi først en tilleggsrapporteringsvaluta i økonomioppsettet."
   "92":
     caption: "Importer konsolidering fra fil"
     options:
@@ -2287,6 +2291,7 @@ reports:
       E_LINE_INCONSISTENT: "E-linjen for konto %1 (linje %2) følger ikke A-linjen."
       DIFFERENT_METHODS: "Én %1 har en annen %2 enn en annen, i selskapet %3. Kontroller %4 og %5. Begge konsolideres til %6."
       WINDOW: "Konsoliderer selskap...\n\nKonsernenhetskode    #1##########\nLinjenummer          #4######\nFinanskontonr.       #2##########\nDato                 #3######"
+      FILE_DATA_SOURCE: "Beløpene i filen er ikke i valutaen som datakilden til konsernenhet %1 krever. Eksporter filen med eller uten Beløp i tilleggsrapporteringsvaluta slik datakilden sier."
   "94":
     caption: "Avslutt resultatregnskap"
     options:

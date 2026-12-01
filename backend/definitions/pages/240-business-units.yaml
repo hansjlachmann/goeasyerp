@@ -20,6 +20,8 @@ page:
           width: 200
         - source: currency_code
           width: 90
+        - source: data_source
+          width: 200
         - source: consolidate
           width: 90
         - source: consolidation_pct

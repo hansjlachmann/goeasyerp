@@ -62,6 +62,14 @@ func readConsolidationFile(run *Run) (consolidation.FileHeader, []consolidation.
 	if err != nil {
 		return header, nil, nil, err
 	}
+	// the file's amounts are in the currency the business unit's Data Source says
+	if header.AddCurrency != consolidation.UseAcy(busUnit) {
+		return header, nil, nil, system.Error(run.Text("FILE_DATA_SOURCE", busUnit.Code))
+	}
+	err = consolidation.CheckDataSource(run, busUnit, header.CurrencyCode)
+	if err != nil {
+		return header, nil, nil, err
+	}
 	return header, lines, busUnit, nil
 }
 

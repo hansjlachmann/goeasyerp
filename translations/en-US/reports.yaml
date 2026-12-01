@@ -2136,6 +2136,7 @@ reports:
       DIMENSION_1_NOT_HERE: "Dimension 1 values that are not in %1 but have been set up as consolidation codes in (%2)."
       DIMENSION_2_NOT_HERE: "Dimension 2 values that are not in %1 but have been set up as consolidation codes in (%2)."
       TITLE: "Consolidation - Test File"
+      FILE_DATA_SOURCE: "The amounts of the file are not in the currency that the Data Source of business unit %1 asks for. Export the file with or without Amounts in Additional Reporting Currency as the Data Source says."
   "16":
     caption: "G/L Consolidation Eliminations"
     options:
@@ -2247,6 +2248,7 @@ reports:
       transfer_per_day: "Transfer per Day"
       transfer_per_dimension_1: "Transfer per Dimension 1"
       transfer_per_dimension_2: "Transfer per Dimension 2"
+      amounts_in_add_currency: "Amounts in Additional Reporting Currency"
     texts:
       OPTIONS: "Options"
       PAGE: "Page"
@@ -2265,6 +2267,8 @@ reports:
       DIFFERENT_METHODS: "One %1 has a different %2 than another, in company %3. Check %4 and %5. They both consolidate to %6."
       WINDOW: "Processing the chart of accounts...\n\nNo.             #1##########\nDate            #2######"
       FILE_NAME: "Consolidation %1.txt"
+      NO_ADD_CURRENCY: "The General Ledger Setup has no Additional Reporting Currency to export the amounts in."
+      HISTORICAL_NO_ADD_CURRENCY: "G/L account %1 is valued at the historical rate, which consolidates the amounts in the additional reporting currency. Enter an Additional Reporting Currency in the General Ledger Setup first."
   "92":
     caption: "Import Consolidation from File"
     options:
@@ -2287,6 +2291,7 @@ reports:
       E_LINE_INCONSISTENT: "The E line of account %1 (line %2) does not follow its A line."
       DIFFERENT_METHODS: "One %1 has a different %2 than another, in company %3. Check %4 and %5. They both consolidate to %6."
       WINDOW: "Consolidating company...\n\nBusiness Unit Code   #1##########\nLine Number          #4######\nG/L Account No.      #2##########\nDate                 #3######"
+      FILE_DATA_SOURCE: "The amounts of the file are not in the currency that the Data Source of business unit %1 asks for. Export the file with or without Amounts in Additional Reporting Currency as the Data Source says."
   "94":
     caption: "Close Income Statement"
     options:

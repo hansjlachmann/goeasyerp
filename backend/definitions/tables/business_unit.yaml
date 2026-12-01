@@ -144,6 +144,12 @@ table:
           - source: description
             width: 250
 
+    - name: data_source
+      no: 15
+      type: Option
+      db_name: data_source
+      options: ["Local Currency (LCY)", "Additional Reporting Currency (ACY)"]
+
   keys:
     - name: Primary
       fields: [code]

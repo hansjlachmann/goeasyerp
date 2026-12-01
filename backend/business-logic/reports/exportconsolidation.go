@@ -21,8 +21,10 @@ func init() {
 
 type exportConsolidation struct {
 	consolidationOptions
-	file   consolidation.File
-	window *system.Window
+	useAcy      bool       // amounts in the additional reporting currency
+	addCurrency types.Code // the General Ledger Setup's additional reporting currency
+	file        consolidation.File
+	window      *system.Window
 }
 
 // consolidationOptions are the options of the consolidation reports' request pages
@@ -55,7 +57,7 @@ func (o *consolidationOptions) read(run *Run) {
 func (r *exportConsolidation) Definition() *Definition {
 	return &Definition{
 		OptionsCaption: "OPTIONS",
-		Options:        consolidationPeriodOptions(),
+		Options:        append(consolidationPeriodOptions(), Option{Name: "amounts_in_add_currency", Type: "bool", Default: "false"}),
 		OnPreReport:    r.onPreReport,
 		OnPostReport:   r.onPostReport,
 		DataItems: []*DataItem{{
@@ -79,8 +81,13 @@ func (r *exportConsolidation) onPreReport(run *Run) error {
 	if r.perDay && r.startDate.DaysBetween(r.endDate)+1 > consolidation.MaxDays {
 		return system.Error(run.Text("MAX_DAYS", consolidation.MaxDays))
 	}
+	r.useAcy = run.OptionBool("amounts_in_add_currency")
+	r.addCurrency = gtables.GetGeneralLedgerSetup(run).Additional_reporting_currency
+	if r.useAcy && r.addCurrency == "" {
+		return system.Error(run.Text("NO_ADD_CURRENCY"))
+	}
 	r.file.WriteHeader(consolidation.FileHeader{CompanyName: run.Company, StartDate: r.startDate, EndDate: r.endDate,
-		PerDay: r.perDay, PerDept: r.perDept, PerProj: r.perProj})
+		PerDay: r.perDay, PerDept: r.perDept, PerProj: r.perProj, AddCurrency: r.useAcy, CurrencyCode: r.addCurrency})
 	r.window = system.OpenWindow(run.Text("WINDOW"))
 	return nil
 }
@@ -102,10 +109,10 @@ func (r *exportConsolidation) onAfterGetRecord(glAcc *gtables.GLAccount, run *Ru
 	glEntry.SetRange("gl_account_no", glAcc.No)
 	glEntry.SetRange("posting_date", r.startDate, r.endDate)
 	for _, group := range consolidation.Groups(glEntry, r.perDay, r.perDept, r.perProj) {
-		debit, credit := group.DebitAmount, group.CreditAmount
-		if method == consolidation.HistoricalRate {
-			debit, credit = group.AcyDebitAmount, group.AcyCreditAmount
+		if method == consolidation.HistoricalRate && r.addCurrency == "" && !(group.DebitAmount.IsZero() && group.CreditAmount.IsZero()) {
+			return system.Error(run.Text("HISTORICAL_NO_ADD_CURRENCY", glAcc.No))
 		}
+		debit, credit := group.Amounts(r.useAcy, method)
 		if debit.IsZero() && credit.IsZero() {
 			continue
 		}
