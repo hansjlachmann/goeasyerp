@@ -7,9 +7,11 @@ import (
 	"fmt"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/apitoken"
 	"log"
+	"net/url"
 	"os"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v5"
@@ -265,13 +267,34 @@ type CompanyAccess func(userID, company string) bool
 
 // tabCompany is the company the request's tab sends ("" none). A copy: Fiber's header and
 // query strings point into the request's buffer, which the next request reuses — the session
-// (cached) keeps this one.
+// (cached) keeps this one. The browser sends the header URL-encoded (a company name may hold
+// letters such as Æ, Ø, Å, which a header cannot carry as UTF-8); see headerCompany.
 func tabCompany(c *fiber.Ctx) string {
-	company := strings.TrimSpace(c.Get(TabCompanyHeader))
+	company := headerCompany(c.Get(TabCompanyHeader))
 	if company == "" {
 		company = strings.TrimSpace(c.Query(TabCompanyParam))
 	}
 	return strings.Clone(company)
+}
+
+// headerCompany decodes the X-Company header: URL-encoded (the app's frontend), else as sent.
+// Bytes that are not UTF-8 are read as Latin-1 — what a browser sends for "Å" in a raw header
+// value (a page loaded before the frontend encoded it); passed on as they are, PostgreSQL
+// refuses them and the session would get no roles.
+func headerCompany(value string) string {
+	value = strings.TrimSpace(value)
+	decoded, err := url.PathUnescape(value)
+	if err == nil {
+		value = decoded
+	}
+	if utf8.ValidString(value) {
+		return value
+	}
+	runes := make([]rune, len(value))
+	for i := 0; i < len(value); i++ {
+		runes[i] = rune(value[i])
+	}
+	return string(runes)
 }
 
 // AuthMiddleware reads the JWT cookie, loads/creates a session, and stores it in c.Locals("session").

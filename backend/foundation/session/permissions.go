@@ -23,7 +23,7 @@ func LoadPermissions(db database.Executor, dbType database.DBType, userID, compa
 	}
 	rows, err := db.Query(query, userID, company)
 	if err != nil {
-		fmt.Printf("Warning: Failed to load user roles: %v\n", err)
+		fmt.Printf("Warning: Failed to load user roles of %s in company %q (the user gets no permissions): %v\n", userID, company, err)
 		return false, false, permissions
 	}
 	var roleIDs []string

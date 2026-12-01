@@ -32,6 +32,15 @@ describe('tab company', () => {
 		expect(base.mock.calls[3][1]).toBeUndefined();
 	});
 
+	it('sends a company name with Æ, Ø, Å URL-encoded (a header cannot carry them as UTF-8)', async () => {
+		const base = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => ok());
+		const f = withTabCompany(base as unknown as typeof fetch, () => {});
+		setTabCompany('GAMMA Å');
+		await f('/api/menu');
+		const headers = new Headers(base.mock.calls[0][1]?.headers);
+		expect(headers.get(TAB_COMPANY_HEADER)).toBe('GAMMA%20%C3%85');
+	});
+
 	it('forgets a company the server refuses and reports it', async () => {
 		setTabCompany('gone');
 		const refused = new Response('{}', { status: 409, headers: { 'X-Tab-Company': 'unavailable' } });

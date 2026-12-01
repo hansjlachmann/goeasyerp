@@ -109,7 +109,7 @@ func TestAuthMiddlewareTabCompany(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = db.Close() }()
-	if _, err := db.Exec(`CREATE TABLE "Company" (name TEXT PRIMARY KEY); INSERT INTO "Company" VALUES ('alpha'), ('beta'), ('secret')`); err != nil {
+	if _, err := db.Exec(`CREATE TABLE "Company" (name TEXT PRIMARY KEY); INSERT INTO "Company" VALUES ('alpha'), ('beta'), ('secret'), ('GAMMA Å')`); err != nil {
 		t.Fatal(err)
 	}
 	config := JWTConfig{SecretKey: []byte("test-secret"), CookieName: "openerp_session", TokenExpiry: time.Hour}
@@ -151,6 +151,10 @@ func TestAuthMiddlewareTabCompany(t *testing.T) {
 		{"/", "beta", "beta"},          // … again, from the cache
 		{"/", "alpha", "alpha"},        // the cookie's, sent by the tab
 		{"/?company=beta", "", "beta"}, // an image or stream: the parameter
+		// a name with Æ, Ø, Å: URL-encoded by the frontend, or raw Latin-1 from an older page
+		{"/", "GAMMA%20%C3%85", "GAMMA Å"},
+		{"/", "GAMMA \xc5", "GAMMA Å"},
+		{"/?company=GAMMA%20%C3%85", "", "GAMMA Å"},
 	} {
 		if code, got, _ := request(c.path, c.tab); code != 200 || got != c.want {
 			t.Errorf("%s tab %q: %d %q, want %q", c.path, c.tab, code, got, c.want)
@@ -164,5 +168,24 @@ func TestAuthMiddlewareTabCompany(t *testing.T) {
 	}
 	if cache.Get("HANS:secret") != nil {
 		t.Error("a refused company got a session")
+	}
+}
+
+// The X-Company header: URL-encoded, raw UTF-8 (an integration) or Latin-1 bytes (a browser
+// sending a raw value) all give the company's UTF-8 name; a "%" that is no escape stays
+func TestHeaderCompany(t *testing.T) {
+	for in, want := range map[string]string{
+		"":               "",
+		" alpha ":        "alpha",
+		"GAMMA%20%C3%85": "GAMMA Å",
+		"DELTA %C3%98":   "DELTA Ø",
+		"DELTA Ø":        "DELTA Ø",
+		"DELTA \xd8":     "DELTA Ø",
+		"EPSILON \xc6":   "EPSILON Æ",
+		"100%":           "100%",
+	} {
+		if got := headerCompany(in); got != want {
+			t.Errorf("headerCompany(%q) = %q, want %q", in, got, want)
+		}
 	}
 }

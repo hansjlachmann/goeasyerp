@@ -1,7 +1,7 @@
 /**
  * The company of this browser tab: each tab keeps the company it works in (sessionStorage —
  * per tab; a duplicated tab takes it along) and sends it with every API request (the header
- * X-Company), so switching company in one tab never moves the others. A tab without one —
+ * X-Company, URL-encoded), so switching company in one tab never moves the others. A tab without one —
  * a new tab — takes the company the server's cookie names: the one the user chose last.
  *
  * Requests that cannot carry a header (an image, a download link) take it as the query
@@ -58,7 +58,8 @@ export function withTabCompany(base: typeof fetch, onUnavailable: () => void): t
 		const company = getTabCompany();
 		if (!company || apiPath(input) === null) return base(input, init);
 		const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
-		if (!headers.has(TAB_COMPANY_HEADER)) headers.set(TAB_COMPANY_HEADER, company);
+		// URL-encoded: a header cannot carry Æ, Ø, Å as UTF-8 (the browser sends Latin-1 bytes)
+		if (!headers.has(TAB_COMPANY_HEADER)) headers.set(TAB_COMPANY_HEADER, encodeURIComponent(company));
 		const response = await base(input, { ...init, headers });
 		if (response.status === 409 && response.headers.get(TAB_COMPANY_UNAVAILABLE_HEADER) === 'unavailable') {
 			clearTabCompany();
