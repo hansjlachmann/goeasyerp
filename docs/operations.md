@@ -230,6 +230,132 @@ All services have `restart: unless-stopped`, so they start again with Docker. Ch
 `scripts/prod.sh ps`. A service you stopped on purpose (`scripts/prod.sh stop <service>`) stays
 stopped.
 
+## The server itself (host checklist)
+
+GoEasyERP is only as safe as the server it runs on. Go through this list once when the server is
+set up, after every change to it (a new user, a new service, an OS upgrade), and once a quarter.
+Each point has a check you can run on the server, what it should show, and how to fix it. The
+commands are for Ubuntu/Debian; run them as the user who runs GoEasyERP (with `sudo` where shown).
+
+**1. Security updates are installed by themselves.**
+
+```bash
+systemctl is-enabled unattended-upgrades
+cat /etc/apt/apt.conf.d/20auto-upgrades
+```
+
+Expected: `enabled`, and both `APT::Periodic::Update-Package-Lists` and
+`APT::Periodic::Unattended-Upgrade` set to `"1"`. Fix: `sudo apt install unattended-upgrades`,
+then `sudo dpkg-reconfigure -plow unattended-upgrades` (answer Yes). Some updates (the kernel) only
+take effect after a reboot: when `/var/run/reboot-required` exists, reboot at a quiet time — every
+container starts again by itself (After a host reboot, above).
+
+**2. SSH takes keys only, and never root.**
+
+```bash
+sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication) '
+```
+
+Expected: `permitrootlogin no`, `passwordauthentication no`, `kbdinteractiveauthentication no`,
+`pubkeyauthentication yes`. Fix: make sure your own key works first (log in with it), then put
+these four lines into `/etc/ssh/sshd_config.d/10-hardening.conf`, check the file with `sudo sshd -t`
+and run `sudo systemctl reload ssh`. Keep the SSH session you are in open and log in again from a
+second window before you close it — if the new settings lock you out, the open session can still
+undo them.
+
+```
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+```
+
+**3. A firewall lets in only SSH and the web.**
+
+```bash
+sudo ufw status verbose
+sudo ss -tlnp
+```
+
+Expected: `Status: active`, `Default: deny (incoming)`, and allowed only `22/tcp` (or your SSH
+port), `80/tcp` and `443/tcp`. Fix: `sudo ufw default deny incoming`, `sudo ufw allow OpenSSH`,
+`sudo ufw allow 80/tcp`, `sudo ufw allow 443/tcp`, then `sudo ufw enable` — allow SSH before
+enabling, or the session is cut.
+
+**Docker passes by the firewall.** A port a container publishes is opened by Docker's own rules,
+ahead of `ufw`: a published port is reachable even when `ufw` says it is closed. That is why only
+nginx is published on all interfaces and the database, backend and frontend listen on `127.0.0.1`
+(Ports, above). The real check is `ss`: in its `Local Address` column only the SSH port, `80` and
+`443` may show `0.0.0.0`, `*` or `[::]`; everything else must be `127.0.0.1` or `[::1]`. A
+`0.0.0.0:3000`, `:8080` or `:5432` means `PUBLISH_HOST` (or the compose file) was changed: put it
+back unless a proxy on another machine needs it.
+
+**4. fail2ban slows down SSH password guessing.**
+
+```bash
+sudo fail2ban-client status sshd
+```
+
+Expected: the jail `sshd` exists (it shows the failed and banned counts). Fix:
+`sudo apt install fail2ban` — on Ubuntu/Debian the `sshd` jail is on by default; check again. With
+keys only (point 2) guessing cannot succeed, but fail2ban keeps the noise and the load down.
+
+**5. The Docker daemon is not reachable from the network.**
+
+```bash
+sudo ss -tlnp | grep -E ':(2375|2376)\b'
+getent group docker
+```
+
+Expected: no output from the first command (Docker listens on its local socket only); the
+`docker` group holds only the people who run the server. Anyone in the `docker` group can become
+root on the server — treat membership like `sudo`. Fix: remove a `-H tcp://…` from the Docker
+service or a `"hosts"` entry from `/etc/docker/daemon.json` and restart Docker;
+`sudo gpasswd -d <user> docker` for someone who should not be in the group.
+
+**6. You know everyone who can log in.**
+
+```bash
+awk -F: '$7 !~ /(nologin|false)$/ {print $1, $7}' /etc/passwd
+getent group sudo
+sudo sh -c 'for f in /root/.ssh/authorized_keys /home/*/.ssh/authorized_keys; do [ -f "$f" ] && echo "== $f" && cut -c1-60 "$f"; done'
+last -n 20
+```
+
+Expected: only accounts you know have a login shell, only the administrators are in `sudo`, every
+key in an `authorized_keys` file belongs to someone who still needs it (the comment at the end of
+a key usually names its owner), and the recent logins are yours. Fix: `sudo usermod -L <user>` and
+`sudo usermod -s /usr/sbin/nologin <user>` for an account that is no longer needed, delete the
+lines of keys nobody needs, `sudo gpasswd -d <user> sudo`.
+
+**7. The secret files are readable only by the server's user.**
+
+```bash
+ls -l prod.env
+ls -ld certs certs/* ~/backups
+```
+
+Expected: `prod.env`, the certificate's key and the backups owned by the server's user and not
+readable by others (`-rw-------` for files, `drwx------` for the folders). Fix: `chmod 600 prod.env`,
+`chmod 600 certs/*`, `chmod 700 certs ~/backups`. `prod.env` holds the JWT secret, the database
+passwords and the key that encrypts stored secrets.
+
+**8. The clock is right and the disk is not full.**
+
+```bash
+timedatectl
+df -h
+```
+
+Expected: `System clock synchronized: yes` — sessions, certificates and the logs depend on the
+time; and room left on the disk that holds Docker's data (`/var/lib/docker`) and the backups — a
+full disk stops the database. Fix: `sudo timedatectl set-ntp true`; for the disk, old backups
+(`scripts/backup.sh` prunes its own) and unused images (`docker image prune`).
+
+Write down the date you went through the list. Anything that does not match and that you keep on
+purpose (a second SSH port, a proxy on another machine) should be written down with its reason, so
+the next check does not have to find out again.
+
 ## Ports
 
 | Service | Published | Notes |
