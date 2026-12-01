@@ -14,6 +14,7 @@ import type { Appearance, AppearanceSettings, ThemeInstallResult, ThemeList } fr
 import { handleApiResponse, handleApiResponseVoid, handleApiResponseFull, handleApiResponseWithCaptions, type DataWithCaptions } from '#lib/utils/apiHelpers.js';
 import type { CompanyInfo } from '#lib/utils/company.js';
 import type { MainMenuTextLine } from '#lib/utils/mainMenuText.js';
+import type { AboutInfo } from '#lib/utils/about.js';
 import { showNotes } from '#lib/utils/notes.js';
 import { fetchAnswering } from '#lib/utils/questions.js';
 import { ask } from '#lib/stores/question.js';
@@ -603,6 +604,13 @@ export const api = {
 		const response = await fetch(`${API_BASE}/main-menu-text`);
 		const result = await handleApiResponseFull<{ lines: MainMenuTextLine[] }>(response, 'get main menu text');
 		return result.data?.lines ?? [];
+	},
+
+	/** The About dialog: version, app build, licence and the product's links */
+	async getAbout(): Promise<AboutInfo> {
+		const response = await fetch(`${API_BASE}/about`);
+		const result = await handleApiResponseFull<AboutInfo>(response, 'get about');
+		return result.data!;
 	},
 
 	/** The user's regional settings (My Settings): date and number format, work date */

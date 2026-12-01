@@ -8,6 +8,7 @@
 	import { regional, loadRegional, clearRegional } from '#lib/stores/regional.js';
 	import MySettingsDialog from './MySettingsDialog.svelte';
 	import ChangePasswordDialog from './ChangePasswordDialog.svelte';
+	import AboutDialog from './AboutDialog.svelte';
 	import { formatDate } from '#lib/utils/fieldHelpers.js';
 	import { currentUser } from '#lib/stores/user.js';
 	import { session, currentCompany } from '#lib/stores/session.js';
@@ -41,6 +42,7 @@
 	let showAppearanceDialog = $state(false);
 	let showMySettingsDialog = $state(false);
 	let showChangePasswordDialog = $state(false);
+	let showAboutDialog = $state(false);
 	let focusBeforeDialog: HTMLElement | null = null;
 
 	$effect(() => {
@@ -584,6 +586,25 @@
 									{t(MENU.SHORTCUTS)}
 								</button>
 
+								<!-- About GoEasyERP: version, licence, support -->
+								<button
+									onclick={() => { showUserMenu = false; showAboutDialog = true; }}
+									class="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
+									data-about-menu
+								>
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										class="h-4 w-4"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+									>
+										<circle cx="12" cy="12" r="9" stroke-width="2" />
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11v5M12 8h.01" />
+									</svg>
+									{t(MENU.ABOUT)}
+								</button>
+
 								<!-- Divider -->
 								<div class="border-t border-gray-200 dark:border-gray-700 my-1"></div>
 
@@ -666,6 +687,9 @@
 	<MySettingsDialog onclose={() => (showMySettingsDialog = false)} />
 {/if}
 
+{#if showAboutDialog}
+	<AboutDialog onclose={() => (showAboutDialog = false)} />
+{/if}
 {#if showChangePasswordDialog}
 	<ChangePasswordDialog onclose={() => (showChangePasswordDialog = false)} />
 {/if}

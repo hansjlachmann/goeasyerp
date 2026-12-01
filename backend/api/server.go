@@ -237,6 +237,8 @@ func (s *Server) Setup() {
 	// the company's own text at the top of the main menu (every user, no table permission)
 	mainMenuTextHandler := handlers.NewMainMenuTextHandler(s.db, s.dbType)
 	api.Get("/main-menu-text", mainMenuTextHandler.GetMainMenuText)
+	// About (user menu): version, licence and the product's links, every user
+	api.Get("/about", handlers.NewAboutHandler(Version, appbundle.Current).GetAbout)
 	// the code that runs for a user gets the user's work date and formats
 	fcodeunits.RegionalLoader = handlers.RegionalLoader(s.db, s.dbType)
 	// the captions of the dimension fields use the company's names of its dimensions
