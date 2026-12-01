@@ -3200,7 +3200,7 @@
 
 	// Ctrl+V: insert the copied records into this table — with the key values the list is
 	// filtered on (e.g. another role), or as they are in another company; a record whose key
-	// exists is replaced (classic). One confirmation, one transaction; the pasted records are
+	// exists is replaced (classic). No confirmation, one transaction; the pasted records are
 	// selected afterwards.
 	function handlePasteRecords() {
 		const clip = loadClipboard();
@@ -3213,26 +3213,17 @@
 			return;
 		}
 		const records = recordsToPaste(clip.records, keyValuesFromFilters(currentFilters, primaryKeyFieldsList));
-		const company = get(currentCompany) ?? '';
-		let message = t(DLG.PASTE_RECORDS_CONFIRM, records.length.toLocaleString(locale), page.page.caption);
-		if (clip.company && clip.company !== company) message += ' ' + t(DLG.PASTE_FROM_COMPANY, clip.company);
-		message += ' ' + t(DLG.PASTE_REPLACES);
-		confirm.show(
-			t(DLG.PASTE_RECORDS_TITLE),
-			message,
-			async () => {
-				let keys: string[] = [];
-				try {
-					keys = (await onpaste?.(records)) ?? [];
-				} catch {
-					return; // the error (naming the record) was shown; nothing was pasted
-				}
-				if (keys.length > 0) {
-					selection = { keys: new Set(keys), all: false, anchor: null };
-				}
-			},
-			{ confirmText: t(BTN.PASTE), variant: 'info' }
-		);
+		void (async () => {
+			let keys: string[] = [];
+			try {
+				keys = (await onpaste?.(records)) ?? [];
+			} catch {
+				return; // the error (naming the record) was shown; nothing was pasted
+			}
+			if (keys.length > 0) {
+				selection = { keys: new Set(keys), all: false, anchor: null };
+			}
+		})();
 	}
 
 	// The records a codeunit marked (classic MARK: the journal batches that could not be

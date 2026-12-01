@@ -553,16 +553,11 @@ messages:
   DLG_DELETE_TYPE_COUNT: "De kan ikke hentes tilbake. Skriv antall poster, %1, for å bekrefte."
   DLG_DELETE_RECORDS_TITLE: "Slett poster"
   DLG_DELETE_RECORDS_CONFIRM: "Slette de %1 merkede postene?"
-  DLG_PASTE_RECORDS_TITLE: "Lim inn poster"
-  DLG_PASTE_RECORDS_CONFIRM: "Lime inn de %1 kopierte postene i %2?"
-  DLG_PASTE_FROM_COMPANY: "De ble kopiert i selskapet %1."
-  DLG_PASTE_REPLACES: "Poster som finnes fra før, blir erstattet."
   DLG_DELETE_CONFIRM: "Er du sikker på at du vil slette denne %1?"
   DLG_CONFIRM_DEFAULT: "Er du sikker?"
 
   # Button Labels
   BTN_DELETE: "Slett"
-  BTN_PASTE: "Lim inn"
   BTN_CANCEL: "Avbryt"
   BTN_CONFIRM: "Bekreft"
   BTN_OK: "OK"

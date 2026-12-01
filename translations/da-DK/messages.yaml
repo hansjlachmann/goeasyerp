@@ -553,16 +553,11 @@ messages:
   DLG_DELETE_TYPE_COUNT: "De kan ikke hentes tilbage. Skriv antallet af poster, %1, for at bekræfte."
   DLG_DELETE_RECORDS_TITLE: "Slet poster"
   DLG_DELETE_RECORDS_CONFIRM: "Slet de %1 markerede poster?"
-  DLG_PASTE_RECORDS_TITLE: "Indsæt poster"
-  DLG_PASTE_RECORDS_CONFIRM: "Indsæt de %1 kopierede poster i %2?"
-  DLG_PASTE_FROM_COMPANY: "De blev kopieret i virksomheden %1."
-  DLG_PASTE_REPLACES: "Poster, der findes i forvejen, bliver erstattet."
   DLG_DELETE_CONFIRM: "Er du sikker på, at du vil slette denne %1?"
   DLG_CONFIRM_DEFAULT: "Er du sikker?"
 
   # Button Labels
   BTN_DELETE: "Slet"
-  BTN_PASTE: "Indsæt"
   BTN_CANCEL: "Annuller"
   BTN_CONFIRM: "Bekræft"
   BTN_OK: "OK"
