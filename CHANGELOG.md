@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.209](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.208...v0.1.209) (2026-12-02)
+
+
+### Features
+
+* New Company in the company switch dialog with a display name ([3b17794](https://github.com/hansjlachmann/goeasyerp/commit/3b17794731b2c29fc3a19d11226faad7b0d6a25a))
+
 ## [0.1.208](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.207...v0.1.208) (2026-12-01)
 
 
