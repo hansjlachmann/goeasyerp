@@ -83,7 +83,9 @@ messages:
   LOGIN_SIGN_OUT: "Log ud"
   LOGIN_LOADING_COMPANIES: "Indlæser virksomheder..."
   LOGIN_NO_USERS_FOUND: "Ingen brugere fundet i systemet."
-  LOGIN_COMPANY_NAME_HELP: "Kun bogstaver, tal, understreg og bindestreg"
+  LOGIN_DISPLAY_NAME: "Visningsnavn"
+  LOGIN_DISPLAY_NAME_HELP: "Navnet, brugerne ser, f.eks. i listen over virksomheder"
+  LOGIN_COMPANY_NAME_HELP: "Det tekniske navn, der bruges i databasen: bogstaverne a–z, tal, understreg og bindestreg. Udfyldes ud fra visningsnavnet."
   ERR_LOGIN_MISSING_CREDENTIALS: "Indtast venligst både bruger-ID og adgangskode"
   ERR_LOGIN_NO_COMPANY: "Vælg venligst en virksomhed"
   ERR_LOGIN_FAILED: "Login fejlede"
@@ -122,6 +124,7 @@ messages:
   MENU_SWITCH_COMPANY: "Skift virksomhed"
   MENU_SWITCH_COMPANY_FILTER: "Skriv for at filtrere..."
   MENU_NO_COMPANIES: "Ingen virksomheder matcher"
+  MENU_NEW_COMPANY: "Ny virksomhed..."
   MENU_USER_MENU: "Brugermenu"
   MENU_SIGN_OUT: "Log ud"
   MENU_SHORTCUTS: "Genvejstaster"
@@ -387,6 +390,7 @@ messages:
   PLC_ENTER_USER_ID: "Indtast dit bruger-ID"
   PLC_ENTER_PASSWORD: "Indtast din adgangskode"
   PLC_COMPANY_NAME_EXAMPLE: "f.eks. min-virksomhed"
+  PLC_DISPLAY_NAME_EXAMPLE: "f.eks. Nordisk Handel A/S"
 
   # Dialog Titles
   DLG_DELETE_RECORD_TITLE: "Slet post"

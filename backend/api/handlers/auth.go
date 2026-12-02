@@ -296,6 +296,8 @@ func (h *AuthHandler) GetCurrentUser(c *fiber.Ctx) error {
 		"active":     user.Active,
 		"created_at": user.Created_at.Time,
 		"last_login": user.Last_login.Time,
+		// the company switch dialog offers New Company (POST /api/auth/companies) only then
+		"can_create_company": sess.IsSuper,
 	})
 	return c.JSON(response)
 }
@@ -666,30 +668,31 @@ func (h *AuthHandler) CreateCompany(c *fiber.Ctx) error {
 	if !sess.IsSuper {
 		return c.Status(fiber.StatusForbidden).JSON(apitypes.NewErrorResponse(apperrors.PermissionDenied(string(session.PermInsert), "Company").Message(sess.GetLanguage())))
 	}
+	language := getLanguageOrDefault(sess)
 	var requestBody struct {
 		Name        string `json:"name"`
 		DisplayName string `json:"display_name"`
 	}
 
 	if err := c.BodyParser(&requestBody); err != nil {
-		return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.InvalidRequestBody().Message("en-US")))
+		return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.InvalidRequestBody().Message(language)))
 	}
 
 	if requestBody.Name == "" {
-		return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.CompanyRequired().Message("en-US")))
+		return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.CompanyRequired().Message(language)))
 	}
 
 	// Validate company name (a-z, 0-9, underscores, hyphens; 2-50 characters)
 	name, nameErr := company.NormalizeName(requestBody.Name)
 	if nameErr != nil {
-		return c.Status(400).JSON(apitypes.NewErrorResponse(errorMessage(nameErr, "en-US")))
+		return c.Status(400).JSON(apitypes.NewErrorResponse(errorMessage(nameErr, language)))
 	}
 
 	// Check if company already exists
 	var existingName string
 	err := h.db.QueryRow(`SELECT name FROM "Company" WHERE name = $1`, name).Scan(&existingName)
 	if err == nil {
-		return c.Status(409).JSON(apitypes.NewErrorResponse(apperrors.CompanyAlreadyExists(name).Message("en-US")))
+		return c.Status(409).JSON(apitypes.NewErrorResponse(apperrors.CompanyAlreadyExists(name).Message(language)))
 	}
 
 	// Insert company
@@ -699,7 +702,7 @@ func (h *AuthHandler) CreateCompany(c *fiber.Ctx) error {
 	}
 	_, err = h.db.Exec(`INSERT INTO "Company" (name, display_name) VALUES ($1, $2)`, name, displayName)
 	if err != nil {
-		return c.Status(500).JSON(apitypes.NewErrorResponse(apperrors.CompanyCreateFailed().Message("en-US")))
+		return c.Status(500).JSON(apitypes.NewErrorResponse(apperrors.CompanyCreateFailed().Message(language)))
 	}
 
 	// Initialize company-scoped tables for the new company
@@ -713,7 +716,7 @@ func (h *AuthHandler) CreateCompany(c *fiber.Ctx) error {
 	response := apitypes.NewSuccessResponse(map[string]interface{}{
 		"name":         name,
 		"display_name": displayName,
-		"message":      ts.Message("MSG_COMPANY_CREATED", "en-US"),
+		"message":      ts.Message("MSG_COMPANY_CREATED", language),
 	})
 	return c.JSON(response)
 }

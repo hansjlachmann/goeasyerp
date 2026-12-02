@@ -199,6 +199,20 @@
 		}
 	}
 
+	// A company made in the company switch dialog: switch to it when the user may work there
+	// (a SUPER role for all companies), else stay and say it was made
+	async function handleCompanyCreated(companyName: string) {
+		const comps = await api.getCompanies().catch(() => [] as CompanyInfo[]);
+		companies = comps;
+		const made = comps.find((c) => c.name === companyName);
+		toast.success(t(MSG.COMPANY_CREATED, made ? companyLabel(made) : companyName));
+		if (made) {
+			await handleCompanyChange(companyName);
+		} else {
+			closeCompanyDialog();
+		}
+	}
+
 	// Keyboard Shortcuts help opens as a detached window (also linked from the home page)
 	function openShortcutHelp() {
 		showUserMenu = false;
@@ -705,6 +719,7 @@
 		switching={changingCompany}
 		onselect={handleCompanyChange}
 		onclose={closeCompanyDialog}
+		oncreated={handleCompanyCreated}
 	/>
 {/if}
 

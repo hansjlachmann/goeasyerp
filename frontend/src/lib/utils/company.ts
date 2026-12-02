@@ -28,3 +28,20 @@ export function filterCompanies(companies: CompanyInfo[], filter: string): Compa
 		(c) => c.name.toLowerCase().includes(q) || (c.display_name ?? '').toLowerCase().includes(q)
 	);
 }
+
+// The technical name a new company gets from its display name, as a suggestion the user may
+// change: lower case, æ/ø/å and other accented letters spelled with a–z, every other run of
+// characters one "_", at most 50 characters. The server checks the name it is given
+// (2–50 characters a–z, 0–9, _ and -); a display name without letters or digits gives ''.
+export function suggestCompanyName(displayName: string): string {
+	const spelled = displayName
+		.toLowerCase()
+		.replace(/æ/g, 'ae')
+		.replace(/ø/g, 'oe')
+		.replace(/å/g, 'aa')
+		.replace(/ß/g, 'ss')
+		.normalize('NFD')
+		.replace(/[̀-ͯ]/g, '');
+	const name = spelled.replace(/[^a-z0-9-]+/g, '_').replace(/^[_-]+|[_-]+$/g, '');
+	return name.slice(0, 50).replace(/[_-]+$/, '');
+}

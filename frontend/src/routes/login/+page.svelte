@@ -18,8 +18,6 @@
 	let loading = $state(false);
 	let needsInitialSetup = $state(false);
 	let setupMode = $state(false);
-	let showNewCompanyForm = $state(false);
-	let newCompanyName = $state('');
 
 	// Setup form fields
 	let setupUserID = $state('');
@@ -219,43 +217,9 @@
 		if (event.key === 'Enter') {
 			if (setupMode) {
 				handleInitialSetup();
-			} else if (showNewCompanyForm) {
-				handleCreateCompany();
 			} else {
 				handleLogin();
 			}
-		}
-	}
-
-	async function handleCreateCompany() {
-		error = '';
-		if (!newCompanyName.trim()) {
-			error = t(ERR.COMPANY_NAME_REQUIRED);
-			return;
-		}
-
-		loading = true;
-		try {
-			const response = await api.createCompany(newCompanyName.trim());
-			if (response.success && response.data) {
-				toast.success(t(MSG.COMPANY_CREATED, response.data.name));
-				// Refresh companies list
-				const listResponse = await api.listCompanies();
-				if (listResponse.success && listResponse.data) {
-					companies = listResponse.data;
-					company = response.data.name;
-				}
-				showNewCompanyForm = false;
-				newCompanyName = '';
-			} else {
-				error = response.error || t(ERR.FAILED_CREATE_COMPANY);
-				toast.error(error);
-			}
-		} catch (err: any) {
-			error = err.message || t(ERR.GENERIC);
-			toast.error(error);
-		} finally {
-			loading = false;
 		}
 	}
 </script>
@@ -357,30 +321,6 @@
 			</button>
 
 			<button class="secondary-button" onclick={() => { setupMode = false; needsInitialSetup = false; }} disabled={loading}>
-				{t(LOGIN.BACK_TO_LOGIN)}
-			</button>
-		{:else if showNewCompanyForm}
-			<!-- New Company Form -->
-			<div class="form-group">
-				<label for="new-company">{t(LOGIN.COMPANY_NAME)}</label>
-				<!-- svelte-ignore a11y_autofocus -->
-				<input
-					id="new-company"
-					type="text"
-					bind:value={newCompanyName}
-					placeholder={t(PLC.COMPANY_NAME_EXAMPLE)}
-					disabled={loading}
-					onkeypress={handleKeyPress}
-					autofocus
-				/>
-				<small class="help-text">{t(LOGIN.COMPANY_NAME_HELP)}</small>
-			</div>
-
-			<button class="login-button" onclick={handleCreateCompany} disabled={loading}>
-				{loading ? t(LOGIN.CREATING) : t(LOGIN.CREATE_COMPANY)}
-			</button>
-
-			<button class="secondary-button" onclick={() => { showNewCompanyForm = false; error = ''; }} disabled={loading}>
 				{t(LOGIN.BACK_TO_LOGIN)}
 			</button>
 		{:else}
@@ -712,33 +652,6 @@
 
 	.company-row .company-select {
 		flex: 1;
-	}
-
-	.new-company-btn {
-		padding: 0.75rem 1rem;
-		background: linear-gradient(135deg, rgb(var(--accent-600)) 0%, rgb(var(--accent-900)) 100%);
-		color: white;
-		border: none;
-		border-radius: 4px;
-		font-size: 1.25rem;
-		font-weight: bold;
-		cursor: pointer;
-		transition: transform 0.1s ease-in-out, box-shadow 0.15s ease-in-out;
-		line-height: 1;
-	}
-
-	:global(.dark) .new-company-btn {
-		background: linear-gradient(135deg, rgb(var(--accent-500)) 0%, rgb(var(--accent-800)) 100%);
-	}
-
-	.new-company-btn:hover:not(:disabled) {
-		transform: translateY(-1px);
-		box-shadow: 0 4px 12px rgba(0, 132, 137, 0.4);
-	}
-
-	.new-company-btn:disabled {
-		opacity: 0.6;
-		cursor: not-allowed;
 	}
 
 	.help-text {

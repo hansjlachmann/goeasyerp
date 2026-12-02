@@ -560,13 +560,20 @@ export const api = {
 		return handleApiResponseFull(response, 'set company');
 	},
 
-	async createCompany(name: string): Promise<ApiResponse<{ name: string; message: string }>> {
+	/** A new company: its technical name (the key of its tables) and the name users see */
+	async createCompany(
+		name: string,
+		displayName = ''
+	): Promise<ApiResponse<{ name: string; display_name: string; message: string }>> {
 		const response = await fetch(`${API_BASE}/auth/companies`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ name })
+			body: JSON.stringify({ name, display_name: displayName })
 		});
-		return handleApiResponseFull<{ name: string; message: string }>(response, 'create company');
+		return handleApiResponseFull<{ name: string; display_name: string; message: string }>(
+			response,
+			'create company'
+		);
 	},
 
 	// Appearance: color themes and the user's personalization

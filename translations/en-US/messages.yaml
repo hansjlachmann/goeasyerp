@@ -83,7 +83,9 @@ messages:
   LOGIN_SIGN_OUT: "Sign Out"
   LOGIN_LOADING_COMPANIES: "Loading companies..."
   LOGIN_NO_USERS_FOUND: "No users found in the system."
-  LOGIN_COMPANY_NAME_HELP: "Letters, numbers, underscores, and hyphens only"
+  LOGIN_DISPLAY_NAME: "Display Name"
+  LOGIN_DISPLAY_NAME_HELP: "The name users see, e.g. in the company list"
+  LOGIN_COMPANY_NAME_HELP: "The technical name used inside the database: letters a–z, numbers, underscores and hyphens. Filled in from the display name."
   ERR_LOGIN_MISSING_CREDENTIALS: "Please enter both User ID and Password"
   ERR_LOGIN_NO_COMPANY: "Please select a company"
   ERR_LOGIN_FAILED: "Login failed"
@@ -122,6 +124,7 @@ messages:
   MENU_SWITCH_COMPANY: "Switch Company"
   MENU_SWITCH_COMPANY_FILTER: "Type to filter..."
   MENU_NO_COMPANIES: "No matching companies"
+  MENU_NEW_COMPANY: "New Company..."
   MENU_USER_MENU: "User menu"
   MENU_SIGN_OUT: "Sign Out"
   MENU_SHORTCUTS: "Keyboard Shortcuts"
@@ -387,6 +390,7 @@ messages:
   PLC_ENTER_USER_ID: "Enter your user ID"
   PLC_ENTER_PASSWORD: "Enter your password"
   PLC_COMPANY_NAME_EXAMPLE: "e.g., my-company"
+  PLC_DISPLAY_NAME_EXAMPLE: "e.g., Nordic Trading AS"
 
   # Dialog Titles
   DLG_DELETE_RECORD_TITLE: "Delete Record"

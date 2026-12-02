@@ -83,7 +83,9 @@ messages:
   LOGIN_SIGN_OUT: "Logg ut"
   LOGIN_LOADING_COMPANIES: "Laster selskaper..."
   LOGIN_NO_USERS_FOUND: "Ingen brukere funnet i systemet."
-  LOGIN_COMPANY_NAME_HELP: "Kun bokstaver, tall, understrek og bindestrek"
+  LOGIN_DISPLAY_NAME: "Visningsnavn"
+  LOGIN_DISPLAY_NAME_HELP: "Navnet brukerne ser, f.eks. i selskapslisten"
+  LOGIN_COMPANY_NAME_HELP: "Det tekniske navnet som brukes i databasen: bokstavene a–z, tall, understrek og bindestrek. Fylles ut fra visningsnavnet."
   ERR_LOGIN_MISSING_CREDENTIALS: "Vennligst fyll inn både bruker-ID og passord"
   ERR_LOGIN_NO_COMPANY: "Vennligst velg et selskap"
   ERR_LOGIN_FAILED: "Innlogging feilet"
@@ -122,6 +124,7 @@ messages:
   MENU_SWITCH_COMPANY: "Bytt selskap"
   MENU_SWITCH_COMPANY_FILTER: "Skriv for å filtrere..."
   MENU_NO_COMPANIES: "Ingen selskaper samsvarer"
+  MENU_NEW_COMPANY: "Nytt selskap..."
   MENU_USER_MENU: "Brukermeny"
   MENU_SIGN_OUT: "Logg ut"
   MENU_SHORTCUTS: "Hurtigtaster"
@@ -387,6 +390,7 @@ messages:
   PLC_ENTER_USER_ID: "Skriv inn bruker-ID"
   PLC_ENTER_PASSWORD: "Skriv inn passordet ditt"
   PLC_COMPANY_NAME_EXAMPLE: "f.eks. mitt-selskap"
+  PLC_DISPLAY_NAME_EXAMPLE: "f.eks. Nordisk Handel AS"
 
   # Dialog Titles
   DLG_DELETE_RECORD_TITLE: "Slett post"
