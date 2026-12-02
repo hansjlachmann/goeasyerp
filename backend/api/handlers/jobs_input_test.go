@@ -27,6 +27,8 @@ func jobOwnerApp(user, company string) *fiber.App {
 	app.Get("/api/jobs/:id/events", h.GetJobEvents)
 	app.Post("/api/jobs/:id/confirm", h.RespondToConfirm)
 	app.Post("/api/jobs/:id/cancel", h.CancelJob)
+	app.Post("/api/jobs/:id/uploads", h.StartUpload)
+	app.Put("/api/jobs/:id/uploads/:upload", h.AppendUpload)
 	return app
 }
 
@@ -55,7 +57,7 @@ func TestJobEndpointsBoundToTheirUser(t *testing.T) {
 		{"the user in another company", "HANS", "OTHER", 404},
 	} {
 		app := jobOwnerApp(c.user, c.company)
-		for _, ep := range [][2]string{{"GET", "/api/jobs/owned-job-test/events"}, {"POST", "/api/jobs/owned-job-test/confirm"}, {"POST", "/api/jobs/owned-job-test/cancel"}} {
+		for _, ep := range [][2]string{{"GET", "/api/jobs/owned-job-test/events"}, {"POST", "/api/jobs/owned-job-test/confirm"}, {"POST", "/api/jobs/owned-job-test/uploads"}, {"PUT", "/api/jobs/owned-job-test/uploads/x?offset=0"}, {"POST", "/api/jobs/owned-job-test/cancel"}} {
 			if got := status(app, ep[0], ep[1]); got != c.want {
 				t.Errorf("%s: %s %s = %d, want %d", c.name, ep[0], ep[1], got, c.want)
 			}

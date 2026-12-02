@@ -254,6 +254,8 @@ func (s *Server) Setup() {
 	api.Get("/jobs/:id/events", jobsHandler.GetJobEvents)
 	api.Post("/jobs/:id/confirm", jobsHandler.RespondToConfirm)
 	api.Post("/jobs/:id/cancel", jobsHandler.CancelJob)
+	api.Post("/jobs/:id/uploads", jobsHandler.StartUpload)
+	api.Put("/jobs/:id/uploads/:upload", jobsHandler.AppendUpload)
 
 	// Health check
 	s.app.Get("/health", func(c *fiber.Ctx) error {

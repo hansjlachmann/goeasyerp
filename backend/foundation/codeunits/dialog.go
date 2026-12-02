@@ -36,11 +36,21 @@ const OutputKey = "_output"
 
 // InputField describes a single input field for RequestInput dialogs
 type InputField struct {
-	Name     string `json:"name"`               // Field key (e.g. "date")
-	Label    string `json:"label"`              // Display label
-	Type     string `json:"type"`               // "date", "text", "number", "option", "bool", "file" (the contents as base64)
+	Name  string `json:"name"`  // Field key (e.g. "date")
+	Label string `json:"label"` // Display label
+	// Type: "date", "text", "multiline", "number", "option", "bool", "file" (the contents as
+	// base64 — small files) or "upload" (the file is uploaded to the job in pieces; the value is
+	// the upload's ID, read with UploadedFile — large files)
+	Type     string `json:"type"`
 	Required bool   `json:"required,omitempty"` // Whether the field is required
 	Default  string `json:"default,omitempty"`  // Default value ("option": the number, 1-based)
+	// Accept: the file types a "file"/"upload" field offers in the picker (".csv,.txt")
+	Accept string `json:"accept,omitempty"`
+	// MaxSize: the largest file an "upload" field takes, in bytes (0: DefaultUploadMaxSize; at
+	// most UploadMaxSizeLimit)
+	MaxSize int64 `json:"max_size,omitempty"`
+	// UploadJob: set by the dialog on "upload" fields — the job the browser uploads the file to
+	UploadJob string `json:"upload_job,omitempty"`
 	// Options: the choices of an "option" field, shown as a list to pick one from; the value
 	// is the number (1-based) of the chosen option
 	Options []string `json:"options,omitempty"`
@@ -105,7 +115,13 @@ type Dialog struct {
 	pendingConfirm map[string]chan bool // Map of confirm ID to response channel
 	confirmMu      sync.Mutex
 	pendingInput   map[string]chan map[string]string // Map of confirm ID to input response channel
-	inputMu        sync.Mutex
+	// pendingFields: the fields of each pending input request (an upload must be for one of them)
+	pendingFields map[string][]InputField
+	inputMu       sync.Mutex
+	// uploads: the files uploaded to the job (upload.go), deleted when it ends
+	uploads     map[string]*Upload
+	uploadCount int
+	uploadMu    sync.Mutex
 	// activity is closed by the first event that is not the end (progress, a question, a
 	// request page, a page, a note): the job API then lets the browser follow the job
 	activity     chan struct{}
@@ -458,18 +474,34 @@ func (d *Dialog) requestInput(title string, fields []InputField, dataItems []Req
 	confirmID := uuid.New().String()
 	responseChan := make(chan map[string]string, 1)
 
+	// Upload fields name the job the browser uploads to; a dialog with one waits longer (a
+	// large file takes its time)
+	wait := 5 * time.Minute
+	shown := make([]InputField, len(fields))
+	copy(shown, fields)
+	for i := range shown {
+		if shown[i].Type == "upload" {
+			shown[i].UploadJob = d.jobID
+			shown[i].MaxSize = uploadMaxSize(shown[i])
+			wait = 30 * time.Minute
+		}
+	}
+
 	// Register the pending input
 	d.inputMu.Lock()
 	if d.pendingInput == nil {
 		d.pendingInput = make(map[string]chan map[string]string)
+		d.pendingFields = make(map[string][]InputField)
 	}
 	d.pendingInput[confirmID] = responseChan
+	d.pendingFields[confirmID] = shown
 	d.inputMu.Unlock()
 
 	// Clean up on completion
 	defer func() {
 		d.inputMu.Lock()
 		delete(d.pendingInput, confirmID)
+		delete(d.pendingFields, confirmID)
 		d.inputMu.Unlock()
 	}()
 
@@ -482,7 +514,7 @@ func (d *Dialog) requestInput(title string, fields []InputField, dataItems []Req
 		Message:   title,
 		Timestamp: time.Now().UnixMilli(),
 		Data: map[string]interface{}{
-			"fields":          fields,
+			"fields":          shown,
 			"data_items":      dataItems,
 			"options_caption": optionsCaption,
 			"printed":         output != "",
@@ -503,7 +535,7 @@ func (d *Dialog) requestInput(title string, fields []InputField, dataItems []Req
 		return values
 	case <-d.ctx.Done():
 		return nil
-	case <-time.After(5 * time.Minute):
+	case <-time.After(wait):
 		return nil
 	}
 }

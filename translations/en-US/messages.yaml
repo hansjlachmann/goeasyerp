@@ -403,6 +403,7 @@ messages:
   # Codeunit Messages
   CU_REPORT_DATE: "Report Date"
   CU_REPORT_CANCELLED: "Report cancelled."
+  CU_REPORT_UPLOADING: "Sending file %1 to the NAV service... %2%"
 
   # Verify SIFT (codeunit 902)
   SIFT_VERIFY_CHECKING: "Checking SIFT totals of %1..."
@@ -587,6 +588,10 @@ messages:
   BTN_EXPORT: "Export"
   BTN_DOWNLOAD: "Download"
   DLG_PRINT_PREVIEW: "Print Preview"
+  DLG_UPLOADING: "Uploading... %1%"
+  DLG_UPLOAD_DONE: "Uploaded (%1)"
+  DLG_UPLOAD_TOO_LARGE: "The file is larger than %1."
+  DLG_UPLOAD_FAILED: "The file could not be uploaded: %1"
   GEN_JNL_TEMPLATE_DESCRIPTION: "%1 Journal"
   GEN_JNL_RECURRING_TEMPLATE_DESCRIPTION: "Recurring General Journal"
   TAX_STMT_TEMPLATE_DESCRIPTION: "Tax Statement"

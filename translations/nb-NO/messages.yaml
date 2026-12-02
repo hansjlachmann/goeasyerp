@@ -403,6 +403,7 @@ messages:
   # Codeunit Messages
   CU_REPORT_DATE: "Rapportdato"
   CU_REPORT_CANCELLED: "Rapport avbrutt."
+  CU_REPORT_UPLOADING: "Sender filen %1 til NAV-tjenesten... %2%"
 
   # Verify SIFT (codeunit 902)
   SIFT_VERIFY_CHECKING: "Kontrollerer SIFT-totaler for %1..."
@@ -587,6 +588,10 @@ messages:
   BTN_EXPORT: "Eksporter"
   BTN_DOWNLOAD: "Last ned"
   DLG_PRINT_PREVIEW: "Forhåndsvisning"
+  DLG_UPLOADING: "Laster opp... %1%"
+  DLG_UPLOAD_DONE: "Lastet opp (%1)"
+  DLG_UPLOAD_TOO_LARGE: "Filen er større enn %1."
+  DLG_UPLOAD_FAILED: "Filen kunne ikke lastes opp: %1"
   GEN_JNL_TEMPLATE_DESCRIPTION: "Kladd %1"
   GEN_JNL_RECURRING_TEMPLATE_DESCRIPTION: "Gjentakelseskladd"
   TAX_STMT_TEMPLATE_DESCRIPTION: "Avgiftsoppgave"

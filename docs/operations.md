@@ -769,3 +769,36 @@ The NAV Report Runner codeunit (Job Queue) calls a NAV report proxy at `NAV_PROX
 backend container that is the container itself, so set the proxy's real address. Releases up to
 0.1.84 had the address built in; when upgrading from one of them, add `NAV_PROXY_URL` to
 `prod.env` before `scripts/prod.sh up -d`.
+
+### Sending a file with a job (upload fields)
+
+A Job Queue entry for routine 903 can ask the user for a file and hand it to the NAV side,
+e.g. a price file to import. The Parameter's `fields` take a field of type `upload`:
+
+```json
+{"reportId": 50123, "format": "NONE",
+ "fields": [{"name": "file", "label": "Price file", "type": "upload",
+             "accept": ".csv,.txt", "max_size": 41943040, "required": true}]}
+```
+
+- `accept`: the file types the picker offers; `max_size`: the largest file in bytes (default
+  20 MB, at most 100 MB). Run (F9) shows the picker; the browser uploads the file to the running
+  job in pieces of 4 MB (below the 8 MB request limit, so nginx needs no change) and OK waits
+  until it has arrived. The file is kept in the backend's `/tmp` while the job runs and deleted
+  when it ends.
+- Before `startjob`, 903 sends the file to the proxy: `POST <NAV_PROXY_URL>/api/nav/upload`,
+  `multipart/form-data` with the text fields `JobId`, `CompanyName` (UTF-8), `FileName` (the
+  name on the user's computer, without its path) and the file part `file`. The proxy saves it
+  and answers `200 {"Path": "<where it saved the file>"}`; on a refusal a status of 400 or more
+  with `{"error": "...", "details": "..."}` — the job stops before `startjob` and the user sees
+  `details`.
+- The `filter` of `InputJson` then has, for a field named `file`: `file_path` (the proxy's
+  `Path`), `file_name` and `file_size` (bytes) — not the contents. The NAV report or routine opens
+  `file_path` and imports it; the file's bytes are unchanged (a CSV from Excel is often
+  Windows-1252).
+- On the proxy: save under a name the proxy makes itself (e.g. `<JobId>` plus the file's
+  extension) in an import folder NAV's service account can read — never use `FileName` as a
+  path —, allow request bodies larger than the largest file (the multipart overhead is small),
+  and remove imported files (NAV after the import, or the proxy after a day).
+- A field of type `file` (the contents as base64 in `filter`, for small files) still works;
+  the backend log shows its size instead of its contents.

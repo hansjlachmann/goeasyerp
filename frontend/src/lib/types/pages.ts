@@ -278,8 +278,13 @@ export interface FieldState {
 export interface RequestInputField {
 	name: string;
 	label: string;
-	type: string; // "text", "multiline", "number", "date", "option", "bool", "file" (the contents as base64)
+	// "text", "multiline", "number", "date", "option", "bool", "file" (the contents as base64) or
+	// "upload" (uploaded to the job in pieces — the value is the upload's ID; large files)
+	type: string;
 	required?: boolean;
+	accept?: string; // "file"/"upload": the file types the picker offers (".csv,.txt")
+	max_size?: number; // "upload": the largest file in bytes
+	upload_job?: string; // "upload": the job the file is uploaded to
 	default?: string;
 	options?: string[]; // type "option": the choices; the value is the chosen number (1-based)
 	// A code picked from a table (an option with a table relation): the dropdown's rows

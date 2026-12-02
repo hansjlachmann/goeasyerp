@@ -171,6 +171,10 @@ export const ERR = {
 export const DLG = {
 	OPTIONS: 'DLG_OPTIONS', // the options heading of a report's request page
 	PRINT_PREVIEW: 'DLG_PRINT_PREVIEW', // the title of a printed report's preview
+	UPLOADING: 'DLG_UPLOADING', // %1: percent of a file uploaded to a job (an upload field)
+	UPLOAD_DONE: 'DLG_UPLOAD_DONE', // %1: the uploaded file's size
+	UPLOAD_TOO_LARGE: 'DLG_UPLOAD_TOO_LARGE', // %1: the largest size the field takes
+	UPLOAD_FAILED: 'DLG_UPLOAD_FAILED', // %1: why
 	DELETE_RECORD_TITLE: 'DLG_DELETE_RECORD_TITLE',
 	DELETE_RECORD_CONFIRM: 'DLG_DELETE_RECORD_CONFIRM',
 	DELETE_RECORD_KEY_CONFIRM: 'DLG_DELETE_RECORD_KEY_CONFIRM', // %1: the record's key (recordKeyText)

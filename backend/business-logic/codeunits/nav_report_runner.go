@@ -178,6 +178,20 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 		}
 		filterMap = make(map[string]interface{})
 	}
+	// Capture job start time for Job Queue Entry logging
+	jobStartTime := types.Now()
+
+	// Files uploaded in "upload" fields go to the proxy first: the filter gets their path
+	err = c.sendUploadsToProxy(baseURL, jobID, jp.Fields, filterMap)
+	if err != nil {
+		errMsg := "NAV service error: " + err.Error()
+		logErr := CreateJobQueueEntry(c.db, c.company, c.dbType, jobQueue, gtables.JobQueueEntry_Status.Error, errMsg, jobStartTime)
+		if logErr != nil {
+			log.Printf("[NavReportRunner] Failed to log job queue entry: %v", logErr)
+		}
+		return fcodeunits.Error(errMsg), nil
+	}
+
 	payload := map[string]interface{}{
 		"reportId": reportID,
 		"format":   outputFormat,
@@ -185,10 +199,8 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 	}
 	inputJSONBytes, _ := json.Marshal(payload)
 	inputJSON := string(inputJSONBytes)
-	log.Printf("[NavReportRunner] Input JSON: %s", inputJSON)
-
-	// Capture job start time for Job Queue Entry logging
-	jobStartTime := types.Now()
+	// the log leaves out the contents of files
+	log.Printf("[NavReportRunner] Input JSON: %s", inputJSONForLog(payload, jp.Fields))
 
 	// Update progress: Starting
 	if dialog != nil {
@@ -210,7 +222,7 @@ func (c *NavReportRunner) Run(record interface{}) (fcodeunits.Result, error) {
 	}
 
 	startURL := baseURL + "/api/nav/startjob"
-	log.Printf("[NavReportRunner] POST %s (fire-and-forget) with body: %s", startURL, string(reqBody))
+	log.Printf("[NavReportRunner] POST %s (fire-and-forget), job %s", startURL, jobID)
 
 	// startJobResult carries both error and response from the StartJob POST
 	type startJobResult struct {

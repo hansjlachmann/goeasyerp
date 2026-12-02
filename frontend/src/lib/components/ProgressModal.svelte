@@ -9,6 +9,7 @@
 	import DateInput from './DateInput.svelte';
 	import ErrorDetailsDialog from './ErrorDetailsDialog.svelte';
 	import { readFileBase64 } from '#lib/utils/fileInput.js';
+	import { formatBytes, uploadToJob } from '#lib/utils/fileUpload.js';
 	import { apiFieldFilters } from '#lib/utils/flowFilter.js';
 	import { isDateType } from '#lib/utils/fieldHelpers.js';
 	import type { ErrorDetails } from '#lib/services/jobs.js';
@@ -103,6 +104,33 @@
 	// Input form values
 	let inputValues = $state<Record<string, string>>({});
 
+	// Files of "upload" fields, uploaded to the job while the dialog is open: per field the bytes
+	// sent of how many, and why it failed; OK waits until every upload has arrived
+	let uploads = $state<Record<string, { sent: number; size: number; error: string }>>({});
+	const uploading = $derived(Object.values(uploads).some((u) => !u.error && u.sent < u.size));
+
+	async function pickUpload(field: InputField, file: File | undefined) {
+		inputValues[field.name] = '';
+		if (!file) {
+			delete uploads[field.name];
+			return;
+		}
+		const maxSize = field.max_size ?? 0;
+		if (maxSize > 0 && file.size > maxSize) {
+			uploads[field.name] = { sent: 0, size: file.size, error: t(DLG.UPLOAD_TOO_LARGE, formatBytes(maxSize)) };
+			return;
+		}
+		uploads[field.name] = { sent: 0, size: file.size, error: '' };
+		try {
+			const id = await uploadToJob(field.upload_job ?? '', field.name, file, (sent) => {
+				if (uploads[field.name]) uploads[field.name].sent = sent;
+			});
+			inputValues[field.name] = id;
+		} catch (err) {
+			uploads[field.name] = { sent: 0, size: file.size, error: t(DLG.UPLOAD_FAILED, err instanceof Error ? err.message : String(err)) };
+		}
+	}
+
 	// The filters per data item of a request page (starting with the request filter fields)
 	let requestFilters = $state<Record<string, RequestFilter[]>>({});
 	$effect(() => {
@@ -120,12 +148,13 @@
 				initial[field.name] = field.default ?? '';
 			}
 			inputValues = initial;
+			uploads = {};
 		}
 	});
 
 	// Check if all required fields have values (and date fields parse correctly)
 	const inputValid = $derived(() => {
-		if (!inputMode) return false;
+		if (!inputMode || uploading) return false;
 		return inputFields.every(f => {
 			const val = String(inputValues[f.name] ?? '').trim(); // number inputs bind numbers
 			if (f.required && val === '') return false;
@@ -231,6 +260,32 @@
 				</label>
 			{/each}
 		</div>
+	{:else if field.type === 'upload'}
+	<div class="input-field">
+		<label class="input-label" for="input-{field.name}">
+			{field.label}
+			{#if field.required}<span class="required-mark">*</span>{/if}
+		</label>
+		<!-- the file goes to the job in pieces while the dialog is open (large files) -->
+		<input
+			id="input-{field.name}"
+			type="file"
+			class="input-control"
+			accept={field.accept || undefined}
+			onchange={(e) => pickUpload(field, (e.currentTarget as HTMLInputElement).files?.[0])}
+		/>
+		{#if uploads[field.name]}
+			{@const u = uploads[field.name]}
+			{#if u.error}
+				<span class="upload-error" role="alert">{u.error}</span>
+			{:else if u.sent < u.size}
+				<progress class="upload-progress" max={u.size} value={u.sent}></progress>
+				<span class="upload-status">{t(DLG.UPLOADING, String(u.size ? Math.floor((u.sent * 100) / u.size) : 100))}</span>
+			{:else}
+				<span class="upload-status">{t(DLG.UPLOAD_DONE, formatBytes(u.size))}</span>
+			{/if}
+		{/if}
+	</div>
 	{:else if field.type === 'file'}
 	<div class="input-field">
 		<label class="input-label" for="input-{field.name}">
@@ -242,6 +297,7 @@
 			id="input-{field.name}"
 			type="file"
 			class="input-control"
+			accept={field.accept || undefined}
 			onchange={async (e) => {
 				const file = (e.currentTarget as HTMLInputElement).files?.[0];
 				inputValues[field.name] = file ? await readFileBase64(file) : '';
@@ -535,6 +591,16 @@
 		@apply text-red-500 ml-0.5;
 	}
 
+	.upload-progress {
+		@apply w-full h-2 mt-1;
+		accent-color: rgb(var(--accent-500));
+	}
+	.upload-status {
+		@apply text-xs text-gray-500 mt-1;
+	}
+	.upload-error {
+		@apply text-xs text-red-600 mt-1;
+	}
 	.input-control {
 		@apply w-full px-3 py-2 text-sm border border-gray-300 rounded-md;
 		@apply bg-surface text-gray-900;
