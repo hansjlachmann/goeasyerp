@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.210](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.209...v0.1.210) (2026-12-02)
+
+
+### Features
+
+* upload large files to a running job and send them with routine 903 ([2fc4953](https://github.com/hansjlachmann/goeasyerp/commit/2fc4953713daa29b12cee6f020ae9e194e149f45))
+
 ## [0.1.209](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.208...v0.1.209) (2026-12-02)
 
 
