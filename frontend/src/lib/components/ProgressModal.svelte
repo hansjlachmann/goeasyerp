@@ -7,6 +7,7 @@
 	import type { RequestDataItem, RequestFilter, RequestInputField } from '#lib/types/pages.js';
 	import LookupDropdown from './pages/LookupDropdown.svelte';
 	import DateInput from './DateInput.svelte';
+	import FilePicker from './FilePicker.svelte';
 	import ErrorDetailsDialog from './ErrorDetailsDialog.svelte';
 	import { readFileBase64 } from '#lib/utils/fileInput.js';
 	import { formatBytes, uploadToJob } from '#lib/utils/fileUpload.js';
@@ -89,6 +90,8 @@
 		if (event.key === 'Enter') {
 			// a multi-line text takes Enter for a new line (Ctrl+Enter is OK)
 			if (event.target instanceof HTMLTextAreaElement && !event.ctrlKey) return;
+			// a button (a file field's Browse…) takes Enter as a press
+			if (event.target instanceof HTMLButtonElement) return;
 			event.preventDefault();
 			if (inputValid()) handleInputOk(printed ? firstOutput : undefined);
 		} else if (event.key === 'Escape') {
@@ -267,13 +270,7 @@
 			{#if field.required}<span class="required-mark">*</span>{/if}
 		</label>
 		<!-- the file goes to the job in pieces while the dialog is open (large files) -->
-		<input
-			id="input-{field.name}"
-			type="file"
-			class="input-control"
-			accept={field.accept || undefined}
-			onchange={(e) => pickUpload(field, (e.currentTarget as HTMLInputElement).files?.[0])}
-		/>
+		<FilePicker id="input-{field.name}" accept={field.accept} onpick={(file) => pickUpload(field, file)} />
 		{#if uploads[field.name]}
 			{@const u = uploads[field.name]}
 			{#if u.error}
@@ -293,13 +290,10 @@
 			{#if field.required}<span class="required-mark">*</span>{/if}
 		</label>
 		<!-- the file's contents go as base64 (a report option of type file) -->
-		<input
+		<FilePicker
 			id="input-{field.name}"
-			type="file"
-			class="input-control"
-			accept={field.accept || undefined}
-			onchange={async (e) => {
-				const file = (e.currentTarget as HTMLInputElement).files?.[0];
+			accept={field.accept}
+			onpick={async (file) => {
 				inputValues[field.name] = file ? await readFileBase64(file) : '';
 			}}
 		/>
@@ -350,7 +344,7 @@
 {/snippet}
 
 <!-- Esc: No in a question, Cancel in an input dialog / StrMenu (a running job keeps on) -->
-<Modal {open} onclose={handleEscape}>
+<Modal {open} onclose={handleEscape} blur={false}>
 	<div class="progress-modal" class:request-page={inputMode && inputDataItems.length > 0}>
 		<div class="progress-header">
 			<h3 class="progress-title">{confirmMode ? t(DLG.CONFIRM_TITLE) : error && onCloseError ? t(DLG.ERROR_TITLE) : (title ?? t(MSG.PROCESSING))}</h3>

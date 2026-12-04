@@ -592,6 +592,8 @@ messages:
   DLG_UPLOAD_DONE: "Uploaded (%1)"
   DLG_UPLOAD_TOO_LARGE: "The file is larger than %1."
   DLG_UPLOAD_FAILED: "The file could not be uploaded: %1"
+  DLG_BROWSE: "Browse…"
+  DLG_NO_FILE: "No file chosen"
   GEN_JNL_TEMPLATE_DESCRIPTION: "%1 Journal"
   GEN_JNL_RECURRING_TEMPLATE_DESCRIPTION: "Recurring General Journal"
   TAX_STMT_TEMPLATE_DESCRIPTION: "Tax Statement"

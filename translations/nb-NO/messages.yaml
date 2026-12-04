@@ -592,6 +592,8 @@ messages:
   DLG_UPLOAD_DONE: "Lastet opp (%1)"
   DLG_UPLOAD_TOO_LARGE: "Filen er større enn %1."
   DLG_UPLOAD_FAILED: "Filen kunne ikke lastes opp: %1"
+  DLG_BROWSE: "Bla gjennom…"
+  DLG_NO_FILE: "Ingen fil valgt"
   GEN_JNL_TEMPLATE_DESCRIPTION: "Kladd %1"
   GEN_JNL_RECURRING_TEMPLATE_DESCRIPTION: "Gjentakelseskladd"
   TAX_STMT_TEMPLATE_DESCRIPTION: "Avgiftsoppgave"

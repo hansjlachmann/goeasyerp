@@ -30,10 +30,12 @@
 		// false: Esc is the page's in it (a page frame: the page closes itself, after its own
 		// uses of Esc — an edit, the filter pane)
 		closeOnEscape?: boolean;
+		// false: the page behind stays sharp (only dimmed) — the run dialog of routines and jobs
+		blur?: boolean;
 		children: Snippet;
 	}
 
-	let { open = false, onclose, title, size = 'normal', ontogglefullscreen, closeOnEscape = true, children }: Props = $props();
+	let { open = false, onclose, title, size = 'normal', ontogglefullscreen, closeOnEscape = true, blur = true, children }: Props = $props();
 
 	// Reference to modal content for focus management
 	let modalContentRef = $state<HTMLDivElement | null>(null);
@@ -106,7 +108,7 @@
 	<!-- Drawn at the app root, above the whole page (portal) -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
-	<div class="modal-backdrop" use:portal onclick={onclose} role="presentation">
+	<div class="modal-backdrop" class:no-blur={!blur} use:portal onclick={onclose} role="presentation">
 		<div
 			class="modal-content {sizeClasses[size]}"
 			onclick={(e) => e.stopPropagation()}
@@ -127,6 +129,11 @@
 		@apply fixed inset-0 z-50 flex items-center justify-center;
 		@apply bg-black/50 backdrop-blur-xs;
 		@apply p-4;
+	}
+
+	.modal-backdrop.no-blur {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
 	}
 
 	.modal-content {

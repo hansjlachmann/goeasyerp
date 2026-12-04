@@ -175,6 +175,8 @@ export const DLG = {
 	UPLOAD_DONE: 'DLG_UPLOAD_DONE', // %1: the uploaded file's size
 	UPLOAD_TOO_LARGE: 'DLG_UPLOAD_TOO_LARGE', // %1: the largest size the field takes
 	UPLOAD_FAILED: 'DLG_UPLOAD_FAILED', // %1: why
+	BROWSE: 'DLG_BROWSE', // the button of a file field that opens the file selection
+	NO_FILE: 'DLG_NO_FILE', // a file field before a file is chosen
 	DELETE_RECORD_TITLE: 'DLG_DELETE_RECORD_TITLE',
 	DELETE_RECORD_CONFIRM: 'DLG_DELETE_RECORD_CONFIRM',
 	DELETE_RECORD_KEY_CONFIRM: 'DLG_DELETE_RECORD_KEY_CONFIRM', // %1: the record's key (recordKeyText)
