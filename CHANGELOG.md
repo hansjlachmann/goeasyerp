@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.211](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.210...v0.1.211) (2026-12-04)
+
+
+### Features
+
+* Browse button for file fields and a sharp page behind the run dialog ([9c4db16](https://github.com/hansjlachmann/goeasyerp/commit/9c4db16bd3fc1cbb2a07a5d3003670f04fb221c8))
+
 ## [0.1.210](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.209...v0.1.210) (2026-12-02)
 
 
