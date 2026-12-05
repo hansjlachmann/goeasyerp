@@ -131,7 +131,7 @@ SELECT * FROM "main$Payment Terms";
 
 ## Contributing and support
 
-Bug reports and ideas are welcome as [issues](https://github.com/hansjlachmann/goeasyerp/issues). Pull requests are welcome too, and [goeasyerp.org/contribute](https://goeasyerp.org/contribute/) describes where help is needed. For security reports, see [SECURITY.md](SECURITY.md).
+Questions and ideas are welcome in [Discussions](https://github.com/hansjlachmann/goeasyerp/discussions), and bug reports as [issues](https://github.com/hansjlachmann/goeasyerp/issues/new/choose). If you want to contribute, [CONTRIBUTING.md](CONTRIBUTING.md) explains how, and the issues labelled [good first issue](https://github.com/hansjlachmann/goeasyerp/labels/good%20first%20issue) are a good place to begin. For security reports, see [SECURITY.md](SECURITY.md).
 
 GoEasyERP is developed by ERP Development AS, which offers consulting for companies that want help with installation, setup or extensions: [contact@goeasyerp.org](mailto:contact@goeasyerp.org).
 

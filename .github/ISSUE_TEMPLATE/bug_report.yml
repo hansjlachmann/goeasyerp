@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in GoEasyERP does not work as it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Press …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: GoEasyERP version
+      description: Shown in the user menu under About GoEasyERP, e.g. 0.1.211
+    validations:
+      required: true
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options:
+        - PostgreSQL
+        - SQLite
+    validations:
+      required: true
+  - type: dropdown
+    id: runs-on
+    attributes:
+      label: How it runs
+      options:
+        - Docker Desktop on Windows
+        - Docker on Linux
+        - Docker on macOS
+        - Kubernetes
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: "`docker compose logs backend` in the installation folder"
+    validations:
+      required: false
