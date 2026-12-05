@@ -36,8 +36,9 @@ func printPostingReport(src ftables.Source, reportID int, register ftables.Table
 }
 
 // jnlPostedMessage: there was nothing to post (no register), the lines were posted, or posted
-// and the journal moved on to another batch (a batch with a number series)
-func jnlPostedMessage(registerNo int, postedBatchName, batchName types.Code) fcodeunits.Result {
+// and the journal moved on to another batch (a batch with a number series) — then the journal
+// page (the template's page) opens that batch
+func jnlPostedMessage(registerNo int, postedBatchName, batchName, templateName types.Code, pageID int) fcodeunits.Result {
 	ts := i18n.GetInstance()
 	lang := fcodeunits.CurrentLanguage()
 	switch {
@@ -46,6 +47,18 @@ func jnlPostedMessage(registerNo int, postedBatchName, batchName types.Code) fco
 	case postedBatchName == batchName:
 		return system.Message(ts.Message("GEN_JNL_POSTED", lang))
 	default:
-		return system.Message(ts.Message("GEN_JNL_POSTED_NEW_BATCH", lang), postedBatchName)
+		return jnlFollowBatch(system.Message(ts.Message("GEN_JNL_POSTED_NEW_BATCH", lang), postedBatchName), pageID, templateName, postedBatchName)
 	}
+}
+
+// jnlFollowBatch makes the journal page open the batch the posting left the journal in, after
+// the message (classic: the page takes the batch the posting codeunit's line was moved to). The
+// journal pages take the template and batch as their parameters; no page: the result as it is
+func jnlFollowBatch(result fcodeunits.Result, pageID int, templateName, batchName types.Code) fcodeunits.Result {
+	if pageID == 0 {
+		return result
+	}
+	result.OpenPage = &fcodeunits.PageLink{PageID: pageID,
+		Params: map[string]string{"template": templateName.String(), "batch": batchName.String()}}
+	return result
 }

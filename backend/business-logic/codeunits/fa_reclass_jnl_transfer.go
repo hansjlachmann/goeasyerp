@@ -91,7 +91,7 @@ func (c *FAReclassJnlTransfer) Run(record interface{}) (fcodeunits.Result, error
 	case jnlBatchName2 == result.JournalBatchName:
 		return system.Message(ts.Message("FA_RECLASS_DONE", lang)), nil
 	default:
-		return system.Message(ts.Message("FA_RECLASS_DONE_NEW_BATCH", lang), result.JournalBatchName), nil
+		return jnlFollowBatch(system.Message(ts.Message("FA_RECLASS_DONE_NEW_BATCH", lang), result.JournalBatchName), faReclassJnlTemplate.Page_id, rec.Journal_template_name, result.JournalBatchName), nil
 	}
 }
 

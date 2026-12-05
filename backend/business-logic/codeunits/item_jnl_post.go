@@ -99,7 +99,7 @@ func (c *ItemJnlPost) code(rec *gtables.ItemJournalLine) (fcodeunits.Result, err
 	case posted.JournalBatchName == rec.Journal_batch_name:
 		return system.Message(ts.Message("GEN_JNL_POSTED", lang)), nil
 	default:
-		return system.Message(ts.Message("GEN_JNL_POSTED_NEW_BATCH", lang), posted.JournalBatchName), nil
+		return jnlFollowBatch(system.Message(ts.Message("GEN_JNL_POSTED_NEW_BATCH", lang), posted.JournalBatchName), itemJnlTemplate.Page_id, rec.Journal_template_name, posted.JournalBatchName), nil
 	}
 }
 

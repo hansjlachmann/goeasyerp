@@ -103,5 +103,5 @@ func (c *InsuranceJnlPostPrint) code(rec *gtables.InsuranceJournalLine) (fcodeun
 			return fcodeunits.Result{}, err
 		}
 	}
-	return reports.WithPrintouts(jnlPostedMessage(posted.RegisterNo, posted.JournalBatchName, rec.Journal_batch_name), printouts), nil
+	return reports.WithPrintouts(jnlPostedMessage(posted.RegisterNo, posted.JournalBatchName, rec.Journal_batch_name, rec.Journal_template_name, jnlTemplate.Page_id), printouts), nil
 }
