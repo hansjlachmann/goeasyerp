@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.212](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.211...v0.1.212) (2026-12-05)
+
+
+### Features
+
+* OpenAPI description of the table API for integrations ([d7c9494](https://github.com/hansjlachmann/goeasyerp/commit/d7c94943c642ea458c2e42950cd2f53c3f7ac78b))
+
+
+### Bug Fixes
+
+* journal pages open the new batch after posting a numbered batch ([69585e2](https://github.com/hansjlachmann/goeasyerp/commit/69585e201360017f6fea0e2c0ab6d8f2f1c934ca))
+
+
+### Documentation
+
+* add CONTRIBUTING.md and issue templates, link Discussions from README ([be762b4](https://github.com/hansjlachmann/goeasyerp/commit/be762b4ac34e7e6b423ad0a8fd5837f94c9da16f))
+* rewrite README as landing page, move install and demo data details to docs/ ([e4fabb1](https://github.com/hansjlachmann/goeasyerp/commit/e4fabb1ce20a12b9473cf3adbd3ba404ded0b94f))
+
 ## [0.1.211](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.210...v0.1.211) (2026-12-04)
 
 
