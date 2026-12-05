@@ -311,6 +311,9 @@ function Install-GoEasyERP {
                 Write-Host "GoEasyERP is running: open $origin and create the first user" -ForegroundColor Green
                 Write-Host "with the setup token $setupToken (it is in .env too)." -ForegroundColor Green
             }
+            Write-Host ''
+            Write-Host 'If GoEasyERP is useful to you, a star on GitHub helps others find it:'
+            Write-Host 'https://github.com/hansjlachmann/goeasyerp' -ForegroundColor Yellow
             return
         } catch {
             Start-Sleep -Seconds 5

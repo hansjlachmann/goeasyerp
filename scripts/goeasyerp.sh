@@ -238,6 +238,9 @@ while [ $i -lt 60 ]; do
 			say "GoEasyERP is running: open $origin and create the first user"
 			say "with the setup token $(envValue SETUP_TOKEN) (it is in .env too)."
 		fi
+		say ""
+		say "If GoEasyERP is useful to you, a star on GitHub helps others find it:"
+		say "https://github.com/hansjlachmann/goeasyerp"
 		exit 0
 	fi
 	i=$((i + 1))
