@@ -636,6 +636,9 @@ Rules:
 - A token request does not use cookies and is counted by the rate limit per address
   (300 requests a minute).
 
+The API itself — addresses, values, filters, answers, and the OpenAPI description a tool can load
+(`GET /api/openapi.json`) — is described in [api.md](api.md).
+
 **API Endpoints** (Administration, or the action on API Tokens) lists the addresses a token can
 call: the table API of every table (list, card, insert, modify, delete — a posted table without
 insert and delete, a setup table without key) and the document attachments, with the method,

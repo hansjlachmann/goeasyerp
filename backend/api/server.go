@@ -179,6 +179,9 @@ func (s *Server) Setup() {
 	// Session routes
 	api.Get("/session", sessionHandler.GetSession)
 
+	// The API description for integrations (OpenAPI 3.1): the table API as the caller may use it
+	api.Get("/openapi.json", handlers.NewOpenAPIHandler(Version).GetOpenAPI)
+
 	// Table routes
 	// UserContext: table triggers see the user (USERID, execute permissions)
 	tables := api.Group("/tables/:table", middleware.PermissionCheck(), middleware.UserContext())

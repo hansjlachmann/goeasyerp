@@ -73,6 +73,7 @@ To read the script before running it, to install without it, or to install on Wi
 - Installation: [Windows](https://goeasyerp.org/docs/installation-windows/) · [Linux and macOS](https://goeasyerp.org/docs/installation-linux-macos/) · [Kubernetes](https://goeasyerp.org/docs/installation-kubernetes/) · [all options](docs/installation.md)
 - Running a server (HTTPS, backups): [docs/operations.md](docs/operations.md)
 - Demo data: [docs/demo-data.md](docs/demo-data.md)
+- API for integrations (API tokens, OpenAPI description): [docs/api.md](docs/api.md)
 - Extension apps: [EXTENSIONS.md](EXTENSIONS.md)
 - Database migrations: [docs/migrations.md](docs/migrations.md)
 - All guides: [goeasyerp.org/docs](https://goeasyerp.org/docs/)
