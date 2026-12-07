@@ -1,0 +1,70 @@
+table:
+  id: 2000000164
+  name: "AI_Skill"
+  caption: AI Skill
+  global: true               # shared by every company's agents
+  refuse_delete_when_used: all
+  description: "AI Skill: one kind of job an AI agent can do — instructions in plain language and the tables, routines and functions the agent may use for it (what it may read, what it may write, what it may run). The agent's roles still apply: it may do what both its roles and its skills allow. Built-in skills come with GoEasyERP; Reset to Default gives them their text back. SUPER only."
+  lookup_page_id: 923
+  data_caption_fields: [code, description]
+  fields:
+    - name: code
+      no: 1
+      type: types.Code
+      db_name: code
+      length: 20
+      primary_key: true
+
+    - name: description
+      no: 2
+      type: types.Text
+      db_name: description
+      length: 100
+
+    - name: instructions
+      no: 3
+      type: types.Text
+      db_name: instructions
+      length: 20000
+
+    # table names (as the API names them) separated by ";": what the agent may read
+    - name: read_tables
+      no: 4
+      type: types.Text
+      db_name: read_tables
+      length: 2048
+
+    # what the agent may insert and modify (each also in Read Tables); never posted, setup or
+    # security tables
+    - name: write_tables
+      no: 5
+      type: types.Text
+      db_name: write_tables
+      length: 2048
+
+    # codeunit:<id>, report:<id>, table:<Table>.<Function> separated by ";": what the agent may
+    # run; never a posting
+    - name: routines
+      no: 6
+      type: types.Text
+      db_name: routines
+      length: 2048
+
+    # shipped by GoEasyERP: not deleted, Reset to Default restores the text
+    - name: built_in
+      no: 7
+      type: bool
+      db_name: built_in
+      editable: false
+
+    # the version of the built-in text
+    - name: version
+      no: 8
+      type: int
+      db_name: version
+      editable: false
+
+  keys:
+    - name: Primary
+      fields: [code]
+      clustered: true

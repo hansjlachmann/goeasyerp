@@ -1,0 +1,209 @@
+table:
+  id: 2000000163
+  name: "AI_Agent"
+  caption: AI Agent
+  global: true               # one per agent user, as the User is
+  description: "AI Agent: a user of kind AI Agent that the AI agent engine runs — the company it works in, the AI provider and model, its own instructions, its skills (AI Agent Skill), the mailbox it reads its e-mails from, its limits per e-mail and per day and the prices its costs are counted with. SUPER only."
+  lookup_page_id: 921
+  data_caption_fields: [user_id, description]
+  fields:
+    # the agent's user (Kind AI Agent): its roles in the company decide what it may do
+    - name: user_id
+      no: 1
+      type: types.Code
+      db_name: user_id
+      length: 50
+      primary_key: true
+      table_relation:
+        table: User
+        field: user_id
+        filters:
+          kind: {const: 2}
+
+    - name: description
+      no: 2
+      type: types.Text
+      db_name: description
+      length: 100
+
+    # the company it works in; its user needs a role there
+    - name: company
+      no: 3
+      type: types.Text
+      db_name: company
+      length: 50
+      table_relation:
+        table: Company
+        field: name
+
+    - name: provider_code
+      no: 4
+      type: types.Code
+      db_name: provider_code
+      length: 20
+      table_relation:
+        table: AI_Provider
+        field: code
+
+    # the model; a model the agent knows fills the prices
+    - name: model
+      no: 5
+      type: types.Text
+      db_name: model
+      length: 100
+
+    # how much the model thinks before it answers
+    - name: effort
+      no: 6
+      type: Option
+      db_name: effort
+      options: ["Low", "Medium", "High"]
+      default: 1
+
+    # the agent's own instructions, sent with its skills' instructions
+    - name: instructions
+      no: 7
+      type: types.Text
+      db_name: instructions
+      length: 20000
+
+    # only active agents run
+    - name: active
+      no: 8
+      type: bool
+      db_name: active
+
+    # the agent reads and reasons but writes nothing
+    - name: dry_run
+      no: 9
+      type: bool
+      db_name: dry_run
+      default: true
+
+    - name: imap_server
+      no: 10
+      type: types.Text
+      db_name: imap_server
+      length: 100
+      default: "imap.gmail.com"
+
+    # TLS only
+    - name: imap_port
+      no: 11
+      type: int
+      db_name: imap_port
+      default: 993
+      validation: {min: 1, max: 65535}
+
+    # the mailbox's address, its login name
+    - name: mailbox_address
+      no: 12
+      type: types.Text
+      db_name: mailbox_address
+      length: 250
+
+    # the mailbox's app password: write-only on the pages, stored encrypted
+    - name: app_password
+      no: 13
+      type: types.Text
+      db_name: app_password
+      length: 250
+      masked: true
+      encrypted: true
+
+    - name: inbox_folder
+      no: 14
+      type: types.Text
+      db_name: inbox_folder
+      length: 100
+      default: "INBOX"
+
+    # the folders the e-mails are moved to: <prefix>/Processed, /Needs Review, /Failed, /Skipped
+    - name: folder_prefix
+      no: 15
+      type: types.Text
+      db_name: folder_prefix
+      length: 100
+      default: "GoEasyERP"
+
+    # addresses or @domain separated by ";" — blank: no e-mail is processed
+    - name: allowed_senders
+      no: 16
+      type: types.Text
+      db_name: allowed_senders
+      length: 2048
+
+    - name: max_tool_calls_per_e_mail
+      no: 17
+      type: int
+      db_name: max_tool_calls_per_e_mail
+      default: 40
+      validation: {min: 1, max: 200}
+
+    # input and output tokens of one e-mail, cache reads counted
+    - name: max_tokens_per_e_mail
+      no: 18
+      type: int
+      db_name: max_tokens_per_e_mail
+      default: 400000
+      validation: {min: 10000, max: 2000000}
+
+    # USD; 0: the agent does not run
+    - name: max_cost_per_day
+      no: 19
+      type: types.Decimal
+      db_name: max_cost_per_day
+      default: 10
+      decimal_places: "2:2"
+      validation: {min: 0}
+
+    # USD per million tokens
+    - name: input_price
+      no: 20
+      type: types.Decimal
+      db_name: input_price
+      default: 4
+      decimal_places: "2:4"
+      validation: {min: 0}
+
+    - name: output_price
+      no: 21
+      type: types.Decimal
+      db_name: output_price
+      default: 20
+      decimal_places: "2:4"
+      validation: {min: 0}
+
+    - name: cache_read_price
+      no: 22
+      type: types.Decimal
+      db_name: cache_read_price
+      default: 0.2
+      decimal_places: "2:4"
+      validation: {min: 0}
+
+    - name: cache_write_price
+      no: 23
+      type: types.Decimal
+      db_name: cache_write_price
+      default: 5
+      decimal_places: "2:4"
+      validation: {min: 0}
+
+    - name: last_batch_at
+      no: 24
+      type: types.DateTime
+      db_name: last_batch_at
+      editable: false
+
+    - name: last_batch_result
+      no: 25
+      type: types.Text
+      db_name: last_batch_result
+      length: 250
+      editable: false
+
+  keys:
+    - name: Primary
+      fields: [user_id]
+      clustered: true

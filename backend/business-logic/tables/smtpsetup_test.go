@@ -8,10 +8,10 @@ import (
 	fcodeunits "github.com/hansjlachmann/goeasyerp/backend/foundation/codeunits"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/database"
 	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
-	"github.com/hansjlachmann/goeasyerp/backend/foundation/session"
-	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/secrets"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/session"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
+	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
 
 // maxPassword is the longest password whose encrypted form fits the 250-character column
@@ -26,6 +26,9 @@ func TestSMTPPasswordStoredEncrypted(t *testing.T) {
 	}
 	if err := (&gtables.AIProvider{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
 		t.Fatal(err) // every table with secrets exists at startup
+	}
+	if err := (&gtables.AIAgent{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
+		t.Fatal(err)
 	}
 	setup.InitWithDBType(db, "", database.DBTypeSQLite)
 	setup.Enabled = true
@@ -95,6 +98,9 @@ func TestEncryptStoredSecrets(t *testing.T) {
 	if err := (&gtables.AIProvider{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
 		t.Fatal(err) // every table with secrets exists at startup
 	}
+	if err := (&gtables.AIAgent{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
+		t.Fatal(err)
+	}
 	// Saved before encryption (no key)
 	restore := secrets.SetKeyForTest("")
 	setup.InitWithDBType(db, "", database.DBTypeSQLite)
@@ -135,6 +141,9 @@ func TestEncryptStoredSecretsNewKey(t *testing.T) {
 	if err := (&gtables.AIProvider{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
 		t.Fatal(err) // every table with secrets exists at startup
 	}
+	if err := (&gtables.AIAgent{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
+		t.Fatal(err)
+	}
 	restore := secrets.SetKeysForTest("", "", "the jwt secret")
 	setup.InitWithDBType(db, "", database.DBTypeSQLite)
 	setup.Password = types.NewText("smtp password")
@@ -173,6 +182,9 @@ func TestSMTPSetupGuards(t *testing.T) {
 	}
 	if err := (&gtables.AIProvider{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
 		t.Fatal(err) // every table with secrets exists at startup
+	}
+	if err := (&gtables.AIAgent{}).CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
+		t.Fatal(err)
 	}
 	setup.InitWithDBType(db, "", database.DBTypeSQLite)
 	if err := setup.Validate("smtp_server", "169.254.169.254"); err == nil {

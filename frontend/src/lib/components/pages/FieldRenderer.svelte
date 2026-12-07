@@ -241,6 +241,20 @@
 					aria-invalid={!!error}
 					aria-describedby={error ? `${field.source}-error` : undefined}
 				/>
+			{:else if field.multiline}
+				<!-- A long text: Enter starts a new line (the card's Enter-to-next-field leaves textareas alone) -->
+				<textarea
+					id={field.source}
+					autocomplete="off"
+					rows="10"
+					class={cn('input', 'input-multiline', fieldStyle, error ? 'input-error' : '')}
+					value={value ?? ''}
+					{tabindex}
+					oninput={handleChange}
+					onblur={(e) => onblur?.(e)}
+					aria-invalid={!!error}
+					aria-describedby={error ? `${field.source}-error` : undefined}
+				></textarea>
 			{:else}
 				<!-- Regular text field -->
 				<!-- autocomplete: browsers must not fill saved logins/addresses into record fields
@@ -334,7 +348,7 @@
 				</select>
 			</div>
 		{:else}
-			<div class={cn('field-value', fieldStyle, isDecimalField && 'amount', isNumberField && 'numeric')}>
+			<div class={cn('field-value', fieldStyle, isDecimalField && 'amount', isNumberField && 'numeric', field.multiline && 'multiline')}>
 				{#if ondrilldown}
 					<button type="button" class="drilldown-link" {tabindex} onclick={() => ondrilldown()}
 						onkeydown={(e) => { if (e.key === 'ArrowDown' && e.altKey) { e.preventDefault(); ondrilldown(); } }}>
@@ -519,6 +533,17 @@
 	}
 
 	/* Numbers (decimals, whole numbers) align right, as in the lists */
+	/* a long text keeps its lines */
+	.field-value.multiline,
+	.input-multiline {
+		white-space: pre-wrap;
+		min-height: 6rem;
+		resize: vertical;
+	}
+	.input-multiline {
+		height: auto;
+		font-family: var(--font-sans);
+	}
 	.field-value.numeric {
 		@apply justify-end;
 	}

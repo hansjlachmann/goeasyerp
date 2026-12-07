@@ -1,0 +1,41 @@
+page:
+  id: 923
+  type: List
+  name: AI Skills
+  source_table: AI_Skill
+  caption: AI Skills
+  card_page_id: 926
+
+  layout:
+    repeater:
+      fields:
+        - source: code
+          width: 140
+        - source: description
+          width: 320
+        - source: built_in
+          width: 90
+        - source: version
+          width: 80
+
+  actions:
+    - name: New
+      caption: New
+      image: New
+      shortcut: Alt+N
+      promoted: true
+      enabled: true
+
+    - name: Edit
+      caption: Edit
+      image: Edit
+      shortcut: Ctrl+E
+      promoted: true
+      enabled: true
+
+    - name: Delete
+      caption: Delete
+      image: Delete
+      shortcut: Ctrl+D
+      promoted: true
+      enabled: true

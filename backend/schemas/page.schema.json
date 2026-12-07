@@ -148,6 +148,10 @@
           "description": "Masked (ExtendedDatatype Masked): shown as a password input, never in clear text. Set in the page YAML (e.g. the User card's virtual password field) or taken from the table field's masked: true",
           "type": "boolean"
         },
+        "multiline": {
+          "description": "Multiline: a long text shown and entered in several lines (a card's text area; Enter starts a new line)",
+          "type": "boolean"
+        },
         "on_after_validate": {
           "description": "OnAfterValidate: after the field's value is entered and the record saved (classic OnAfterValidate with CurrForm.SAVERECORD), the page runs this registered function with the saved record — quietly: only its questions, the page it opens and errors show (\"table:Sales_Line.ReserveAlways\")",
           "type": "string"

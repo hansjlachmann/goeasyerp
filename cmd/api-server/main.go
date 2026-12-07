@@ -219,6 +219,10 @@ func main() {
 	if err := blapps.SyncObjects(db.GetConnection(), secretsDBType); err != nil {
 		log.Printf("WARNING: objects: %v", err)
 	}
+	// the AI skills that come with GoEasyERP (once per installation; kept as the admin changes them)
+	if err := bltables.EnsureBuiltInAISkills(db.GetConnection(), secretsDBType); err != nil {
+		log.Printf("WARNING: built-in AI skills: %v", err)
+	}
 	// DEMO_DATA (the parameter of codeunit 901: SMALL, LARGE, HEAVY, with VAT for a VAT company)
 	// fills the company entered with demo data when it has no customers — test and trial
 	// installations (the E2E tests) start from known data; a company with data is left alone

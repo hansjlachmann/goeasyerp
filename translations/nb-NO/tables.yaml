@@ -255,6 +255,12 @@ tables:
       last_login: "Siste pålogging"
       sessions_valid_from: "Økter gyldige fra"
       api_only: "Bare API"
+      kind: "Type"
+    options:
+      kind:
+        person: "Person"
+        api_only: "Bare API"
+        ai_agent: "KI-agent"
 
   # Language (Table 8)
   language:
@@ -7285,6 +7291,57 @@ tables:
     options:
       type:
         anthropic: "Anthropic"
+  ai_agent:
+    caption: "KI-agent"
+    fields:
+      user_id: "Bruker-ID"
+      description: "Beskrivelse"
+      company: "Selskap"
+      provider_code: "Leverandørkode"
+      model: "Modell"
+      effort: "Innsats"
+      instructions: "Instruksjoner"
+      active: "Aktiv"
+      dry_run: "Prøvekjøring"
+      imap_server: "IMAP-server"
+      imap_port: "IMAP-port"
+      mailbox_address: "Postboksadresse"
+      app_password: "Apppassord"
+      inbox_folder: "Innboksmappe"
+      folder_prefix: "Mappeprefiks"
+      allowed_senders: "Tillatte avsendere"
+      max_tool_calls_per_e_mail: "Maks. verktøykall per e-post"
+      max_tokens_per_e_mail: "Maks. tokens per e-post"
+      max_cost_per_day: "Maks. kostnad per dag (USD)"
+      input_price: "Inndatapris (USD/M tokens)"
+      output_price: "Utdatapris (USD/M tokens)"
+      cache_read_price: "Pris hurtigbufferlesing (USD/M tokens)"
+      cache_write_price: "Pris hurtigbufferskriving (USD/M tokens)"
+      last_batch_at: "Siste kjøring"
+      last_batch_result: "Resultat av siste kjøring"
+    options:
+      effort:
+        low: "Lav"
+        medium: "Middels"
+        high: "Høy"
+  ai_skill:
+    caption: "KI-ferdighet"
+    fields:
+      code: "Kode"
+      description: "Beskrivelse"
+      instructions: "Instruksjoner"
+      read_tables: "Lesetabeller"
+      write_tables: "Skrivetabeller"
+      routines: "Rutiner"
+      built_in: "Innebygd"
+      version: "Versjon"
+  ai_agent_skill:
+    caption: "KI-agentens ferdighet"
+    fields:
+      agent_user_id: "Agentens bruker-ID"
+      skill_code: "Ferdighetskode"
+      sequence: "Rekkefølge"
+      skill_description: "Ferdighetsbeskrivelse"
   sent_email_entry:
     caption: "Logg over sendt e-post"
     fields:

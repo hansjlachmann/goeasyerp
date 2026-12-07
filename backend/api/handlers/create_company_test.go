@@ -86,7 +86,7 @@ func TestCurrentUserCanCreateCompany(t *testing.T) {
 	if err := user.CreateTableWithDBType(db, "", database.DBTypeSQLite); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := db.Exec(`INSERT INTO "User" (user_id, user_name) VALUES ('ADMIN', 'Admin'), ('CLERK', 'Clerk')`); err != nil {
+	if _, err := db.Exec(`INSERT INTO "User" (user_id, user_name, kind) VALUES ('ADMIN', 'Admin', 0), ('CLERK', 'Clerk', 0)`); err != nil {
 		t.Fatal(err)
 	}
 	h := NewAuthHandlerWithDBType(db, database.DBTypeSQLite)

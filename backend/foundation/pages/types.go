@@ -299,6 +299,9 @@ type Field struct {
 	// Set in the page YAML (e.g. the User card's virtual password field) or taken from the
 	// table field's masked: true
 	Masked bool `yaml:"masked,omitempty" json:"masked,omitempty"`
+	// Multiline: a long text shown and entered in several lines (a card's text area; Enter
+	// starts a new line)
+	Multiline bool `yaml:"multiline,omitempty" json:"multiline,omitempty"`
 	// DecimalPlaces: the "min:max" digits after the point the page shows — the page field's
 	// own (decimal_places in the page YAML; a calculated field's), else the table field's
 	// (filled in at request time)

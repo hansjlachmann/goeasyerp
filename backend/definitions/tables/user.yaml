@@ -108,7 +108,15 @@ table:
       type: bool
       db_name: api_only
       caption: API Only
-      description: The user works only through API tokens and cannot log in on the login page
+      description: The user works only through API tokens and cannot log in on the login page — kept equal to Kind = API Only by the User triggers (Kind took its place on the pages)
+
+    # who works as the user: a person (the login page), an integration (API tokens only) or an
+    # AI agent (the AI agent engine only: no password, no token, never SUPER)
+    - name: kind
+      no: 12
+      type: Option
+      db_name: kind
+      options: ["Person", "API Only", "AI Agent"]
 
   keys:
     - name: Primary

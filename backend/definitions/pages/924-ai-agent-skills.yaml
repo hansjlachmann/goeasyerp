@@ -1,0 +1,44 @@
+page:
+  id: 924
+  type: List
+  name: AI Agent Skills
+  source_table: AI_Agent_Skill
+  caption: AI Agent Skills
+  editable: true
+  delayed_insert: true
+  # the skills of an agent: the AI Agent card (922) shows them as its subpage
+
+  layout:
+    repeater:
+      fields:
+        - source: agent_user_id
+          width: 140
+          visible: false
+        - source: skill_code
+          width: 140
+        - source: skill_description
+          width: 300
+        - source: sequence
+          width: 100
+
+  actions:
+    - name: New
+      caption: New
+      image: New
+      shortcut: Alt+N
+      promoted: true
+      enabled: true
+
+    - name: Edit
+      caption: Edit
+      image: Edit
+      shortcut: Ctrl+E
+      promoted: true
+      enabled: true
+
+    - name: Delete
+      caption: Delete
+      image: Delete
+      shortcut: Ctrl+D
+      promoted: true
+      enabled: true

@@ -513,6 +513,7 @@ messages:
   API_TOKEN_REVOKE_CONFIRM: "Revoke API token %1 of user %2? Programs using it are refused from now on."
   AI_PROVIDER_TEST_OK: "Connected: %1 answered (%2 tokens)."
   AI_PROVIDER_TEST_FAILED: "Failed: %1"
+  AI_SKILL_RESET_CONFIRM: "Give skill %1 back the instructions, tables and routines it came with? Your changes to it are lost."
   API_ENDPOINT_LIST: "List records: filters, search, sort_by, fields, compact=true, page and page_size (at most 1000)"
   API_ENDPOINT_CARD: "One record by its key (several key fields: the values separated by commas); fields, compact=true"
   API_ENDPOINT_SETUP_CARD: "The setup record (the table has one record); fields, compact=true"

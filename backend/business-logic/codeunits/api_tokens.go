@@ -100,6 +100,9 @@ func (c *APITokens) CreateToken(userID, company, description, expiresAt string) 
 	if !user.Active {
 		return "", apperrors.APITokenUserInactive(user.User_id.String())
 	}
+	if user.Kind == gtables.User_Kind.AIAgent {
+		return "", apperrors.APITokenAIAgent(user.User_id.String())
+	}
 	companyRec := gtables.NewCompany(c)
 	err = companyRec.GetOrError(types.NewText(strings.TrimSpace(company)))
 	if err != nil {

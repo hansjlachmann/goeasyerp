@@ -1,0 +1,76 @@
+page:
+  id: 926
+  type: Card
+  name: AI Skill Card
+  source_table: AI_Skill
+  caption: AI Skill Card
+  list_page_id: 923
+  enable_navigation: true
+  editable: true
+  focus_field: "code"
+
+  layout:
+    sections:
+      - name: General
+        caption: General
+        fields:
+          - source: code
+            importance: Promoted
+          - source: description
+            importance: Promoted
+          - source: built_in
+          - source: version
+
+      - name: Instructions
+        caption: Instructions
+        fields:
+          - source: instructions
+            multiline: true
+
+      # what the agent may use for the job (its roles still apply): table names as the API
+      # names them, routines as codeunit:<id>, report:<id>, table:<Table>.<Function>
+      - name: Tables and Routines
+        caption: Tables and Routines
+        fields:
+          - source: read_tables
+            multiline: true
+          - source: write_tables
+            multiline: true
+          - source: routines
+            multiline: true
+
+  actions:
+    - name: Back to List
+      caption: Back to List
+      image: Back
+      shortcut: Esc
+      promoted: true
+      enabled: true
+      run_page: 923
+
+    - name: New
+      caption: New
+      image: New
+      shortcut: Alt+N
+      promoted: true
+      enabled: true
+
+    - name: Edit
+      caption: Edit
+      image: Edit
+      shortcut: Ctrl+E
+      promoted: true
+      enabled: true
+
+    - name: Delete
+      caption: Delete
+      image: Delete
+      shortcut: Ctrl+D
+      promoted: true
+      enabled: true
+
+    - name: Reset to Default
+      caption: Reset to Default
+      image: Undo
+      promoted: true
+      run_object: table:AI_Skill.ResetToDefault

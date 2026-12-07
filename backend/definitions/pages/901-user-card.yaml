@@ -41,7 +41,7 @@ page:
           - source: active
             editable: true
             caption: Active
-          - source: api_only
+          - source: kind
             editable: true
 
       - name: Authentication

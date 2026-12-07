@@ -1,0 +1,101 @@
+page:
+  id: 922
+  type: Card
+  name: AI Agent Card
+  source_table: AI_Agent
+  caption: AI Agent Card
+  list_page_id: 921
+  enable_navigation: true
+  editable: true
+  focus_field: "user_id"
+
+  layout:
+    sections:
+      - name: General
+        caption: General
+        fields:
+          - source: user_id
+            importance: Promoted
+          - source: description
+            importance: Promoted
+          - source: company
+          - source: provider_code
+          - source: model
+          - source: effort
+          - source: active
+          - source: dry_run
+
+      # the agent's own instructions, given before its skills'
+      - name: Instructions
+        caption: Instructions
+        fields:
+          - source: instructions
+            multiline: true
+
+      # the skills it has, in the order of Sequence
+      - name: Skills
+        caption: Skills
+        subpage:
+          page_id: 924
+          link:
+            agent_user_id: user_id
+
+      - name: Mailbox
+        caption: Mailbox
+        fields:
+          - source: imap_server
+          - source: imap_port
+          - source: mailbox_address
+          - source: app_password
+          - source: inbox_folder
+          - source: folder_prefix
+          - source: allowed_senders
+            multiline: true
+
+      # per e-mail and per day; prices in USD per million tokens
+      - name: Limits and Prices
+        caption: Limits and Prices
+        fields:
+          - source: max_tool_calls_per_e_mail
+          - source: max_tokens_per_e_mail
+          - source: max_cost_per_day
+          - source: input_price
+          - source: output_price
+          - source: cache_read_price
+          - source: cache_write_price
+
+      - name: Status
+        caption: Status
+        fields:
+          - source: last_batch_at
+          - source: last_batch_result
+
+  actions:
+    - name: Back to List
+      caption: Back to List
+      image: Back
+      shortcut: Esc
+      promoted: true
+      enabled: true
+      run_page: 921
+
+    - name: New
+      caption: New
+      image: New
+      shortcut: Alt+N
+      promoted: true
+      enabled: true
+
+    - name: Edit
+      caption: Edit
+      image: Edit
+      shortcut: Ctrl+E
+      promoted: true
+      enabled: true
+
+    - name: Delete
+      caption: Delete
+      image: Delete
+      shortcut: Ctrl+D
+      promoted: true
+      enabled: true

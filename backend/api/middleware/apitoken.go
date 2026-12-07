@@ -39,6 +39,7 @@ type APITokenUser struct {
 	Language string
 	Menu     string
 	Active   bool
+	AIAgent  bool // an AI agent's user works through the agent engine only
 }
 
 // APITokenGuard counts failed token attempts per client address (the login guard)
@@ -166,6 +167,9 @@ func authenticateAPIToken(c *fiber.Ctx, token string, config JWTConfig, db *sql.
 	user, found := tokens.User(row.UserID)
 	if !found || !user.Active {
 		return apiTokenRefused(c, tokens, "inactive user", tokenID, row.UserID, row.Company)
+	}
+	if user.AIAgent {
+		return apiTokenRefused(c, tokens, "AI agent user", tokenID, row.UserID, row.Company)
 	}
 	company := row.Company
 	if !companyExists(db, company) || access != nil && !access(user.UserID, company) {

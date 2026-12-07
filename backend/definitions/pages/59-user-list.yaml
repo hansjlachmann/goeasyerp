@@ -35,7 +35,7 @@ page:
           visible: true
           width: 80
           caption: Active
-        - source: api_only
+        - source: kind
           width: 80
 
         - source: last_login

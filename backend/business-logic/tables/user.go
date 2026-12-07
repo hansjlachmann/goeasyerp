@@ -1,13 +1,16 @@
 package tables
 
 import (
-	"github.com/hansjlachmann/goeasyerp/backend/foundation/passwords"
+	"strings"
 	"time"
+
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/passwords"
 
 	"golang.org/x/crypto/bcrypt"
 
 	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/session"
+	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
@@ -17,6 +20,12 @@ type userLogic struct{}
 
 func init() { gtables.RegisterUserLogic(userLogic{}) }
 
+// OnInsert keeps Kind and API Only in step
+func (userLogic) OnInsert(rec *gtables.User) error {
+	syncUserKind(rec)
+	return nil
+}
+
 // OnModify: another user is changed (password, active …) only by a SUPER user of every company
 // where that user has roles (securityadmin.go); users change their own record
 func (userLogic) OnModify(rec *gtables.User) error {
@@ -25,6 +34,7 @@ func (userLogic) OnModify(rec *gtables.User) error {
 	if err != nil {
 		return err
 	}
+	syncUserKind(rec)
 	revokeUserSessions(rec, xRec)
 	return nil
 }
@@ -40,6 +50,59 @@ func revokeUserSessions(rec, xRec *gtables.User) {
 	if rec.Active != xRec.Active || deactivated || passwordSet {
 		session.SecurityChanged()
 	}
+}
+
+// OnValidate_Kind: an AI agent's user stays one while its AI Agent record exists; a user
+// becoming an AI agent is not SUPER anywhere and loses its password (it never logs in)
+func (userLogic) OnValidate_Kind(rec *gtables.User) error {
+	xRec := rec.XRec()
+	userID := rec.User_id.String()
+	if xRec.Kind == gtables.User_Kind.AIAgent && rec.Kind != gtables.User_Kind.AIAgent {
+		agent := gtables.NewAIAgent(rec)
+		if agent.Get(types.NewCode(userID)) {
+			return apperrors.AIAgentKindChange(userID)
+		}
+	}
+	if rec.Kind == gtables.User_Kind.AIAgent {
+		if userIsSuperAnywhere(rec, userID) {
+			return apperrors.AIAgentSuper(userID)
+		}
+		rec.Password_hash = ""
+	}
+	rec.Api_only = rec.Kind == gtables.User_Kind.APIOnly
+	return nil
+}
+
+// OnValidate_Api_only: API Only is Kind API Only (kept for programs that still set it)
+func (userLogic) OnValidate_Api_only(rec *gtables.User) error {
+	if rec.Api_only {
+		rec.Kind = gtables.User_Kind.APIOnly
+	} else {
+		if rec.Kind == gtables.User_Kind.APIOnly {
+			rec.Kind = gtables.User_Kind.Person
+		}
+	}
+	return nil
+}
+
+// syncUserKind: Kind decides, but API Only ticked on a person (set by code that knows only
+// that field) makes it an integration user; an AI agent has no password
+func syncUserKind(rec *gtables.User) {
+	if rec.Api_only && rec.Kind == gtables.User_Kind.Person {
+		rec.Kind = gtables.User_Kind.APIOnly
+	}
+	rec.Api_only = rec.Kind == gtables.User_Kind.APIOnly
+	if rec.Kind == gtables.User_Kind.AIAgent {
+		rec.Password_hash = ""
+	}
+}
+
+// userIsSuperAnywhere: the user has the role SUPER in some company (or in all of them)
+func userIsSuperAnywhere(src ftables.Source, userID string) bool {
+	member := gtables.NewUserMember(src)
+	member.SetRange("user_id", types.NewCode(strings.ToUpper(userID)))
+	member.SetRange("role_id", session.SuperRole)
+	return member.FindFirst()
 }
 
 // OnRename: as OnModify
@@ -91,6 +154,9 @@ func (userLogic) OnDelete(rec *gtables.User) error {
 
 // SetPassword hashes and stores the user's password
 func SetPassword(user *gtables.User, password string) error {
+	if user.Kind == gtables.User_Kind.AIAgent {
+		return apperrors.AIAgentNoPassword(user.User_id.String())
+	}
 	if password == "" {
 		return apperrors.FieldRequired(gtables.UserTableName, "password")
 	}

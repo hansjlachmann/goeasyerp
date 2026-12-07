@@ -1363,6 +1363,16 @@ pages:
       record: "Record"
   bulk_deletes:
     caption: "Bulk Deletes"
+  ai_agents:
+    caption: "AI Agents"
+  ai_agent_card:
+    caption: "AI Agent Card"
+  ai_skills:
+    caption: "AI Skills"
+  ai_agent_skills:
+    caption: "AI Agent Skills"
+  ai_skill_card:
+    caption: "AI Skill Card"
   ai_providers:
     caption: "AI Providers"
   sent_e_mails:

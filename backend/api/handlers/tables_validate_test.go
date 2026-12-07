@@ -276,7 +276,7 @@ func TestInsertDuplicateCompositeKey(t *testing.T) {
 		}
 	}
 	for _, stmt := range []string{
-		`INSERT INTO "User" (user_id, user_name) VALUES ('HANS', 'Hans')`,
+		`INSERT INTO "User" (user_id, user_name, kind) VALUES ('HANS', 'Hans', 0)`,
 		`INSERT INTO "User_Role" (code, description) VALUES ('READER', 'Reader')`,
 		`INSERT INTO "Company" (name) VALUES ('ACME'), ('OTHER')`,
 	} {

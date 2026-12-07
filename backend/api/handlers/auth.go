@@ -110,6 +110,11 @@ func (h *AuthHandler) Login(c *fiber.Ctx) error {
 		failedLogin(c, securitylog.LoginFailed, requestBody.UserID, company, "API-only user")
 		return c.Status(401).JSON(apitypes.NewErrorResponse(apperrors.InvalidCredentials().Message("en-US")))
 	}
+	// an AI agent's user works through the agent engine only (it has no password anyway)
+	if user.Kind == gtables.User_Kind.AIAgent {
+		failedLogin(c, securitylog.LoginFailed, requestBody.UserID, company, "AI agent user")
+		return c.Status(401).JSON(apitypes.NewErrorResponse(apperrors.InvalidCredentials().Message("en-US")))
+	}
 	if !user.Active {
 		failedLogin(c, securitylog.LoginFailed, requestBody.UserID, company, "user not active")
 		return c.Status(401).JSON(apitypes.NewErrorResponse(apperrors.UserInactive().Message("en-US")))

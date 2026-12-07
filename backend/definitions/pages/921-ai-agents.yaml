@@ -1,0 +1,51 @@
+page:
+  id: 921
+  type: List
+  name: AI Agents
+  source_table: AI_Agent
+  caption: AI Agents
+  card_page_id: 922
+
+  layout:
+    repeater:
+      fields:
+        - source: user_id
+          width: 140
+        - source: description
+          width: 240
+        - source: company
+          width: 160
+        - source: provider_code
+          width: 110
+        - source: model
+          width: 160
+        - source: active
+          width: 80
+        - source: dry_run
+          width: 80
+        - source: last_batch_at
+          width: 160
+        - source: last_batch_result
+          width: 280
+
+  actions:
+    - name: New
+      caption: New
+      image: New
+      shortcut: Alt+N
+      promoted: true
+      enabled: true
+
+    - name: Edit
+      caption: Edit
+      image: Edit
+      shortcut: Ctrl+E
+      promoted: true
+      enabled: true
+
+    - name: Delete
+      caption: Delete
+      image: Delete
+      shortcut: Ctrl+D
+      promoted: true
+      enabled: true

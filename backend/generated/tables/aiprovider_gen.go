@@ -868,12 +868,34 @@ func (t *AIProvider) Modify(runTrigger bool) bool {
 		t.triggerErr = err
 		return false
 	}
+	// Renamed key fields that other tables refer to (Rename): carried over below
+	type renamedKey struct {
+		field    string
+		old, new interface{}
+	}
+	var renamed []renamedKey
+	if t.oldValues != nil {
+		if t.hasFieldChanged("code") {
+			renamed = append(renamed, renamedKey{"code", t.oldValues["code"], t.Code})
+		}
+	}
 
 	switch t.rec().Modify(t.oldValues) {
 	case tables.ModifyFailed:
 		return false
 	case tables.NothingToSave:
 		return true
+	}
+	// A temporary record's rename stays in the record: other tables are not changed
+	for _, r := range renamed {
+		if t.temp != nil {
+			break
+		}
+		if err := t.renameReferences(r.field, r.old, r.new); err != nil {
+			fmt.Printf("Error: Failed to rename references to AI_Provider: %v\n", err)
+			t.triggerErr = err
+			return false
+		}
 	}
 	// Fields of type RecordID that refer to the renamed record follow (not a temporary record's)
 	if keyChanged && t.temp == nil && t.oldValues != nil && recordid.HasFields() {
@@ -901,12 +923,67 @@ func (t *AIProvider) SetDB(db database.Executor) {
 	t.db = db
 }
 
+// renameReferences carries a renamed key over to every field of another table that refers
+// to it (Rename). References from company tables are updated in this company — in
+// every company when this table is global. Runs on the record's executor, so inside the
+// caller's transaction.
+func (t *AIProvider) renameReferences(field string, oldValue, newValue interface{}) error {
+	type reference struct {
+		table      string
+		global     bool
+		column     string
+		condColumn string // a conditional relation: only rows whose condColumn = condValue
+		condValue  int
+	}
+	references := map[string][]reference{
+		"code": {{"AI_Agent", true, "provider_code", "", 0}},
+	}
+	var companies []string
+	rows, err := t.db.Query(`SELECT name FROM "Company"`)
+	if err != nil {
+		return err
+	}
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			rows.Close()
+			return err
+		}
+		companies = append(companies, name)
+	}
+	rows.Close()
+	for _, ref := range references[field] {
+		targets := []string{ref.table}
+		if !ref.global {
+			targets = targets[:0]
+			for _, c := range companies {
+				targets = append(targets, tables.CompanyTable(c, ref.table))
+			}
+		}
+		for _, tbl := range targets {
+			stmt := fmt.Sprintf(`UPDATE "%s" SET %s = ? WHERE %s = ?`, tbl, ref.column, ref.column)
+			args := []interface{}{newValue, oldValue}
+			if ref.condColumn != "" {
+				stmt += fmt.Sprintf(" AND %s = ?", ref.condColumn)
+				args = append(args, ref.condValue)
+			}
+			query := t.convertPlaceholders(stmt, len(args))
+			if _, err := t.db.Exec(query, args...); err != nil {
+				return fmt.Errorf("%s.%s: %w", tbl, ref.column, err)
+			}
+		}
+	}
+	return nil
+}
+
 // refuseDeleteWhenUsed: a record still refers to this one
 func (t *AIProvider) refuseDeleteWhenUsed() error {
 	return tables.RefuseDeleteWhenUsed(t.exec(), t.dbType, tables.DeletedRecord{
 		Table: AIProviderTableName, Global: true, Company: t.company,
 		KeyColumn: "code", Key: t.Code, KeyText: fmt.Sprint(t.Code),
-	}, []tables.Reference{})
+	}, []tables.Reference{
+		{Table: "AI_Agent", Global: true, Column: "provider_code"},
+	})
 }
 
 // Delete removes the record from the database

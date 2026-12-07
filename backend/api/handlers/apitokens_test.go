@@ -272,6 +272,15 @@ func TestAPITokenCreateRefusals(t *testing.T) {
 	if _, err := routine.CreateToken("N8N", "alpha", "", time.Now().Format("2006-01-02")); code(err) != apperrors.ErrAPITokenExpiry {
 		t.Errorf("expires today: %v", err)
 	}
+	if _, err := db.Exec(`UPDATE "User" SET kind = 2 WHERE user_id = 'N8N'`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := routine.CreateToken("N8N", "alpha", "", future); code(err) != apperrors.ErrAPITokenAIAgent {
+		t.Errorf("AI agent user: %v", err)
+	}
+	if _, err := db.Exec(`UPDATE "User" SET kind = 1 WHERE user_id = 'N8N'`); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := db.Exec(`UPDATE "User" SET active = 0 WHERE user_id = 'N8N'`); err != nil {
 		t.Fatal(err)
 	}
@@ -318,5 +327,23 @@ func TestAPIOnlyUserCannotLogIn(t *testing.T) {
 	}
 	if !found {
 		t.Errorf("no Login Failed event for the API-only user: %+v", events())
+	}
+
+	// an AI agent's user works through the agent engine only, even with a password left over
+	if _, err := db.Exec(`UPDATE "User" SET kind = 2 WHERE user_id = 'KARI'`); err != nil {
+		t.Fatal(err)
+	}
+	status, body, cookie = login("KARI", "long-secret-1")
+	if status != wrongStatus || body != wrongBody || cookie != "" {
+		t.Fatalf("AI agent login: %d %q %q, want the wrong-password answer", status, body, cookie)
+	}
+	found = false
+	for _, e := range events() {
+		if e.Kind == securitylog.LoginFailed && e.UserID == "KARI" && e.Details == "AI agent user" {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("no Login Failed event for the AI agent user: %+v", events())
 	}
 }

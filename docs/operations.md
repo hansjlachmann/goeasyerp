@@ -603,7 +603,7 @@ Set one up through the existing pages (Administration):
 2. **Permissions**: give the role only what the integration needs. For a workflow that enters
    purchase invoices: read on `Vendor` and `G_L_Account`, read and insert on `Purchase_Header`
    and `Purchase_Line`.
-3. **User** (Users → User Card): create the user `N8N` and tick **API Only**. An API-only user
+3. **User** (Users → User Card): create the user `N8N` and set **Kind** to **API Only**. An API-only user
    cannot log in on the login page (it gets the wrong-password answer, and a Login Failed
    security event says "API-only user").
 4. **Membership** (User Members): user `N8N`, role `INTEGRATION`, company `<company>`.

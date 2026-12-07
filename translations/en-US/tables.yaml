@@ -255,6 +255,12 @@ tables:
       last_login: "Last Login"
       sessions_valid_from: "Sessions Valid From"
       api_only: "API Only"
+      kind: "Kind"
+    options:
+      kind:
+        person: "Person"
+        api_only: "API Only"
+        ai_agent: "AI Agent"
 
   # Language (Table 8)
   language:
@@ -7285,6 +7291,57 @@ tables:
     options:
       type:
         anthropic: "Anthropic"
+  ai_agent:
+    caption: "AI Agent"
+    fields:
+      user_id: "User ID"
+      description: "Description"
+      company: "Company"
+      provider_code: "Provider Code"
+      model: "Model"
+      effort: "Effort"
+      instructions: "Instructions"
+      active: "Active"
+      dry_run: "Dry Run"
+      imap_server: "IMAP Server"
+      imap_port: "IMAP Port"
+      mailbox_address: "Mailbox Address"
+      app_password: "App Password"
+      inbox_folder: "Inbox Folder"
+      folder_prefix: "Folder Prefix"
+      allowed_senders: "Allowed Senders"
+      max_tool_calls_per_e_mail: "Max. Tool Calls per E-mail"
+      max_tokens_per_e_mail: "Max. Tokens per E-mail"
+      max_cost_per_day: "Max. Cost per Day (USD)"
+      input_price: "Input Price (USD/M Tokens)"
+      output_price: "Output Price (USD/M Tokens)"
+      cache_read_price: "Cache Read Price (USD/M Tokens)"
+      cache_write_price: "Cache Write Price (USD/M Tokens)"
+      last_batch_at: "Last Batch At"
+      last_batch_result: "Last Batch Result"
+    options:
+      effort:
+        low: "Low"
+        medium: "Medium"
+        high: "High"
+  ai_skill:
+    caption: "AI Skill"
+    fields:
+      code: "Code"
+      description: "Description"
+      instructions: "Instructions"
+      read_tables: "Read Tables"
+      write_tables: "Write Tables"
+      routines: "Routines"
+      built_in: "Built-in"
+      version: "Version"
+  ai_agent_skill:
+    caption: "AI Agent Skill"
+    fields:
+      agent_user_id: "Agent User ID"
+      skill_code: "Skill Code"
+      sequence: "Sequence"
+      skill_description: "Skill Description"
   sent_email_entry:
     caption: "Sent E-mail Entry"
     fields:

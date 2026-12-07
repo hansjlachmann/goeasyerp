@@ -42,6 +42,7 @@ func NewAPITokens(db *sql.DB, dbType database.DBType) *middleware.APITokens {
 				Language: user.Language.String(),
 				Menu:     user.Menu.String(),
 				Active:   user.Active,
+				AIAgent:  user.Kind == gtables.User_Kind.AIAgent,
 			}, true
 		},
 		// one UPDATE of the field (not Modify: no triggers, no change log, no other fields)

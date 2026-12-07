@@ -1,0 +1,54 @@
+table:
+  id: 2000000165
+  name: "AI_Agent_Skill"
+  caption: AI Agent Skill
+  global: true               # as the agent
+  description: "AI Agent Skill: the skills an AI agent has, in the order their instructions are given to it. SUPER only."
+  fields:
+    - name: agent_user_id
+      no: 1
+      type: types.Code
+      db_name: agent_user_id
+      length: 50
+      primary_key: true
+      editable: false
+      table_relation:
+        table: AI_Agent
+        field: user_id
+
+    - name: skill_code
+      no: 2
+      type: types.Code
+      db_name: skill_code
+      length: 20
+      primary_key: true
+      table_relation:
+        table: AI_Skill
+        field: code
+        lookup_columns:
+          - source: code
+          - source: description
+
+    - name: sequence
+      no: 3
+      type: int
+      db_name: sequence
+
+    - name: skill_description
+      no: 4
+      type: types.Text
+      db_name: skill_description
+      length: 100
+      flow_field: true
+      calc_formula: Lookup
+      source_table: AI_Skill
+      source_field: description
+      flow_filters:
+        - field: code
+          type: field
+          value: skill_code
+
+  keys:
+    - name: Primary
+      fields: [agent_user_id, skill_code]
+      clustered: true

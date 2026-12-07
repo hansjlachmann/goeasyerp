@@ -1363,6 +1363,16 @@ pages:
       record: "Post"
   bulk_deletes:
     caption: "Massesletninger"
+  ai_agents:
+    caption: "AI-agenter"
+  ai_agent_card:
+    caption: "AI-agentkort"
+  ai_skills:
+    caption: "AI-færdigheder"
+  ai_agent_skills:
+    caption: "AI-agentens færdigheder"
+  ai_skill_card:
+    caption: "AI-færdighedskort"
   ai_providers:
     caption: "AI-udbydere"
   sent_e_mails:

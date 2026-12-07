@@ -1363,6 +1363,16 @@ pages:
       record: "Post"
   bulk_deletes:
     caption: "Massesletting"
+  ai_agents:
+    caption: "KI-agenter"
+  ai_agent_card:
+    caption: "KI-agentkort"
+  ai_skills:
+    caption: "KI-ferdigheter"
+  ai_agent_skills:
+    caption: "KI-agentens ferdigheter"
+  ai_skill_card:
+    caption: "KI-ferdighetskort"
   ai_providers:
     caption: "KI-leverandører"
   sent_e_mails:

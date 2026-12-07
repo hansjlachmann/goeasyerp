@@ -23,6 +23,7 @@
 //	OnValidate_Last_login(rec *gtables.User) error
 //	OnValidate_Sessions_valid_from(rec *gtables.User) error
 //	OnValidate_Api_only(rec *gtables.User) error
+//	OnValidate_Kind(rec *gtables.User) error
 package tables
 
 import (
@@ -41,6 +42,27 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 )
 
+// ========================================
+// Option Field Type Definitions
+// ========================================
+
+// UserKind represents the kind option field
+type UserKind int
+
+// String returns the text representation of UserKind
+func (o UserKind) String() string {
+	options := []string{"Person", "API Only", "AI Agent"}
+	if o >= 0 && int(o) < len(options) {
+		return options[o]
+	}
+	return ""
+}
+
+// IsValid checks if the UserKind value is within valid range
+func (o UserKind) IsValid() bool {
+	return o >= 0 && o < 3
+}
+
 // User represents Table 2000000002: User
 // (generated from the table definition). Its business logic — the table and field
 // triggers — is in business-logic/tables, registered with RegisterUserLogic.
@@ -56,6 +78,7 @@ type User struct {
 	Last_login          types.DateTime `db:"last_login"`
 	Sessions_valid_from types.DateTime `db:"sessions_valid_from"`
 	Api_only            bool           `db:"api_only"`
+	Kind                UserKind       `db:"kind"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -92,6 +115,21 @@ const UserTableID = 2000000002
 const UserTableName = "User"
 
 // ========================================
+// Option Field Namespaces
+// ========================================
+
+// User_Kind provides named constants for the kind option field (FieldName.OptionValue syntax)
+var User_Kind = struct {
+	Person  UserKind
+	APIOnly UserKind
+	AIAgent UserKind
+}{
+	Person:  0,
+	APIOnly: 1,
+	AIAgent: 2,
+}
+
+// ========================================
 // Field numbers (field IDs)
 // ========================================
 
@@ -109,6 +147,7 @@ var User_FieldNo = struct {
 	Last_login          int
 	Sessions_valid_from int
 	Api_only            int
+	Kind                int
 }{
 	User_id:             1,
 	User_name:           2,
@@ -121,6 +160,7 @@ var User_FieldNo = struct {
 	Last_login:          9,
 	Sessions_valid_from: 10,
 	Api_only:            11,
+	Kind:                12,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -454,7 +494,8 @@ func GetUserTableSchema() string {
 		created_at TEXT,
 		last_login TEXT,
 		sessions_valid_from TEXT,
-		api_only INTEGER
+		api_only INTEGER,
+		kind INTEGER CHECK (kind >= 0 AND kind <= 2)
 	`
 }
 
@@ -471,7 +512,8 @@ func GetUserPostgresTableSchema() string {
 		created_at TIMESTAMP,
 		last_login TIMESTAMP,
 		sessions_valid_from TIMESTAMP,
-		api_only BOOLEAN
+		api_only BOOLEAN,
+		kind INTEGER CHECK (kind >= 0 AND kind <= 2)
 	`
 }
 
@@ -489,6 +531,12 @@ func (t *User) GetCaption(language string) string {
 func (t *User) GetFieldCaption(fieldName, language string) string {
 	ts := i18n.GetInstance()
 	return ts.FieldCaption("User", fieldName, language)
+}
+
+// GetOptionCaption returns the option field value caption in the specified language
+func (t *User) GetOptionCaption(fieldName, optionValue, language string) string {
+	ts := i18n.GetInstance()
+	return ts.OptionCaption("User", fieldName, optionValue, language)
 }
 
 // CreateTable creates the User table for the specified company (SQLite)
@@ -805,7 +853,7 @@ func (t *User) renameReferences(field string, oldValue, newValue interface{}) er
 		condValue  int
 	}
 	references := map[string][]reference{
-		"user_id": {{"API_Token", true, "user_id", "", 0}, {"Bank_Account_Ledger_Entry", false, "user_id", "", 0}, {"BOM_Register", false, "user_id", "", 0}, {"Bulk_Delete_Log", true, "user_id", "", 0}, {"Change_Log_Entry", true, "user_id", "", 0}, {"Check_Ledger_Entry", false, "user_id", "", 0}, {"Customer Ledger Entry", false, "user_id", "", 0}, {"Date_Compr_Register", false, "user_id", "", 0}, {"Document_Attachment", false, "attached_by", "", 0}, {"FA_Journal_Setup", false, "user_id", "", 0}, {"FA_Register", false, "user_id", "", 0}, {"FA_Ledger_Entry", false, "user_id", "", 0}, {"G_L_Budget_Entry", false, "user_id", "", 0}, {"G_L_Entry", false, "user_id", "", 0}, {"G_L_Register", false, "user_id", "", 0}, {"Ins_Coverage_Ledger_Entry", false, "user_id", "", 0}, {"Insurance_Register", false, "user_id", "", 0}, {"Issued_Fin_Charge_Memo_Header", false, "user_id", "", 0}, {"Issued_Reminder_Header", false, "user_id", "", 0}, {"Item_Ledger_Entry", false, "user_id", "", 0}, {"Item_Register", false, "user_id", "", 0}, {"Job_Queue", false, "user_id", "", 0}, {"Maintenance_Ledger_Entry", false, "user_id", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "user_id", "", 0}, {"Printer_Selection", true, "user_id", "", 0}, {"Project_Budget_Entry", false, "user_id", "", 0}, {"Project_Ledger_Entry", false, "user_id", "", 0}, {"Project_Register", false, "user_id", "", 0}, {"Refused_Posting", false, "user_id", "", 0}, {"Reminder_Fin_Charge_Entry", false, "user_id", "", 0}, {"Res_Ledger_Entry", false, "user_id", "", 0}, {"Resource_Register", false, "user_id", "", 0}, {"Security_Event", true, "user_id", "", 0}, {"Sent_Email_Entry", false, "user_id", "", 0}, {"Setup_Checklist_Line", false, "responsible_id", "", 0}, {"Tax_Entry", false, "user_id", "", 0}, {"User_Personalization", true, "user_id", "", 0}, {"User_Setup", false, "user_id", "", 0}, {"User_Theme", true, "user_id", "", 0}, {"User_Time_Register", false, "user_id", "", 0}, {"User_Member", true, "user_id", "", 0}, {"Vendor Ledger Entry", false, "user_id", "", 0}},
+		"user_id": {{"AI_Agent", true, "user_id", "", 0}, {"API_Token", true, "user_id", "", 0}, {"Bank_Account_Ledger_Entry", false, "user_id", "", 0}, {"BOM_Register", false, "user_id", "", 0}, {"Bulk_Delete_Log", true, "user_id", "", 0}, {"Change_Log_Entry", true, "user_id", "", 0}, {"Check_Ledger_Entry", false, "user_id", "", 0}, {"Customer Ledger Entry", false, "user_id", "", 0}, {"Date_Compr_Register", false, "user_id", "", 0}, {"Document_Attachment", false, "attached_by", "", 0}, {"FA_Journal_Setup", false, "user_id", "", 0}, {"FA_Register", false, "user_id", "", 0}, {"FA_Ledger_Entry", false, "user_id", "", 0}, {"G_L_Budget_Entry", false, "user_id", "", 0}, {"G_L_Entry", false, "user_id", "", 0}, {"G_L_Register", false, "user_id", "", 0}, {"Ins_Coverage_Ledger_Entry", false, "user_id", "", 0}, {"Insurance_Register", false, "user_id", "", 0}, {"Issued_Fin_Charge_Memo_Header", false, "user_id", "", 0}, {"Issued_Reminder_Header", false, "user_id", "", 0}, {"Item_Ledger_Entry", false, "user_id", "", 0}, {"Item_Register", false, "user_id", "", 0}, {"Job_Queue", false, "user_id", "", 0}, {"Maintenance_Ledger_Entry", false, "user_id", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "user_id", "", 0}, {"Printer_Selection", true, "user_id", "", 0}, {"Project_Budget_Entry", false, "user_id", "", 0}, {"Project_Ledger_Entry", false, "user_id", "", 0}, {"Project_Register", false, "user_id", "", 0}, {"Refused_Posting", false, "user_id", "", 0}, {"Reminder_Fin_Charge_Entry", false, "user_id", "", 0}, {"Res_Ledger_Entry", false, "user_id", "", 0}, {"Resource_Register", false, "user_id", "", 0}, {"Security_Event", true, "user_id", "", 0}, {"Sent_Email_Entry", false, "user_id", "", 0}, {"Setup_Checklist_Line", false, "responsible_id", "", 0}, {"Tax_Entry", false, "user_id", "", 0}, {"User_Personalization", true, "user_id", "", 0}, {"User_Setup", false, "user_id", "", 0}, {"User_Theme", true, "user_id", "", 0}, {"User_Time_Register", false, "user_id", "", 0}, {"User_Member", true, "user_id", "", 0}, {"Vendor Ledger Entry", false, "user_id", "", 0}},
 	}
 	var companies []string
 	rows, err := t.db.Query(`SELECT name FROM "Company"`)
@@ -1507,6 +1555,7 @@ func (t *User) Init() {
 	t.Last_login = *new(types.DateTime)
 	t.Sessions_valid_from = *new(types.DateTime)
 	t.Api_only = *new(bool)
+	t.Kind = 0
 	t.applyDefaults()
 }
 
@@ -1591,6 +1640,8 @@ func (t *User) fieldRef(i int) any {
 		return &t.Sessions_valid_from
 	case 10:
 		return &t.Api_only
+	case 11:
+		return &t.Kind
 	}
 	return nil
 }
@@ -1758,6 +1809,21 @@ var userFields = &tables.TableFields{
 			Kind:    tables.KindBool,
 			Trigger: "OnValidate_Api_only",
 		},
+		{
+			Info: tables.FieldInfo{
+				No:         12,
+				Name:       "kind",
+				Type:       tables.FieldTypeOption,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindOption,
+			Trigger: "OnValidate_Kind",
+			Options: []string{"Person", "API Only", "AI Agent"},
+		},
 	},
 }
 
@@ -1788,7 +1854,9 @@ func (t *User) GetFlowFields() []string {
 
 // GetOptionFields returns Option field names mapped to their option values
 func (t *User) GetOptionFields() map[string][]string {
-	return map[string][]string{}
+	return map[string][]string{
+		"kind": {"Person", "API Only", "AI Agent"},
+	}
 }
 
 // GetTableRelationFields returns fields that have table relations (foreign keys)

@@ -173,6 +173,7 @@ export interface Field {
 	primary_key?: boolean;
 	required?: boolean;
 	masked?: boolean; // write-only secret (Masked): password input, value never shown
+	multiline?: boolean; // a long text in several lines: a text area on cards (Enter starts a new line)
 	decimal_places?: string; // decimals: "min:max" digits after the point (table YAML decimal_places)
 	indent_field?: string; // lists: indent the cell by this field's value (levels)
 	style_expr?: StyleExpr; // lists: a style when the record's field (does not) equal a value

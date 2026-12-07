@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    reset_to_default: "Nulstil til standard"
     test_connection: "Test forbindelse"
     sent_e_mails: "Sendte e-mails"
     phys_inventory_list: "Optællingsliste"
@@ -366,6 +367,12 @@ common:
 
   # Card page sections (page YAML section name in snake case)
   sections:
+    instructions: "Instruktioner"
+    skills: "Færdigheder"
+    mailbox: "Postkasse"
+    limits_and_prices: "Grænser og priser"
+    status: "Status"
+    tables_and_routines: "Tabeller og rutiner"
     e_mail: "E-mail"
     attachments: "Vedhæftede filer"
     # Payments and checks
@@ -458,6 +465,8 @@ common:
 
   # Menu items
   menu:
+    ai_agent_list: "AI-agenter"
+    ai_skills: "AI-færdigheder"
     ai_agents: "AI-agenter"
     ai_providers: "AI-udbydere"
     sent_e_mails: "Sendte e-mails"

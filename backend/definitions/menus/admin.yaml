@@ -1001,6 +1001,10 @@ menu:
         page_id: 927
       - name: "AI Agents"
         items:
+          - name: "AI Agent List"
+            page_id: 921
+          - name: "AI Skills"
+            page_id: 923
           - name: "AI Providers"
             page_id: 920
       - separator: true

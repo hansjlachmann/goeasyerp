@@ -513,6 +513,7 @@ messages:
   API_TOKEN_REVOKE_CONFIRM: "Tilbakekalle API-token %1 for bruker %2? Programmer som bruker det, avvises fra nå av."
   AI_PROVIDER_TEST_OK: "Tilkoblet: %1 svarte (%2 tokener)."
   AI_PROVIDER_TEST_FAILED: "Mislyktes: %1"
+  AI_SKILL_RESET_CONFIRM: "Gi ferdigheten %1 tilbake instruksjonene, tabellene og rutinene den kom med? Endringene dine i den går tapt."
   API_ENDPOINT_LIST: "Liste over poster: filters, search, sort_by, fields, compact=true, page og page_size (høyst 1000)"
   API_ENDPOINT_CARD: "Én post etter nøkkelen (flere nøkkelfelt: verdiene skilt med komma); fields, compact=true"
   API_ENDPOINT_SETUP_CARD: "Oppsettposten (tabellen har én post); fields, compact=true"

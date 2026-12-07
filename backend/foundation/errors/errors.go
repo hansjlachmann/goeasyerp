@@ -20,80 +20,96 @@ const (
 	ErrRequiredField    ErrorCode = "ERR_REQUIRED_FIELD"
 	ErrInvalidValue     ErrorCode = "ERR_INVALID_VALUE"
 	// Field validation (table triggers): %1 is the field's caption
-	ErrFieldTooLong           ErrorCode = "ERR_FIELD_TOO_LONG"
-	ErrFieldTooShort          ErrorCode = "ERR_FIELD_TOO_SHORT"
-	ErrFieldOutOfRange        ErrorCode = "ERR_FIELD_OUT_OF_RANGE"
-	ErrFieldBelowMin          ErrorCode = "ERR_FIELD_BELOW_MIN"
-	ErrFieldAboveMax          ErrorCode = "ERR_FIELD_ABOVE_MAX"
-	ErrFieldFormat            ErrorCode = "ERR_FIELD_FORMAT"
-	ErrRelatedNotFound        ErrorCode = "ERR_RELATED_NOT_FOUND"
-	ErrRelatedInactive        ErrorCode = "ERR_RELATED_INACTIVE"
-	ErrFieldMustBe            ErrorCode = "ERR_FIELD_MUST_BE"
-	ErrFieldError             ErrorCode = "ERR_FIELD_ERROR"
-	ErrEmailInvalid           ErrorCode = "ERR_EMAIL_INVALID"
-	ErrDateFormulaInvalid     ErrorCode = "ERR_DATE_FORMULA_INVALID"
-	ErrEmailDuplicate         ErrorCode = "ERR_EMAIL_DUPLICATE"
-	ErrThemeWrongMode         ErrorCode = "ERR_THEME_WRONG_MODE"
-	ErrFilterInvalid          ErrorCode = "ERR_FILTER_INVALID"
-	ErrDeleteTooMany          ErrorCode = "ERR_DELETE_TOO_MANY"
-	ErrDeleteTypeKey          ErrorCode = "ERR_DELETE_TYPE_KEY"
-	ErrDeleteOneAtATime       ErrorCode = "ERR_DELETE_ONE_AT_A_TIME"
-	ErrDeleteTypeCount        ErrorCode = "ERR_DELETE_TYPE_COUNT"
-	ErrDeleteCountChanged     ErrorCode = "ERR_DELETE_COUNT_CHANGED"
-	ErrCompanyDeleteSuper     ErrorCode = "ERR_COMPANY_DELETE_SUPER_ONLY"
-	ErrCompanySuperOnly       ErrorCode = "ERR_COMPANY_SUPER_ONLY"
-	ErrOwnUserRowsOnly        ErrorCode = "ERR_OWN_USER_ROWS_ONLY"
-	ErrNoCompanyAccess        ErrorCode = "ERR_NO_COMPANY_ACCESS"
-	ErrAppAuditSuperOnly      ErrorCode = "ERR_APP_AUDIT_SUPER_ONLY"
-	ErrAPITokenSuperOnly      ErrorCode = "ERR_API_TOKEN_SUPER_ONLY"
-	ErrAPITokenInvalid        ErrorCode = "ERR_API_TOKEN_INVALID"
-	ErrAPITokenSuperUser      ErrorCode = "ERR_API_TOKEN_SUPER_USER"
-	ErrAPITokenUserInactive   ErrorCode = "ERR_API_TOKEN_USER_INACTIVE"
-	ErrAPITokenExpiry         ErrorCode = "ERR_API_TOKEN_EXPIRY"
-	ErrAPITokenRevoked        ErrorCode = "ERR_API_TOKEN_REVOKED"
-	ErrAPITokenNotHere        ErrorCode = "ERR_API_TOKEN_NOT_HERE"
-	ErrSMTPSetupSuperOnly     ErrorCode = "ERR_SMTP_SETUP_SUPER_ONLY"
-	ErrSMTPServerNotAllowed   ErrorCode = "ERR_SMTP_SERVER_NOT_ALLOWED"
-	ErrAISuperOnly            ErrorCode = "ERR_AI_SUPER_ONLY"
-	ErrAIBaseURLHTTPS         ErrorCode = "ERR_AI_BASE_URL_HTTPS"
-	ErrAIBaseURLNotAllowed    ErrorCode = "ERR_AI_BASE_URL_NOT_ALLOWED"
-	ErrAIProviderNoAPIKey     ErrorCode = "ERR_AI_PROVIDER_NO_API_KEY"
-	ErrAIProviderTestFailed   ErrorCode = "ERR_AI_PROVIDER_TEST_FAILED"
-	ErrChangeLogSuperOnly     ErrorCode = "ERR_CHANGE_LOG_SUPER_ONLY"
-	ErrChangeLogFieldUnknown  ErrorCode = "ERR_CHANGE_LOG_FIELD_UNKNOWN"
-	ErrRolesSuperOnly         ErrorCode = "ERR_ROLES_SUPER_ONLY"
-	ErrMemberSuperOnly        ErrorCode = "ERR_MEMBER_SUPER_ONLY"
-	ErrMemberAllSuperOnly     ErrorCode = "ERR_MEMBER_ALL_SUPER_ONLY"
-	ErrUserSuperOnly          ErrorCode = "ERR_USER_SUPER_ONLY"
-	ErrReportNotScheduled     ErrorCode = "ERR_REPORT_NOT_SCHEDULED"
-	ErrDateComprGLFilter      ErrorCode = "ERR_DATE_COMPR_GL_FILTER"
-	ErrDeleteRecordFailed     ErrorCode = "ERR_DELETE_RECORD_FAILED"
-	ErrCopyTooMany            ErrorCode = "ERR_COPY_TOO_MANY"
-	ErrSelectionTooMany       ErrorCode = "ERR_SELECTION_TOO_MANY"
-	ErrTooManyRequests        ErrorCode = "ERR_TOO_MANY_REQUESTS"
-	ErrCrossSiteRequest       ErrorCode = "ERR_CROSS_SITE_REQUEST"
-	ErrTooManyJobs            ErrorCode = "ERR_TOO_MANY_JOBS"
-	ErrInconsistent           ErrorCode = "ERR_INCONSISTENT"
-	ErrPostedTable            ErrorCode = "ERR_POSTED_TABLE"
-	ErrGLNotBalanced          ErrorCode = "ERR_GL_NOT_BALANCED"
-	ErrGLCheckFailed          ErrorCode = "ERR_GL_CHECK_FAILED"
-	ErrSecurityEventsFound    ErrorCode = "ERR_SECURITY_EVENTS_FOUND"
-	ErrSecurityAlertParameter ErrorCode = "ERR_SECURITY_ALERT_PARAMETER"
-	ErrSecurityAlertKeepDays  ErrorCode = "ERR_SECURITY_ALERT_KEEP_DAYS"
-	ErrPreviewExpired         ErrorCode = "ERR_PREVIEW_EXPIRED"
-	ErrFieldNotEditable       ErrorCode = "ERR_FIELD_NOT_EDITABLE"
-	ErrMustBeRoundedTo        ErrorCode = "ERR_MUST_BE_ROUNDED_TO"
-	ErrDecimalPlaces          ErrorCode = "ERR_DECIMAL_PLACES_FORMAT"
-	ErrSameCurrency           ErrorCode = "ERR_SAME_CURRENCY"
-	ErrNoExchangeRate         ErrorCode = "ERR_NO_EXCHANGE_RATE"
-	ErrFieldMustNotBe         ErrorCode = "ERR_FIELD_MUST_NOT_BE"
-	ErrEndTotalNoBegin        ErrorCode = "ERR_END_TOTAL_NO_BEGIN"
-	ErrPasteRecordFailed      ErrorCode = "ERR_PASTE_RECORD_FAILED"
-	ErrDeleteFailed           ErrorCode = "ERR_DELETE_FAILED"
-	ErrInsertFailed           ErrorCode = "ERR_INSERT_FAILED"
-	ErrModifyFailed           ErrorCode = "ERR_MODIFY_FAILED"
-	ErrEmptyPrimaryKey        ErrorCode = "ERR_EMPTY_PRIMARY_KEY"
-	ErrTableNotFound          ErrorCode = "ERR_TABLE_NOT_FOUND"
+	ErrFieldTooLong             ErrorCode = "ERR_FIELD_TOO_LONG"
+	ErrFieldTooShort            ErrorCode = "ERR_FIELD_TOO_SHORT"
+	ErrFieldOutOfRange          ErrorCode = "ERR_FIELD_OUT_OF_RANGE"
+	ErrFieldBelowMin            ErrorCode = "ERR_FIELD_BELOW_MIN"
+	ErrFieldAboveMax            ErrorCode = "ERR_FIELD_ABOVE_MAX"
+	ErrFieldFormat              ErrorCode = "ERR_FIELD_FORMAT"
+	ErrRelatedNotFound          ErrorCode = "ERR_RELATED_NOT_FOUND"
+	ErrRelatedInactive          ErrorCode = "ERR_RELATED_INACTIVE"
+	ErrFieldMustBe              ErrorCode = "ERR_FIELD_MUST_BE"
+	ErrFieldError               ErrorCode = "ERR_FIELD_ERROR"
+	ErrEmailInvalid             ErrorCode = "ERR_EMAIL_INVALID"
+	ErrDateFormulaInvalid       ErrorCode = "ERR_DATE_FORMULA_INVALID"
+	ErrEmailDuplicate           ErrorCode = "ERR_EMAIL_DUPLICATE"
+	ErrThemeWrongMode           ErrorCode = "ERR_THEME_WRONG_MODE"
+	ErrFilterInvalid            ErrorCode = "ERR_FILTER_INVALID"
+	ErrDeleteTooMany            ErrorCode = "ERR_DELETE_TOO_MANY"
+	ErrDeleteTypeKey            ErrorCode = "ERR_DELETE_TYPE_KEY"
+	ErrDeleteOneAtATime         ErrorCode = "ERR_DELETE_ONE_AT_A_TIME"
+	ErrDeleteTypeCount          ErrorCode = "ERR_DELETE_TYPE_COUNT"
+	ErrDeleteCountChanged       ErrorCode = "ERR_DELETE_COUNT_CHANGED"
+	ErrCompanyDeleteSuper       ErrorCode = "ERR_COMPANY_DELETE_SUPER_ONLY"
+	ErrCompanySuperOnly         ErrorCode = "ERR_COMPANY_SUPER_ONLY"
+	ErrOwnUserRowsOnly          ErrorCode = "ERR_OWN_USER_ROWS_ONLY"
+	ErrNoCompanyAccess          ErrorCode = "ERR_NO_COMPANY_ACCESS"
+	ErrAppAuditSuperOnly        ErrorCode = "ERR_APP_AUDIT_SUPER_ONLY"
+	ErrAPITokenSuperOnly        ErrorCode = "ERR_API_TOKEN_SUPER_ONLY"
+	ErrAPITokenInvalid          ErrorCode = "ERR_API_TOKEN_INVALID"
+	ErrAPITokenSuperUser        ErrorCode = "ERR_API_TOKEN_SUPER_USER"
+	ErrAPITokenUserInactive     ErrorCode = "ERR_API_TOKEN_USER_INACTIVE"
+	ErrAPITokenExpiry           ErrorCode = "ERR_API_TOKEN_EXPIRY"
+	ErrAPITokenRevoked          ErrorCode = "ERR_API_TOKEN_REVOKED"
+	ErrAPITokenNotHere          ErrorCode = "ERR_API_TOKEN_NOT_HERE"
+	ErrSMTPSetupSuperOnly       ErrorCode = "ERR_SMTP_SETUP_SUPER_ONLY"
+	ErrSMTPServerNotAllowed     ErrorCode = "ERR_SMTP_SERVER_NOT_ALLOWED"
+	ErrAISuperOnly              ErrorCode = "ERR_AI_SUPER_ONLY"
+	ErrAIBaseURLHTTPS           ErrorCode = "ERR_AI_BASE_URL_HTTPS"
+	ErrAIBaseURLNotAllowed      ErrorCode = "ERR_AI_BASE_URL_NOT_ALLOWED"
+	ErrAIProviderNoAPIKey       ErrorCode = "ERR_AI_PROVIDER_NO_API_KEY"
+	ErrAIProviderTestFailed     ErrorCode = "ERR_AI_PROVIDER_TEST_FAILED"
+	ErrAIAgentSuper             ErrorCode = "ERR_AI_AGENT_SUPER"
+	ErrAIAgentNoPassword        ErrorCode = "ERR_AI_AGENT_NO_PASSWORD"
+	ErrAIAgentKindChange        ErrorCode = "ERR_AI_AGENT_KIND_CHANGE"
+	ErrAIAgentNoRole            ErrorCode = "ERR_AI_AGENT_NO_ROLE"
+	ErrAIAgentActiveNeeds       ErrorCode = "ERR_AI_AGENT_ACTIVE_NEEDS"
+	ErrAIAgentNoSkill           ErrorCode = "ERR_AI_AGENT_NO_SKILL"
+	ErrAIAgentSender            ErrorCode = "ERR_AI_AGENT_SENDER"
+	ErrAIAgentServerNotAllowed  ErrorCode = "ERR_AI_AGENT_SERVER_NOT_ALLOWED"
+	ErrAPITokenAIAgent          ErrorCode = "ERR_API_TOKEN_AI_AGENT"
+	ErrAISkillUnknownTable      ErrorCode = "ERR_AI_SKILL_UNKNOWN_TABLE"
+	ErrAISkillTableNotAllowed   ErrorCode = "ERR_AI_SKILL_TABLE_NOT_ALLOWED"
+	ErrAISkillWriteNotRead      ErrorCode = "ERR_AI_SKILL_WRITE_NOT_READ"
+	ErrAISkillUnknownRoutine    ErrorCode = "ERR_AI_SKILL_UNKNOWN_ROUTINE"
+	ErrAISkillRoutineNotAllowed ErrorCode = "ERR_AI_SKILL_ROUTINE_NOT_ALLOWED"
+	ErrAISkillBuiltInDelete     ErrorCode = "ERR_AI_SKILL_BUILT_IN_DELETE"
+	ErrAISkillNotBuiltIn        ErrorCode = "ERR_AI_SKILL_NOT_BUILT_IN"
+	ErrChangeLogSuperOnly       ErrorCode = "ERR_CHANGE_LOG_SUPER_ONLY"
+	ErrChangeLogFieldUnknown    ErrorCode = "ERR_CHANGE_LOG_FIELD_UNKNOWN"
+	ErrRolesSuperOnly           ErrorCode = "ERR_ROLES_SUPER_ONLY"
+	ErrMemberSuperOnly          ErrorCode = "ERR_MEMBER_SUPER_ONLY"
+	ErrMemberAllSuperOnly       ErrorCode = "ERR_MEMBER_ALL_SUPER_ONLY"
+	ErrUserSuperOnly            ErrorCode = "ERR_USER_SUPER_ONLY"
+	ErrReportNotScheduled       ErrorCode = "ERR_REPORT_NOT_SCHEDULED"
+	ErrDateComprGLFilter        ErrorCode = "ERR_DATE_COMPR_GL_FILTER"
+	ErrDeleteRecordFailed       ErrorCode = "ERR_DELETE_RECORD_FAILED"
+	ErrCopyTooMany              ErrorCode = "ERR_COPY_TOO_MANY"
+	ErrSelectionTooMany         ErrorCode = "ERR_SELECTION_TOO_MANY"
+	ErrTooManyRequests          ErrorCode = "ERR_TOO_MANY_REQUESTS"
+	ErrCrossSiteRequest         ErrorCode = "ERR_CROSS_SITE_REQUEST"
+	ErrTooManyJobs              ErrorCode = "ERR_TOO_MANY_JOBS"
+	ErrInconsistent             ErrorCode = "ERR_INCONSISTENT"
+	ErrPostedTable              ErrorCode = "ERR_POSTED_TABLE"
+	ErrGLNotBalanced            ErrorCode = "ERR_GL_NOT_BALANCED"
+	ErrGLCheckFailed            ErrorCode = "ERR_GL_CHECK_FAILED"
+	ErrSecurityEventsFound      ErrorCode = "ERR_SECURITY_EVENTS_FOUND"
+	ErrSecurityAlertParameter   ErrorCode = "ERR_SECURITY_ALERT_PARAMETER"
+	ErrSecurityAlertKeepDays    ErrorCode = "ERR_SECURITY_ALERT_KEEP_DAYS"
+	ErrPreviewExpired           ErrorCode = "ERR_PREVIEW_EXPIRED"
+	ErrFieldNotEditable         ErrorCode = "ERR_FIELD_NOT_EDITABLE"
+	ErrMustBeRoundedTo          ErrorCode = "ERR_MUST_BE_ROUNDED_TO"
+	ErrDecimalPlaces            ErrorCode = "ERR_DECIMAL_PLACES_FORMAT"
+	ErrSameCurrency             ErrorCode = "ERR_SAME_CURRENCY"
+	ErrNoExchangeRate           ErrorCode = "ERR_NO_EXCHANGE_RATE"
+	ErrFieldMustNotBe           ErrorCode = "ERR_FIELD_MUST_NOT_BE"
+	ErrEndTotalNoBegin          ErrorCode = "ERR_END_TOTAL_NO_BEGIN"
+	ErrPasteRecordFailed        ErrorCode = "ERR_PASTE_RECORD_FAILED"
+	ErrDeleteFailed             ErrorCode = "ERR_DELETE_FAILED"
+	ErrInsertFailed             ErrorCode = "ERR_INSERT_FAILED"
+	ErrModifyFailed             ErrorCode = "ERR_MODIFY_FAILED"
+	ErrEmptyPrimaryKey          ErrorCode = "ERR_EMPTY_PRIMARY_KEY"
+	ErrTableNotFound            ErrorCode = "ERR_TABLE_NOT_FOUND"
 
 	// Number series (codeunit NoSeriesManagement)
 	ErrNoSeriesManual       ErrorCode = "ERR_NO_SERIES_MANUAL"
@@ -675,6 +691,88 @@ func AIProviderNoAPIKey(provider string) *AppError {
 // AIProviderTestFailed: Test Connection got no answer, or a refusal (the service's message)
 func AIProviderTestFailed(provider, message string) *AppError {
 	return &AppError{Code: ErrAIProviderTestFailed, Params: []string{provider, message}}
+}
+
+// AIAgentSuper: an AI agent's user never has the role SUPER
+func AIAgentSuper(userID string) *AppError {
+	return &AppError{Code: ErrAIAgentSuper, Params: []string{userID}}
+}
+
+// AIAgentNoPassword: an AI agent's user has no password
+func AIAgentNoPassword(userID string) *AppError {
+	return &AppError{Code: ErrAIAgentNoPassword, Params: []string{userID}}
+}
+
+// AIAgentKindChange: a user with an AI Agent record stays of kind AI Agent
+func AIAgentKindChange(userID string) *AppError {
+	return &AppError{Code: ErrAIAgentKindChange, Params: []string{userID}}
+}
+
+// AIAgentNoRole: the agent's user has no role in the agent's company
+func AIAgentNoRole(userID, company string) *AppError {
+	return &AppError{Code: ErrAIAgentNoRole, Params: []string{userID, company}}
+}
+
+// AIAgentActiveNeeds: an active agent needs the field filled in (the field's caption first)
+func AIAgentActiveNeeds(table, field, userID string) *AppError {
+	return &AppError{Code: ErrAIAgentActiveNeeds, Table: table, Field: field, Params: []string{userID}}
+}
+
+// AIAgentNoSkill: an active agent needs a skill
+func AIAgentNoSkill(userID string) *AppError {
+	return &AppError{Code: ErrAIAgentNoSkill, Params: []string{userID}}
+}
+
+// AIAgentSender: an Allowed Senders entry is neither an e-mail address nor @domain
+func AIAgentSender(entry string) *AppError {
+	return &AppError{Code: ErrAIAgentSender, Params: []string{entry}}
+}
+
+// AIAgentServerNotAllowed: the mailbox server is an address the server does not connect to
+// (the reason in English)
+func AIAgentServerNotAllowed(server, reason string) *AppError {
+	return &AppError{Code: ErrAIAgentServerNotAllowed, Params: []string{server, reason}}
+}
+
+// APITokenAIAgent: no API token for an AI agent's user
+func APITokenAIAgent(userID string) *AppError {
+	return &AppError{Code: ErrAPITokenAIAgent, Params: []string{userID}}
+}
+
+// AISkillUnknownTable: a skill names a table that does not exist
+func AISkillUnknownTable(table string) *AppError {
+	return &AppError{Code: ErrAISkillUnknownTable, Params: []string{table}}
+}
+
+// AISkillTableNotAllowed: a skill names a table an agent may not use that way (security,
+// setup, posted entries)
+func AISkillTableNotAllowed(table string) *AppError {
+	return &AppError{Code: ErrAISkillTableNotAllowed, Params: []string{table}}
+}
+
+// AISkillWriteNotRead: a table in Write Tables is not in Read Tables
+func AISkillWriteNotRead(table string) *AppError {
+	return &AppError{Code: ErrAISkillWriteNotRead, Params: []string{table}}
+}
+
+// AISkillUnknownRoutine: a skill names a routine, report or function that does not exist
+func AISkillUnknownRoutine(routine string) *AppError {
+	return &AppError{Code: ErrAISkillUnknownRoutine, Params: []string{routine}}
+}
+
+// AISkillRoutineNotAllowed: a skill names a posting or administration routine
+func AISkillRoutineNotAllowed(routine string) *AppError {
+	return &AppError{Code: ErrAISkillRoutineNotAllowed, Params: []string{routine}}
+}
+
+// AISkillBuiltInDelete: a built-in skill is not deleted
+func AISkillBuiltInDelete(code string) *AppError {
+	return &AppError{Code: ErrAISkillBuiltInDelete, Params: []string{code}}
+}
+
+// AISkillNotBuiltIn: Reset to Default on a skill that is not built in
+func AISkillNotBuiltIn(code string) *AppError {
+	return &AppError{Code: ErrAISkillNotBuiltIn, Params: []string{code}}
 }
 
 // ChangeLogSetupSuperOnly: only a SUPER user changes what the change log records (S47)
