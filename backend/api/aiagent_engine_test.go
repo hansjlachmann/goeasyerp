@@ -28,12 +28,17 @@ type scriptedModel struct {
 	mu       sync.Mutex
 	turns    []llm.Response
 	requests []llm.Request
+	busy     int // the first turns answer "busy" (529)
 }
 
 func (m *scriptedModel) Turn(_ context.Context, request llm.Request) (llm.Response, llm.Usage, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.requests = append(m.requests, request)
+	if m.busy > 0 {
+		m.busy--
+		return llm.Response{}, llm.Usage{}, fmt.Errorf("529 overloaded: %w", llm.ErrBusy)
+	}
 	usage := llm.Usage{InputTokens: 1000, OutputTokens: 100, CacheReadTokens: 500, CacheWriteTokens: 200}
 	if len(m.turns) == 0 {
 		return llm.Response{StopReason: llm.StopEndTurn, Content: []llm.Block{llm.Text("nothing more")}}, usage, nil

@@ -10,6 +10,10 @@ common:
   actions:
     reset_to_default: "Reset to Default"
     try_on_text_or_file: "Try on Text or File"
+    run_now: "Run Now"
+    test_mailbox: "Test Mailbox"
+    schedule: "Schedule"
+    retry: "Retry"
     runs: "Runs"
     show_conversation: "Show Conversation"
     show_records: "Show Records"

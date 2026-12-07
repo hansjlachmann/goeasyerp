@@ -76,3 +76,10 @@ page:
       shortcut: F9
       promoted: true
       run_object: table:AI_Agent_Run.MarkAsReviewed
+
+    # the run's e-mail again, as a new run (Needs Review or Failed); the old run is marked reviewed
+    - name: Retry
+      caption: Retry
+      image: Undo
+      promoted: true
+      run_object: table:AI_Agent_Run.Retry

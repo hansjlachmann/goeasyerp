@@ -52,9 +52,19 @@ func setJobQueueUser(rec *gtables.JobQueue) error {
 			return err
 		}
 	}
+	if rec.Object_type_to_run == gtables.JobQueue_Object_type_to_run.Codeunit && rec.Object_id_to_run == aiAgentRunRoutineID {
+		err := aiSuperOnly()
+		if err != nil {
+			return apperrors.AIAgentStartSuper()
+		}
+	}
 	rec.User_id = types.NewCode(userID)
 	return nil
 }
+
+// aiAgentRunRoutineID: routine 911 AI Agent Run — only a SUPER user schedules it (the agent
+// acts with its own rights, so scheduling it is acting as it)
+const aiAgentRunRoutineID = 911
 
 // JobQueueCanRun: the user may run the job's codeunit or report (Execute permission, checked by
 // canExecute — the current user's, or a scheduled job user's session)

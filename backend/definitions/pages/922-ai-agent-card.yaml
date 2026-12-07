@@ -118,6 +118,32 @@ page:
       promoted: true
       run_object: table:AI_Agent.TryOnTextOrFile
 
+    # reads the mailbox now, as routine 911 does from the Job Queue
+    - name: Run Now
+      caption: Run Now
+      image: Calculate
+      shortcut: Shift+F9
+      promoted: true
+      run_object: table:AI_Agent.RunNow
+
+    # connects, logs in and opens the inbox; no e-mail is read
+    - name: Test Mailbox
+      caption: Test Mailbox
+      image: Email
+      promoted: true
+      run_object: table:AI_Agent.TestMailbox
+
+    # the Job Queue entries of routine 911 for this agent; a new one is filled in
+    - name: Schedule
+      caption: Schedule
+      image: Calendar
+      promoted: true
+      run_page: 672
+      run_page_filters:
+        - {field: object_type_to_run, const: "0"}
+        - {field: object_id_to_run, const: "911"}
+        - {field: parameter, value: user_id}
+
     - name: Runs
       caption: Runs
       image: History

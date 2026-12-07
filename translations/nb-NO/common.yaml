@@ -10,6 +10,10 @@ common:
   actions:
     reset_to_default: "Tilbakestill til standard"
     try_on_text_or_file: "Prøv på tekst eller fil"
+    run_now: "Kjør nå"
+    test_mailbox: "Test postboks"
+    schedule: "Planlegg"
+    retry: "Prøv på nytt"
     runs: "Kjøringer"
     show_conversation: "Vis samtalen"
     show_records: "Vis postene"

@@ -41,6 +41,8 @@ func init() {
 	objects.Codeunit(904, "G/L Balance Check")
 	objects.Codeunit(909, "Security Event Alerts")
 	objects.Codeunit(910, "API Tokens")
+	objects.Codeunit(911, "AI Agent Run")
+	objects.Codeunit(912, "AI Agent Run Cleanup")
 	objects.Codeunit(990, "Hello World")
 	objects.Codeunit(991, "Progress Demo")
 	objects.Codeunit(5636, "FA. Jnl.-Post")

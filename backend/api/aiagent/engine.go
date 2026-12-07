@@ -56,6 +56,8 @@ func New(newHandler func() fasthttp.RequestHandler, db *sql.DB, dbType database.
 // Register makes the engine the one the business logic runs (Try on Text or File)
 func (e *Engine) Register() {
 	tables.AIAgentTryEngine = e.Try
+	tables.AIAgentBatchEngine = e.Batch
+	tables.AIAgentRetryEngine = e.Retry
 }
 
 // The engine's own limits of a run (the agent's limits come on top)
@@ -105,24 +107,30 @@ func (e *Engine) Try(agent *gtables.AIAgent, try tables.AIAgentTryInput) (int, e
 // the model and its tools, then the run row's outcome. Gives the run's number; an error only
 // when no run could be started (the agent may not run, the run row could not be written).
 func (e *Engine) Process(agent *gtables.AIAgent, input Input) (int, error) {
+	outcome, err := e.process(agent, input)
+	return outcome.entryNo, err
+}
+
+// process is Process, telling the batch how the run ended
+func (e *Engine) process(agent *gtables.AIAgent, input Input) (runOutcome, error) {
 	agentID := agent.User_id.String()
 	aiProvider, err := tables.AIAgentCheckRun(agent)
 	if err != nil {
 		securitylog.Record(securitylog.Event{Kind: securitylog.AIAgentRefused, UserID: agentID, Company: agent.Company.String(), Details: err.Error()})
-		return 0, err
+		return runOutcome{}, err
 	}
 	skills, err := tables.AIAgentRunSkills(agent)
 	if err != nil {
-		return 0, err
+		return runOutcome{}, err
 	}
 	provider, err := tables.NewAIProvider(aiProvider)
 	if err != nil {
-		return 0, err
+		return runOutcome{}, err
 	}
 	sess, err := e.agentSession(agent)
 	if err != nil {
 		securitylog.Record(securitylog.Event{Kind: securitylog.AIAgentRefused, UserID: agentID, Company: agent.Company.String(), Details: err.Error()})
-		return 0, err
+		return runOutcome{}, err
 	}
 	model := agent.Model.String()
 	if model == "" {
@@ -130,7 +138,7 @@ func (e *Engine) Process(agent *gtables.AIAgent, input Input) (int, error) {
 	}
 	entryNo, err := e.insertRun(agent, input, model)
 	if err != nil {
-		return 0, err
+		return runOutcome{}, err
 	}
 	run := &runState{
 		engine:  e,
@@ -145,11 +153,8 @@ func (e *Engine) Process(agent *gtables.AIAgent, input Input) (int, error) {
 		pending: map[string]string{},
 	}
 	run.converse(provider)
-	err = e.finishRun(run)
-	if err != nil {
-		return entryNo, err
-	}
-	return entryNo, nil
+	status, err := e.finishRun(run)
+	return runOutcome{entryNo: entryNo, status: status, busy: run.busy}, err
 }
 
 // agentSession: the agent's session — its user in the agent's company with the user's
@@ -219,7 +224,7 @@ func (e *Engine) insertRun(agent *gtables.AIAgent, input Input, model string) (i
 
 // finishRun writes the run's outcome: status, summary, records, usage and cost, the
 // conversation; Modify without triggers (the engine's write, not a review)
-func (e *Engine) finishRun(run *runState) error {
+func (e *Engine) finishRun(run *runState) (gtables.AIAgentRunStatus, error) {
 	run.cancelWaitingJobs()
 	if !run.dryRun {
 		run.attachSourceToFirstRecord()
@@ -227,13 +232,13 @@ func (e *Engine) finishRun(run *runState) error {
 	status, points := run.outcome()
 	tx, err := ftables.BeginTransaction(e.db)
 	if err != nil {
-		return err
+		return status, err
 	}
 	aiAgentRun := gtables.NewAIAgentRun(e.companySource(tx, run.agent))
 	err = aiAgentRun.GetOrError(run.entryNo)
 	if err != nil {
 		_ = ftables.Rollback(tx)
-		return err
+		return status, err
 	}
 	aiAgentRun.Finished_at = types.Now()
 	aiAgentRun.Status = status
@@ -261,9 +266,9 @@ func (e *Engine) finishRun(run *runState) error {
 	err = aiAgentRun.ModifyOrError(false)
 	if err != nil {
 		_ = ftables.Rollback(tx)
-		return err
+		return status, err
 	}
-	return ftables.Commit(tx)
+	return status, ftables.Commit(tx)
 }
 
 // runCost: the run's tokens at the agent's prices (USD per million tokens)
@@ -386,7 +391,8 @@ func (run *runState) providerFailed(err error) {
 			Company: run.agent.Company.String(), Details: "the AI provider refused the API key"})
 		run.fail("the AI provider refused the API key")
 	case errors.Is(err, llm.ErrBusy):
-		run.fail("the AI provider is busy: " + err.Error())
+		run.busy = true
+		run.fail(busyText + ": " + err.Error())
 	default:
 		run.fail("the AI provider failed: " + err.Error())
 	}

@@ -85,6 +85,15 @@ const (
 	ErrAIAgentRunStatus         ErrorCode = "ERR_AI_AGENT_RUN_STATUS"
 	ErrAIAgentRunNoSource       ErrorCode = "ERR_AI_AGENT_RUN_NO_SOURCE"
 	ErrAIAgentRunNoDocument     ErrorCode = "ERR_AI_AGENT_RUN_NO_DOCUMENT"
+	ErrAIAgentNotActive         ErrorCode = "ERR_AI_AGENT_NOT_ACTIVE"
+	ErrAIAgentMailboxMissing    ErrorCode = "ERR_AI_AGENT_MAILBOX_MISSING"
+	ErrAIAgentMailboxLogin      ErrorCode = "ERR_AI_AGENT_MAILBOX_LOGIN"
+	ErrAIAgentMailboxFailed     ErrorCode = "ERR_AI_AGENT_MAILBOX_FAILED"
+	ErrAIAgentBatchStopped      ErrorCode = "ERR_AI_AGENT_BATCH_STOPPED"
+	ErrAIAgentStartSuper        ErrorCode = "ERR_AI_AGENT_START_SUPER"
+	ErrAIAgentParameter         ErrorCode = "ERR_AI_AGENT_PARAMETER"
+	ErrAIAgentCleanupParameter  ErrorCode = "ERR_AI_AGENT_CLEANUP_PARAMETER"
+	ErrAIAgentRunRetry          ErrorCode = "ERR_AI_AGENT_RUN_RETRY"
 	ErrChangeLogSuperOnly       ErrorCode = "ERR_CHANGE_LOG_SUPER_ONLY"
 	ErrChangeLogFieldUnknown    ErrorCode = "ERR_CHANGE_LOG_FIELD_UNKNOWN"
 	ErrRolesSuperOnly           ErrorCode = "ERR_ROLES_SUPER_ONLY"
@@ -833,6 +842,51 @@ func AIAgentRunNoSource(run string) *AppError {
 // AIAgentRunNoDocument: the run inserted no record
 func AIAgentRunNoDocument(run string) *AppError {
 	return &AppError{Code: ErrAIAgentRunNoDocument, Params: []string{run}}
+}
+
+// AIAgentNotActive: only an active agent reads its mailbox
+func AIAgentNotActive(agent string) *AppError {
+	return &AppError{Code: ErrAIAgentNotActive, Params: []string{agent}}
+}
+
+// AIAgentMailboxMissing: the agent's mailbox is not filled in
+func AIAgentMailboxMissing(agent string) *AppError {
+	return &AppError{Code: ErrAIAgentMailboxMissing, Params: []string{agent}}
+}
+
+// AIAgentMailboxLogin: the mail server refused the agent's login
+func AIAgentMailboxLogin(agent string) *AppError {
+	return &AppError{Code: ErrAIAgentMailboxLogin, Params: []string{agent}}
+}
+
+// AIAgentMailboxFailed: the agent's mailbox could not be read
+func AIAgentMailboxFailed(agent, reason string) *AppError {
+	return &AppError{Code: ErrAIAgentMailboxFailed, Params: []string{agent, reason}}
+}
+
+// AIAgentBatchStopped: the batch stopped before the inbox was done (the e-mails left wait for the next one)
+func AIAgentBatchStopped(agent, reason string) *AppError {
+	return &AppError{Code: ErrAIAgentBatchStopped, Params: []string{agent, reason}}
+}
+
+// AIAgentStartSuper: only a SUPER user starts an agent or schedules it
+func AIAgentStartSuper() *AppError {
+	return &AppError{Code: ErrAIAgentStartSuper}
+}
+
+// AIAgentParameter: routine 911's Parameter names no AI agent
+func AIAgentParameter(parameter string) *AppError {
+	return &AppError{Code: ErrAIAgentParameter, Params: []string{parameter}}
+}
+
+// AIAgentCleanupParameter: routine 912 takes KEEP_DAYS=<days>, at least 1
+func AIAgentCleanupParameter(parameter string) *AppError {
+	return &AppError{Code: ErrAIAgentCleanupParameter, Params: []string{parameter}}
+}
+
+// AIAgentRunRetry: only a run that needs review or failed is run again
+func AIAgentRunRetry(run, status string) *AppError {
+	return &AppError{Code: ErrAIAgentRunRetry, Params: []string{run, status}}
 }
 
 // ChangeLogSetupSuperOnly: only a SUPER user changes what the change log records (S47)

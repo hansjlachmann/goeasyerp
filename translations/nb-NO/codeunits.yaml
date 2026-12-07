@@ -268,6 +268,10 @@ codeunits:
     caption: "Varsler om sikkerhetshendelser"
   "910":
     caption: "API-tokener"
+  "911":
+    caption: "KI-agentkjøring"
+  "912":
+    caption: "Opprydding av KI-agentkjøringer"
   "906":
     caption: "Forhåndsvis bokføring"
   "907":

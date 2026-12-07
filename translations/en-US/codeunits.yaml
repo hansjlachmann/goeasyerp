@@ -268,6 +268,10 @@ codeunits:
     caption: "Security Event Alerts"
   "910":
     caption: "API Tokens"
+  "911":
+    caption: "AI Agent Run"
+  "912":
+    caption: "AI Agent Run Cleanup"
   "906":
     caption: "Posting Preview"
   "907":

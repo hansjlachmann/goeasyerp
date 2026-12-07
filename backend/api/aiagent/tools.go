@@ -47,6 +47,7 @@ type runState struct {
 	conversation []tables.AIConversationEntry
 
 	finished     bool
+	busy         bool // the provider was busy (the batch leaves the e-mail for the next one)
 	finishCalled bool
 	finishStatus string
 	summary      string
