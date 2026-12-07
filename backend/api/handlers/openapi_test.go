@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http/httptest"
+	"sort"
 	"strings"
 	"testing"
 
@@ -213,12 +214,15 @@ func TestOpenAPITablesParameter(t *testing.T) {
 		t.Fatalf("status %d: %s", code, body)
 	}
 	doc := loadOpenAPI(t, body)
-	if len(doc.Components.Schemas) != 3 || doc.Components.Schemas["Vendor"] == nil || doc.Components.Schemas["Purchase_Header"] == nil {
-		var names []string
-		for name := range doc.Components.Schemas {
-			names = append(names, name)
+	var tableSchemas []string
+	for name := range doc.Components.Schemas {
+		if name != "Error" && !strings.HasPrefix(name, "Job") {
+			tableSchemas = append(tableSchemas, name)
 		}
-		t.Errorf("schemas %v, want Vendor, Purchase_Header and Error", names)
+	}
+	sort.Strings(tableSchemas)
+	if strings.Join(tableSchemas, ",") != "Purchase_Header,Vendor" {
+		t.Errorf("table schemas %v, want Vendor and Purchase_Header", tableSchemas)
 	}
 	var raw map[string]any
 	if err := json.Unmarshal(body, &raw); err != nil {

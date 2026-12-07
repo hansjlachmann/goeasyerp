@@ -1,8 +1,9 @@
 # The GoEasyERP API
 
 Outside programs read and write GoEasyERP's data through the **table API**: every table has the
-same addresses to list, read, insert, modify and delete its records. The same business rules
-apply as on the pages: field checks, the tables' triggers, number series, permissions.
+same addresses to list, read, insert, modify and delete its records. They post and print through
+the **job API** (see [Running routines](#running-routines)). The same business rules apply as on
+the pages: field checks, the tables' triggers, number series, permissions.
 
 ## Getting access
 
@@ -19,7 +20,7 @@ Authorization: Bearer gee_<token id>_<secret>
 ## The API description (OpenAPI)
 
 `GET /api/openapi.json` gives an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0) description
-of the table API **as the caller may use it**:
+of the API **as the caller may use it**:
 
 - only the tables the caller may read, with insert, modify and delete only where the caller's
   roles allow them;
@@ -27,6 +28,7 @@ of the table API **as the caller may use it**:
   whether they are part of the primary key, required, or read only (calculated fields and
   fields the system sets), and the field captions as titles. Secret fields (password hashes) are
   left out;
+- the routines, reports and page functions the caller may run, with the job API that runs them;
 - the version of the server that answers it, with its installed apps.
 
 Load it into a tool that reads OpenAPI (Postman, Insomnia, an n8n HTTP node, a client generator)
@@ -143,7 +145,84 @@ or `0` (No); several answers comma-separated, in the order the questions came.
 warning) comes in the header `X-App-Notes` (a URL-encoded JSON list of texts) of a successful
 answer.
 
-## Not in the API description yet
+## Running routines
 
-Running routines and reports (posting, printing) goes through the job API the pages use, which
-is not described yet. Document attachments have their own addresses, listed on API Endpoints.
+Posting, printing and the other functions of the pages are **routines**, **reports** and **page
+functions**, run through the job API the pages use. They run as the token's user, with the same
+rules as from a page:
+
+| What | Request | Permission |
+| --- | --- | --- |
+| A routine | `{"codeunit_id": 91, "record": {…}}` | Execute on the routine |
+| A report | `{"report_id": 406, "record": {…}}` | Execute on the report |
+| A page function | `{"function": "table:Purch_Inv_Header.PrintRecords", "record": {…}}` | Modify on its table (a print function: Read, and Execute on the reports it prints) |
+
+The description lists the routines and reports the caller may run, each with the table its
+record comes from, and the functions of the tables it describes (`?tables=` limits them too).
+Grant Execute in the role's permissions: Object Type Routine or Report, Object ID.
+
+`record` names the record by its key fields; the routine reads the stored record. `filters`,
+`fixed_filters` and `selection` (`{"keys": […]}` or `{"all": true}`) give it the records of a
+list to work on, as a list page does (a journal's batch, the documents to batch-post).
+
+### The flow
+
+1. `POST /api/jobs/start`. A run that ends within 2 seconds without asking anything answers
+   with its result: `{"success": true, "data": {"success": true, "message": "…", "data": …}}`.
+   Otherwise the answer is `{"data": {"job_id": "…"}}`.
+2. `GET /api/jobs/<job_id>/events` streams the job's events (Server-Sent Events, `event: progress`,
+   the data JSON). Events sent before the stream is opened are kept.
+3. Answer what the routine asks with `POST /api/jobs/<job_id>/confirm`:
+   - `confirm` (a question, `message`): `{"confirm_id": "…", "response": true}`;
+   - `request_input` (a request page or a choice; `data.fields` describes the fields):
+     `{"confirm_id": "…", "values": {"<field>": "<value>"}}` — dates `YYYY-MM-DD`, choices by
+     their number from 1, a data item's filters as `"filters:<data item>"`, a printed report's
+     output as `"_output": "pdf"`; `{}` cancels;
+   - `run_page` (the routine opens a page and waits): `{"confirm_id": "…", "values": {"action": "LookupCancel"}}`.
+   A question not answered within 5 minutes is answered No.
+4. The last event has `"completed": true`: with `error` when the run failed (nothing it did is
+   saved), else its `message` and `data` — a printed report's `pdf` (base64) and `filename`, a
+   file the routine wrote (`file`, `filename`), `open_page` (the record it made, as a page would
+   open it).
+
+`notify` events carry notes (`message`); `POST /api/jobs/<job_id>/cancel` cancels a job. A file
+for an upload field goes up with `POST /api/jobs/<job_id>/uploads` and
+`PUT /api/jobs/<job_id>/uploads/<upload_id>?offset=<bytes sent>` before the field is answered
+with its `upload_id`. A user runs a few routines at once at most (429 for more).
+
+### Example: post a purchase invoice and print it
+
+```bash
+# start routine 91 Purch.-Post (Yes/No) on the invoice
+curl -X POST -H "Authorization: Bearer gee_…" -H "Content-Type: application/json" \
+  https://erp.example.com/api/jobs/start \
+  -d '{"codeunit_id": 91, "record": {"document_type": 2, "no": "PINV000003"}}'
+# → {"success": true, "data": {"job_id": "8f1c…"}}
+
+# follow it: the routine asks whether to post
+curl -N -H "Authorization: Bearer gee_…" https://erp.example.com/api/jobs/8f1c…/events
+# event: progress
+# data: {"event_type": "confirm", "confirm_id": "c1", "message": "Do you want to post the Invoice?", …}
+
+# answer Yes (from a second connection, the stream stays open)
+curl -X POST -H "Authorization: Bearer gee_…" -H "Content-Type: application/json" \
+  https://erp.example.com/api/jobs/8f1c…/confirm -d '{"confirm_id": "c1", "response": true}'
+
+# the stream ends with the result: the posted invoice in data.open_page.key
+# data: {"completed": true, "data": {"open_page": {"page_id": 138, "key": "PI000152"}}, …}
+```
+
+Printing the posted invoice runs its reports with their request page, answered with the PDF as
+the output:
+
+```bash
+curl -X POST … https://erp.example.com/api/jobs/start \
+  -d '{"function": "table:Purch_Inv_Header.PrintRecords", "record": {"no": "PI000152"}}'
+# events: request_input (confirm_id r1, data.printed true) → answer
+curl -X POST … https://erp.example.com/api/jobs/<job_id>/confirm \
+  -d '{"confirm_id": "r1", "values": {"_output": "pdf"}}'
+# the last event: data.pdf (base64) and data.filename
+```
+
+Document attachments have their own addresses, listed on API Endpoints; they are not in the
+description yet.

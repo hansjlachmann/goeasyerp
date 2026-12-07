@@ -26,7 +26,8 @@ import (
 // insert/modify/delete only with those permissions, and a schema per table from its definition.
 // Made on every request, so it follows the running version, its installed apps and the
 // caller's roles; ?tables=A,B limits it to some tables. Texts are in English (field captions
-// as descriptions). Routines (/api/jobs) are not described.
+// as descriptions). The job API (/api/jobs) comes with the routines, reports and functions the
+// caller may run (openapi_jobs.go).
 
 // OpenAPIHandler serves the API description
 type OpenAPIHandler struct {
@@ -157,14 +158,18 @@ func BuildOpenAPI(version string, sess *session.Session, tableNames []string) ma
 			item[method] = op
 		}
 	}
+	if addJobPaths(paths, schemas, sess, names) {
+		tags = append(tags, map[string]any{"name": "Routines", "description": "Running routines, reports and page functions (posting, printing)"})
+	}
 
 	return map[string]any{
 		"openapi": "3.1.0",
 		"info": map[string]any{
 			"title":   "GoEasyERP API",
 			"version": version,
-			"description": "The table API of this GoEasyERP installation, as the caller may use it: the tables " +
-				"the caller may read, and insert, modify and delete where the caller's roles allow them. " +
+			"description": "The API of this GoEasyERP installation, as the caller may use it: the tables " +
+				"the caller may read, insert, modify and delete where the caller's roles allow them, and the " +
+				"routines, reports and functions the caller may run (posting, printing). " +
 				"Send an API token as `Authorization: Bearer gee_…` (see docs/api.md). Every answer is " +
 				"`{\"success\": true, \"data\": …}` or `{\"success\": false, \"error\": \"…\"}`.",
 			"license": map[string]any{"name": "MIT", "identifier": "MIT"},
