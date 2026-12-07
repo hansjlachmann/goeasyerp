@@ -1,0 +1,38 @@
+page:
+  id: 920
+  type: List
+  name: AI Providers
+  source_table: AI_Provider
+  caption: AI Providers
+  editable: true
+  delayed_insert: true   # the code is typed first
+
+  layout:
+    repeater:
+      fields:
+        - source: code
+          width: 120
+        - source: description
+          width: 220
+        - source: type
+          width: 110
+        - source: api_key
+          width: 180
+        - source: base_url
+          width: 240
+        - source: default_model
+          width: 170
+        - source: blocked
+          width: 80
+        - source: last_tested_at
+          width: 160
+        - source: last_test_result
+          width: 320
+
+  actions:
+    - name: Test Connection
+      caption: Test Connection
+      image: Run
+      shortcut: F9
+      promoted: true
+      run_object: table:AI_Provider.TestConnection

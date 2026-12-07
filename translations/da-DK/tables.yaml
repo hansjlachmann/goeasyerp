@@ -7270,6 +7270,21 @@ tables:
       description: "Beskrivelse"
       attached_by: "Vedhæftet af"
       attached_at: "Vedhæftet"
+  ai_provider:
+    caption: "AI-udbyder"
+    fields:
+      code: "Kode"
+      description: "Beskrivelse"
+      type: "Type"
+      api_key: "API-nøgle"
+      base_url: "Basis-URL"
+      default_model: "Standardmodel"
+      blocked: "Spærret"
+      last_tested_at: "Sidst testet"
+      last_test_result: "Seneste testresultat"
+    options:
+      type:
+        anthropic: "Anthropic"
   sent_email_entry:
     caption: "Log over sendt e-mail"
     fields:

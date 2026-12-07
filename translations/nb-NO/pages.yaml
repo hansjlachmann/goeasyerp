@@ -1363,6 +1363,8 @@ pages:
       record: "Post"
   bulk_deletes:
     caption: "Massesletting"
+  ai_providers:
+    caption: "KI-leverandører"
   sent_e_mails:
     caption: "Sendte e-poster"
   sent_e_mail:

@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    test_connection: "Test tilkobling"
     sent_e_mails: "Sendte e-poster"
     phys_inventory_list: "Opptellingsliste"
     payment_receipt: "Betalingsbekreftelse"
@@ -457,6 +458,8 @@ common:
 
   # Menu items
   menu:
+    ai_agents: "KI-agenter"
+    ai_providers: "KI-leverandører"
     sent_e_mails: "Sendte e-poster"
     vat_register: "Mva.-register"
     resource_cost_breakdown: "Ressurs - kostfordeling"

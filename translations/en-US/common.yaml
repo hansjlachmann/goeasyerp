@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    test_connection: "Test Connection"
     sent_e_mails: "Sent E-mails"
     phys_inventory_list: "Phys. Inventory List"
     payment_receipt: "Payment Receipt"
@@ -457,6 +458,8 @@ common:
 
   # Menu items
   menu:
+    ai_agents: "AI Agents"
+    ai_providers: "AI Providers"
     sent_e_mails: "Sent E-mails"
     vat_register: "VAT Register"
     resource_cost_breakdown: "Resource - Cost Breakdown"

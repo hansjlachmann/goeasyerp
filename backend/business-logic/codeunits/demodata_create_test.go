@@ -50,6 +50,7 @@ var demoDataNotNeeded = map[string]bool{
 	"API_Endpoint":         true, // API Endpoints 919 (temporary)
 	"Change_Log_Setup":     true, // a setup of the installation (on by default without a record)
 	"Change_Log_Entry":     true, // written only by changes of the tables the change log records
+	"AI_Provider":          true, // a setup of the installation with the administrator's own API key, like SMTP Setup
 }
 
 type menuEntry struct {

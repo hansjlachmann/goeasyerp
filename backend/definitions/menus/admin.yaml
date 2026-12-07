@@ -999,6 +999,10 @@ menu:
         page_id: 1173
       - name: "Sent E-mails"
         page_id: 927
+      - name: "AI Agents"
+        items:
+          - name: "AI Providers"
+            page_id: 920
       - separator: true
       - name: "SMTP Setup"
         page_id: 910

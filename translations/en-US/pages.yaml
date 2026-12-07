@@ -1363,6 +1363,8 @@ pages:
       record: "Record"
   bulk_deletes:
     caption: "Bulk Deletes"
+  ai_providers:
+    caption: "AI Providers"
   sent_e_mails:
     caption: "Sent E-mails"
   sent_e_mail:

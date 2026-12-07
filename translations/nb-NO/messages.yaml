@@ -511,6 +511,8 @@ messages:
   API_TOKEN_EXPIRES: "Utløper"
   API_TOKEN_CREATED: "Kopier tokenet nå; det vises ikke igjen:\n\n%1\n\nProgrammet sender det som overskriften Authorization: Bearer <token>."
   API_TOKEN_REVOKE_CONFIRM: "Tilbakekalle API-token %1 for bruker %2? Programmer som bruker det, avvises fra nå av."
+  AI_PROVIDER_TEST_OK: "Tilkoblet: %1 svarte (%2 tokener)."
+  AI_PROVIDER_TEST_FAILED: "Mislyktes: %1"
   API_ENDPOINT_LIST: "Liste over poster: filters, search, sort_by, fields, compact=true, page og page_size (høyst 1000)"
   API_ENDPOINT_CARD: "Én post etter nøkkelen (flere nøkkelfelt: verdiene skilt med komma); fields, compact=true"
   API_ENDPOINT_SETUP_CARD: "Oppsettposten (tabellen har én post); fields, compact=true"

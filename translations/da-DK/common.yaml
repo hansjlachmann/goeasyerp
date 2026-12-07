@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    test_connection: "Test forbindelse"
     sent_e_mails: "Sendte e-mails"
     phys_inventory_list: "Optællingsliste"
     payment_receipt: "Betalingskvittering"
@@ -457,6 +458,8 @@ common:
 
   # Menu items
   menu:
+    ai_agents: "AI-agenter"
+    ai_providers: "AI-udbydere"
     sent_e_mails: "Sendte e-mails"
     vat_register: "Momsregister"
     resource_cost_breakdown: "Ressource - omkostningsfordeling"

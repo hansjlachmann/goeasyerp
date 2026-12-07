@@ -54,6 +54,11 @@ const (
 	ErrAPITokenNotHere        ErrorCode = "ERR_API_TOKEN_NOT_HERE"
 	ErrSMTPSetupSuperOnly     ErrorCode = "ERR_SMTP_SETUP_SUPER_ONLY"
 	ErrSMTPServerNotAllowed   ErrorCode = "ERR_SMTP_SERVER_NOT_ALLOWED"
+	ErrAISuperOnly            ErrorCode = "ERR_AI_SUPER_ONLY"
+	ErrAIBaseURLHTTPS         ErrorCode = "ERR_AI_BASE_URL_HTTPS"
+	ErrAIBaseURLNotAllowed    ErrorCode = "ERR_AI_BASE_URL_NOT_ALLOWED"
+	ErrAIProviderNoAPIKey     ErrorCode = "ERR_AI_PROVIDER_NO_API_KEY"
+	ErrAIProviderTestFailed   ErrorCode = "ERR_AI_PROVIDER_TEST_FAILED"
 	ErrChangeLogSuperOnly     ErrorCode = "ERR_CHANGE_LOG_SUPER_ONLY"
 	ErrChangeLogFieldUnknown  ErrorCode = "ERR_CHANGE_LOG_FIELD_UNKNOWN"
 	ErrRolesSuperOnly         ErrorCode = "ERR_ROLES_SUPER_ONLY"
@@ -644,6 +649,32 @@ func SMTPSetupSuperOnly() *AppError {
 // (loopback, link-local …; the reason in English)
 func SMTPServerNotAllowed(server, reason string) *AppError {
 	return &AppError{Code: ErrSMTPServerNotAllowed, Params: []string{server, reason}}
+}
+
+// AISuperOnly: only a SUPER user sets up the AI providers and agents
+func AISuperOnly() *AppError {
+	return &AppError{Code: ErrAISuperOnly}
+}
+
+// AIProviderBaseURLHTTPS: an AI provider's Base URL must be an https address
+func AIProviderBaseURLHTTPS(address string) *AppError {
+	return &AppError{Code: ErrAIBaseURLHTTPS, Params: []string{address}}
+}
+
+// AIProviderBaseURLNotAllowed: the Base URL's host is an address the server does not connect to
+// (loopback, link-local …; the reason in English)
+func AIProviderBaseURLNotAllowed(address, reason string) *AppError {
+	return &AppError{Code: ErrAIBaseURLNotAllowed, Params: []string{address, reason}}
+}
+
+// AIProviderNoAPIKey: the provider has no API key
+func AIProviderNoAPIKey(provider string) *AppError {
+	return &AppError{Code: ErrAIProviderNoAPIKey, Params: []string{provider}}
+}
+
+// AIProviderTestFailed: Test Connection got no answer, or a refusal (the service's message)
+func AIProviderTestFailed(provider, message string) *AppError {
+	return &AppError{Code: ErrAIProviderTestFailed, Params: []string{provider, message}}
 }
 
 // ChangeLogSetupSuperOnly: only a SUPER user changes what the change log records (S47)

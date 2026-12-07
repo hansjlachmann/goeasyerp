@@ -511,6 +511,8 @@ messages:
   API_TOKEN_EXPIRES: "Expires At"
   API_TOKEN_CREATED: "Copy the token now; it is not shown again:\n\n%1\n\nThe outside program sends it as the header Authorization: Bearer <token>."
   API_TOKEN_REVOKE_CONFIRM: "Revoke API token %1 of user %2? Programs using it are refused from now on."
+  AI_PROVIDER_TEST_OK: "Connected: %1 answered (%2 tokens)."
+  AI_PROVIDER_TEST_FAILED: "Failed: %1"
   API_ENDPOINT_LIST: "List records: filters, search, sort_by, fields, compact=true, page and page_size (at most 1000)"
   API_ENDPOINT_CARD: "One record by its key (several key fields: the values separated by commas); fields, compact=true"
   API_ENDPOINT_SETUP_CARD: "The setup record (the table has one record); fields, compact=true"

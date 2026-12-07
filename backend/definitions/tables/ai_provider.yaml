@@ -1,0 +1,78 @@
+table:
+  id: 2000000162
+  name: "AI_Provider"
+  caption: AI Provider
+  global: true               # shared by every company's agents
+  refuse_delete_when_used: all
+  description: "AI Provider: an AI service the AI agents use (Anthropic's Claude; others later) — its API key (stored encrypted, never shown again), an optional other address of the service, the model new agents start with. SUPER only; Test Connection sends a one-word request and keeps the answer."
+  lookup_page_id: 920
+  fields:
+    - name: code
+      no: 1
+      type: types.Code
+      db_name: code
+      length: 20
+      primary_key: true
+
+    - name: description
+      no: 2
+      type: types.Text
+      db_name: description
+      length: 100
+
+    # the kind of service (more options are added at the end)
+    - name: type
+      no: 3
+      type: Option
+      db_name: type
+      options: ["Anthropic"]
+
+    # the service's API key: write-only on the pages, stored encrypted; the agents read it
+    # with PlainApi_key()
+    - name: api_key
+      no: 4
+      type: types.Text
+      db_name: api_key
+      length: 250
+      masked: true
+      encrypted: true
+
+    # blank: the service's own address; else an https address of a gateway or proxy the server
+    # may connect to (checked like the SMTP server)
+    - name: base_url
+      no: 5
+      type: types.Text
+      db_name: base_url
+      length: 250
+
+    # the model new agents start with
+    - name: default_model
+      no: 6
+      type: types.Text
+      db_name: default_model
+      length: 100
+      default: "claude-opus-5-5"
+
+    # no agent of the provider runs
+    - name: blocked
+      no: 7
+      type: bool
+      db_name: blocked
+
+    - name: last_tested_at
+      no: 8
+      type: types.DateTime
+      db_name: last_tested_at
+      editable: false
+
+    - name: last_test_result
+      no: 9
+      type: types.Text
+      db_name: last_test_result
+      length: 250
+      editable: false
+
+  keys:
+    - name: Primary
+      fields: [code]
+      clustered: true

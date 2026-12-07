@@ -7270,6 +7270,21 @@ tables:
       description: "Description"
       attached_by: "Attached By"
       attached_at: "Attached At"
+  ai_provider:
+    caption: "AI Provider"
+    fields:
+      code: "Code"
+      description: "Description"
+      type: "Type"
+      api_key: "API Key"
+      base_url: "Base URL"
+      default_model: "Default Model"
+      blocked: "Blocked"
+      last_tested_at: "Last Tested At"
+      last_test_result: "Last Test Result"
+    options:
+      type:
+        anthropic: "Anthropic"
   sent_email_entry:
     caption: "Sent E-mail Entry"
     fields:

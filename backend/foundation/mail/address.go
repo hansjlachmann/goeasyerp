@@ -35,6 +35,10 @@ func (e *AddressRefusedError) Error() string {
 	return fmt.Sprintf("the mail server %s is not allowed: %s", e.IP, e.Reason)
 }
 
+// BlockPrivate: whether private addresses are refused (SMTP_BLOCK_PRIVATE; the AI providers'
+// addresses follow the same rule)
+func BlockPrivate() bool { return blockPrivate() }
+
 // blockPrivate: whether private addresses are refused (SMTP_BLOCK_PRIVATE)
 func blockPrivate() bool {
 	return strings.EqualFold(strings.TrimSpace(os.Getenv(EnvBlockPrivate)), "true")

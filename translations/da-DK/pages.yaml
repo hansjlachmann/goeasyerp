@@ -1363,6 +1363,8 @@ pages:
       record: "Post"
   bulk_deletes:
     caption: "Massesletninger"
+  ai_providers:
+    caption: "AI-udbydere"
   sent_e_mails:
     caption: "Sendte e-mails"
   sent_e_mail:

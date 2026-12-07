@@ -7270,6 +7270,21 @@ tables:
       description: "Beskrivelse"
       attached_by: "Lagt ved av"
       attached_at: "Lagt ved"
+  ai_provider:
+    caption: "KI-leverandør"
+    fields:
+      code: "Kode"
+      description: "Beskrivelse"
+      type: "Type"
+      api_key: "API-nøkkel"
+      base_url: "Basis-URL"
+      default_model: "Standardmodell"
+      blocked: "Sperret"
+      last_tested_at: "Sist testet"
+      last_test_result: "Siste testresultat"
+    options:
+      type:
+        anthropic: "Anthropic"
   sent_email_entry:
     caption: "Logg over sendt e-post"
     fields:

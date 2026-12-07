@@ -35,7 +35,7 @@ var defaultChangeLogTables = []int{
 	gtables.BankAccountPostingGroupTableID, gtables.FAPostingGroupTableID, gtables.ProjectPostingGroupTableID,
 	gtables.GenBusinessPostingGroupTableID, gtables.GenProductPostingGroupTableID,
 	gtables.ChangeLogSetupTableID, gtables.ChangeLogSetupTableTableID, gtables.ChangeLogSetupFieldTableID,
-	gtables.AppAuditExceptionTableID,
+	gtables.AppAuditExceptionTableID, gtables.AIProviderTableID,
 }
 
 // defaultSkippedFields are fields of the default tables that change on their own (every login
