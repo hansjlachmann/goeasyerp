@@ -26,9 +26,14 @@ type dropShipPostBuffer struct {
 
 // checkDropShipments: invoicing — a line linked to a sales order line is not received and
 // invoiced at once, and leaves at least what the sale still has to invoice; receiving — each
-// sales order gets a shipping no.
+// sales order gets a shipping no. Only orders: an invoice line got from a drop shipment's receipt
+// carries the link of its order line as it was, and is checked through that order line
+// (checkDropShipmentReceiptInvoice).
 func (p *PurchPost) checkDropShipments() error {
 	purchHeader := p.purchHeader
+	if purchHeader.Document_type != gtables.PurchaseHeader_Document_type.Order {
+		return nil
+	}
 	purchLine := gtables.NewPurchaseLine(purchHeader)
 	purchLine.SetRange("document_type", gtables.PurchaseLineDocument_type(purchHeader.Document_type))
 	purchLine.SetRange("document_no", purchHeader.No)

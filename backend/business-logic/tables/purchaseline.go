@@ -306,9 +306,12 @@ func (purchaseLineLogic) OnValidate_No(rec *gtables.PurchaseLine) error {
 // OnValidate_Quantity: Quantity (Base) — not below what is received —, the outstanding
 // quantity and amount, the quantities to receive and invoice, and the quantity discount
 func (purchaseLineLogic) OnValidate_Quantity(rec *gtables.PurchaseLine) error {
-	err0 := testPurchLineNotDropShipment(rec, "quantity")
-	if err0 != nil {
-		return err0
+	// an invoice line taken from a drop shipment's receipt may invoice part of it
+	if rec.Document_type != gtables.PurchaseLine_Document_type.Invoice {
+		err0 := testPurchLineNotDropShipment(rec, "quantity")
+		if err0 != nil {
+			return err0
+		}
 	}
 	quantityBase, err := calcPurchLineBaseQty(rec, rec.Quantity)
 	if err != nil {

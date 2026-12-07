@@ -1,12 +1,15 @@
 package reports_test
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/purchgetdropshpt"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/purchgetreceipt"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/purchposting"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/reports"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/salesgetshipment"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/salesposting"
 	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
@@ -166,6 +169,128 @@ func TestDropShipmentFromSalesOrder(t *testing.T) {
 	if purchOrder.Get(map[string]interface{}{"document_type": 1, "no": purchOrder.No}) {
 		t.Error("the purchase order is still there after it was invoiced completely")
 	}
+}
+
+// A drop shipment invoiced through invoices: the sale with Get Shipment Lines, the purchase with
+// Get Receipt Lines. The invoice lines carry the drop shipment from their order lines; the
+// purchase invoice is still refused before the sale is invoiced, and posts afterwards
+func TestDropShipmentInvoicedFromShipmentAndReceipt(t *testing.T) {
+	src := documentsCompany(t)
+	day := types.NewDateFromTime(time.Date(2026, 10, 6, 0, 0, 0, 0, time.Local))
+	order := dropShipSalesOrder(t, src, day, 3)
+	item := gtables.NewItem(src)
+	mustOK(t, item.GetOrError(types.Code("1000")))
+	purchOrder := gtables.NewPurchaseHeader(src)
+	purchOrder.Document_type = gtables.PurchaseHeader_Document_type.Order
+	mustOK(t, purchOrder.InsertOrError(true))
+	mustOK(t, purchOrder.Validate("buy_from_vendor_no", item.Vendor_no))
+	mustOK(t, purchOrder.Validate("posting_date", day))
+	mustOK(t, purchOrder.Validate("sell_to_customer_no", types.Code("C00010")))
+	mustOK(t, purchOrder.ModifyOrError(true))
+	mustOK(t, inTransaction(t, src, func(txSrc ftables.Source) error {
+		purchHeader := gtables.NewPurchaseHeader(txSrc)
+		mustOK(t, purchHeader.GetOrError(map[string]interface{}{"document_type": 1, "no": purchOrder.No}))
+		return purchgetdropshpt.Code(purchHeader, order.No)
+	}))
+	// the sales order ships, which receives the purchase order
+	mustOK(t, inTransaction(t, src, func(txSrc ftables.Source) error {
+		toPost := gtables.NewSalesHeader(txSrc)
+		mustOK(t, toPost.GetOrError(map[string]interface{}{"document_type": 1, "no": order.No}))
+		toPost.Ship = true
+		toPost.Invoice = false
+		return salesposting.NewSalesPost(txSrc).Run(toPost)
+	}))
+	rcptLine := gtables.NewPurchRcptLine(src)
+	rcptLine.SetRange("order_no", purchOrder.No)
+	mustOK(t, boolErr(rcptLine.FindFirst(), "no receipt of the purchase order"))
+	shptHeader := gtables.NewSalesShipmentHeader(src)
+	shptHeader.SetRange("order_no", order.No)
+	mustOK(t, boolErr(shptHeader.FindFirst(), "no shipment of the sales order"))
+
+	// the purchase invoice takes the receipt; it cannot be posted before the sale is invoiced
+	purchInvoice := gtables.NewPurchaseHeader(src)
+	purchInvoice.Document_type = gtables.PurchaseHeader_Document_type.Invoice
+	mustOK(t, purchInvoice.InsertOrError(true))
+	mustOK(t, purchInvoice.Validate("buy_from_vendor_no", item.Vendor_no))
+	mustOK(t, purchInvoice.Validate("posting_date", day))
+	purchInvoice.Vendor_invoice_no = "DROP-INV-2"
+	mustOK(t, purchInvoice.ModifyOrError(true))
+	mustOK(t, inTransaction(t, src, func(txSrc ftables.Source) error {
+		purchHeader := gtables.NewPurchaseHeader(txSrc)
+		mustOK(t, purchHeader.GetOrError(map[string]interface{}{"document_type": 2, "no": purchInvoice.No}))
+		return purchgetreceipt.CreateInvLines(purchHeader, rcptLine.Document_no, "Receipt No. %1:")
+	}))
+	invLine := gtables.NewPurchaseLine(src)
+	invLine.SetRange("document_type", gtables.PurchaseLine_Document_type.Invoice)
+	invLine.SetRange("document_no", purchInvoice.No)
+	invLine.SetRange("receipt_no", rcptLine.Document_no)
+	if !invLine.FindFirst() || !invLine.Quantity.Equal(types.NewDecimalFromInt(3)) || !invLine.Drop_shipment {
+		t.Fatalf("purchase invoice line: %s drop %v", invLine.Quantity, invLine.Drop_shipment)
+	}
+	postPurchInvoice := func() error {
+		return inTransaction(t, src, func(txSrc ftables.Source) error {
+			toPost := gtables.NewPurchaseHeader(txSrc)
+			mustOK(t, toPost.GetOrError(map[string]interface{}{"document_type": 2, "no": purchInvoice.No}))
+			return purchposting.NewPurchPost(txSrc).Run(toPost)
+		})
+	}
+	err := postPurchInvoice()
+	if appErr, ok := err.(*apperrors.AppError); !ok || appErr.Code != apperrors.ErrDropShptInvoiceSalesFirst {
+		t.Errorf("posting the purchase invoice before the sale: %v", err)
+	}
+
+	// the sales invoice takes the shipment and posts
+	salesInvoice := gtables.NewSalesHeader(src)
+	salesInvoice.Document_type = gtables.SalesHeader_Document_type.Invoice
+	mustOK(t, salesInvoice.InsertOrError(true))
+	mustOK(t, salesInvoice.Validate("sell_to_customer_no", types.Code("C00010")))
+	mustOK(t, salesInvoice.Validate("posting_date", day))
+	mustOK(t, salesInvoice.ModifyOrError(true))
+	mustOK(t, inTransaction(t, src, func(txSrc ftables.Source) error {
+		salesHeader := gtables.NewSalesHeader(txSrc)
+		mustOK(t, salesHeader.GetOrError(map[string]interface{}{"document_type": 2, "no": salesInvoice.No}))
+		return salesgetshipment.CreateInvLines(salesHeader, shptHeader.No, "Shipment No. %1:")
+	}))
+	mustOK(t, inTransaction(t, src, func(txSrc ftables.Source) error {
+		toPost := gtables.NewSalesHeader(txSrc)
+		mustOK(t, toPost.GetOrError(map[string]interface{}{"document_type": 2, "no": salesInvoice.No}))
+		return salesposting.NewSalesPost(txSrc).Run(toPost)
+	}))
+	// the order stays until Delete Invoiced Sales Orders; its line is invoiced and no longer linked
+	salesLine := gtables.NewSalesLine(src)
+	mustOK(t, salesLine.GetOrError(map[string]interface{}{"document_type": 1, "document_no": order.No, "line_no": 10000}))
+	if !salesLine.Quantity_invoiced.Equal(types.NewDecimalFromInt(3)) || salesLine.Purch_order_line_no != 0 {
+		t.Errorf("sales order line: invoiced %s, linked to purchase line %d", salesLine.Quantity_invoiced, salesLine.Purch_order_line_no)
+	}
+
+	// Delete Invoiced Sales Orders removes the order; the purchase invoice line still names it
+	_, err = reports.Execute(299, src.GetDB(), src.GetCompany(), src.GetDBType(), reports.RunOptions{})
+	mustOK(t, err)
+	if order.Get(map[string]interface{}{"document_type": 1, "no": order.No}) {
+		t.Fatal("report 299 left the invoiced sales order")
+	}
+
+	// now the purchase invoice posts; the purchase order is invoiced completely
+	mustOK(t, postPurchInvoice())
+	purchLine := gtables.NewPurchaseLine(src)
+	purchLine.SetRange("document_type", gtables.PurchaseLine_Document_type.Order)
+	purchLine.SetRange("document_no", purchOrder.No)
+	mustOK(t, boolErr(purchLine.FindFirst(), "purchase order line gone"))
+	if !purchLine.Quantity_invoiced.Equal(types.NewDecimalFromInt(3)) {
+		t.Errorf("purchase order line invoiced %s, want 3", purchLine.Quantity_invoiced)
+	}
+	rcptLine.SetRange("order_no", purchOrder.No)
+	mustOK(t, boolErr(rcptLine.FindFirst(), "receipt line gone"))
+	if !rcptLine.Qty_rcd_not_invoiced.IsZero() {
+		t.Errorf("receipt line not invoiced: %s left", rcptLine.Qty_rcd_not_invoiced)
+	}
+}
+
+func boolErr(ok bool, text string) error {
+	if ok {
+		return nil
+	}
+	return fmt.Errorf("%s", text)
 }
 
 // A drop shipment through the requisition worksheet: Get Sales Orders makes a worksheet line,

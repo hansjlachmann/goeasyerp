@@ -303,9 +303,12 @@ func testSalesLineNotShipped(rec *gtables.SalesLine) error {
 // outstanding quantity and amount, the quantities to ship and invoice, and the item's quantity
 // discount for the base quantity (when the document and the line allow it)
 func (salesLineLogic) OnValidate_Quantity(rec *gtables.SalesLine) error {
-	err0 := testSalesLineNotAssociated(rec, "quantity")
-	if err0 != nil {
-		return err0
+	// an invoice line taken from a drop shipment's shipment may invoice part of it
+	if rec.Document_type != gtables.SalesLine_Document_type.Invoice {
+		err0 := testSalesLineNotAssociated(rec, "quantity")
+		if err0 != nil {
+			return err0
+		}
 	}
 	quantityBase, err := calcSalesLineBaseQty(rec, rec.Quantity)
 	if err != nil {

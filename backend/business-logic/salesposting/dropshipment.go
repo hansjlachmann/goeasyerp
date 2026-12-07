@@ -25,8 +25,13 @@ type dropShipPostBuffer struct {
 }
 
 // prepareDropShipments: shipping drop shipment lines gives each purchase order a receiving no.
+// Only orders ship drop shipments; an invoice line got from a shipment carries the link of its
+// order line as it was.
 func (p *SalesPost) prepareDropShipments() error {
 	salesHeader := p.salesHeader
+	if salesHeader.Document_type != gtables.SalesHeader_Document_type.Order {
+		return nil
+	}
 	salesLine := gtables.NewSalesLine(salesHeader)
 	salesLine.SetRange("document_type", gtables.SalesLineDocument_type(salesHeader.Document_type))
 	salesLine.SetRange("document_no", salesHeader.No)

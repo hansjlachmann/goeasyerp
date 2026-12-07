@@ -54,7 +54,7 @@ invoice, advertising, a delivery note), make nothing and finish with needs_revie
 	{
 		Code:        "PURCH-INVOICE",
 		Description: "Purchase invoices from vendor invoice PDFs",
-		Version:     2,
+		Version:     3,
 		ReadTables: []string{"Vendor", "Item", "Item_Unit_of_Measure", "Item_Vendor", "G_L_Account", "Purchase_Header",
 			"Purchase_Line", "Purch_Rcpt_Header", "Purch_Rcpt_Line", "Purch_Inv_Header", "Purch_Inv_Line", "Currency"},
 		WriteTables: []string{"Purchase_Header", "Purchase_Line"},
@@ -84,8 +84,9 @@ order confirmation is not an invoice: make nothing; finish with needs_review say
    record {"document_type": 2, "no": "<the invoice's no.>"}. It opens the list of open receipt
    lines: answer with values {"action": "LookupOK", "key": "<receipt no.>,<line_no>"} of a line of
    the matching receipt — the whole receipt's open lines are added. Repeat for each matching
-   receipt. A receipt line with drop_shipment Yes belongs to a drop shipment and cannot be taken
-   onto an invoice this way: do not pick it; add a point to review naming the receipt. Afterwards card the lines (list Purchase_Line for the invoice) and compare
+   receipt. A receipt line with drop_shipment Yes is a drop shipment (delivered straight to a
+   customer): take it like any other, and add a point to review that the invoice can be posted
+   only after the customer's sales order is invoiced. Afterwards card the lines (list Purchase_Line for the invoice) and compare
    them with the invoice; a quantity or price that differs is a point to review (do not change
    lines that came from a receipt).
 6. Lines without a receipt: an item line (type 2) when you can find the item (vendor item number:
