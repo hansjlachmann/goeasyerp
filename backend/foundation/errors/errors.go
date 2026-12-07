@@ -75,6 +75,16 @@ const (
 	ErrAISkillRoutineNotAllowed ErrorCode = "ERR_AI_SKILL_ROUTINE_NOT_ALLOWED"
 	ErrAISkillBuiltInDelete     ErrorCode = "ERR_AI_SKILL_BUILT_IN_DELETE"
 	ErrAISkillNotBuiltIn        ErrorCode = "ERR_AI_SKILL_NOT_BUILT_IN"
+	ErrAIAgentRunSuper          ErrorCode = "ERR_AI_AGENT_RUN_SUPER"
+	ErrAIAgentUserInactive      ErrorCode = "ERR_AI_AGENT_USER_INACTIVE"
+	ErrAIAgentProviderBlocked   ErrorCode = "ERR_AI_AGENT_PROVIDER_BLOCKED"
+	ErrAIAgentDayLimit          ErrorCode = "ERR_AI_AGENT_DAY_LIMIT"
+	ErrAIAgentWrongCompany      ErrorCode = "ERR_AI_AGENT_WRONG_COMPANY"
+	ErrAIAgentNoInput           ErrorCode = "ERR_AI_AGENT_NO_INPUT"
+	ErrAIAgentEngineOff         ErrorCode = "ERR_AI_AGENT_ENGINE_OFF"
+	ErrAIAgentRunStatus         ErrorCode = "ERR_AI_AGENT_RUN_STATUS"
+	ErrAIAgentRunNoSource       ErrorCode = "ERR_AI_AGENT_RUN_NO_SOURCE"
+	ErrAIAgentRunNoDocument     ErrorCode = "ERR_AI_AGENT_RUN_NO_DOCUMENT"
 	ErrChangeLogSuperOnly       ErrorCode = "ERR_CHANGE_LOG_SUPER_ONLY"
 	ErrChangeLogFieldUnknown    ErrorCode = "ERR_CHANGE_LOG_FIELD_UNKNOWN"
 	ErrRolesSuperOnly           ErrorCode = "ERR_ROLES_SUPER_ONLY"
@@ -773,6 +783,56 @@ func AISkillBuiltInDelete(code string) *AppError {
 // AISkillNotBuiltIn: Reset to Default on a skill that is not built in
 func AISkillNotBuiltIn(code string) *AppError {
 	return &AppError{Code: ErrAISkillNotBuiltIn, Params: []string{code}}
+}
+
+// AIAgentRunSuper: an agent whose user is SUPER in a company does not run
+func AIAgentRunSuper(agent string) *AppError {
+	return &AppError{Code: ErrAIAgentRunSuper, Params: []string{agent}}
+}
+
+// AIAgentUserInactive: the agent's user is not active
+func AIAgentUserInactive(agent string) *AppError {
+	return &AppError{Code: ErrAIAgentUserInactive, Params: []string{agent}}
+}
+
+// AIAgentProviderBlocked: the agent's provider is blocked or missing
+func AIAgentProviderBlocked(agent, provider string) *AppError {
+	return &AppError{Code: ErrAIAgentProviderBlocked, Params: []string{agent, provider}}
+}
+
+// AIAgentDayLimit: the agent's runs of today cost its Max Cost per Day
+func AIAgentDayLimit(agent, limit string) *AppError {
+	return &AppError{Code: ErrAIAgentDayLimit, Params: []string{agent, limit}}
+}
+
+// AIAgentWrongCompany: an agent runs only in its own company
+func AIAgentWrongCompany(agent, company string) *AppError {
+	return &AppError{Code: ErrAIAgentWrongCompany, Params: []string{agent, company}}
+}
+
+// AIAgentNoInput: a Try needs a text or a file
+func AIAgentNoInput() *AppError {
+	return &AppError{Code: ErrAIAgentNoInput}
+}
+
+// AIAgentEngineOff: no engine (code run outside the server)
+func AIAgentEngineOff() *AppError {
+	return &AppError{Code: ErrAIAgentEngineOff}
+}
+
+// AIAgentRunStatus: a run's status only goes to Reviewed, from Done, Needs Review or Failed
+func AIAgentRunStatus(run, status string) *AppError {
+	return &AppError{Code: ErrAIAgentRunStatus, Params: []string{run, status}}
+}
+
+// AIAgentRunNoSource: the run's source file is gone (or there was none)
+func AIAgentRunNoSource(run string) *AppError {
+	return &AppError{Code: ErrAIAgentRunNoSource, Params: []string{run}}
+}
+
+// AIAgentRunNoDocument: the run inserted no record
+func AIAgentRunNoDocument(run string) *AppError {
+	return &AppError{Code: ErrAIAgentRunNoDocument, Params: []string{run}}
 }
 
 // ChangeLogSetupSuperOnly: only a SUPER user changes what the change log records (S47)

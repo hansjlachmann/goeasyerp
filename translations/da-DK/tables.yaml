@@ -7226,6 +7226,8 @@ tables:
         token_created: "Token oprettet"
         token_revoked: "Token tilbagekaldt"
         token_refused: "Token afvist"
+        ai_agent_refused: "AI-agent afvist"
+        ai_agent_limit: "AI-agent nåede grænse"
   api_endpoint:
     caption: "API-slutpunkt"
     fields:
@@ -7319,11 +7321,57 @@ tables:
       cache_write_price: "Pris for cacheskrivning (USD/M tokens)"
       last_batch_at: "Seneste kørsel"
       last_batch_result: "Resultat af seneste kørsel"
+      cost_today: "Omkostning i dag (USD)"
+      runs_to_review: "Kørsler at kontrollere"
     options:
       effort:
         low: "Lav"
         medium: "Mellem"
         high: "Høj"
+  ai_agent_run:
+    caption: "AI-agentkørsel"
+    fields:
+      entry_no: "Løbenr."
+      agent_user_id: "Agent"
+      started_at: "Startet"
+      finished_at: "Færdig"
+      status: "Status"
+      source: "Kilde"
+      message_id: "Meddelelses-id"
+      from_address: "Fra"
+      subject: "Emne"
+      received_at: "Modtaget"
+      summary: "Resumé"
+      points_to_review: "Punkter at kontrollere"
+      records: "Poster"
+      first_record: "Første post"
+      tool_calls: "Værktøjskald"
+      input_tokens: "Inputtokens"
+      output_tokens: "Outputtokens"
+      cache_read_tokens: "Tokens læst fra cache"
+      cache_write_tokens: "Tokens skrevet til cache"
+      cost: "Omkostning (USD)"
+      model: "Model"
+      dry_run: "Prøvekørsel"
+      error_text: "Fejl"
+      conversation: "Samtale"
+      source_file: "Kildefil"
+      reviewed_by: "Kontrolleret af"
+      reviewed_at: "Kontrolleret"
+      review_note: "Kontrolnote"
+      batch_no: "Bundtnr."
+      source_file_name: "Kildefilnavn"
+    options:
+      status:
+        running: "Kører"
+        done: "Færdig"
+        needs_review: "Skal kontrolleres"
+        failed: "Mislykkedes"
+        skipped: "Sprunget over"
+        reviewed: "Kontrolleret"
+      source:
+        mailbox: "Postkasse"
+        try: "Afprøvning"
   ai_skill:
     caption: "AI-færdighed"
     fields:

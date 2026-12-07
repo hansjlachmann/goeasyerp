@@ -3,6 +3,7 @@ package api
 import (
 	"database/sql"
 	"fmt"
+	"github.com/hansjlachmann/goeasyerp/backend/api/aiagent"
 	fcodeunits "github.com/hansjlachmann/goeasyerp/backend/foundation/codeunits"
 	"log"
 	"net"
@@ -276,6 +277,9 @@ func (s *Server) Setup() {
 			"build":   appbundle.Current(),
 		})
 	})
+
+	// The AI agents call this router in the server itself, as their users
+	aiagent.New(s.app.Handler, s.db, s.dbType, Version).Register()
 
 	// 404 handler
 	s.app.Use(func(c *fiber.Ctx) error {

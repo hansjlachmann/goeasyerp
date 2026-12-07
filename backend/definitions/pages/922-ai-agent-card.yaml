@@ -69,6 +69,16 @@ page:
         fields:
           - source: last_batch_at
           - source: last_batch_result
+          - source: cost_today
+            calculated: true
+            type: types.Decimal
+            decimal_places: "2:4"
+          - source: runs_to_review
+            calculated: true
+            type: int
+            drilldown: 925
+            drilldown_filter_field: agent_user_id
+            drilldown_filter_value: user_id
 
   actions:
     - name: Back to List
@@ -99,3 +109,20 @@ page:
       shortcut: Ctrl+D
       promoted: true
       enabled: true
+
+    # a text or a file (an e-mail, a PDF, a picture) given to the agent now, dry run by default
+    - name: Try on Text or File
+      caption: Try on Text or File
+      image: Run
+      shortcut: F9
+      promoted: true
+      run_object: table:AI_Agent.TryOnTextOrFile
+
+    - name: Runs
+      caption: Runs
+      image: History
+      shortcut: Ctrl+F7
+      promoted: true
+      run_page: 925
+      run_page_filter_field: agent_user_id
+      run_page_filter_value: user_id

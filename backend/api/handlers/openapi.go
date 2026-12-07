@@ -553,3 +553,14 @@ func openAPIParameters() map[string]any {
 		"compact":       q("compact", "true: no captions in the answer, and with fields only those fields.", map[string]any{"type": "boolean"}),
 	}
 }
+
+// OpenAPITableSchema is a table's schema as the API description gives it (fields with their
+// types, captions, options, key, what cannot be written; no sensitive fields) — the AI agents'
+// describe_table. False for an unknown table.
+func OpenAPITableSchema(name string) (map[string]any, bool) {
+	factory, ok := gtables.GetTableFactory(name)
+	if !ok {
+		return nil, false
+	}
+	return tableSchema(name, factory()), true
+}

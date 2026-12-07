@@ -9,6 +9,12 @@ common:
   # Common actions
   actions:
     reset_to_default: "Reset to Default"
+    try_on_text_or_file: "Try on Text or File"
+    runs: "Runs"
+    show_conversation: "Show Conversation"
+    show_records: "Show Records"
+    show_e_mail: "Show E-mail"
+    mark_as_reviewed: "Mark as Reviewed"
     test_connection: "Test Connection"
     sent_e_mails: "Sent E-mails"
     phys_inventory_list: "Phys. Inventory List"
@@ -466,6 +472,7 @@ common:
   # Menu items
   menu:
     ai_agent_list: "AI Agents"
+    ai_agent_runs: "AI Agent Runs"
     ai_skills: "AI Skills"
     ai_agents: "AI Agents"
     ai_providers: "AI Providers"

@@ -1093,7 +1093,7 @@ func (t *AIAgent) renameReferences(field string, oldValue, newValue interface{})
 		condValue  int
 	}
 	references := map[string][]reference{
-		"user_id": {{"AI_Agent_Skill", true, "agent_user_id", "", 0}},
+		"user_id": {{"AI_Agent_Run", false, "agent_user_id", "", 0}, {"AI_Agent_Skill", true, "agent_user_id", "", 0}},
 	}
 	var companies []string
 	rows, err := t.db.Query(`SELECT name FROM "Company"`)

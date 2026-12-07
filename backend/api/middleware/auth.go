@@ -305,6 +305,11 @@ func headerCompany(value string) string {
 // see apitoken.go. A cookie wins when a request brings both.
 func AuthMiddleware(config JWTConfig, db *sql.DB, dbType database.DBType, cache *SessionCache, permLoader PermissionLoader, access CompanyAccess, tokens *APITokens) fiber.Handler {
 	return func(c *fiber.Ctx) error {
+		// a request of the AI agent engine carries its agent's session (set in Go, never sent)
+		agent := aiAgentSession(c)
+		if agent != nil {
+			return authenticateAIAgent(c, agent, cache)
+		}
 		cookie := c.Cookies(config.CookieName)
 		if cookie == "" && tokens != nil {
 			token, ok := apitoken.FromHeader(c.Get(fiber.HeaderAuthorization))

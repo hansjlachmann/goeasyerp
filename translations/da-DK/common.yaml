@@ -9,6 +9,12 @@ common:
   # Common actions
   actions:
     reset_to_default: "Nulstil til standard"
+    try_on_text_or_file: "Prøv på tekst eller fil"
+    runs: "Kørsler"
+    show_conversation: "Vis samtalen"
+    show_records: "Vis posterne"
+    show_e_mail: "Vis e-mailen"
+    mark_as_reviewed: "Markér som kontrolleret"
     test_connection: "Test forbindelse"
     sent_e_mails: "Sendte e-mails"
     phys_inventory_list: "Optællingsliste"
@@ -466,6 +472,7 @@ common:
   # Menu items
   menu:
     ai_agent_list: "AI-agenter"
+    ai_agent_runs: "AI-agentkørsler"
     ai_skills: "AI-færdigheder"
     ai_agents: "AI-agenter"
     ai_providers: "AI-udbydere"

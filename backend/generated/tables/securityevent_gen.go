@@ -47,7 +47,7 @@ type SecurityEventEvent int
 
 // String returns the text representation of SecurityEventEvent
 func (o SecurityEventEvent) String() string {
-	options := []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused"}
+	options := []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit"}
 	if o >= 0 && int(o) < len(options) {
 		return options[o]
 	}
@@ -56,7 +56,7 @@ func (o SecurityEventEvent) String() string {
 
 // IsValid checks if the SecurityEventEvent value is within valid range
 func (o SecurityEventEvent) IsValid() bool {
-	return o >= 0 && o < 16
+	return o >= 0 && o < 18
 }
 
 // SecurityEvent represents Table 2000000158: Security_Event
@@ -128,6 +128,8 @@ var SecurityEvent_Event = struct {
 	TokenCreated         SecurityEventEvent
 	TokenRevoked         SecurityEventEvent
 	TokenRefused         SecurityEventEvent
+	AIAgentRefused       SecurityEventEvent
+	AIAgentLimit         SecurityEventEvent
 }{
 	Login:                0,
 	LoginFailed:          1,
@@ -145,6 +147,8 @@ var SecurityEvent_Event = struct {
 	TokenCreated:         13,
 	TokenRevoked:         14,
 	TokenRefused:         15,
+	AIAgentRefused:       16,
+	AIAgentLimit:         17,
 }
 
 // ========================================
@@ -498,7 +502,7 @@ func GetSecurityEventTableSchema() string {
 	return `
 		entry_no INTEGER PRIMARY KEY,
 		occurred_at TEXT,
-		event INTEGER CHECK (event >= 0 AND event <= 15),
+		event INTEGER CHECK (event >= 0 AND event <= 17),
 		user_id TEXT(50),
 		address TEXT(64),
 		company TEXT(100),
@@ -512,7 +516,7 @@ func GetSecurityEventPostgresTableSchema() string {
 	return `
 		entry_no INTEGER PRIMARY KEY,
 		occurred_at TIMESTAMP,
-		event INTEGER CHECK (event >= 0 AND event <= 15),
+		event INTEGER CHECK (event >= 0 AND event <= 17),
 		user_id VARCHAR(50),
 		address VARCHAR(64),
 		company VARCHAR(100),
@@ -1620,7 +1624,7 @@ var securityEventFields = &tables.TableFields{
 			},
 			Kind:    tables.KindOption,
 			Trigger: "OnValidate_Event",
-			Options: []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused"},
+			Options: []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit"},
 		},
 		{
 			Info: tables.FieldInfo{
@@ -1724,7 +1728,7 @@ func (t *SecurityEvent) GetFlowFields() []string {
 // GetOptionFields returns Option field names mapped to their option values
 func (t *SecurityEvent) GetOptionFields() map[string][]string {
 	return map[string][]string{
-		"event": {"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused"},
+		"event": {"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit"},
 	}
 }
 

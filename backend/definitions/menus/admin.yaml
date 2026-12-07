@@ -1003,6 +1003,8 @@ menu:
         items:
           - name: "AI Agent List"
             page_id: 921
+          - name: "AI Agent Runs"
+            page_id: 925
           - name: "AI Skills"
             page_id: 923
           - name: "AI Providers"

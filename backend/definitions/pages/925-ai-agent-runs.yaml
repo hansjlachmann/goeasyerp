@@ -1,0 +1,78 @@
+page:
+  id: 925
+  type: List
+  name: AI Agent Runs
+  source_table: AI_Agent_Run
+  caption: AI Agent Runs
+  editable: false   # written by the AI agents; Mark as Reviewed changes the status
+  layout:
+    repeater:
+      fields:
+        - source: entry_no
+          width: 80
+        - source: started_at
+          width: 160
+        - source: agent_user_id
+          width: 130
+        - source: status
+          width: 120
+          style_expr: {field: status, equal: 2, style: Strong}
+        - source: source
+          width: 90
+        - source: from_address
+          width: 220
+        - source: subject
+          width: 260
+        - source: summary
+          width: 360
+        - source: points_to_review
+          width: 300
+        - source: tool_calls
+          width: 90
+        - source: cost
+          width: 90
+        - source: dry_run
+          width: 80
+        - source: model
+          width: 150
+        - source: error_text
+          width: 260
+        - source: review_note
+          width: 220
+        - source: reviewed_by
+          width: 120
+        - source: reviewed_at
+          width: 160
+  actions:
+    - name: Show Document
+      caption: Show Document
+      image: Document
+      shortcut: Shift+F7
+      promoted: true
+      run_object: table:AI_Agent_Run.ShowDocument
+
+    - name: Show Conversation
+      caption: Show Conversation
+      image: History
+      shortcut: Ctrl+F7
+      promoted: true
+      run_object: table:AI_Agent_Run.ShowConversation
+
+    - name: Show Records
+      caption: Show Records
+      image: Lines
+      promoted: true
+      run_object: table:AI_Agent_Run.ShowRecords
+
+    - name: Show E-mail
+      caption: Show E-mail
+      image: Email
+      promoted: true
+      run_object: table:AI_Agent_Run.ShowEmail
+
+    - name: Mark as Reviewed
+      caption: Mark as Reviewed
+      image: Approve
+      shortcut: F9
+      promoted: true
+      run_object: table:AI_Agent_Run.MarkAsReviewed

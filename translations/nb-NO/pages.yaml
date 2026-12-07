@@ -1371,6 +1371,8 @@ pages:
     caption: "KI-ferdigheter"
   ai_agent_skills:
     caption: "KI-agentens ferdigheter"
+  ai_agent_runs:
+    caption: "KI-agentkjøringer"
   ai_skill_card:
     caption: "KI-ferdighetskort"
   ai_providers:

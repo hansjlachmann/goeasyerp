@@ -291,6 +291,9 @@ export async function startJob(
 			refresh: result.data.refresh === true
 		};
 		callbacks.onSyncResult?.(syncResult);
+		// A printout in the result (a function's PDF, e.g. an AI agent run's conversation):
+		// previewed, printed or downloaded, as from an async job
+		for (const printout of printoutsOf(syncResult.data as Record<string, unknown> | undefined)) handlePrintout(printout);
 		// A file in the result (a processing report's declaration, the build list): downloaded,
 		// as from an async job
 		const file = resultFileOf(syncResult.data as Record<string, unknown> | undefined);

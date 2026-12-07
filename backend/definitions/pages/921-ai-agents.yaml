@@ -23,6 +23,18 @@ page:
           width: 80
         - source: dry_run
           width: 80
+        - source: runs_to_review
+          width: 110
+          calculated: true
+          type: int
+          drilldown: 925
+          drilldown_filter_field: agent_user_id
+          drilldown_filter_value: user_id
+        - source: cost_today
+          width: 110
+          calculated: true
+          type: types.Decimal
+          decimal_places: "2:4"
         - source: last_batch_at
           width: 160
         - source: last_batch_result
@@ -49,3 +61,12 @@ page:
       shortcut: Ctrl+D
       promoted: true
       enabled: true
+
+    - name: Runs
+      caption: Runs
+      image: History
+      shortcut: Ctrl+F7
+      promoted: true
+      run_page: 925
+      run_page_filter_field: agent_user_id
+      run_page_filter_value: user_id

@@ -23,7 +23,7 @@ table:
       no: 3
       type: Option
       db_name: event
-      options: ["Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused"]
+      options: ["Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit"]
 
     # the user, or the user ID typed at a failed login (not checked against User)
     - name: user_id

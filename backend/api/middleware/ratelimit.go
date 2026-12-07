@@ -29,8 +29,9 @@ func RateLimit(config JWTConfig) fiber.Handler {
 		Expiration:   1 * time.Minute,
 		KeyGenerator: func(c *fiber.Ctx) string { return requestKey(c, config) },
 		LimitReached: rateLimitReached,
+		// the AI agents have their own limits (tool calls, tokens, cost per day)
 		Next: func(c *fiber.Ctx) bool {
-			return c.Path() == "/health"
+			return c.Path() == "/health" || IsAIAgentRequest(c)
 		},
 	})
 }

@@ -134,10 +134,11 @@ func joinAISkillList(items []string) string {
 }
 
 // aiDeniedTables: company tables an agent never uses, whatever its roles — the job queue
-// runs routines as its users
+// runs routines as its users, the run log is what people check the agents by
 var aiDeniedTables = map[string]bool{
 	"Job_Queue":       true,
 	"Job_Queue_Entry": true,
+	"AI_Agent_Run":    true, // the agents' own log
 }
 
 // aiSkillTableName finds a table by its API name in any letter case

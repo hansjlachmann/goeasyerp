@@ -22,6 +22,7 @@ var tableRegistry = map[string]tables.TableFactory{
 	"Acc_Schedule_Name":             func() tables.Table { return &AccScheduleName{} },
 	"Accounting_Period":             func() tables.Table { return &AccountingPeriod{} },
 	"AI_Agent":                      func() tables.Table { return &AIAgent{} },
+	"AI_Agent_Run":                  func() tables.Table { return &AIAgentRun{} },
 	"AI_Agent_Skill":                func() tables.Table { return &AIAgentSkill{} },
 	"AI_Provider":                   func() tables.Table { return &AIProvider{} },
 	"AI_Skill":                      func() tables.Table { return &AISkill{} },
@@ -298,6 +299,7 @@ func NewRecords() map[int]tables.Table {
 		AccScheduleNameTableID:           &AccScheduleName{},
 		AccountingPeriodTableID:          &AccountingPeriod{},
 		AIAgentTableID:                   &AIAgent{},
+		AIAgentRunTableID:                &AIAgentRun{},
 		AIAgentSkillTableID:              &AIAgentSkill{},
 		AIProviderTableID:                &AIProvider{},
 		AISkillTableID:                   &AISkill{},
@@ -581,6 +583,8 @@ func NewRecordByID(tableID int) (tables.Table, bool) {
 		return &AccountingPeriod{}, true
 	case AIAgentTableID:
 		return &AIAgent{}, true
+	case AIAgentRunTableID:
+		return &AIAgentRun{}, true
 	case AIAgentSkillTableID:
 		return &AIAgentSkill{}, true
 	case AIProviderTableID:
@@ -1123,6 +1127,7 @@ var tableIDs = map[string]int{
 	"Acc_Schedule_Name":             AccScheduleNameTableID,
 	"Accounting_Period":             AccountingPeriodTableID,
 	"AI_Agent":                      AIAgentTableID,
+	"AI_Agent_Run":                  AIAgentRunTableID,
 	"AI_Agent_Skill":                AIAgentSkillTableID,
 	"AI_Provider":                   AIProviderTableID,
 	"AI_Skill":                      AISkillTableID,
@@ -1408,6 +1413,7 @@ var registryNames = map[int]string{
 	AccScheduleNameTableID:           "Acc_Schedule_Name",
 	AccountingPeriodTableID:          "Accounting_Period",
 	AIAgentTableID:                   "AI_Agent",
+	AIAgentRunTableID:                "AI_Agent_Run",
 	AIAgentSkillTableID:              "AI_Agent_Skill",
 	AIProviderTableID:                "AI_Provider",
 	AISkillTableID:                   "AI_Skill",
@@ -1700,6 +1706,7 @@ func tableFieldsByID(tableID int) (*tables.TableFields, bool) {
 func init() {
 	recordid.RegisterTables(tableFieldsByID)
 	recref.RegisterTables(NewRecordByID, TableIDByName)
+	recordid.RegisterField(recordid.Field{Table: AIAgentRunTableName, Column: "first_record", Global: false})
 	recordid.RegisterField(recordid.Field{Table: DocumentAttachmentTableName, Column: "record_id", Global: false, DeleteWithOwner: true})
 	recordid.RegisterField(recordid.Field{Table: SentEmailEntryTableName, Column: "record_id", Global: false})
 }

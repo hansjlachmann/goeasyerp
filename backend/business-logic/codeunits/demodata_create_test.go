@@ -53,6 +53,7 @@ var demoDataNotNeeded = map[string]bool{
 	"AI_Provider":          true, // a setup of the installation with the administrator's own API key, like SMTP Setup
 	"AI_Agent":             true, // global, one per agent user (users are global, demo data is a company's)
 	"AI_Skill":             true, // the built-in skills are written at every start (EnsureBuiltInAISkills)
+	"AI_Agent_Run":         true, // written by the agents, which demo data has none of
 }
 
 type menuEntry struct {

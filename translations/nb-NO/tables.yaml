@@ -7226,6 +7226,8 @@ tables:
         token_created: "Token opprettet"
         token_revoked: "Token tilbakekalt"
         token_refused: "Token avvist"
+        ai_agent_refused: "KI-agent avvist"
+        ai_agent_limit: "KI-agent nådde grense"
   api_endpoint:
     caption: "API-endepunkt"
     fields:
@@ -7319,11 +7321,57 @@ tables:
       cache_write_price: "Pris hurtigbufferskriving (USD/M tokens)"
       last_batch_at: "Siste kjøring"
       last_batch_result: "Resultat av siste kjøring"
+      cost_today: "Kostnad i dag (USD)"
+      runs_to_review: "Kjøringer å kontrollere"
     options:
       effort:
         low: "Lav"
         medium: "Middels"
         high: "Høy"
+  ai_agent_run:
+    caption: "KI-agentkjøring"
+    fields:
+      entry_no: "Løpenr."
+      agent_user_id: "Agent"
+      started_at: "Startet"
+      finished_at: "Ferdig"
+      status: "Status"
+      source: "Kilde"
+      message_id: "Meldings-ID"
+      from_address: "Fra"
+      subject: "Emne"
+      received_at: "Mottatt"
+      summary: "Sammendrag"
+      points_to_review: "Punkter å kontrollere"
+      records: "Poster"
+      first_record: "Første post"
+      tool_calls: "Verktøykall"
+      input_tokens: "Inndatatokener"
+      output_tokens: "Utdatatokener"
+      cache_read_tokens: "Tokener lest fra hurtigbuffer"
+      cache_write_tokens: "Tokener skrevet til hurtigbuffer"
+      cost: "Kostnad (USD)"
+      model: "Modell"
+      dry_run: "Prøvekjøring"
+      error_text: "Feil"
+      conversation: "Samtale"
+      source_file: "Kildefil"
+      reviewed_by: "Kontrollert av"
+      reviewed_at: "Kontrollert"
+      review_note: "Kontrollnotat"
+      batch_no: "Puljenr."
+      source_file_name: "Kildefilnavn"
+    options:
+      status:
+        running: "Kjører"
+        done: "Ferdig"
+        needs_review: "Må kontrolleres"
+        failed: "Mislyktes"
+        skipped: "Hoppet over"
+        reviewed: "Kontrollert"
+      source:
+        mailbox: "Postkasse"
+        try: "Prøving"
   ai_skill:
     caption: "KI-ferdighet"
     fields:

@@ -36,6 +36,8 @@ const (
 	TokenCreated                     // a SUPER user created an API token
 	TokenRevoked                     // a SUPER user revoked an API token
 	TokenRefused                     // a request with an API token that is not valid
+	AIAgentRefused                   // an AI agent's run refused (start, API key, mailbox login, SUPER user)
+	AIAgentLimit                     // an AI agent's run stopped at one of its limits
 )
 
 // kindNames are the option values of the table (and the log lines)
@@ -43,7 +45,7 @@ var kindNames = []string{
 	"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused",
 	"Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed",
 	"First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked",
-	"Token Refused",
+	"Token Refused", "AI Agent Refused", "AI Agent Limit",
 }
 
 // Names are the kinds' names in option order (a test checks them against the table)

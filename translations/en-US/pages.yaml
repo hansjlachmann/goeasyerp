@@ -1371,6 +1371,8 @@ pages:
     caption: "AI Skills"
   ai_agent_skills:
     caption: "AI Agent Skills"
+  ai_agent_runs:
+    caption: "AI Agent Runs"
   ai_skill_card:
     caption: "AI Skill Card"
   ai_providers:

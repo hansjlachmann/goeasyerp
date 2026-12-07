@@ -1,0 +1,210 @@
+table:
+  id: 908
+  name: AI_Agent_Run
+  caption: AI Agent Run
+  posted: true               # written by the AI agent engine only: the table API does not insert, delete or rename
+  description: "AI Agent Run: one e-mail (or a Try) an AI agent worked on — when, which agent, the e-mail, what the agent did (the records it made or changed, its summary and the points a person should check), the tokens and cost, and the whole conversation with the model. A person reviews the runs and marks them Reviewed; only Status (to Reviewed) and Review Note are changed through the table API."
+  lookup_page_id: 925
+  fields:
+    - name: entry_no
+      no: 1
+      type: int
+      db_name: entry_no
+      primary_key: true
+
+    - name: agent_user_id
+      no: 2
+      type: types.Code
+      db_name: agent_user_id
+      length: 50
+      table_relation:
+        table: AI_Agent
+        field: user_id
+        validate: false
+
+    - name: started_at
+      no: 3
+      type: types.DateTime
+      db_name: started_at
+
+    - name: finished_at
+      no: 4
+      type: types.DateTime
+      db_name: finished_at
+
+    # Running while the agent works; Reviewed is the only value a person sets
+    - name: status
+      no: 5
+      type: Option
+      db_name: status
+      options: ["Running", "Done", "Needs Review", "Failed", "Skipped", "Reviewed"]
+      editable: true
+
+    # an e-mail of the agent's mailbox, or a Try on the agent card
+    - name: source
+      no: 6
+      type: Option
+      db_name: source
+      options: ["Mailbox", "Try"]
+
+    # the e-mail's Message-ID: an e-mail is never worked on twice
+    - name: message_id
+      no: 7
+      type: types.Text
+      db_name: message_id
+      length: 250
+
+    - name: from_address
+      no: 8
+      type: types.Text
+      db_name: from_address
+      length: 250
+
+    - name: subject
+      no: 9
+      type: types.Text
+      db_name: subject
+      length: 250
+
+    - name: received_at
+      no: 10
+      type: types.DateTime
+      db_name: received_at
+
+    # what the agent did, in its own words
+    - name: summary
+      no: 11
+      type: types.Text
+      db_name: summary
+      length: 2048
+
+    # what a person should check, one point per line
+    - name: points_to_review
+      no: 12
+      type: types.Text
+      db_name: points_to_review
+      length: 2048
+
+    # the records the agent inserted or changed: [{"record_id": "36:1|SO-1001", "action": "insert"}]
+    - name: records
+      no: 13
+      type: "[]byte"
+      db_name: records
+      content: any
+      max_size: 1000000
+      sensitive: true
+
+    # the first record the agent inserted (Show Document)
+    - name: first_record
+      no: 14
+      type: RecordID
+      db_name: first_record
+
+    - name: tool_calls
+      no: 15
+      type: int
+      db_name: tool_calls
+
+    - name: input_tokens
+      no: 16
+      type: int
+      db_name: input_tokens
+
+    - name: output_tokens
+      no: 17
+      type: int
+      db_name: output_tokens
+
+    - name: cache_read_tokens
+      no: 18
+      type: int
+      db_name: cache_read_tokens
+
+    - name: cache_write_tokens
+      no: 19
+      type: int
+      db_name: cache_write_tokens
+
+    # US dollars, at the agent's prices
+    - name: cost
+      no: 20
+      type: types.Decimal
+      db_name: cost
+      decimal_places: "2:4"
+
+    # the model that answered
+    - name: model
+      no: 21
+      type: types.Text
+      db_name: model
+      length: 100
+
+    - name: dry_run
+      no: 22
+      type: bool
+      db_name: dry_run
+
+    - name: error_text
+      no: 23
+      type: types.Text
+      db_name: error_text
+      length: 2048
+
+    # the messages sent and received, the tool calls and their results (JSON; files by name and size only)
+    - name: conversation
+      no: 24
+      type: "[]byte"
+      db_name: conversation
+      content: any
+      max_size: 20000000
+      sensitive: true
+
+    # the e-mail as it came (.eml), or the file of a Try
+    - name: source_file
+      no: 25
+      type: "[]byte"
+      db_name: source_file
+      content: any
+      max_size: 26214400
+      sensitive: true
+
+    - name: reviewed_by
+      no: 26
+      type: types.Code
+      db_name: reviewed_by
+      length: 50
+
+    - name: reviewed_at
+      no: 27
+      type: types.DateTime
+      db_name: reviewed_at
+
+    - name: review_note
+      no: 28
+      type: types.Text
+      db_name: review_note
+      length: 250
+      editable: true
+
+    - name: batch_no
+      no: 29
+      type: int
+      db_name: batch_no
+
+    # the file name of the source file (the e-mail's subject, or the file of a Try)
+    - name: source_file_name
+      no: 30
+      type: types.Text
+      db_name: source_file_name
+      length: 250
+
+  keys:
+    - name: Primary
+      fields: [entry_no]
+      clustered: true
+    - name: Agent
+      fields: [agent_user_id, status]
+    - name: Message
+      fields: [agent_user_id, message_id]
+    - name: Started
+      fields: [started_at]

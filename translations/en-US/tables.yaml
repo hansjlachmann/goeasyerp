@@ -7226,6 +7226,8 @@ tables:
         token_created: "Token Created"
         token_revoked: "Token Revoked"
         token_refused: "Token Refused"
+        ai_agent_refused: "AI Agent Refused"
+        ai_agent_limit: "AI Agent Limit"
   api_endpoint:
     caption: "API Endpoint"
     fields:
@@ -7319,11 +7321,57 @@ tables:
       cache_write_price: "Cache Write Price (USD/M Tokens)"
       last_batch_at: "Last Batch At"
       last_batch_result: "Last Batch Result"
+      cost_today: "Cost Today (USD)"
+      runs_to_review: "Runs to Review"
     options:
       effort:
         low: "Low"
         medium: "Medium"
         high: "High"
+  ai_agent_run:
+    caption: "AI Agent Run"
+    fields:
+      entry_no: "Entry No."
+      agent_user_id: "Agent"
+      started_at: "Started At"
+      finished_at: "Finished At"
+      status: "Status"
+      source: "Source"
+      message_id: "Message ID"
+      from_address: "From"
+      subject: "Subject"
+      received_at: "Received At"
+      summary: "Summary"
+      points_to_review: "Points to Review"
+      records: "Records"
+      first_record: "First Record"
+      tool_calls: "Tool Calls"
+      input_tokens: "Input Tokens"
+      output_tokens: "Output Tokens"
+      cache_read_tokens: "Cache Read Tokens"
+      cache_write_tokens: "Cache Write Tokens"
+      cost: "Cost (USD)"
+      model: "Model"
+      dry_run: "Dry Run"
+      error_text: "Error"
+      conversation: "Conversation"
+      source_file: "Source File"
+      reviewed_by: "Reviewed By"
+      reviewed_at: "Reviewed At"
+      review_note: "Review Note"
+      batch_no: "Batch No."
+      source_file_name: "Source File Name"
+    options:
+      status:
+        running: "Running"
+        done: "Done"
+        needs_review: "Needs Review"
+        failed: "Failed"
+        skipped: "Skipped"
+        reviewed: "Reviewed"
+      source:
+        mailbox: "Mailbox"
+        try: "Try"
   ai_skill:
     caption: "AI Skill"
     fields:
