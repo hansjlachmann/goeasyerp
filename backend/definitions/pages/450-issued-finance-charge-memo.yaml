@@ -77,6 +77,14 @@ page:
       promoted: true
       run_object: table:Issued_Fin_Charge_Memo_Header.EmailRecords
 
+    - name: Sent E-mails
+      caption: Sent E-mails
+      image: History
+      run_page: 927
+      run_page_filters:
+        - {field: document_type, const: "7"}
+        - {field: document_no, value: "no"}
+
     - name: Customer
       caption: Customer
       image: Customer

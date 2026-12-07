@@ -7270,6 +7270,38 @@ tables:
       description: "Beskrivelse"
       attached_by: "Lagt ved av"
       attached_at: "Lagt ved"
+  sent_email_entry:
+    caption: "Logg over sendt e-post"
+    fields:
+      entry_no: "Løpenr."
+      sent_at: "Sendt"
+      user_id: "Bruker-ID"
+      document_type: "Dokumenttype"
+      document_no: "Dokumentnr."
+      record_id: "Post-ID"
+      send_to: "Til"
+      subject: "Emne"
+      message: "Melding"
+      attachments: "Vedlegg"
+      status: "Status"
+      error_text: "Feil"
+    options:
+      document_type:
+        sales_quote: "Salgstilbud"
+        order_confirmation: "Ordrebekreftelse"
+        blanket_sales_order: "Rammesalgsordre"
+        sales_shipment: "Salgsleveranse"
+        sales_invoice: "Salgsfaktura"
+        sales_credit_memo: "Salgskreditnota"
+        reminder: "Purring"
+        finance_charge_memo: "Rentenota"
+        purchase_quote: "Kjøpstilbud"
+        purchase_order: "Bestilling"
+        blanket_purchase_order: "Rammebestilling"
+      status:
+        sent: "Sendt"
+        partly_rejected: "Delvis avvist"
+        failed: "Mislyktes"
   bulk_delete_log:
     caption: "Logg over massesletting"
     fields:

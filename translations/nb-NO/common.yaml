@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    sent_e_mails: "Sendte e-poster"
     phys_inventory_list: "Opptellingsliste"
     payment_receipt: "Betalingsbekreftelse"
     download: "Last ned"
@@ -364,6 +365,7 @@ common:
 
   # Card page sections (page YAML section name in snake case)
   sections:
+    e_mail: "E-post"
     attachments: "Vedlegg"
     # Payments and checks
     check: "Sjekk"
@@ -455,6 +457,7 @@ common:
 
   # Menu items
   menu:
+    sent_e_mails: "Sendte e-poster"
     vat_register: "Mva.-register"
     resource_cost_breakdown: "Ressurs - kostfordeling"
     resource_statistics: "Ressursstatistikk"

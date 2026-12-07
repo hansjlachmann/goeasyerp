@@ -7270,6 +7270,38 @@ tables:
       description: "Description"
       attached_by: "Attached By"
       attached_at: "Attached At"
+  sent_email_entry:
+    caption: "Sent E-mail Entry"
+    fields:
+      entry_no: "Entry No."
+      sent_at: "Sent At"
+      user_id: "User ID"
+      document_type: "Document Type"
+      document_no: "Document No."
+      record_id: "Record ID"
+      send_to: "To"
+      subject: "Subject"
+      message: "Message"
+      attachments: "Attachments"
+      status: "Status"
+      error_text: "Error"
+    options:
+      document_type:
+        sales_quote: "Sales Quote"
+        order_confirmation: "Order Confirmation"
+        blanket_sales_order: "Blanket Sales Order"
+        sales_shipment: "Sales Shipment"
+        sales_invoice: "Sales Invoice"
+        sales_credit_memo: "Sales Credit Memo"
+        reminder: "Reminder"
+        finance_charge_memo: "Finance Charge Memo"
+        purchase_quote: "Purchase Quote"
+        purchase_order: "Purchase Order"
+        blanket_purchase_order: "Blanket Purchase Order"
+      status:
+        sent: "Sent"
+        partly_rejected: "Partly Rejected"
+        failed: "Failed"
   bulk_delete_log:
     caption: "Bulk Delete Log"
     fields:

@@ -104,6 +104,14 @@ page:
       promoted: true
       run_object: table:Sales_Shipment_Header.EmailRecords
 
+    - name: Sent E-mails
+      caption: Sent E-mails
+      image: History
+      run_page: 927
+      run_page_filters:
+        - {field: document_type, const: "3"}
+        - {field: document_no, value: "no"}
+
     - name: Statistics
       caption: Statistics
       image: Statistics

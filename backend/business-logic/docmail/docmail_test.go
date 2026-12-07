@@ -3,6 +3,7 @@ package docmail
 import (
 	"bytes"
 	"database/sql"
+	"errors"
 	"strings"
 	"testing"
 	"time"
@@ -26,6 +27,7 @@ type fakeMailer struct {
 	subject     string
 	body        string
 	attachments []mail.Attachment
+	err         error // the answer of the mail server
 }
 
 func (m *fakeMailer) Enabled() bool { return m.enabled }
@@ -34,7 +36,7 @@ func (m *fakeMailer) Send(to []string, subject, body string) error {
 }
 func (m *fakeMailer) SendWithAttachments(to []string, subject, body string, attachments []mail.Attachment) error {
 	m.to, m.subject, m.body, m.attachments = to, subject, body, attachments
-	return nil
+	return m.err
 }
 
 func mustOK(t *testing.T, err error) {
@@ -179,5 +181,64 @@ func TestEmailSalesQuote(t *testing.T) {
 	_, err = EmailSalesHeader(salesHeader)
 	if err == nil || !strings.Contains(err.Error(), "E-mail is not set up") {
 		t.Errorf("no SMTP: %v", err)
+	}
+}
+
+// TestSentEmailLog: every e-mail sent goes into the Sent E-mail Entry log — sent, partly
+// rejected or failed (a failed send is logged though the run ends with an error) — with the
+// document, its record, the recipients, subject, message and files; Show Document opens it
+func TestSentEmailLog(t *testing.T) {
+	src, salesHeader := emailCompany(t)
+	mailer := &fakeMailer{enabled: true}
+	newMailer = func(mail.Config) mail.AttachmentSender { return mailer }
+	t.Cleanup(func() { newMailer = func(cfg mail.Config) mail.AttachmentSender { return mail.NewSMTPMailer(cfg) } })
+	send := func(to string) error {
+		var err error
+		withDialog(t, func(d map[string]string) map[string]string { d["to"] = to; return d }, func() {
+			_, err = EmailSalesHeader(salesHeader)
+		})
+		return err
+	}
+
+	mustOK(t, send("innkjop@fjord.example.com"))
+	mailer.err = &mail.RecipientsError{Sent: 1, Rejected: []mail.RecipientError{{Recipient: "old@fjord.example.com", Err: errors.New("550 no such user")}}}
+	mustOK(t, send("innkjop@fjord.example.com; old@fjord.example.com"))
+	mailer.err = errors.New("dial tcp: connection refused")
+	if err := send("innkjop@fjord.example.com"); err == nil {
+		t.Fatal("a failed send gave no error")
+	}
+	// a send that is cancelled or refused before it goes out is not logged
+	withDialog(t, func(map[string]string) map[string]string { return nil }, func() { _, _ = EmailSalesHeader(salesHeader) })
+
+	entry := gtables.NewSentEmailEntry(src)
+	if n := entry.Count(); n != 3 {
+		t.Fatalf("%d log entries, want 3", n)
+	}
+	mustOK(t, entry.GetOrError(1))
+	if entry.Document_type != gtables.SentEmailEntry_Document_type.SalesQuote || entry.Document_no != "SQ1" ||
+		entry.Record_id != "36:0|SQ1" || entry.Send_to != "innkjop@fjord.example.com" || entry.User_id != "HANS" ||
+		entry.Subject != "Salgstilbud SQ1 fra Nordkapp Kontor AS" || !strings.Contains(string(entry.Message), "SQ1") ||
+		!strings.Contains(string(entry.Attachments), "SQ1.pdf (") || !strings.HasSuffix(string(entry.Attachments), " KB)") ||
+		entry.Status != gtables.SentEmailEntry_Status.Sent || entry.Error_text != "" || entry.Sent_at.IsZero() {
+		t.Errorf("entry 1: %+v", entry)
+	}
+	mustOK(t, entry.GetOrError(2))
+	if entry.Status != gtables.SentEmailEntry_Status.PartlyRejected || !strings.Contains(string(entry.Error_text), "old@fjord.example.com (550 no such user)") {
+		t.Errorf("entry 2: %s %q", entry.Status, entry.Error_text)
+	}
+	mustOK(t, entry.GetOrError(3))
+	if entry.Status != gtables.SentEmailEntry_Status.Failed || !strings.Contains(string(entry.Error_text), "connection refused") {
+		t.Errorf("entry 3: %s %q", entry.Status, entry.Error_text)
+	}
+
+	// Show Document: the quote's card; a document deleted since is an error
+	result, err := tables.SentEmailEntryShowDocument(entry)
+	mustOK(t, err)
+	if result.OpenPage == nil || result.OpenPage.PageID != 41 || result.OpenPage.Key != "0,SQ1" {
+		t.Errorf("show document: %+v", result.OpenPage)
+	}
+	entry.Record_id = "36:0|SQ9" // a quote deleted since
+	if _, err := tables.SentEmailEntryShowDocument(entry); err == nil {
+		t.Error("show document of a deleted quote gave no error")
 	}
 }

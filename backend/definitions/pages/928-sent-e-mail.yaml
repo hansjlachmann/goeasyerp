@@ -1,0 +1,37 @@
+page:
+  id: 928
+  type: Card
+  name: Sent E-mail
+  source_table: Sent_Email_Entry   # written by Send by E-mail: read-only
+  caption: Sent E-mail
+  list_page_id: 927
+  enable_navigation: true
+  editable: false
+
+  layout:
+    sections:
+      - name: General
+        caption: General
+        fields:
+          - source: entry_no
+          - source: document_type
+          - source: document_no
+          - source: sent_at
+          - source: user_id
+          - source: status
+          - source: error_text
+      - name: E-mail
+        caption: E-mail
+        fields:
+          - source: send_to
+          - source: subject
+          - source: message
+          - source: attachments
+
+  actions:
+    - name: Show Document
+      caption: Show Document
+      image: Document
+      shortcut: Shift+F7
+      promoted: true
+      run_object: table:Sent_Email_Entry.ShowDocument

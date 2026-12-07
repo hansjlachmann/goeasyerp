@@ -1,0 +1,41 @@
+page:
+  id: 927
+  type: List
+  name: Sent E-mails
+  source_table: Sent_Email_Entry
+  caption: Sent E-mails
+  card_page_id: 928
+  editable: false   # written by Send by E-mail (routine 908)
+
+  layout:
+    repeater:
+      fields:
+        - source: entry_no
+          width: 90
+        - source: sent_at
+          width: 160
+        - source: user_id
+          width: 120
+        - source: document_type
+          width: 170
+        - source: document_no
+          width: 120
+        - source: send_to
+          width: 260
+        - source: subject
+          width: 300
+        - source: status
+          width: 120
+          style_expr: {field: status, not_equal: 0, style: Attention}
+        - source: attachments
+          width: 260
+        - source: error_text
+          width: 300
+
+  actions:
+    - name: Show Document
+      caption: Show Document
+      image: Document
+      shortcut: Shift+F7
+      promoted: true
+      run_object: table:Sent_Email_Entry.ShowDocument

@@ -5,8 +5,10 @@
 package docmail
 
 import (
+	"database/sql"
 	"errors"
 	"fmt"
+	"log"
 	"strings"
 
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/jobqueue"
@@ -15,6 +17,8 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/functions"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/mail"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/recordid"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
 	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
@@ -52,6 +56,21 @@ func init() {
 		return send(document{rec: rec, usage: gtables.ReportSelections_Usage.FinCharge, name: "EMAIL_DOC_FIN_CHARGE_MEMO",
 			no: rec.No, languageCode: rec.Language_code, customerNo: rec.Customer_no})
 	}))
+}
+
+// sentEmailTypes: the kind of document in the Sent E-mail Entry log, by its printouts' usage
+var sentEmailTypes = map[gtables.ReportSelectionsUsage]gtables.SentEmailEntryDocument_type{
+	gtables.ReportSelections_Usage.SQuote:    gtables.SentEmailEntry_Document_type.SalesQuote,
+	gtables.ReportSelections_Usage.SOrder:    gtables.SentEmailEntry_Document_type.OrderConfirmation,
+	gtables.ReportSelections_Usage.SBlanket:  gtables.SentEmailEntry_Document_type.BlanketSalesOrder,
+	gtables.ReportSelections_Usage.SShipment: gtables.SentEmailEntry_Document_type.SalesShipment,
+	gtables.ReportSelections_Usage.SInvoice:  gtables.SentEmailEntry_Document_type.SalesInvoice,
+	gtables.ReportSelections_Usage.SCrMemo:   gtables.SentEmailEntry_Document_type.SalesCreditMemo,
+	gtables.ReportSelections_Usage.Reminder:  gtables.SentEmailEntry_Document_type.Reminder,
+	gtables.ReportSelections_Usage.FinCharge: gtables.SentEmailEntry_Document_type.FinanceChargeMemo,
+	gtables.ReportSelections_Usage.PQuote:    gtables.SentEmailEntry_Document_type.PurchaseQuote,
+	gtables.ReportSelections_Usage.POrder:    gtables.SentEmailEntry_Document_type.PurchaseOrder,
+	gtables.ReportSelections_Usage.PBlanket:  gtables.SentEmailEntry_Document_type.BlanketPurchaseOrder,
 }
 
 // document is what is sent: the record the reports print, the usage of its reports, the text
@@ -159,6 +178,7 @@ func send(d document) (fcodeunits.Result, error) {
 	}
 
 	err = mailer.SendWithAttachments(to, values["subject"], values["body"], attachments)
+	logSent(d, to, values["subject"], values["body"], attachments, err)
 	var rcptErr *mail.RecipientsError
 	switch {
 	case err == nil:
@@ -181,6 +201,73 @@ func send(d document) (fcodeunits.Result, error) {
 		return fcodeunits.Result{Success: true, Message: text, Dialog: &fcodeunits.DialogResult{Message: text, Type: "warning"}}, nil
 	default:
 		return fcodeunits.Result{}, errors.New(ts.MessageWithParams("EMAIL_SEND_FAILED", lang, err.Error()))
+	}
+}
+
+// logSent writes the e-mail into the Sent E-mail Entry log — sent, partly rejected or failed —
+// in a transaction of its own (a failed send ends the run with an error, which must not take
+// the log entry with it). The log never stops an e-mail: an error writing it is only logged.
+func logSent(d document, to []string, subject, body string, attachments []mail.Attachment, sendErr error) {
+	sentEmailEntry := gtables.NewSentEmailEntry(d.rec)
+	db, own := d.rec.GetDB().(*sql.DB)
+	var tx *sql.Tx
+	if own {
+		var err error
+		tx, err = ftables.BeginTransaction(db)
+		if err != nil {
+			log.Printf("sent e-mail log: %v", err)
+			return
+		}
+		sentEmailEntry = gtables.NewSentEmailEntry(ftables.DBSource(tx, d.rec.GetCompany(), d.rec.GetDBType()))
+	}
+	sentEmailEntry.Init()
+	sentEmailEntry.Document_type = sentEmailTypes[d.usage]
+	sentEmailEntry.Document_no = d.no
+	described, ok := d.rec.(recordid.Described)
+	if ok {
+		id, err := recordid.Format(described)
+		if err == nil {
+			sentEmailEntry.Record_id = types.Text(id.String())
+		}
+	}
+	sentEmailEntry.Send_to = types.Text(system.CopyStr(mail.JoinAddressList(to), 1, 250))
+	sentEmailEntry.Subject = types.Text(system.CopyStr(subject, 1, 250))
+	sentEmailEntry.Message = types.Text(system.CopyStr(body, 1, 2048))
+	var files []string
+	for _, attachment := range attachments {
+		files = append(files, fmt.Sprintf("%s (%d KB)", attachment.Name, (len(attachment.Data)+1023)/1024))
+	}
+	sentEmailEntry.Attachments = types.Text(system.CopyStr(strings.Join(files, "; "), 1, 250))
+	sentEmailEntry.Status = gtables.SentEmailEntry_Status.Sent
+	var rcptErr *mail.RecipientsError
+	switch {
+	case sendErr == nil:
+	case errors.As(sendErr, &rcptErr) && rcptErr.Sent > 0:
+		sentEmailEntry.Status = gtables.SentEmailEntry_Status.PartlyRejected
+		var rejected []string
+		for _, r := range rcptErr.Rejected {
+			rejected = append(rejected, fmt.Sprintf("%s (%v)", r.Recipient, r.Err))
+		}
+		sentEmailEntry.Error_text = types.Text(system.CopyStr(strings.Join(rejected, "; "), 1, 2048))
+	default:
+		sentEmailEntry.Status = gtables.SentEmailEntry_Status.Failed
+		sentEmailEntry.Error_text = types.Text(system.CopyStr(sendErr.Error(), 1, 2048))
+	}
+	err := sentEmailEntry.InsertOrError(true)
+	if !own {
+		if err != nil {
+			log.Printf("sent e-mail log: %v", err)
+		}
+		return
+	}
+	if err != nil {
+		log.Printf("sent e-mail log: %v", err)
+		_ = ftables.Rollback(tx)
+		return
+	}
+	err = ftables.Commit(tx)
+	if err != nil {
+		log.Printf("sent e-mail log: %v", err)
 	}
 }
 

@@ -1,0 +1,96 @@
+table:
+  id: 909
+  name: Sent_Email_Entry
+  caption: Sent E-mail Entry
+  posted: true               # written by Send by E-mail (routine 908) only: the table API does not insert, delete or rename
+  description: "Sent E-mail Entry: every document sent by e-mail (routine 908 Document E-mail) — when, who, the document, the recipients, the subject and message, the files attached (names and sizes; the PDFs themselves are not kept: the document can be printed again), and whether it went out (Sent, Partly Rejected, Failed with the error). Written in a transaction of its own, so a failed send is logged too."
+  lookup_page_id: 927
+  fields:
+    - name: entry_no
+      no: 1
+      type: int
+      db_name: entry_no
+      primary_key: true
+
+    - name: sent_at
+      no: 2
+      type: types.DateTime
+      db_name: sent_at
+
+    # the user who sent it
+    - name: user_id
+      no: 3
+      type: types.Code
+      db_name: user_id
+      length: 50
+      table_relation:
+        table: User
+        field: user_id
+        validate: false
+
+    # the kind of document (its printouts' usage)
+    - name: document_type
+      no: 4
+      type: Option
+      db_name: document_type
+      options: ["Sales Quote", "Order Confirmation", "Blanket Sales Order", "Sales Shipment", "Sales Invoice", "Sales Credit Memo", "Reminder", "Finance Charge Memo", "Purchase Quote", "Purchase Order", "Blanket Purchase Order"]
+
+    - name: document_no
+      no: 5
+      type: types.Code
+      db_name: document_no
+      length: 20
+
+    # the document's record (Show Document); kept when the document is deleted (an order posted)
+    - name: record_id
+      no: 6
+      type: RecordID
+      db_name: record_id
+
+    # the recipients, as sent ("a@x.no; b@x.no")
+    - name: send_to
+      no: 7
+      type: types.Text
+      db_name: send_to
+      length: 250
+
+    - name: subject
+      no: 8
+      type: types.Text
+      db_name: subject
+      length: 250
+
+    - name: message
+      no: 9
+      type: types.Text
+      db_name: message
+      length: 2048
+
+    # the files attached: "Invoice 103001.pdf (34 KB)"
+    - name: attachments
+      no: 10
+      type: types.Text
+      db_name: attachments
+      length: 250
+
+    - name: status
+      no: 11
+      type: Option
+      db_name: status
+      options: ["Sent", "Partly Rejected", "Failed"]
+
+    # the recipients refused (Partly Rejected) or the error of the mail server (Failed)
+    - name: error_text
+      no: 12
+      type: types.Text
+      db_name: error_text
+      length: 2048
+
+  keys:
+    - name: Primary
+      fields: [entry_no]
+      clustered: true
+    - name: Document
+      fields: [document_type, document_no]
+    - name: Sent
+      fields: [sent_at]

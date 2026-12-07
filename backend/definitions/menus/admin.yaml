@@ -997,6 +997,8 @@ menu:
         page_id: 595
       - name: "Document Attachments"
         page_id: 1173
+      - name: "Sent E-mails"
+        page_id: 927
       - separator: true
       - name: "SMTP Setup"
         page_id: 910

@@ -1363,6 +1363,10 @@ pages:
       record: "Record"
   bulk_deletes:
     caption: "Bulk Deletes"
+  sent_e_mails:
+    caption: "Sent E-mails"
+  sent_e_mail:
+    caption: "Sent E-mail"
   api_endpoints:
     caption: "API Endpoints"
   api_tokens:

@@ -1363,6 +1363,10 @@ pages:
       record: "Post"
   bulk_deletes:
     caption: "Massesletting"
+  sent_e_mails:
+    caption: "Sendte e-poster"
+  sent_e_mail:
+    caption: "Sendt e-post"
   api_endpoints:
     caption: "API-endepunkter"
   api_tokens:

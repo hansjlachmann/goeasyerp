@@ -77,6 +77,14 @@ page:
       promoted: true
       run_object: table:Purchase_Header.EmailRecords
 
+    - name: Sent E-mails
+      caption: Sent E-mails
+      image: History
+      run_page: 927
+      run_page_filters:
+        - {field: document_type, const: "10"}
+        - {field: document_no, value: "no"}
+
     # an order of the lines' quantities to receive (the blanket order stays)
     - name: Make Order
       caption: Make Order

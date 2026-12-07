@@ -236,6 +236,7 @@ var tableRegistry = map[string]tables.TableFactory{
 	"Sales_Shipment_Line":           func() tables.Table { return &SalesShipmentLine{} },
 	"Salesperson_Purchaser":         func() tables.Table { return &SalespersonPurchaser{} },
 	"Security_Event":                func() tables.Table { return &SecurityEvent{} },
+	"Sent_Email_Entry":              func() tables.Table { return &SentEmailEntry{} },
 	"Setup_Checklist_Comment":       func() tables.Table { return &SetupChecklistComment{} },
 	"Setup_Checklist_Line":          func() tables.Table { return &SetupChecklistLine{} },
 	"Ship_to_Address":               func() tables.Table { return &ShipToAddress{} },
@@ -507,6 +508,7 @@ func NewRecords() map[int]tables.Table {
 		SalesShipmentLineTableID:         &SalesShipmentLine{},
 		SalespersonPurchaserTableID:      &SalespersonPurchaser{},
 		SecurityEventTableID:             &SecurityEvent{},
+		SentEmailEntryTableID:            &SentEmailEntry{},
 		SetupChecklistCommentTableID:     &SetupChecklistComment{},
 		SetupChecklistLineTableID:        &SetupChecklistLine{},
 		ShipToAddressTableID:             &ShipToAddress{},
@@ -999,6 +1001,8 @@ func NewRecordByID(tableID int) (tables.Table, bool) {
 		return &SalespersonPurchaser{}, true
 	case SecurityEventTableID:
 		return &SecurityEvent{}, true
+	case SentEmailEntryTableID:
+		return &SentEmailEntry{}, true
 	case SetupChecklistCommentTableID:
 		return &SetupChecklistComment{}, true
 	case SetupChecklistLineTableID:
@@ -1319,6 +1323,7 @@ var tableIDs = map[string]int{
 	"Sales_Shipment_Line":           SalesShipmentLineTableID,
 	"Salesperson_Purchaser":         SalespersonPurchaserTableID,
 	"Security_Event":                SecurityEventTableID,
+	"Sent_Email_Entry":              SentEmailEntryTableID,
 	"Setup_Checklist_Comment":       SetupChecklistCommentTableID,
 	"Setup_Checklist_Line":          SetupChecklistLineTableID,
 	"Ship_to_Address":               ShipToAddressTableID,
@@ -1597,6 +1602,7 @@ var registryNames = map[int]string{
 	SalesShipmentLineTableID:         "Sales_Shipment_Line",
 	SalespersonPurchaserTableID:      "Salesperson_Purchaser",
 	SecurityEventTableID:             "Security_Event",
+	SentEmailEntryTableID:            "Sent_Email_Entry",
 	SetupChecklistCommentTableID:     "Setup_Checklist_Comment",
 	SetupChecklistLineTableID:        "Setup_Checklist_Line",
 	ShipToAddressTableID:             "Ship_to_Address",
@@ -1671,6 +1677,7 @@ func init() {
 	recordid.RegisterTables(tableFieldsByID)
 	recref.RegisterTables(NewRecordByID, TableIDByName)
 	recordid.RegisterField(recordid.Field{Table: DocumentAttachmentTableName, Column: "record_id", Global: false, DeleteWithOwner: true})
+	recordid.RegisterField(recordid.Field{Table: SentEmailEntryTableName, Column: "record_id", Global: false})
 }
 
 // RegisterTableFactory registers a table factory by name (tests)
