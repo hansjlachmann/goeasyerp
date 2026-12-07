@@ -520,11 +520,17 @@ func (tf *TableFields) FromMap(ref FieldRef, data map[string]any) {
 			case int:
 				rv.SetInt(int64(val))
 			case string:
+				matched := false
 				for n, opt := range f.Options {
 					if opt == val {
 						rv.SetInt(int64(n))
+						matched = true
 						break
 					}
+				}
+				// a record key from a URL or a tool call gives an option by its number
+				if n, err := strconv.Atoi(val); !matched && err == nil && n >= 0 && n < len(f.Options) {
+					rv.SetInt(int64(n))
 				}
 			}
 		}

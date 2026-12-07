@@ -6,7 +6,7 @@ var aiBuiltInSkills = []aiBuiltInSkill{
 	{
 		Code:        "SALES-ORDER",
 		Description: "Sales orders from e-mail",
-		Version:     1,
+		Version:     2,
 		ReadTables: []string{"Customer", "Ship_to_Address", "Item", "Item_Unit_of_Measure", "Item_Variant", "Unit_of_Measure",
 			"Sales_Header", "Sales_Line", "Sales_Invoice_Header", "Sales_Invoice_Line", "Location", "Currency"},
 		WriteTables: []string{"Sales_Header", "Sales_Line"},
@@ -45,7 +45,7 @@ invoice, advertising, a delivery note), make nothing and finish with needs_revie
    - Never set prices or discounts from the e-mail. GoEasyERP calculates them. If the e-mail states
      a price, compare it with the line's unit_price after the insert; if it differs by more than
      0.01, add a point to review with both prices.
-5. Check: card Sales_Header with fields ["amount", "amount_including_tax"] and mention the total in
+5. Check: card Sales_Header (key "1,<order no.>") with fields ["amount", "amount_including_tax"] and mention the total in
    your summary. If the e-mail states a total that differs, add a point to review.
 6. Call attach_source for the e-mail on the Sales_Header (and each order PDF).
 7. finish: done when the customer, every item and every quantity were clear; otherwise
@@ -54,7 +54,7 @@ invoice, advertising, a delivery note), make nothing and finish with needs_revie
 	{
 		Code:        "PURCH-INVOICE",
 		Description: "Purchase invoices from vendor invoice PDFs",
-		Version:     1,
+		Version:     2,
 		ReadTables: []string{"Vendor", "Item", "Item_Unit_of_Measure", "Item_Vendor", "G_L_Account", "Purchase_Header",
 			"Purchase_Line", "Purch_Rcpt_Header", "Purch_Rcpt_Line", "Purch_Inv_Header", "Purch_Inv_Line", "Currency"},
 		WriteTables: []string{"Purchase_Header", "Purchase_Line"},
@@ -80,10 +80,12 @@ order confirmation is not an invoice: make nothing; finish with needs_review say
    if the invoice's currency is not the vendor's (compare with the header after the insert).
 5. Receipts: list Purch_Rcpt_Line with filters pay_to_vendor_no = the vendor and
    qty_rcd_not_invoiced <>0. If the invoice's lines match a receipt (same items or vendor item
-   numbers and quantities, or the invoice names the receipt or order number), run codeunit:74 on
-   the Purchase_Header. It opens the list of open receipt lines: answer LookupOK with the key of a
-   line of the matching receipt — the whole receipt's open lines are added. Repeat for each
-   matching receipt. Afterwards card the lines (list Purchase_Line for the invoice) and compare
+   numbers and quantities, or the invoice names the receipt or order number), run codeunit:74 with
+   record {"document_type": 2, "no": "<the invoice's no.>"}. It opens the list of open receipt
+   lines: answer with values {"action": "LookupOK", "key": "<receipt no.>,<line_no>"} of a line of
+   the matching receipt — the whole receipt's open lines are added. Repeat for each matching
+   receipt. A receipt line with drop_shipment Yes belongs to a drop shipment and cannot be taken
+   onto an invoice this way: do not pick it; add a point to review naming the receipt. Afterwards card the lines (list Purchase_Line for the invoice) and compare
    them with the invoice; a quantity or price that differs is a point to review (do not change
    lines that came from a receipt).
 6. Lines without a receipt: an item line (type 2) when you can find the item (vendor item number:

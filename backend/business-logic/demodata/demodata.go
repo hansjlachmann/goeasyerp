@@ -830,6 +830,7 @@ func insertCustomers(exec database.Executor, company string, dbType database.DBT
 		rec.City = types.NewText(c.City)
 		rec.Country_code = types.NewCode(c.Country)
 		rec.Phone_no = types.NewText(c.Phone)
+		rec.E_mail = types.NewText(demoEmail("post", c.Name))
 		rec.Payment_terms_code = types.NewCode(c.PaymentTerms)
 		rec.Credit_limit_lcy = types.NewDecimal(c.CreditLimit)
 		rec.Blocked = c.Blocked

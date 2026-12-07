@@ -66,6 +66,8 @@ func insertVendors(exec database.Executor, company string, dbType database.DBTyp
 		rec.City = types.NewText(v.City)
 		rec.Country_code = types.NewCode(v.Country)
 		rec.Phone_no = types.NewText(v.Phone)
+		rec.E_mail = types.NewText(demoEmail("invoice", v.Name))
+		rec.Vat_registration_no = types.NewText(demoVATRegistrationNo(v.Country, v.No))
 		rec.Payment_terms_code = types.NewCode(v.PaymentTerms)
 		rec.Currency_code = types.NewCode(v.Currency)
 		rec.Invoice_disc_code = rec.No
