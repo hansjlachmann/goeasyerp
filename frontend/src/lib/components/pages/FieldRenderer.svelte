@@ -475,7 +475,7 @@
 	:global(.dark) .field-group :global(input.input:focus),
 	:global(.dark) .field-group :global(select.select:focus) {
 		border-color: rgb(var(--accent-500)); /* blue-500 */
-		box-shadow: 0 0 0 2px rgba(0, 131, 143, 0.3);
+		box-shadow: 0 0 0 2px rgb(var(--accent-500) / 0.3);
 	}
 
 	:global(.dark) .field-group :global(input.input::placeholder) {
@@ -501,7 +501,7 @@
 	}
 
 	:global(.dark) .error-message {
-		color: #fca5a5; /* red-300 */
+		color: rgb(var(--danger-300));
 	}
 
 	.field-value {

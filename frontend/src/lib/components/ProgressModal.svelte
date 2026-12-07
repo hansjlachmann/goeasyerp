@@ -497,7 +497,7 @@
 	}
 
 	:global(.dark) .error-container {
-		background-color: rgba(239, 68, 68, 0.1);
+		background-color: rgb(var(--danger-500) / 0.1);
 	}
 
 	.error-icon {
@@ -517,7 +517,7 @@
 	}
 
 	:global(.dark) .error-message {
-		color: #fca5a5;
+		color: rgb(var(--danger-300));
 	}
 
 	.confirm-container {
@@ -525,7 +525,7 @@
 	}
 
 	:global(.dark) .confirm-container {
-		background-color: rgba(0, 131, 143, 0.1);
+		background-color: rgb(var(--accent-500) / 0.1);
 	}
 
 	.confirm-icon {

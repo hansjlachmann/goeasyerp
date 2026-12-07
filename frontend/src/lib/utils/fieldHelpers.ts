@@ -117,7 +117,7 @@ export function getFieldStyleClasses(field: Field | { style?: string; importance
 			classes.push('text-heading dark:text-blue-400 font-bold');
 			break;
 		case 'Attention':
-			classes.push('text-orange-600 dark:text-orange-400 font-medium');
+			classes.push('text-yellow-700 dark:text-yellow-400 font-medium');
 			break;
 		case 'Favorable':
 			classes.push('text-green-600 dark:text-green-400');

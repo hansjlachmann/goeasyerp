@@ -367,11 +367,11 @@
 
 	.field-badge {
 		@apply px-2 py-1 text-xs rounded-full;
-		@apply bg-orange-100 text-orange-700;
+		@apply bg-yellow-100 text-yellow-800;
 	}
 
 	:global(.dark) .field-badge {
-		@apply bg-orange-900 text-orange-300;
+		@apply bg-yellow-900 text-yellow-300;
 	}
 
 	.customize-footer {

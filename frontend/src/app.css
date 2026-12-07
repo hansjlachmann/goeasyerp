@@ -48,6 +48,41 @@
 	--color-primary-800: rgb(var(--accent-800));
 	--color-primary-900: rgb(var(--accent-900));
 	--color-primary-950: rgb(var(--accent-950));
+	/* status colors: red = danger (errors), green = success, yellow = warning (use no other
+	   hues: they would not follow the theme — statusColors.test.ts) */
+	--color-red-50: rgb(var(--danger-50));
+	--color-red-100: rgb(var(--danger-100));
+	--color-red-200: rgb(var(--danger-200));
+	--color-red-300: rgb(var(--danger-300));
+	--color-red-400: rgb(var(--danger-400));
+	--color-red-500: rgb(var(--danger-500));
+	--color-red-600: rgb(var(--danger-600));
+	--color-red-700: rgb(var(--danger-700));
+	--color-red-800: rgb(var(--danger-800));
+	--color-red-900: rgb(var(--danger-900));
+	--color-red-950: rgb(var(--danger-950));
+	--color-green-50: rgb(var(--success-50));
+	--color-green-100: rgb(var(--success-100));
+	--color-green-200: rgb(var(--success-200));
+	--color-green-300: rgb(var(--success-300));
+	--color-green-400: rgb(var(--success-400));
+	--color-green-500: rgb(var(--success-500));
+	--color-green-600: rgb(var(--success-600));
+	--color-green-700: rgb(var(--success-700));
+	--color-green-800: rgb(var(--success-800));
+	--color-green-900: rgb(var(--success-900));
+	--color-green-950: rgb(var(--success-950));
+	--color-yellow-50: rgb(var(--warning-50));
+	--color-yellow-100: rgb(var(--warning-100));
+	--color-yellow-200: rgb(var(--warning-200));
+	--color-yellow-300: rgb(var(--warning-300));
+	--color-yellow-400: rgb(var(--warning-400));
+	--color-yellow-500: rgb(var(--warning-500));
+	--color-yellow-600: rgb(var(--warning-600));
+	--color-yellow-700: rgb(var(--warning-700));
+	--color-yellow-800: rgb(var(--warning-800));
+	--color-yellow-900: rgb(var(--warning-900));
+	--color-yellow-950: rgb(var(--warning-950));
 	--color-surface: rgb(var(--surface)); /* panels, cards, dropdowns (light mode: white) */
 	--color-page: rgb(var(--page-bg)); /* page background */
 	--color-fg: rgb(var(--fg)); /* body text */
@@ -113,6 +148,42 @@
 	--accent-800: 95 65 0;
 	--accent-900: 69 48 0;
 	--accent-950: 46 32 0;
+
+	/* status ramps (Tailwind's red, green, yellow): errors, success, warnings — a theme may
+	   set its own (backend/foundation/themes statusRamp) */
+	--danger-50: 254 242 242;
+	--danger-100: 254 226 226;
+	--danger-200: 254 202 202;
+	--danger-300: 252 165 165;
+	--danger-400: 248 113 113;
+	--danger-500: 239 68 68;
+	--danger-600: 220 38 38;
+	--danger-700: 185 28 28;
+	--danger-800: 153 27 27;
+	--danger-900: 127 29 29;
+	--danger-950: 69 10 10;
+	--success-50: 240 253 244;
+	--success-100: 220 252 231;
+	--success-200: 187 247 208;
+	--success-300: 134 239 172;
+	--success-400: 74 222 128;
+	--success-500: 34 197 94;
+	--success-600: 22 163 74;
+	--success-700: 21 128 61;
+	--success-800: 22 101 52;
+	--success-900: 20 83 45;
+	--success-950: 5 46 22;
+	--warning-50: 254 252 232;
+	--warning-100: 254 249 195;
+	--warning-200: 254 240 138;
+	--warning-300: 253 224 71;
+	--warning-400: 250 204 21;
+	--warning-500: 234 179 8;
+	--warning-600: 202 138 4;
+	--warning-700: 161 98 7;
+	--warning-800: 133 77 14;
+	--warning-900: 113 63 18;
+	--warning-950: 66 32 6;
 
 	--page-bg: 245 247 248; /* off-white */
 	--surface: 255 255 255; /* panels, cards, dropdowns */

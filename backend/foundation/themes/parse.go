@@ -16,7 +16,7 @@ var ErrNoColors = errors.New("theme file has no background and foreground colors
 
 // ParsePalette reads the palette of an Omarchy theme file:
 //   - colors.toml, newer form: mode, accent, selection, muted, background,
-//     lighter_background, dark(er)_background, foreground, named colors (red, blue, …)
+//     lighter_background, dark(er)_background, foreground, named colors (red, green, yellow, blue, …)
 //   - colors.toml, older form: accent, foreground, background, selection_background,
 //     selection_foreground, color0..color15
 //   - alacritty.toml (themes without colors.toml): [colors.primary], [colors.selection],
@@ -35,7 +35,7 @@ func ParsePalette(name string, data []byte) (Palette, error) {
 	}
 
 	type keys [][]string // alternatives, first found wins; each a path into the document
-	var bg, fg, accent, sel, selFg, muted, lighter, darker keys
+	var bg, fg, accent, sel, selFg, muted, lighter, darker, red, green, yellow keys
 	if strings.EqualFold(name, "alacritty.toml") {
 		bg = keys{{"colors", "primary", "background"}}
 		fg = keys{{"colors", "primary", "foreground"}}
@@ -44,6 +44,9 @@ func ParsePalette(name string, data []byte) (Palette, error) {
 		selFg = keys{{"colors", "selection", "text"}}
 		muted = keys{{"colors", "bright", "black"}}
 		darker = keys{{"colors", "normal", "black"}}
+		red = keys{{"colors", "normal", "red"}}
+		green = keys{{"colors", "normal", "green"}}
+		yellow = keys{{"colors", "normal", "yellow"}}
 	} else {
 		bg = keys{{"background"}}
 		fg = keys{{"foreground"}}
@@ -53,6 +56,9 @@ func ParsePalette(name string, data []byte) (Palette, error) {
 		muted = keys{{"muted"}, {"color8"}}
 		lighter = keys{{"lighter_background"}}
 		darker = keys{{"darker_background"}, {"dark_background"}, {"color0"}}
+		red = keys{{"red"}, {"color1"}}
+		green = keys{{"green"}, {"color2"}}
+		yellow = keys{{"yellow"}, {"color3"}}
 	}
 
 	find := func(alts keys) *RGB {
@@ -69,6 +75,7 @@ func ParsePalette(name string, data []byte) (Palette, error) {
 	p := Palette{
 		Accent: find(accent), Selection: find(sel), SelectionFg: find(selFg),
 		Muted: find(muted), Lighter: find(lighter), Darker: find(darker),
+		Red: find(red), Green: find(green), Yellow: find(yellow),
 	}
 	b, f := find(bg), find(fg)
 	if b == nil || f == nil {

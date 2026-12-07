@@ -253,7 +253,7 @@
 
 	:global(.dark) .option-trigger:focus {
 		border-color: rgb(var(--accent-500));
-		box-shadow: 0 0 0 2px rgba(0, 131, 143, 0.3);
+		box-shadow: 0 0 0 2px rgb(var(--accent-500) / 0.3);
 	}
 
 	/* Compact mode for list page cells */
@@ -350,7 +350,7 @@
 	}
 
 	:global(.dark) .option-row.selected {
-		background-color: rgba(0, 131, 143, 0.1);
+		background-color: rgb(var(--accent-500) / 0.1);
 	}
 
 	.option-row.focused {

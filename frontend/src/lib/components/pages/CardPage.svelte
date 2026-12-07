@@ -1333,8 +1333,8 @@
 	}
 
 	:global(.dark) .error-banner {
-		background-color: rgba(127, 29, 29, 0.3); /* red-900 with opacity */
-		border-color: #991b1b; /* red-800 */
+		background-color: rgb(var(--danger-900) / 0.3);
+		border-color: rgb(var(--danger-800));
 	}
 
 	.error-content {
@@ -1346,7 +1346,7 @@
 	}
 
 	:global(.dark) .error-icon {
-		color: #f87171; /* red-400 */
+		color: rgb(var(--danger-400));
 	}
 
 	.error-message {
@@ -1354,7 +1354,7 @@
 	}
 
 	:global(.dark) .error-message {
-		color: #fca5a5; /* red-300 */
+		color: rgb(var(--danger-300));
 	}
 
 	.error-actions {
@@ -1368,10 +1368,10 @@
 	}
 
 	:global(.dark) .error-clear-btn {
-		background-color: #dc2626; /* red-600 */
+		background-color: rgb(var(--danger-600));
 	}
 
 	:global(.dark) .error-clear-btn:hover {
-		background-color: #b91c1c; /* red-700 */
+		background-color: rgb(var(--danger-700));
 	}
 </style>

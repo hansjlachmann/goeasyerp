@@ -12,6 +12,9 @@ type Palette struct {
 	Muted       *RGB // de-emphasized text
 	Lighter     *RGB // raised surface (dark themes)
 	Darker      *RGB // deepest surface, used for the app bar
+	Red         *RGB // status colors: errors (danger), success, warnings
+	Green       *RGB
+	Yellow      *RGB
 }
 
 // Contrast minimums (WCAG): body text AAA, secondary text and links AA, muted text 3:1.
@@ -161,15 +164,51 @@ func Normalize(p Palette) Tokens {
 
 		v.ScrollTrack, v.ScrollThumb, v.ScrollThumbHover = Mix(bg, fg, 0.02).Hex(), Mix(bg, fg, 0.45).Hex(), Mix(bg, fg, 0.6).Hex()
 	}
+
+	// Status ramps: the theme's red, green and yellow (else the defaults), spread along the
+	// default ramps' profile; the text step (600 light, 400 dark) readable on the page and on
+	// panels — an error message must stay readable in every theme
+	surface := MustColor(v.Surface)
+	t.Danger = statusRamp(p.Red, DefaultDanger, mode, bg, surface)
+	t.Success = statusRamp(p.Green, DefaultSuccess, mode, bg, surface)
+	t.Warning = statusRamp(p.Yellow, DefaultWarning, mode, bg, surface)
 	return t
+}
+
+// statusRamp builds a status ramp: its text step (600 in light mode, 400 in dark mode) is the
+// theme's color — or the default ramp's — moved until it reaches the secondary text contrast
+// on the page and on panels.
+func statusRamp(c *RGB, def [11]string, mode string, bg, surface RGB) []string {
+	anchor := 6
+	if mode == "dark" {
+		anchor = 4
+	}
+	base := MustColor(def[anchor])
+	if c != nil {
+		base = *c
+	}
+	base = EnsureContrast(base, bg, minSecondary)
+	base = EnsureContrast(base, surface, minSecondary)
+	ramp := rampAround(base, def, anchor)
+	out := make([]string, len(ramp))
+	for i := range ramp {
+		out[i] = ramp[i].Hex()
+	}
+	return out
 }
 
 // accentRamp builds the 11 accent steps around accent: hue and chroma kept, lightness
 // shifted along teal's profile so that step anchor is the accent itself.
 func accentRamp(accent RGB, anchor int) [11]RGB {
+	return rampAround(accent, classicTeal, anchor)
+}
+
+// rampAround builds 11 steps around c: hue and chroma kept, lightness shifted along profile's
+// so that step anchor is c itself.
+func rampAround(accent RGB, profile [11]string, anchor int) [11]RGB {
 	var out [11]RGB
-	delta := accent.ToLab().L - MustColor(classicTeal[anchor]).ToLab().L
-	for i, h := range classicTeal {
+	delta := accent.ToLab().L - MustColor(profile[anchor]).ToLab().L
+	for i, h := range profile {
 		L := MustColor(h).ToLab().L + delta
 		if L > 0.98 {
 			L = 0.98

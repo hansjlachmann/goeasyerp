@@ -440,19 +440,19 @@
 	}
 
 	.error-message {
-		background-color: #fee;
-		border: 1px solid #fcc;
+		background-color: rgb(var(--danger-50));
+		border: 1px solid rgb(var(--danger-200));
 		border-radius: 4px;
-		color: #c33;
+		color: rgb(var(--danger-700));
 		padding: 0.75rem;
 		margin-bottom: 1rem;
 		font-size: 0.875rem;
 	}
 
 	:global(.dark) .error-message {
-		background-color: #450a0a;
-		border-color: #7f1d1d;
-		color: #fca5a5;
+		background-color: rgb(var(--danger-950));
+		border-color: rgb(var(--danger-900));
+		color: rgb(var(--danger-300));
 	}
 
 	.form-group {
@@ -492,12 +492,12 @@
 	.form-group input:focus {
 		outline: none;
 		border-color: rgb(var(--accent-600));
-		box-shadow: 0 0 0 3px rgba(0, 132, 137, 0.1);
+		box-shadow: 0 0 0 3px rgb(var(--accent-600) / 0.1);
 	}
 
 	:global(.dark) .form-group input:focus {
 		border-color: rgb(var(--accent-400));
-		box-shadow: 0 0 0 3px rgba(55, 161, 165, 0.2);
+		box-shadow: 0 0 0 3px rgb(var(--accent-400) / 0.2);
 	}
 
 	.form-group input:disabled {
@@ -539,12 +539,12 @@
 	.company-select:focus {
 		outline: none;
 		border-color: rgb(var(--accent-600));
-		box-shadow: 0 0 0 3px rgba(0, 132, 137, 0.1);
+		box-shadow: 0 0 0 3px rgb(var(--accent-600) / 0.1);
 	}
 
 	:global(.dark) .company-select:focus {
 		border-color: rgb(var(--accent-400));
-		box-shadow: 0 0 0 3px rgba(55, 161, 165, 0.2);
+		box-shadow: 0 0 0 3px rgb(var(--accent-400) / 0.2);
 	}
 
 	.company-select:disabled {
@@ -575,11 +575,11 @@
 
 	.login-button:hover:not(:disabled) {
 		transform: translateY(-1px);
-		box-shadow: 0 4px 12px rgba(0, 132, 137, 0.4);
+		box-shadow: 0 4px 12px rgb(var(--accent-600) / 0.4);
 	}
 
 	:global(.dark) .login-button:hover:not(:disabled) {
-		box-shadow: 0 4px 12px rgba(0, 131, 143, 0.4);
+		box-shadow: 0 4px 12px rgb(var(--accent-500) / 0.4);
 	}
 
 	.login-button:active:not(:disabled) {

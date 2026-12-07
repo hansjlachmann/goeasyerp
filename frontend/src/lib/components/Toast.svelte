@@ -55,9 +55,9 @@
 	}
 
 	:global(.dark) .toast-success {
-		background-color: rgba(34, 197, 94, 0.15);
-		border-color: rgba(34, 197, 94, 0.3);
-		color: #86efac;
+		background-color: rgb(var(--success-500) / 0.15);
+		border-color: rgb(var(--success-500) / 0.3);
+		color: rgb(var(--success-300));
 	}
 
 	.toast-error {
@@ -65,9 +65,9 @@
 	}
 
 	:global(.dark) .toast-error {
-		background-color: rgba(239, 68, 68, 0.15);
-		border-color: rgba(239, 68, 68, 0.3);
-		color: #fca5a5;
+		background-color: rgb(var(--danger-500) / 0.15);
+		border-color: rgb(var(--danger-500) / 0.3);
+		color: rgb(var(--danger-300));
 	}
 
 	.toast-warning {
@@ -75,9 +75,9 @@
 	}
 
 	:global(.dark) .toast-warning {
-		background-color: rgba(234, 179, 8, 0.15);
-		border-color: rgba(234, 179, 8, 0.3);
-		color: #fde047;
+		background-color: rgb(var(--warning-500) / 0.15);
+		border-color: rgb(var(--warning-500) / 0.3);
+		color: rgb(var(--warning-300));
 	}
 
 	.toast-info {
@@ -85,8 +85,8 @@
 	}
 
 	:global(.dark) .toast-info {
-		background-color: rgba(0, 131, 143, 0.15);
-		border-color: rgba(0, 131, 143, 0.3);
+		background-color: rgb(var(--accent-500) / 0.15);
+		border-color: rgb(var(--accent-500) / 0.3);
 		color: rgb(var(--accent-300));
 	}
 

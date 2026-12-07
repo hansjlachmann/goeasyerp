@@ -14,6 +14,10 @@ export interface ThemeTokens {
 	gray: string[];
 	accent: string[];
 	vars: Record<string, string>;
+	/** Status ramps (errors, success, warnings); absent: the app.css defaults */
+	danger?: string[];
+	success?: string[];
+	warning?: string[];
 }
 
 export interface Theme {
@@ -110,14 +114,24 @@ export function tokensToVars(tokens: ThemeTokens): Record<string, string> {
 		const v = hexToTriplet(tokens.vars?.[name] ?? '');
 		if (v) out[`--${name}`] = v;
 	}
+	for (const ramp of STATUS_RAMPS) {
+		STEPS.forEach((step, i) => {
+			const v = hexToTriplet(tokens[ramp]?.[i] ?? '');
+			if (v) out[`--${ramp}-${step}`] = v;
+		});
+	}
 	return out;
 }
+
+/** The status ramps a theme may set (--danger-50 … --warning-950) */
+export const STATUS_RAMPS = ['danger', 'success', 'warning'] as const;
 
 /** Every variable a theme can set — cleared before another theme is applied */
 export const ALL_THEME_VAR_NAMES = [
 	...STEPS.map((s) => `--gray-${s}`),
 	...STEPS.map((s) => `--accent-${s}`),
-	...THEME_VARS.map((n) => `--${n}`)
+	...THEME_VARS.map((n) => `--${n}`),
+	...STATUS_RAMPS.flatMap((r) => STEPS.map((s) => `--${r}-${s}`))
 ];
 
 /** Sets the theme's variables on el (default <html>); variables it lacks fall back to app.css */

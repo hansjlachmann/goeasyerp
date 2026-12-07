@@ -4514,11 +4514,11 @@
 	}
 
 	.resize-handle:hover {
-		background: rgba(0, 131, 143, 0.5);
+		background: rgb(var(--accent-500) / 0.5);
 	}
 
 	.resize-handle:active {
-		background: rgba(0, 131, 143, 0.8);
+		background: rgb(var(--accent-500) / 0.8);
 	}
 
 	.th-content {
@@ -4854,14 +4854,14 @@
 	}
 
 	.cell-selected-active {
-		outline: 1px solid rgba(0, 132, 137, 0.45); /* subtle blue-600 frame */
+		outline: 1px solid rgb(var(--accent-600) / 0.45); /* subtle accent frame */
 		outline-offset: -1px; /* inset so it doesn't shift layout */
-		background: rgba(230, 243, 244, 0.6); /* faint blue-50 highlight */
+		background: rgb(var(--accent-50) / 0.6); /* faint accent highlight */
 	}
 
 	:global(.dark) .cell-selected-active {
-		outline-color: rgba(0, 131, 143, 0.5);
-		background: rgba(0, 131, 143, 0.06);
+		outline-color: rgb(var(--accent-500) / 0.5);
+		background: rgb(var(--accent-500) / 0.06);
 		color: white;
 	}
 
@@ -4970,7 +4970,7 @@
 
 	:global(.dark) .search-input:focus {
 		border-color: rgb(var(--accent-500));
-		box-shadow: 0 0 0 2px rgba(0, 131, 143, 0.3);
+		box-shadow: 0 0 0 2px rgb(var(--accent-500) / 0.3);
 	}
 
 	.clear-search-btn {

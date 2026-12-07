@@ -1,6 +1,7 @@
 package themes
 
 import (
+	"encoding/json"
 	"os"
 	"regexp"
 	"strconv"
@@ -114,6 +115,12 @@ func checkTokens(t *testing.T, name string, tk Tokens) {
 	v := tk.Vars
 	vals = append(vals, v.PageBg, v.Surface, v.Fg, v.Heading, v.Appbar, v.AppbarFg, v.RowSelected,
 		v.RowSelectedHover, v.TextSelBg, v.TextSelFg, v.ScrollTrack, v.ScrollThumb, v.ScrollThumbHover)
+	for _, ramp := range [][]string{tk.Danger, tk.Success, tk.Warning} {
+		if ramp != nil && len(ramp) != len(Steps) {
+			t.Errorf("%s: status ramp of %d steps", name, len(ramp))
+		}
+		vals = append(vals, ramp...)
+	}
 	for _, h := range vals {
 		if !hexRe.MatchString(h) {
 			t.Errorf("%s: invalid color %q", name, h)
@@ -144,6 +151,18 @@ func checkTokens(t *testing.T, name string, tk Tokens) {
 		min("secondary text", tk.Gray[6], v.PageBg, minSecondary)
 		min("link", tk.Accent[6], v.PageBg, minSecondary)
 		min("selected row", v.Fg, v.RowSelected, minSecondary)
+	}
+	// status text (errors, success, warnings) readable on the page and on panels
+	textStep := 6
+	if tk.Mode == "dark" {
+		textStep = 4
+	}
+	for what, ramp := range map[string][]string{"danger": tk.Danger, "success": tk.Success, "warning": tk.Warning} {
+		if ramp == nil {
+			continue
+		}
+		min(what+" text", ramp[textStep], v.PageBg, minSecondary)
+		min(what+" text on panels", ramp[textStep], v.Surface, minSecondary)
 	}
 }
 
@@ -249,9 +268,80 @@ func TestDefaultTokensMatchAppCSS(t *testing.T) {
 			}
 		}
 	}
+	// the status ramps' defaults (themes without their own status colors keep them)
+	for name, ramp := range map[string][11]string{"danger": DefaultDanger, "success": DefaultSuccess, "warning": DefaultWarning} {
+		for i, step := range Steps {
+			if got, want := asTriplet(ramp[i]), triplet(name+"-"+itoa(step)); got != want {
+				t.Errorf("%s-%d: tokens %s, app.css %s", name, step, got, want)
+			}
+		}
+	}
 	if !strings.Contains(string(css), "--row-selected: 68 80 92;") || goEasyERPDarkTokens().Vars.RowSelected != "#44505c" {
 		t.Error("dark selected row differs from app.css")
 	}
 }
 
 func itoa[T ~int | ~uint8](v T) string { return strconv.Itoa(int(v)) }
+
+// TestStatusColors: a theme's own red, green and yellow become its status ramps (moved until
+// readable), a theme without them gets the defaults, and stored tokens with broken ramps are
+// refused.
+func TestStatusColors(t *testing.T) {
+	dark, err := ParsePalette("colors.toml", []byte(`
+background = "#1a1b26"
+foreground = "#c0caf5"
+accent = "#7aa2f7"
+red = "#3a0000"
+green = "#9ece6a"
+yellow = "#e0af68"
+`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dark.Red == nil || dark.Green == nil || dark.Yellow == nil {
+		t.Fatal("red/green/yellow not read")
+	}
+	tk := Normalize(dark)
+	checkTokens(t, "dark", tk)
+	if tk.Success[4] != "#9ece6a" {
+		t.Errorf("success-400 %s, want the theme's green #9ece6a", tk.Success[4])
+	}
+	if tk.Danger[4] == "#3a0000" {
+		t.Error("an unreadable red was kept")
+	}
+
+	old, err := ParsePalette("colors.toml", []byte("background = \"#ffffff\"\nforeground = \"#111111\"\ncolor1 = \"#cc0000\"\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	light := Normalize(old)
+	checkTokens(t, "light", light)
+	// the theme's red kept (readable); green from the default, darkened until readable on white
+	if c := MustColor(light.Success[6]); light.Danger[6] != "#cc0000" || c.G <= c.R || c.G <= c.B {
+		t.Errorf("danger-600 %s (want #cc0000), success-600 %s (want a green)", light.Danger[6], light.Success[6])
+	}
+
+	alacritty, err := ParsePalette("alacritty.toml", []byte("[colors.primary]\nbackground = \"#282828\"\nforeground = \"#ebdbb2\"\n[colors.normal]\nyellow = \"#d79921\"\n"))
+	if err != nil || alacritty.Yellow == nil || alacritty.Yellow.Hex() != "#d79921" {
+		t.Fatalf("alacritty yellow: %v %v", alacritty.Yellow, err)
+	}
+
+	// stored tokens: ramps optional, but whole and valid
+	good := goEasyERPLightTokens()
+	raw, _ := json.Marshal(good)
+	if _, err := ParseTokens(string(raw)); err != nil {
+		t.Errorf("tokens without status ramps refused: %v", err)
+	}
+	good.Danger = DefaultDanger[:]
+	raw, _ = json.Marshal(good)
+	if _, err := ParseTokens(string(raw)); err != nil {
+		t.Errorf("tokens with a status ramp refused: %v", err)
+	}
+	for _, bad := range [][]string{DefaultDanger[:3], append(append([]string{}, DefaultDanger[:10]...), "red")} {
+		good.Danger = bad
+		raw, _ = json.Marshal(good)
+		if _, err := ParseTokens(string(raw)); err == nil {
+			t.Errorf("broken ramp %v accepted", bad)
+		}
+	}
+}

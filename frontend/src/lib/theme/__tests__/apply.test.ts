@@ -5,6 +5,7 @@ import {
 	ALL_THEME_VAR_NAMES,
 	FONTS,
 	STEPS,
+	THEME_VARS,
 	applyLayout,
 	cacheFor,
 	layoutOf,
@@ -45,6 +46,14 @@ describe('tokensToVars', () => {
 		expect(v['--page-bg']).toBe('26 27 38');
 		expect(v['--fg']).toBe('192 202 245');
 	});
+	it('maps the status ramps when the theme has them, and leaves them out when not', () => {
+		const v = tokensToVars(tokens({ danger: STEPS.map(() => '#ff0000'), success: ['#00ff00'] }));
+		expect(v['--danger-600']).toBe('255 0 0');
+		expect(v['--success-50']).toBe('0 255 0');
+		expect(v['--success-100']).toBeUndefined();
+		expect(v['--warning-600']).toBeUndefined();
+		expect(tokensToVars(tokens())['--danger-600']).toBeUndefined();
+	});
 	it('drops invalid values and unknown names', () => {
 		const v = tokensToVars(
 			tokens({
@@ -78,7 +87,13 @@ describe('theme variables and app.css', () => {
 			mode,
 			source: 'builtin',
 			wallpapers: 0,
-			tokens: tokens({ mode, vars: Object.fromEntries(ALL_THEME_VAR_NAMES.filter((n) => !/gray|accent/.test(n)).map((n) => [n.slice(2), '#123456'])) })
+			tokens: tokens({
+				mode,
+				vars: Object.fromEntries(THEME_VARS.map((n) => [n, '#123456'])),
+				danger: STEPS.map(() => '#aa0000'),
+				success: STEPS.map(() => '#00aa00'),
+				warning: STEPS.map(() => '#aaaa00')
+			})
 		});
 		const a: Appearance = {
 			settings: {

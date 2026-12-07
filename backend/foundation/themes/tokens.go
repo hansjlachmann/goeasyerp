@@ -18,6 +18,12 @@ type Tokens struct {
 	Gray    [11]string `json:"gray"`
 	Accent  [11]string `json:"accent"`
 	Vars    Vars       `json:"vars"`
+	// Status ramps (--danger-<step>, --success-<step>, --warning-<step>): errors, success,
+	// warnings. Optional: a theme without them (the built-in ones, themes stored before
+	// 2026-12-06) keeps the defaults of app.css (DefaultDanger …).
+	Danger  []string `json:"danger,omitempty"`
+	Success []string `json:"success,omitempty"`
+	Warning []string `json:"warning,omitempty"`
 }
 
 // Vars are the semantic colors (CSS variable name without "--").
@@ -53,6 +59,15 @@ var (
 var (
 	brandGray  = [11]string{"#f5f7f8", "#edf0f2", "#dfe4e8", "#c9d0d6", "#8a96a3", "#6b7785", "#4f5b67", "#3c464f", "#2b353e", "#1f2933", "#17202a"}
 	brandAmber = [11]string{"#fff8e6", "#fdeec4", "#fbdd8a", "#f8cb4f", "#f5ba1f", "#f2a900", "#946600", "#7a5400", "#5f4100", "#453000", "#2e2000"}
+)
+
+// DefaultDanger, DefaultSuccess and DefaultWarning are the status ramps of app.css (red, green,
+// yellow): the colors every theme without its own status colors shows, and the lightness
+// profiles a theme's own red, green and yellow are spread along.
+var (
+	DefaultDanger  = [11]string{"#fef2f2", "#fee2e2", "#fecaca", "#fca5a5", "#f87171", "#ef4444", "#dc2626", "#b91c1c", "#991b1b", "#7f1d1d", "#450a0a"}
+	DefaultSuccess = [11]string{"#f0fdf4", "#dcfce7", "#bbf7d0", "#86efac", "#4ade80", "#22c55e", "#16a34a", "#15803d", "#166534", "#14532d", "#052e16"}
+	DefaultWarning = [11]string{"#fefce8", "#fef9c3", "#fef08a", "#fde047", "#facc15", "#eab308", "#ca8a04", "#a16207", "#854d0e", "#713f12", "#422006"}
 )
 
 // goEasyERPLightTokens and goEasyERPDarkTokens are exactly the defaults in
@@ -132,6 +147,15 @@ func ParseTokens(s string) (Tokens, error) {
 	vals := append(append(t.Gray[:0:0], t.Gray[:]...), t.Accent[:]...)
 	vals = append(vals, v.PageBg, v.Surface, v.Fg, v.Heading, v.Appbar, v.AppbarFg, v.RowSelected,
 		v.RowSelectedHover, v.TextSelBg, v.TextSelFg, v.ScrollTrack, v.ScrollThumb, v.ScrollThumbHover)
+	for _, ramp := range [][]string{t.Danger, t.Success, t.Warning} {
+		if ramp == nil {
+			continue
+		}
+		if len(ramp) != len(Steps) {
+			return Tokens{}, ErrTokens
+		}
+		vals = append(vals, ramp...)
+	}
 	for _, c := range vals {
 		if !tokenColor.MatchString(c) {
 			return Tokens{}, ErrTokens

@@ -772,7 +772,7 @@
 	}
 
 	:global(.dark) .lookup-row.selected {
-		background-color: rgba(0, 131, 143, 0.1);
+		background-color: rgb(var(--accent-500) / 0.1);
 	}
 
 	.lookup-row.focused {
