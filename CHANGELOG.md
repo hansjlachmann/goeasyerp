@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.214](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.213...v0.1.214) (2026-12-07)
+
+
+### Bug Fixes
+
+* New, Edit and Delete on the AI Providers page ([c7dd234](https://github.com/hansjlachmann/goeasyerp/commit/c7dd234ef01fc7ce73d62754dd65c9621fe69b71))
+
 ## [0.1.213](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.212...v0.1.213) (2026-12-07)
 
 
