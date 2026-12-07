@@ -74,6 +74,7 @@ To read the script before running it, to install without it, or to install on Wi
 - Running a server (HTTPS, backups): [docs/operations.md](docs/operations.md)
 - Demo data: [docs/demo-data.md](docs/demo-data.md)
 - API for integrations (API tokens, OpenAPI description): [docs/api.md](docs/api.md)
+- AI agents (sales orders and purchase invoices from e-mail): [docs/ai-agents.md](docs/ai-agents.md)
 - Extension apps: [EXTENSIONS.md](EXTENSIONS.md)
 - Database migrations: [docs/migrations.md](docs/migrations.md)
 - All guides: [goeasyerp.org/docs](https://goeasyerp.org/docs/)

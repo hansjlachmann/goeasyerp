@@ -669,6 +669,20 @@ curl -G -H "Authorization: Bearer gee_…" https://erp.example.com/api/tables/Ve
 # {"success":true,"data":{"records":[{"no":"V00010","name":"…","balance_lcy":"149140.49"},…],"total":8,…}}
 ```
 
+## AI agents
+
+AI agents read a mailbox and make draft sales orders and purchase invoices (setup and use:
+[ai-agents.md](ai-agents.md)). For the server this means:
+
+- the backend connects out to `api.anthropic.com` (HTTPS, 443) and to the agents' mail servers
+  (IMAP with TLS, e.g. `imap.gmail.com`, 993). Both addresses are checked like the SMTP server's:
+  never loopback, link-local or metadata addresses (private ranges only with
+  `SMTP_BLOCK_PRIVATE=true` refused). No proxy is used for them.
+- The API key and the app passwords are stored encrypted with the stored secrets key (see
+  [Encrypted secrets](#encrypted-secrets-smtp-password)).
+- Two Job Queue entries per installation: routine 911 AI Agent Run per agent (every 5 minutes) and
+  routine 912 AI Agent Run Cleanup (nightly, `KEEP_DAYS=90`).
+
 ## Where the server sends mail (SMTP Setup)
 
 Only SUPER users may change SMTP Setup. Its SMTP server is never an address that reaches the
