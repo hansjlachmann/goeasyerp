@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.1.213](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.212...v0.1.213) (2026-12-07)
+
+
+### Features
+
+* AI agent skills tested on demo data ([9e7e07e](https://github.com/hansjlachmann/goeasyerp/commit/9e7e07e140865fbcdaa48653f648e11ce8008fa2))
+* AI agents and skills ([2415447](https://github.com/hansjlachmann/goeasyerp/commit/2415447f90fad3d0b7125209115702993dbd34ed))
+* AI agents read their mailbox ([02fe0a2](https://github.com/hansjlachmann/goeasyerp/commit/02fe0a2f7b356f62b23620e4e438dfca3af843ce))
+* AI agents work on e-mails and log their runs ([db12fab](https://github.com/hansjlachmann/goeasyerp/commit/db12fabd700b32f39683d65943a1a068858afc8a))
+* AI providers for the AI agents ([1babf65](https://github.com/hansjlachmann/goeasyerp/commit/1babf6575156c61f05238b2a79568426557ead4f))
+* describe running routines, reports and page functions in the API description ([7840f2e](https://github.com/hansjlachmann/goeasyerp/commit/7840f2eba3cd97bf2c6ca2892952dd053b5f54fe))
+* log of documents sent by e-mail ([f7b4b92](https://github.com/hansjlachmann/goeasyerp/commit/f7b4b92be7673232367aad9ba27f93c21b48f748))
+* status colours follow the theme ([c037bff](https://github.com/hansjlachmann/goeasyerp/commit/c037bffacd8f7c75a3a4a03b76c0d34a61098b99))
+
+
+### Bug Fixes
+
+* invoice drop shipments with Get Shipment Lines and Get Receipt Lines ([624214a](https://github.com/hansjlachmann/goeasyerp/commit/624214a85b2a913f28027699c849784b47842103))
+
+
+### Documentation
+
+* AI agents guide ([f37cb72](https://github.com/hansjlachmann/goeasyerp/commit/f37cb72e3be675c5231220d0c84a7b65a1f0330f))
+
 ## [0.1.212](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.211...v0.1.212) (2026-12-05)
 
 
