@@ -1724,6 +1724,14 @@ func (t *Permission) GetTableRelationFields() map[string]tables.TableRelationInf
 		},
 		"object_id": {
 			Conditions: []tables.ConditionalRelationInfo{
+				{Field: "object_type", Value: 0, Relation: tables.TableRelationInfo{
+					Table: "Object", Field: "id", DisplayField: "",
+					LookupColumns: []tables.LookupColumnInfo{{Source: "id", Width: 80}, {Source: "caption", Width: 250, Search: "name"}},
+					SearchTimeout: 0,
+					Filters: []tables.RelationFilterInfo{
+						{Column: "type", Field: "", Const: "1"},
+					},
+				}},
 				{Field: "object_type", Value: 1, Relation: tables.TableRelationInfo{
 					Table: "Object", Field: "id", DisplayField: "",
 					LookupColumns: []tables.LookupColumnInfo{{Source: "id", Width: 80}, {Source: "caption", Width: 250, Search: "name"}},

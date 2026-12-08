@@ -68,6 +68,17 @@ table:
       db_name: object_id
       table_relation:
         conditions:
+          - when: {field: object_type, equal: 0}
+            table: Object
+            field: id
+            filters:
+              type: {const: 1}
+            lookup_columns:
+              - source: id
+                width: 80
+              - source: caption
+                width: 250
+                search: name
           - when: {field: object_type, equal: 1}
             table: Object
             field: id
