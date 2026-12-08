@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.215](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.214...v0.1.215) (2026-12-08)
+
+
+### Features
+
+* enter table data permissions by table number ([064ffa4](https://github.com/hansjlachmann/goeasyerp/commit/064ffa4d1e769db02ff4173e58e7748352dd6334))
+
 ## [0.1.214](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.213...v0.1.214) (2026-12-07)
 
 
