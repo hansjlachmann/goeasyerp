@@ -27,7 +27,6 @@ describe('toastStore', () => {
 			expect(state.toasts).toHaveLength(1);
 			expect(state.toasts[0].message).toBe('Test message');
 			expect(state.toasts[0].type).toBe('info');
-			expect(state.toasts[0].duration).toBe(4000);
 		});
 
 		it('adds a toast with custom type', () => {
@@ -35,13 +34,6 @@ describe('toastStore', () => {
 			const state = get(toastStore);
 
 			expect(state.toasts[0].type).toBe('error');
-		});
-
-		it('adds a toast with custom duration', () => {
-			toastStore.addToast('Custom duration', 'info', 2000);
-			const state = get(toastStore);
-
-			expect(state.toasts[0].duration).toBe(2000);
 		});
 
 		it('returns toast id', () => {
@@ -59,26 +51,19 @@ describe('toastStore', () => {
 			expect(state.toasts).toHaveLength(3);
 		});
 
-		it('auto-removes toast after duration', () => {
-			toastStore.addToast('Auto remove', 'info', 3000);
-			expect(get(toastStore).toasts).toHaveLength(1);
+		it('never goes away by itself, also not an error or a success', () => {
+			toastStore.success('Done');
+			toastStore.error('Failed');
+			toastStore.info('Note');
 
-			vi.advanceTimersByTime(3000);
-			expect(get(toastStore).toasts).toHaveLength(0);
-		});
-
-		it('does not auto-remove when duration is 0', () => {
-			toastStore.addToast('Persistent', 'info', 0);
-			expect(get(toastStore).toasts).toHaveLength(1);
-
-			vi.advanceTimersByTime(10000);
-			expect(get(toastStore).toasts).toHaveLength(1);
+			vi.advanceTimersByTime(60 * 60 * 1000);
+			expect(get(toastStore).toasts).toHaveLength(3);
 		});
 	});
 
 	describe('removeToast', () => {
 		it('removes a toast by id', () => {
-			const id = toastStore.addToast('To remove', 'info', 0);
+			const id = toastStore.addToast('To remove', 'info');
 			expect(get(toastStore).toasts).toHaveLength(1);
 
 			toastStore.removeToast(id);
@@ -86,9 +71,9 @@ describe('toastStore', () => {
 		});
 
 		it('only removes the specified toast', () => {
-			toastStore.addToast('First', 'info', 0);
-			const id = toastStore.addToast('Second', 'info', 0);
-			toastStore.addToast('Third', 'info', 0);
+			toastStore.addToast('First', 'info');
+			const id = toastStore.addToast('Second', 'info');
+			toastStore.addToast('Third', 'info');
 
 			toastStore.removeToast(id);
 			const state = get(toastStore);
@@ -98,9 +83,25 @@ describe('toastStore', () => {
 		});
 
 		it('handles removing non-existent id gracefully', () => {
-			toastStore.addToast('Test', 'info', 0);
+			toastStore.addToast('Test', 'info');
 			toastStore.removeToast('non-existent');
 			expect(get(toastStore).toasts).toHaveLength(1);
+		});
+	});
+
+	describe('closeNewest', () => {
+		it('closes the newest message first, one per call', () => {
+			toastStore.addToast('First');
+			toastStore.addToast('Second');
+
+			expect(toastStore.closeNewest()).toBe(true);
+			expect(get(toastStore).toasts.map(t => t.message)).toEqual(['First']);
+			expect(toastStore.closeNewest()).toBe(true);
+			expect(get(toastStore).toasts).toHaveLength(0);
+		});
+
+		it('says false when no message is shown', () => {
+			expect(toastStore.closeNewest()).toBe(false);
 		});
 	});
 
@@ -113,12 +114,11 @@ describe('toastStore', () => {
 			expect(state.toasts[0].message).toBe('Success!');
 		});
 
-		it('error adds an error toast with longer duration', () => {
+		it('error adds an error toast', () => {
 			toastStore.error('Error!');
 			const state = get(toastStore);
 
 			expect(state.toasts[0].type).toBe('error');
-			expect(state.toasts[0].duration).toBe(6000);
 		});
 
 		it('warning adds a warning toast', () => {
@@ -133,11 +133,6 @@ describe('toastStore', () => {
 			const state = get(toastStore);
 
 			expect(state.toasts[0].type).toBe('info');
-		});
-
-		it('allows custom duration for convenience methods', () => {
-			toastStore.success('Custom', 1000);
-			expect(get(toastStore).toasts[0].duration).toBe(1000);
 		});
 	});
 });
@@ -174,7 +169,7 @@ describe('toast shorthand', () => {
 	});
 
 	it('toast.remove works', () => {
-		const id = toast.success('To remove', 0);
+		const id = toast.success('To remove');
 		expect(get(toastStore).toasts).toHaveLength(1);
 
 		toast.remove(id);

@@ -246,7 +246,7 @@ export async function startJob(
 						else respond(null); // nothing can show the page: cancel
 					} else if (event.event_type === 'notify') {
 						// A note from the code (it goes on): shown as a message
-						toast.info(event.message, 8000);
+						toast.info(event.message);
 					} else if (event.event_type === 'hyperlink') {
 						// Hyperlink from the codeunit: open http(s)/mailto URLs in a new tab
 						if (/^(https?:\/\/|mailto:)/i.test(event.message)) {
@@ -254,7 +254,7 @@ export async function startJob(
 							if (tab) {
 								tab.opener = null;
 							} else {
-								toast.warning(t(MSG.POPUP_BLOCKED, event.message), 10000);
+								toast.warning(t(MSG.POPUP_BLOCKED, event.message));
 							}
 						}
 					} else {

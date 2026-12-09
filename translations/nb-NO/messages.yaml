@@ -231,6 +231,7 @@ messages:
   HELP_SEC_GENERAL: "Generelt"
   HELP_SWITCH_COMPANY: "Bytt selskap"
   HELP_ESCAPE: "Avbryt, lukk en dialog eller gå tilbake"
+  HELP_CLOSE_MESSAGE: "Lukk den nyeste meldingen (nederst til høyre) — meldinger blir stående til de lukkes"
   HELP_SEC_MENU: "Hovedmeny"
   HELP_MENU_ARROWS: "Opp/ned flytt; høyre inn i modulens meny eller åpne en undermeny; venstre lukk den eller tilbake til modulene"
   HELP_MENU_HOME_END: "Første / siste menypunkt"

@@ -37,7 +37,8 @@ export const shortcutHelpSections: ShortcutHelpSection[] = [
 		title: 'HELP_SEC_GENERAL',
 		items: [
 			{ keys: ['Ctrl+O'], description: 'HELP_SWITCH_COMPANY' },
-			{ keys: ['Esc'], description: 'HELP_ESCAPE' }
+			{ keys: ['Esc'], description: 'HELP_ESCAPE' },
+			{ keys: ['Enter', 'Esc'], description: 'HELP_CLOSE_MESSAGE' }
 		]
 	},
 	{

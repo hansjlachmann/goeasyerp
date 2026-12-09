@@ -21,5 +21,5 @@ export function notesOf(response: Response): string[] {
 
 /** Shows an API answer's notes to the user */
 export function showNotes(response: Response): void {
-	for (const note of notesOf(response)) toast.info(note, 8000);
+	for (const note of notesOf(response)) toast.info(note);
 }

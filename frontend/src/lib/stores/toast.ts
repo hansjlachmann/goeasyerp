@@ -6,7 +6,6 @@ export interface Toast {
 	id: string;
 	message: string;
 	type: ToastType;
-	duration: number;
 }
 
 interface ToastStore {
@@ -27,20 +26,15 @@ function generateId(): string {
 function createToastStore() {
 	const { subscribe, update } = writable<ToastStore>({ toasts: [] });
 
-	function addToast(message: string, type: ToastType = 'info', duration: number = 4000) {
+	// A message stays until the user closes it (×, Enter or Esc): it never goes away by itself,
+	// so a user who was away from the screen can still read it
+	function addToast(message: string, type: ToastType = 'info') {
 		const id = generateId();
-		const toast: Toast = { id, message, type, duration };
+		const toast: Toast = { id, message, type };
 
 		update(state => ({
 			toasts: [...state.toasts, toast]
 		}));
-
-		// Auto-remove after duration
-		if (duration > 0) {
-			setTimeout(() => {
-				removeToast(id);
-			}, duration);
-		}
 
 		return id;
 	}
@@ -51,15 +45,27 @@ function createToastStore() {
 		}));
 	}
 
+	/** Closes the newest message; false when none is shown */
+	function closeNewest(): boolean {
+		let closed = false;
+		update(state => {
+			if (state.toasts.length === 0) return state;
+			closed = true;
+			return { toasts: state.toasts.slice(0, -1) };
+		});
+		return closed;
+	}
+
 	return {
 		subscribe,
 		addToast,
 		removeToast,
+		closeNewest,
 		// Convenience methods
-		success: (message: string, duration?: number) => addToast(message, 'success', duration),
-		error: (message: string, duration?: number) => addToast(message, 'error', duration ?? 6000),
-		warning: (message: string, duration?: number) => addToast(message, 'warning', duration),
-		info: (message: string, duration?: number) => addToast(message, 'info', duration)
+		success: (message: string) => addToast(message, 'success'),
+		error: (message: string) => addToast(message, 'error'),
+		warning: (message: string) => addToast(message, 'warning'),
+		info: (message: string) => addToast(message, 'info')
 	};
 }
 

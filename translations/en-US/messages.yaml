@@ -231,6 +231,7 @@ messages:
   HELP_SEC_GENERAL: "General"
   HELP_SWITCH_COMPANY: "Switch company"
   HELP_ESCAPE: "Cancel, close a dialog or go back"
+  HELP_CLOSE_MESSAGE: "Close the newest message (shown at the bottom right) — messages stay until closed"
   HELP_SEC_MENU: "Main menu"
   HELP_MENU_ARROWS: "Up/Down move; Right into the module's menu or open a sub-menu; Left close it or back to the modules"
   HELP_MENU_HOME_END: "First / last menu item"
