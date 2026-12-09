@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.217](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.216...v0.1.217) (2026-12-09)
+
+
+### Features
+
+* messages stay until the user closes them (×, Enter or Esc) ([3c8e69b](https://github.com/hansjlachmann/goeasyerp/commit/3c8e69b7cfb73bd7bfaaff8072f6a6342523d31e))
+
+
+### Bug Fixes
+
+* Try on Text attaches the pasted text, and dry runs don't read back records that were never saved ([9d0706c](https://github.com/hansjlachmann/goeasyerp/commit/9d0706c9015c5e1d314034a7ae2b17c80524d194))
+
 ## [0.1.216](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.215...v0.1.216) (2026-12-09)
 
 
