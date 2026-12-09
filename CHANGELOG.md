@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.216](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.215...v0.1.216) (2026-12-09)
+
+
+### Bug Fixes
+
+* keep typed lookup values and save new lines when a checkbox is clicked in a list ([ae7c823](https://github.com/hansjlachmann/goeasyerp/commit/ae7c82327caf32c6524df1b381043b9a32c2ab8d))
+
 ## [0.1.215](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.214...v0.1.215) (2026-12-08)
 
 
