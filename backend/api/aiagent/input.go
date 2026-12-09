@@ -86,6 +86,11 @@ func tryInput(try tables.AIAgentTryInput) (Input, error) {
 			input.Raw = try.File
 			input.RawName = try.FileName
 			input.Subject = "Try: " + try.FileName
+		} else {
+			// a pasted text is the e-mail itself: kept and attached as a text file, so a skill that
+			// attaches the e-mail works the same as on a real one
+			input.Raw = []byte(try.Text)
+			input.RawName = "Try.txt"
 		}
 	}
 	input.Source = gtables.AIAgentRun_Source.Try

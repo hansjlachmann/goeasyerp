@@ -18,6 +18,9 @@ Look things up before you create them. Never invent customer, vendor or item num
 End every e-mail with exactly one call to finish.
 Values: dates YYYY-MM-DD, decimals as numbers or text with a point, options by their number (describe_table names them).`
 
+// dryRunRules: added in a dry run, so the model does not try to read records that were never written
+const dryRunRules = `This is a DRY RUN: nothing you create or change is saved. An insert answers with a placeholder key (DRYRUN-1, DRYRUN-2 …) that you use for the lines and attachments of that record as usual, but a record with such a key cannot be read with card or list and has no calculated amounts: do not try, and do not list that as a point to review. Otherwise work exactly as in a real run.`
+
 // systemPrompt: the engine's rules, the agent's instructions, the skills — the last block
 // cached, so the tools and the system prompt are read from the cache across the e-mails
 func (run *runState) systemPrompt() []llm.Block {
@@ -28,6 +31,9 @@ func (run *runState) systemPrompt() []llm.Block {
 	}
 	today := time.Now().Format("2006-01-02")
 	blocks := []llm.Block{llm.Text(fmt.Sprintf(engineRules, run.agent.User_id, company, today, today))}
+	if run.dryRun {
+		blocks = append(blocks, llm.Text(dryRunRules))
+	}
 	if strings.TrimSpace(run.agent.Instructions.String()) != "" {
 		blocks = append(blocks, llm.Text("Instructions from your administrator:\n"+run.agent.Instructions.String()))
 	}
