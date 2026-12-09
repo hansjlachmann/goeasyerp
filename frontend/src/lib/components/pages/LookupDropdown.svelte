@@ -457,11 +457,18 @@
 		return true;
 	}
 
-	// Handle click outside - close dropdown and revert input
+	// Handle click outside: close the dropdown and take what was typed, as Tab does. The click
+	// (capture phase) comes before the clicked element's own handler — another cell, a check
+	// box — so the field has its value before that saves the line; reverting here lost the
+	// typed text (a new permission line saved with "1" of "18"). Nothing matching: back to the
+	// field's value.
 	function handleClickOutside() {
 		isOpen = false;
-		// Revert input to actual value
-		inputValue = value || '';
+		if (inputValue.trim() === (value || '').trim()) return;
+		const committed = commitTypedInput();
+		if (!committed) {
+			inputValue = value || '';
+		}
 	}
 
 	// Calculate total width

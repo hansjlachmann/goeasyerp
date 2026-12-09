@@ -4100,15 +4100,17 @@
 												<input type="checkbox" checked={record[field.source]}
 													onclick={async (e) => {
 														e.stopPropagation();
-														record[field.source] = !record[field.source];
-														const recordId = getRecordId(record, primaryKeyField, primaryKeyFieldsList);
-														if (recordId !== undefined) {
-															try {
-																await api.modifyRecord(page.page.source_table, recordId, { [field.source]: record[field.source] });
-															} catch (err) {
-																record[field.source] = !record[field.source];
-															}
+														// Confirm the cell being left first, as a click on any other cell does —
+														// the value typed there (a new line's key) is validated and saved before
+														// the box
+														if (currentCellRow >= 0 && currentCellCol >= 0) {
+															await confirmAndMoveTo(index, colIndex);
 														}
+														record[field.source] = !record[field.source];
+														// The box is saved like any cell: a new line is inserted once its key is
+														// complete (never modified before it exists), a saved one modified by its
+														// persisted key, and a failed save reverts it
+														await handleCellBlur(record, index, field.source);
 													}}
 												/>
 											{:else}
