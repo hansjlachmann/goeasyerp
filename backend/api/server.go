@@ -194,6 +194,7 @@ func (s *Server) Setup() {
 	tables.Post("/insert", tablesHandler.InsertRecord)
 	tables.Post("/insert-many", tablesHandler.InsertRecords) // list paste (insert permission)
 	tables.Post("/copy", tablesHandler.CopyRecords)          // list copy (read permission)
+	tables.Post("/export", tablesHandler.ExportRecords)      // list export to Excel/CSV (read permission)
 	tables.Put("/modify/:id", tablesHandler.ModifyRecord)
 	tables.Delete("/delete-many", tablesHandler.DeleteRecords) // list multi-select (DELETE: delete permission)
 	tables.Delete("/delete/:id", tablesHandler.DeleteRecord)

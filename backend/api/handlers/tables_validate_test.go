@@ -80,6 +80,7 @@ func newTablesTestAppAs(t *testing.T, sess *session.Session) *fiber.App {
 	app.Get("/api/tables/:table/ids", h.GetRecordIDs)
 	app.Delete("/api/tables/:table/delete-many", h.DeleteRecords)
 	app.Post("/api/tables/:table/copy", h.CopyRecords)
+	app.Post("/api/tables/:table/export", h.ExportRecords)
 	app.Post("/api/tables/:table/insert-many", h.InsertRecords)
 	return app
 }

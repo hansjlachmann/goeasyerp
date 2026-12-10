@@ -257,6 +257,7 @@ messages:
   HELP_LIST_SELECT_CLICK: "Føj en række til / fjern den fra markeringen; markér rækkerne frem til den klikkede"
   HELP_LIST_SELECT_DRAG: "Markér rækkerne du trækker hen over (ruller videre ved øverste/nederste kant)"
   HELP_LIST_COPY_RECORDS: "Kopiér de markerede poster (lister der tillader det)"
+  HELP_LIST_EXPORT: "Eksportér listen (eller de markerede rækker) til Excel eller CSV"
   HELP_LIST_PASTE_RECORDS: "Indsæt de kopierede poster — nye nøgler fra listefilteret, eller i en anden virksomhed"
   HELP_LIST_FIRST_LAST: "Første / sidste post i hele listen"
   HELP_LIST_PAGE: "Én side op / ned"
@@ -379,6 +380,10 @@ messages:
   LIST_COLUMN_MENU: "Kolonneindstillinger"
   LIST_DRAG_COLUMN: "Træk for at flytte kolonnen"
   LIST_MORE_ACTIONS: "Handlinger"
+  LIST_EXPORT: "Eksportér"
+  LIST_EXPORT_XLSX: "Excel-projektmappe (.xlsx)"
+  LIST_EXPORT_CSV: "CSV (.csv)"
+  LIST_EXPORTING: "Eksporterer…"
 
   # Filter Pane
   FILTER_TITLE: "Filtrer %1"

@@ -11,6 +11,7 @@ import type {
 	FixedFilter
 } from '#lib/types/api.js';
 import type { Appearance, AppearanceSettings, ThemeInstallResult, ThemeList } from '#lib/theme/apply.js';
+import { fileNameOf, type ExportRequest } from '#lib/utils/listExport.js';
 import { handleApiResponse, handleApiResponseVoid, handleApiResponseFull, handleApiResponseWithCaptions, type DataWithCaptions } from '#lib/utils/apiHelpers.js';
 import type { CompanyInfo } from '#lib/utils/company.js';
 import type { MainMenuTextLine } from '#lib/utils/mainMenuText.js';
@@ -170,6 +171,28 @@ export const api = {
 		});
 		const data = await handleApiResponse<{ records: Record<string, unknown>[] }>(response, `copy ${tableName} records`);
 		return data.records;
+	},
+
+	/**
+	 * Export a list to Excel or CSV: the columns as the list shows them, the selected records or
+	 * (all) the whole list's query. Returns the file and its name; errors as the API's message.
+	 */
+	async exportRecords(
+		tableName: string,
+		request: ExportRequest,
+		query?: ListOptions
+	): Promise<{ blob: Blob; filename: string }> {
+		const params = buildQueryString(query);
+		const response = await fetch(`${API_BASE}/tables/${tableName}/export${params ? '?' + params : ''}`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(request)
+		});
+		if (!response.ok) {
+			await handleApiResponse(response, `export ${tableName}`); // throws the API's message
+		}
+		const filename = fileNameOf(response.headers.get('Content-Disposition'), `${request.file_name}.${request.format}`);
+		return { blob: await response.blob(), filename };
 	},
 
 	/**

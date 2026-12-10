@@ -95,6 +95,7 @@ export const shortcutHelpSections: ShortcutHelpSection[] = [
 			{ keys: ['Right-Click', 'Shift+F10'], description: 'HELP_LIST_ROW_MENU' },
 			{ keys: ['Ctrl+F'], description: 'HELP_LIST_SEARCH' },
 			{ keys: ['Ctrl+F7'], description: 'HELP_LIST_FILTER_PANE', params: ['Alt+↓'] },
+			{ keys: ['Alt+Shift+X'], description: 'HELP_LIST_EXPORT' },
 			{ keys: ['Ctrl+Alt+Q'], description: 'HELP_LIST_NAVIGATE' },
 			{ keys: ['Ctrl+Alt+F9'], description: 'HELP_PREVIEW_POSTING' },
 			{ keys: ['Shift+F11'], description: 'HELP_POST_PRINT' },

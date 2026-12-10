@@ -71,8 +71,8 @@ func mapRouteToOperation(c *fiber.Ctx) session.PermissionOperation {
 		if strings.HasSuffix(path, "/insert") || strings.HasSuffix(path, "/init") || strings.HasSuffix(path, "/insert-many") {
 			return session.PermInsert
 		}
-		// /copy: a list copy reads records
-		if strings.HasSuffix(path, "/validate") || strings.HasSuffix(path, "/copy") {
+		// /copy, /export: a list copy or export reads records
+		if strings.HasSuffix(path, "/validate") || strings.HasSuffix(path, "/copy") || strings.HasSuffix(path, "/export") {
 			return session.PermRead
 		}
 		return ""

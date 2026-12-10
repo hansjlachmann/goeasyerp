@@ -16,6 +16,7 @@ func TestMapRouteToOperationCopyPaste(t *testing.T) {
 	for _, tc := range []struct{ method, path, want string }{
 		{"POST", "/api/tables/Customer/insert-many", "insert"},
 		{"POST", "/api/tables/Customer/copy", "read"},
+		{"POST", "/api/tables/Customer/export", "read"},
 		{"POST", "/api/tables/Customer/insert", "insert"},
 		{"DELETE", "/api/tables/Customer/delete-many", "delete"},
 	} {

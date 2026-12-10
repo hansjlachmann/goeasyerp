@@ -29,7 +29,8 @@
 	import Modal, { isModalOpen, isInTopModal } from '../Modal.svelte';
 	import ProgressModal from '../ProgressModal.svelte';
 	import { startJob, type SyncJobResult, type ErrorDetails } from '#lib/services/jobs.js';
-	import { printoutOf } from '#lib/utils/printout.js';
+	import { printoutOf, downloadBlob } from '#lib/utils/printout.js';
+	import { exportSelection, type ExportFormat } from '#lib/utils/listExport.js';
 	import { toDecimalInput, fromDecimalInput } from '#lib/utils/regional.js';
 	import { headerFieldInput, headerValueTyped } from '#lib/utils/headerFields.js';
 	import { captionWithBreaks, longestCaptionWord } from '#lib/utils/columnHeader.js';
@@ -967,6 +968,56 @@
 		})()
 	);
 
+	// ---- Export to Excel / CSV (Alt+Shift+X; the row menu too) ----
+	// The list as shown — its visible columns in the user's order, the selected rows or the whole
+	// list's query — written by the server (POST /api/tables/:table/export) and downloaded
+	const EXPORT_MENU = '__export';
+	const EXPORT_KEY = 'Alt+Shift+X';
+	let exporting = $state(false);
+	const exportMenu = $derived<Action>({
+		name: EXPORT_MENU,
+		caption: exporting ? t(LIST.EXPORTING) : t(LIST.EXPORT),
+		image: 'Export',
+		items: [
+			{ name: '__export_xlsx', caption: t(LIST.EXPORT_XLSX), image: 'Export' },
+			{ name: '__export_csv', caption: t(LIST.EXPORT_CSV), image: 'Export' }
+		]
+	});
+	// X opens it (Alt+Shift+X), underlined where the caption has an X
+	const exportMnemonic = $derived({ letter: 'X', index: Array.from(exportMenu.caption).findIndex((c) => c.toUpperCase() === 'X') });
+
+	function isExportItem(item: Action): boolean {
+		return item.name === '__export_xlsx' || item.name === '__export_csv';
+	}
+
+	async function exportList(format: ExportFormat) {
+		if (exporting) return;
+		const cols = visibleColumns();
+		if (cols.length === 0) return;
+		exporting = true;
+		try {
+			const { blob, filename } = await api.exportRecords(
+				page.page.source_table,
+				{
+					format,
+					columns: cols.map((f) => ({ field: f.source, caption: getFieldCaption(f.source, captions, f.caption), width: Math.round(getColumnWidth(f)) })),
+					file_name: page.page.caption,
+					...exportSelection(selection, multiSelected)
+				},
+				{ ...selectionQuery(), page_id: page.page.id, page_params: pageParams }
+			);
+			downloadBlob(blob, filename);
+		} catch (err) {
+			toast.error(err instanceof Error ? err.message : String(err));
+		} finally {
+			exporting = false;
+		}
+	}
+
+	function runExportItem(item: Action) {
+		void exportList(item.name === '__export_csv' ? 'csv' : 'xlsx');
+	}
+
 	// The action bar's menu buttons (then the Actions menu) and their underlined letters:
 	// Alt+Shift+letter opens one (utils/mnemonics.ts); a letter an action's key uses is left out
 	const barMenus = $derived<Action[]>([
@@ -976,7 +1027,7 @@
 	const menuLetters = $derived(
 		assignMnemonics(
 			barMenus.map((m) => m.caption),
-			takenMenuLetters(allActions().map((a) => a.shortcut))
+			takenMenuLetters([...allActions().map((a) => a.shortcut), EXPORT_KEY])
 		)
 	);
 	const menuRefs: Record<string, { openMenu: () => void } | undefined> = $state({});
@@ -999,7 +1050,7 @@
 			if (i > 0 && !isRecordAction && previous && ['New', 'Edit', 'Delete'].includes(previous.name)) entry.separator = true;
 			if (action.name === 'Delete' && multiSelected) entry.note = `(${selectedCount})`;
 			return entry;
-		})
+		}).concat([{ ...exportMenu, separator: (page.page.actions ?? []).length > 0 }])
 	);
 
 	// The row menu's entries are copies: find the page's action again by its name
@@ -1008,11 +1059,13 @@
 	}
 
 	function rowMenuDisabled(item: Action): boolean {
+		if (isExportItem(item)) return exporting;
 		const action = rowMenuAction(item);
 		return topLevelActions.has(action) ? actionDisabled(action) : menuItemDisabled(item);
 	}
 
 	async function runRowMenuEntry(item: Action) {
+		if (isExportItem(item)) return runExportItem(item);
 		const action = rowMenuAction(item);
 		if (topLevelActions.has(action)) await handleAction(action.name);
 		else await handleMenuItem(item);
@@ -2778,6 +2831,7 @@
 				map[normalizedShortcut] = () => handleAction(action.name);
 			}
 		});
+		map[EXPORT_KEY] = () => menuRefs[EXPORT_MENU]?.openMenu();
 		// Alt+Shift+letter opens a menu button (its underlined letter)
 		barMenus.forEach((menu, i) => {
 			const letter = menuLetters[i];
@@ -3655,6 +3709,9 @@
 					{/if}
 				</div>
 				{/if}
+
+			<!-- Export to Excel / CSV (Alt+Shift+X) -->
+			<ActionMenu bind:this={menuRefs[EXPORT_MENU]} action={exportMenu} mnemonic={exportMnemonic} disabled={exporting} onselect={runExportItem} />
 
 			<!-- Row Numbers toggle button -->
 			<ActionButton caption="" image="Rows" active={showRowNumbers} onclick={handleToggleRowNumbers} title={t(LIST.TOGGLE_ROW_NUMBERS)} />

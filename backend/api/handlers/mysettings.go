@@ -32,10 +32,10 @@ var (
 type mySettings struct {
 	DateFormat   *string `json:"date_format,omitempty"`
 	NumberFormat *string `json:"number_format,omitempty"`
-	WorkDate     *string `json:"work_date,omitempty"` // ISO; "" = today
-	ShowTips     *bool   `json:"show_tips,omitempty"` // tips for new users (stored as Hide Tips)
+	WorkDate     *string `json:"work_date,omitempty"`     // ISO; "" = today
+	ShowTips     *bool   `json:"show_tips,omitempty"`     // tips for new users (stored as Hide Tips)
 	ShortcutKeys *string `json:"shortcut_keys,omitempty"` // "", "standard" or "macos"
-	Today        string  `json:"today,omitempty"`     // the server's date (GET)
+	Today        string  `json:"today,omitempty"`         // the server's date (GET)
 }
 
 // MySettingsHandler serves My Settings

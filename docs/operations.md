@@ -404,8 +404,10 @@ else every user shares the proxy's address.
 **Security events:** the backend records logins and failed logins, lockouts, logins refused while
 an address is locked, log outs, refused companies, every request refused for want of permission
 (403), changes refused because another web site sent them, password changes, the first user and
-wrong setup tokens, app installs and removals, enabling and disabling apps, build requests, and
-renamed or deleted companies — with the time, the user, the client's address and the company.
+wrong setup tokens, app installs and removals, enabling and disabling apps, build requests,
+renamed or deleted companies, and every list exported to Excel or CSV (Data Exported: the table,
+page, format, number of rows and the list's filters) — with the time, the user, the client's
+address and the company.
 Administration → Security Events lists them (SUPER users, or a role with read permission on the
 table Security Event). A flood of one kind is cut short: at most five events of a kind per user and
 address a minute, then one event saying how many more there were. Each event is also written to the

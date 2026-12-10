@@ -104,6 +104,7 @@ const (
 	ErrDateComprGLFilter        ErrorCode = "ERR_DATE_COMPR_GL_FILTER"
 	ErrDeleteRecordFailed       ErrorCode = "ERR_DELETE_RECORD_FAILED"
 	ErrCopyTooMany              ErrorCode = "ERR_COPY_TOO_MANY"
+	ErrExportTooMany            ErrorCode = "ERR_EXPORT_TOO_MANY"
 	ErrSelectionTooMany         ErrorCode = "ERR_SELECTION_TOO_MANY"
 	ErrTooManyRequests          ErrorCode = "ERR_TOO_MANY_REQUESTS"
 	ErrCrossSiteRequest         ErrorCode = "ERR_CROSS_SITE_REQUEST"
@@ -1041,6 +1042,11 @@ func SelectionTooMany(max int) *AppError {
 // CopyTooMany: a copy or paste holds more records than one copy/paste may (max)
 func CopyTooMany(max int) *AppError {
 	return &AppError{Code: ErrCopyTooMany, Params: []string{strconv.Itoa(max)}}
+}
+
+// ExportTooMany: a list export of more records than may be exported at once (filter the list)
+func ExportTooMany(count, max int) *AppError {
+	return &AppError{Code: ErrExportTooMany, Params: []string{strconv.Itoa(count), strconv.Itoa(max)}}
 }
 
 // PasteRecordFailed: record n of total of a paste could not be inserted (reason: the

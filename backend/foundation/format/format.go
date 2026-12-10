@@ -122,3 +122,13 @@ func DateInLanguage(d types.Date, language string) string {
 	}
 	return d.Time.Format(languageFormat(language).date)
 }
+
+// DateLayout is the Go layout of the user's dates (My Settings, else the language's)
+func DateLayout(language string) string {
+	return formatOf(language).date
+}
+
+// DecimalSeparator is the user's decimal separator (My Settings, else the language's): "." or ","
+func DecimalSeparator(language string) string {
+	return formatOf(language).decimal
+}

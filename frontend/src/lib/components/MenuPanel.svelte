@@ -57,13 +57,18 @@
 		return item.enabled !== false && !itemDisabled(item);
 	}
 
+	// The position is worked out in locals and set once: reading left/top here would make the
+	// effect below depend on what it sets (a menu too tall for the room below flipped for ever)
 	function place() {
-		left = x;
-		top = y;
-		if (!fit || !menuElement) return;
-		const { width, height } = menuElement.getBoundingClientRect();
-		if (left + width > window.innerWidth - 4) left = Math.max(4, x - width);
-		if (top + height > window.innerHeight - 4) top = Math.max(4, Math.min(y - height, window.innerHeight - height - 4));
+		let l = x;
+		let tp = y;
+		if (fit && menuElement) {
+			const { width, height } = menuElement.getBoundingClientRect();
+			if (l + width > window.innerWidth - 4) l = Math.max(4, x - width);
+			if (tp + height > window.innerHeight - 4) tp = Math.max(4, Math.min(y - height, window.innerHeight - height - 4));
+		}
+		left = l;
+		top = tp;
 	}
 
 	$effect(() => {

@@ -7233,6 +7233,7 @@ tables:
         token_refused: "Token afvist"
         ai_agent_refused: "AI-agent afvist"
         ai_agent_limit: "AI-agent nåede grænse"
+        data_exported: "Data eksporteret"
   api_endpoint:
     caption: "API-slutpunkt"
     fields:

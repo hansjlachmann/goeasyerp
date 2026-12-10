@@ -42,6 +42,7 @@ errors:
   ERR_USER_SUPER_ONLY: "Brukeren %1 kan bare endres av en bruker med rollen SUPER i alle selskaper der %1 har roller."
   ERR_DELETE_RECORD_FAILED: "%1 %2 kan ikke slettes: %3 Ingenting ble slettet."
   ERR_COPY_TOO_MANY: "Mer enn %1 poster: kopier og lim dem inn i mindre deler (filtrer listen først)."
+  ERR_EXPORT_TOO_MANY: "Listen har %1 poster, flere enn %2 kan eksporteres på én gang: filtrer listen først."
   ERR_SELECTION_TOO_MANY: "Mer enn %1 poster er merket: merk færre (filtrer listen først)."
   ERR_TOO_MANY_REQUESTS: "For mange forespørsler. Vent litt og prøv igjen."
   ERR_CROSS_SITE_REQUEST: "Forespørselen kom fra et annet nettsted og ble avvist. Åpne GoEasyERP direkte og prøv igjen."

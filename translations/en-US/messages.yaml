@@ -257,6 +257,7 @@ messages:
   HELP_LIST_SELECT_CLICK: "Add a row to / remove it from the selection; select the rows up to the clicked one"
   HELP_LIST_SELECT_DRAG: "Select the rows you drag over (scrolls on at the top/bottom edge)"
   HELP_LIST_COPY_RECORDS: "Copy the selected records (lists that allow it)"
+  HELP_LIST_EXPORT: "Export the list (or the selected rows) to Excel or CSV"
   HELP_LIST_PASTE_RECORDS: "Paste the copied records — new keys from the list filter, or into another company"
   HELP_LIST_FIRST_LAST: "First / last record of the whole list"
   HELP_LIST_PAGE: "One page up / down"
@@ -379,6 +380,10 @@ messages:
   LIST_COLUMN_MENU: "Column options"
   LIST_DRAG_COLUMN: "Drag to move the column"
   LIST_MORE_ACTIONS: "Actions"
+  LIST_EXPORT: "Export"
+  LIST_EXPORT_XLSX: "Excel Workbook (.xlsx)"
+  LIST_EXPORT_CSV: "CSV (.csv)"
+  LIST_EXPORTING: "Exporting…"
 
   # Filter Pane
   FILTER_TITLE: "Filter %1"

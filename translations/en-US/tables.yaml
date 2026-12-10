@@ -7233,6 +7233,7 @@ tables:
         token_refused: "Token Refused"
         ai_agent_refused: "AI Agent Refused"
         ai_agent_limit: "AI Agent Limit"
+        data_exported: "Data Exported"
   api_endpoint:
     caption: "API Endpoint"
     fields:
