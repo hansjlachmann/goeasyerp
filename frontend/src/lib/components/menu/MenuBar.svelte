@@ -287,7 +287,8 @@
 		<div class="px-4 py-2 text-sm">{t(MSG.LOADING)}</div>
 	</div>
 {:else}
-	<nav class="menu-bar bg-appbar text-appbar-fg">
+	<!-- data-no-mouse-focus: a click works but leaves the cursor in the page (utils/focusKeeper.ts) -->
+	<nav class="menu-bar bg-appbar text-appbar-fg" data-no-mouse-focus>
 		<div class="flex items-center gap-2 w-full">
 			<!-- The wordmark: the way home (the main menu) -->
 			<a

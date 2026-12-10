@@ -25,6 +25,7 @@
 	import { installMaintenanceWatch } from '#lib/utils/maintenance.js';
 	import { installTabCompany } from '#lib/utils/tabCompany.js';
 	import { installAppUpdateReload, reloadForUpdate, reloadsAtOnce } from '#lib/utils/appUpdate.js';
+	import { installFocusKeeper } from '#lib/utils/focusKeeper.js';
 	import { updated } from '$app/state';
 	import { regionalVersion } from '#lib/stores/regional.js';
 	import type { Snippet } from 'svelte';
@@ -59,6 +60,9 @@
 	theme.subscribe((value) => {
 		currentTheme = value;
 	});
+
+	// The cursor stays in the page: clicks on empty areas, the app bar and the breadcrumb do not take it
+	onMount(() => installFocusKeeper());
 
 	// Initialize session and user on app load
 	onMount(async () => {

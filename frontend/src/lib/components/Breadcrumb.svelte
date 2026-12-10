@@ -9,7 +9,7 @@
 </script>
 
 {#if items.length > 1}
-	<nav class="bg-gray-100 dark:bg-gray-800 px-6 py-2 border-b border-gray-200 dark:border-gray-700" aria-label="Breadcrumb">
+	<nav class="bg-gray-100 dark:bg-gray-800 px-6 py-2 border-b border-gray-200 dark:border-gray-700" aria-label="Breadcrumb" data-no-mouse-focus>
 		<ol class="flex items-center gap-1 text-sm">
 			{#each items as item, index}
 				<li class="flex items-center">
