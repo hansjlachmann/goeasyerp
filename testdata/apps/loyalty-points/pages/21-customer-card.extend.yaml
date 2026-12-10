@@ -1,6 +1,6 @@
 # Customer Card: the points next to the credit limit, the tier in a section of its own, the
 # tiers and Reset Points (a function the app registers) in the Customer menu
-extends: 21
+extends: Customer Card
 layout:
   sections:
     - name: General

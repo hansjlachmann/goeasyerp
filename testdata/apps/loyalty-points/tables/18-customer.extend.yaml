@@ -1,5 +1,5 @@
 # Customer: the points a customer has collected and the loyalty tier they reached
-extends_table: 18
+extends_table: Customer
 fields:
   - name: lp_loyalty_points
     no: 50000

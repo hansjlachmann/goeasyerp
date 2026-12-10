@@ -176,7 +176,7 @@ func Generate(root string) (map[string][]byte, error) {
 	err = add("table-extension.schema.json", "GoEasyERP table extension",
 		"Fields an app adds to a table of the base or of another app (tables/<id>-<name>.extend.yaml; EXTENSIONS.md, section 4).",
 		object(map[string]schema{
-			"extends_table": {"type": "integer", "description": "The number of the table the fields are added to."},
+			"extends_table": numberOrName("The table the fields are added to: its number, or its name or API name (Customer, Customer Ledger Entry)."),
 			"fields":        {"type": "array", "items": field, "description": "The fields, written as a table definition's fields, numbered in the app's field series and named with its prefix."},
 		}, "extends_table"))
 	if err != nil {
@@ -209,7 +209,7 @@ func Generate(root string) (map[string][]byte, error) {
 	err = add("page-extension.schema.json", "GoEasyERP page extension",
 		"Card fields and sections, list columns and buttons an app adds to a page (pages/<id>-<name>.extend.yaml; EXTENSIONS.md, section 5).",
 		object(map[string]schema{
-			"extends": {"type": "integer", "description": "The number of the page that is extended."},
+			"extends": numberOrName("The page that is extended: its number, or its name (Customer Card); a name two pages share needs the number."),
 			"version": {"type": "integer", "description": "The extension file's format version."},
 			"layout": object(map[string]schema{
 				"sections": {"type": "array", "items": sectionExt, "description": "A card's sections: an existing one (by name) only gets fields; a new one is placed by after/before."},
@@ -263,6 +263,11 @@ func init() {
 var builtinDefs = map[string]schema{}
 
 // object: a closed object schema with the properties (required: the keys that must be there)
+// numberOrName is an object an extension extends: its number or its name (tools/extmerge)
+func numberOrName(description string) schema {
+	return schema{"anyOf": []schema{{"type": "integer"}, {"type": "string"}}, "description": description}
+}
+
 func object(props map[string]schema, required ...string) schema {
 	s := schema{"type": "object", "properties": props, "additionalProperties": false}
 	if len(required) > 0 {

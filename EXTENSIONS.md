@@ -116,7 +116,7 @@ table:
 ## 4. Fields on base tables — tables/<id>-<name>.extend.yaml
 
 ```yaml
-extends_table: 18                # the table's number
+extends_table: Customer          # the table's name or API name — or its number (18)
 fields:                          # written like a table definition's fields (every key kept)
   - name: lp_loyalty_points
     no: 50000                    # from the app's field series
@@ -134,13 +134,17 @@ The fields become typed fields of the generated record (`rec.Lp_loyalty_points` 
 app is removed). Refused: a field without a number in the app's series, a number or name the
 table already has, a name without the prefix.
 
+`extends_table` takes the table's number or its name as the table definition writes it — `name`
+or `api_name` (`Customer Ledger Entry`, `Customer_ledger_entry`); letter case and spaces versus
+underscores do not matter. A name or number no table has stops the merge.
+
 ## 5. Pages — pages/<id>-<name>.extend.yaml
 
 An app adds card fields and sections, list columns and buttons to a page; it never changes or
 removes what the page has. The page is merged as it is written (every key kept).
 
 ```yaml
-extends: 21                     # the page's number
+extends: Customer Card          # the page's name — or its number (21)
 layout:
   sections:                     # a card's sections
     - name: General             # an existing section: only fields are added to it
@@ -168,6 +172,10 @@ actions:
     in: Customer
     run_object: "table:Customer.LpRecalculatePoints"
 ```
+
+`extends` takes the page's number or its `name` (letter case and spaces versus underscores do not
+matter). A few classic page names belong to two pages — Sales Orders (48 and 9305), Purchase Orders
+(56 and 9307) — and are refused as ambiguous: extend those by number.
 
 | Element | Behaviour |
 |---------|-----------|

@@ -14,7 +14,7 @@ import (
 
 // TableExtension represents a table extension definition
 type TableExtension struct {
-	ExtendsTable int                      `yaml:"extends_table"`
+	ExtendsTable interface{}              `yaml:"extends_table"`    // the table's number or name
 	Fields       []map[string]interface{} `yaml:"fields,omitempty"` // as in a table definition, every key kept
 }
 
@@ -268,15 +268,21 @@ func mergeTableExtension(extPath, outputPath string, ext *apps.App, verbose bool
 		return fmt.Errorf("failed to parse extension: %w", err)
 	}
 
-	if extension.ExtendsTable == 0 {
-		return fmt.Errorf("extension must specify 'extends_table' field with table ID")
+	ref, ok := parseObjectRef(extension.ExtendsTable)
+	if !ok {
+		return fmt.Errorf("extension must specify 'extends_table' field with the table's number or name")
 	}
 
 	// Find core table file
-	coreTablePath, err := findCoreTableFile(outputPath, extension.ExtendsTable)
+	tables, err := baseTables(outputPath)
 	if err != nil {
-		return fmt.Errorf("failed to find core table %d: %w", extension.ExtendsTable, err)
+		return fmt.Errorf("failed to read the tables: %w", err)
 	}
+	coreTable, err := resolveObject("table", ref, tables)
+	if err != nil {
+		return fmt.Errorf("failed to find core table %s: %w", ref, err)
+	}
+	coreTablePath := coreTable.path
 
 	// Read core table as raw YAML to preserve structure
 	coreData, err := os.ReadFile(coreTablePath)
@@ -292,11 +298,11 @@ func mergeTableExtension(extPath, outputPath string, ext *apps.App, verbose bool
 	// Merge table extension: the new fields are added as written (every key kept)
 	table, ok := tableDef["table"].(map[string]interface{})
 	if !ok {
-		return fmt.Errorf("core table %d has no table section", extension.ExtendsTable)
+		return fmt.Errorf("core table %d has no table section", coreTable.id)
 	}
 	fields, _ := table["fields"].([]interface{})
 	if err := checkExtensionFields(fields, extension.Fields, ext, true); err != nil {
-		return fmt.Errorf("table %d: %w", extension.ExtendsTable, err)
+		return fmt.Errorf("table %d: %w", coreTable.id, err)
 	}
 	for _, f := range extension.Fields {
 		f["app"] = ext.ID // tablegen: checked here against the extension's series
@@ -315,55 +321,10 @@ func mergeTableExtension(extPath, outputPath string, ext *apps.App, verbose bool
 	}
 
 	if verbose {
-		fmt.Printf("Merged table extension: %s -> table %d\n", filepath.Base(extPath), extension.ExtendsTable)
+		fmt.Printf("Merged table extension: %s -> table %d\n", filepath.Base(extPath), coreTable.id)
 	}
 
 	return nil
-}
-
-func findCoreTableFile(outputPath string, tableID int) (string, error) {
-	tablesPath := filepath.Join(outputPath, "tables")
-
-	var found string
-	err := filepath.Walk(tablesPath, func(path string, info os.FileInfo, err error) error {
-		if err != nil {
-			return err
-		}
-		if info.IsDir() {
-			return nil
-		}
-		name := info.Name()
-		if strings.HasSuffix(name, ".yaml") && !strings.HasSuffix(name, ".extend.yaml") {
-			// Read file to check table ID
-			data, err := os.ReadFile(path)
-			if err != nil {
-				return nil
-			}
-			var def struct {
-				Table struct {
-					ID int `yaml:"id"`
-				} `yaml:"table"`
-			}
-			if err := yaml.Unmarshal(data, &def); err != nil {
-				return nil
-			}
-			if def.Table.ID == tableID {
-				found = path
-				return filepath.SkipAll
-			}
-		}
-		return nil
-	})
-
-	if err != nil && err != filepath.SkipAll {
-		return "", err
-	}
-
-	if found == "" {
-		return "", fmt.Errorf("table with ID %d not found", tableID)
-	}
-
-	return found, nil
 }
 
 func copyNewObjects(extensionsPath, outputPath string, ext *apps.App, verbose bool) error {

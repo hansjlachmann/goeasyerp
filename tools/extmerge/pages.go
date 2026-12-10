@@ -54,15 +54,19 @@ func mergePageExtension(extPath, outputPath string, app *apps.App, verbose bool)
 	if err != nil {
 		return err
 	}
-	pageID, _ := ext["extends"].(int)
-	if pageID == 0 {
-		return fmt.Errorf("extension must specify 'extends' field with page ID")
+	ref, ok := parseObjectRef(ext["extends"])
+	if !ok {
+		return fmt.Errorf("extension must specify 'extends' field with the page's number or name")
 	}
-
-	corePagePath, err := findCorePageFile(outputPath, pageID)
+	pages, err := basePages(outputPath)
 	if err != nil {
-		return fmt.Errorf("failed to find core page %d: %w", pageID, err)
+		return fmt.Errorf("failed to read the pages: %w", err)
 	}
+	corePage, err := resolveObject("page", ref, pages)
+	if err != nil {
+		return fmt.Errorf("failed to find core page %s: %w", ref, err)
+	}
+	corePagePath, pageID := corePage.path, corePage.id
 	coreData, err := os.ReadFile(corePagePath)
 	if err != nil {
 		return fmt.Errorf("failed to read core page: %w", err)
@@ -260,25 +264,4 @@ func findAction(actions []interface{}, name string) map[string]interface{} {
 		}
 	}
 	return nil
-}
-
-// findCorePageFile finds the page definition <id>-<name>.yaml in the merged definitions
-func findCorePageFile(outputPath string, pageID int) (string, error) {
-	pagesPath := filepath.Join(outputPath, "pages")
-	entries, err := os.ReadDir(pagesPath)
-	if err != nil {
-		return "", err
-	}
-	for _, e := range entries {
-		name := e.Name()
-		if e.IsDir() || !strings.HasSuffix(name, ".yaml") || strings.HasSuffix(name, ".extend.yaml") {
-			continue
-		}
-		var id int
-		_, err := fmt.Sscanf(strings.SplitN(name, "-", 2)[0], "%d", &id)
-		if err == nil && id == pageID {
-			return filepath.Join(pagesPath, name), nil
-		}
-	}
-	return "", fmt.Errorf("page with ID %d not found", pageID)
 }

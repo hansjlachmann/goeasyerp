@@ -695,8 +695,15 @@
       "type": "array"
     },
     "extends": {
-      "description": "The number of the page that is extended.",
-      "type": "integer"
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The page that is extended: its number, or its name (Customer Card); a name two pages share needs the number."
     },
     "layout": {
       "additionalProperties": false,

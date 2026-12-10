@@ -356,8 +356,15 @@
   "description": "Fields an app adds to a table of the base or of another app (tables/<id>-<name>.extend.yaml; EXTENSIONS.md, section 4).",
   "properties": {
     "extends_table": {
-      "description": "The number of the table the fields are added to.",
-      "type": "integer"
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The table the fields are added to: its number, or its name or API name (Customer, Customer Ledger Entry)."
     },
     "fields": {
       "description": "The fields, written as a table definition's fields, numbered in the app's field series and named with its prefix.",
