@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.218](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.217...v0.1.218) (2026-12-10)
+
+
+### Features
+
+* a card's lines fill the empty space below them with blank rows ([0973e21](https://github.com/hansjlachmann/goeasyerp/commit/0973e214516e9d213883f3070f2ff2322fb67854))
+* Enter in a list cell moves to the next field like Tab ([d1f84c0](https://github.com/hansjlachmann/goeasyerp/commit/d1f84c0b272b7afe5da031abcaba18fb7f7d113c))
+* every action has a keyboard shortcut and menu buttons open with an underlined letter ([208aecf](https://github.com/hansjlachmann/goeasyerp/commit/208aecf5928d0a68356be1027569469e8635ee56))
+
+
+### Bug Fixes
+
+* **ci:** the card cursor test follows the new click rule; the test app's button has a shortcut ([e9d02bc](https://github.com/hansjlachmann/goeasyerp/commit/e9d02bc831cf09d6f0aa44d08a9c0aacfb5141b9))
+* the cursor stays in the page when the app bar, the breadcrumb or an empty area is clicked ([3f4f0ca](https://github.com/hansjlachmann/goeasyerp/commit/3f4f0ca6c97f82cffcf6b3b908e7eeb830e3c39a))
+
 ## [0.1.217](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.216...v0.1.217) (2026-12-09)
 
 
