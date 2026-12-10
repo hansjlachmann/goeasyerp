@@ -1663,6 +1663,29 @@
 		}
 	}
 
+	// Tab and Enter in a cell (classic: Enter moves on in the record like Tab): save the cell and go
+	// to the next cell — at the row's end into the next row, after the last cell of the last row a new
+	// row; with Shift to the previous cell
+	function moveToNextCell(rowIndex: number, colIndex: number, back: boolean) {
+		const cols = visibleColumns();
+		if (back) {
+			if (colIndex > 0) {
+				confirmAndMoveTo(rowIndex, colIndex - 1);
+			} else if (rowIndex > 0 || windowOffset > 0) {
+				confirmAndMoveTo(rowIndex - 1, cols.length - 1);
+			}
+			return;
+		}
+		if (colIndex < cols.length - 1) {
+			confirmAndMoveTo(rowIndex, colIndex + 1);
+		} else if (!isLastRow(rowIndex)) {
+			confirmAndMoveTo(rowIndex + 1, 0);
+		} else {
+			// Last column of the last row: save and open a new blank row
+			confirmAndAddRow(rowIndex, colIndex);
+		}
+	}
+
 	// Confirm the cell on the last row and open a new blank row below it — unless the row
 	// is itself an untouched new row (no chain of blank rows)
 	function confirmAndAddRow(rowIndex: number, colIndex: number) {
@@ -1812,24 +1835,7 @@
 				break;
 			case 'Tab':
 				event.preventDefault();
-				if (event.shiftKey) {
-					// Move left, wrap to previous row
-					if (colIndex > 0) {
-						confirmAndMoveTo(rowIndex, colIndex - 1);
-					} else if (rowIndex > 0 || windowOffset > 0) {
-						confirmAndMoveTo(rowIndex - 1, cols.length - 1);
-					}
-				} else {
-					// Move right, wrap to next row
-					if (colIndex < cols.length - 1) {
-						confirmAndMoveTo(rowIndex, colIndex + 1);
-					} else if (!isLastRow(rowIndex)) {
-						confirmAndMoveTo(rowIndex + 1, 0);
-					} else {
-						// Last column of the last row: save and open a new blank row
-						confirmAndAddRow(rowIndex, colIndex);
-					}
-				}
+				moveToNextCell(rowIndex, colIndex, event.shiftKey);
 				break;
 			case 'Enter':
 				event.preventDefault();
@@ -1837,18 +1843,8 @@
 					void pickFromCell(rowIndex, colIndex);
 					break;
 				}
-				if (isBoolean && isCellEditable(field, record)) {
-					// Toggle checkbox + move down
-					record[field.source] = !record[field.source];
-					editableRecords = [...editableRecords];
-				}
-				if (!isLastRow(rowIndex)) {
-					confirmAndMoveTo(rowIndex + 1, colIndex);
-				} else if (!isEmptyNewRecord(record)) {
-					// Save current cell, then create new row at end
-					handleCellBlur(record, rowIndex, field.source, true);
-					insertNewRow(true);
-				}
+				// Enter moves on in the record as Tab does (Shift+Enter back), classic
+				moveToNextCell(rowIndex, colIndex, event.shiftKey);
 				break;
 			case 'F2':
 				event.preventDefault();
@@ -2024,22 +2020,7 @@
 				break;
 			case 'Tab':
 				event.preventDefault();
-				if (event.shiftKey) {
-					if (colIndex > 0) {
-						confirmAndMoveTo(rowIndex, colIndex - 1);
-					} else if (rowIndex > 0 || windowOffset > 0) {
-						confirmAndMoveTo(rowIndex - 1, cols.length - 1);
-					}
-				} else {
-					if (colIndex < cols.length - 1) {
-						confirmAndMoveTo(rowIndex, colIndex + 1);
-					} else if (!isLastRow(rowIndex)) {
-						confirmAndMoveTo(rowIndex + 1, 0);
-					} else {
-						// Last column of the last row: save and open a new blank row
-						confirmAndAddRow(rowIndex, colIndex);
-					}
-				}
+				moveToNextCell(rowIndex, colIndex, event.shiftKey);
 				break;
 			case 'PageDown':
 				if (isSelectElement) break;
@@ -2089,20 +2070,8 @@
 					void pickFromCell(rowIndex, colIndex);
 					break;
 				}
-				if (!isLastRow(rowIndex)) {
-					confirmAndMoveTo(rowIndex + 1, colIndex);
-				} else {
-					const currentRecord = displayRecords[rowIndex];
-					if (!isEmptyNewRecord(currentRecord)) {
-						// Save current cell, then create new row
-						const field = cols[colIndex];
-						if (field && isCodeType(fieldTypes[field.source]) && typeof currentRecord[field.source] === 'string') {
-							currentRecord[field.source] = currentRecord[field.source].toUpperCase();
-						}
-						handleCellBlur(currentRecord, rowIndex, field?.source, true);
-						insertNewRow(true);
-					}
-				}
+				// Enter moves on in the record as Tab does (Shift+Enter back), classic
+				moveToNextCell(rowIndex, colIndex, event.shiftKey);
 				break;
 		}
 	}
@@ -2118,22 +2087,7 @@
 		switch (event.key) {
 			case 'Tab':
 				event.preventDefault();
-				if (event.shiftKey) {
-					if (colIndex > 0) {
-						confirmAndMoveTo(rowIndex, colIndex - 1);
-					} else if (rowIndex > 0 || windowOffset > 0) {
-						confirmAndMoveTo(rowIndex - 1, cols.length - 1);
-					}
-				} else {
-					if (colIndex < cols.length - 1) {
-						confirmAndMoveTo(rowIndex, colIndex + 1);
-					} else if (!isLastRow(rowIndex)) {
-						confirmAndMoveTo(rowIndex + 1, 0);
-					} else {
-						// Last column of the last row: save and open a new blank row
-						confirmAndAddRow(rowIndex, colIndex);
-					}
-				}
+				moveToNextCell(rowIndex, colIndex, event.shiftKey);
 				break;
 			case 'Enter':
 				// Only handle Enter when dropdown is closed (LookupDropdown preventDefault's Enter when open)
@@ -2142,19 +2096,8 @@
 					void pickFromCell(rowIndex, colIndex);
 					break;
 				}
-				if (!isLastRow(rowIndex)) {
-					confirmAndMoveTo(rowIndex + 1, colIndex);
-				} else {
-					const currentRecord = displayRecords[rowIndex];
-					if (!isEmptyNewRecord(currentRecord)) {
-						const field = cols[colIndex];
-						if (field && isCodeType(fieldTypes[field.source]) && typeof currentRecord[field.source] === 'string') {
-							currentRecord[field.source] = currentRecord[field.source].toUpperCase();
-						}
-						handleCellBlur(currentRecord, rowIndex, field?.source, true);
-						insertNewRow(true);
-					}
-				}
+				// Enter moves on in the record as Tab does (Shift+Enter back), classic
+				moveToNextCell(rowIndex, colIndex, event.shiftKey);
 				break;
 			case 'Escape':
 				// LookupDropdown handles Escape when dropdown is open (preventDefault).

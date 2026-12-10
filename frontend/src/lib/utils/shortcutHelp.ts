@@ -91,8 +91,7 @@ export const shortcutHelpSections: ShortcutHelpSection[] = [
 		title: 'HELP_SEC_CELLS',
 		items: [
 			{ keys: ['↑', '↓', '←', '→'], description: 'HELP_CELL_ARROWS' },
-			{ keys: ['Tab', 'Shift+Tab'], description: 'HELP_CELL_TAB' },
-			{ keys: ['Enter'], description: 'HELP_CELL_ENTER' },
+			{ keys: ['Tab', 'Shift+Tab', 'Enter', 'Shift+Enter'], description: 'HELP_CELL_TAB' },
 			{ keys: ['PgUp', 'PgDn'], description: 'HELP_CELL_PAGE' },
 			{ keys: ['F2'], description: 'HELP_CELL_F2' },
 			{ keys: ['F8'], description: 'HELP_CELL_F8' },

@@ -377,7 +377,7 @@
 					}
 				} else {
 					// Closed: commit what was typed, then let Enter bubble — in a list cell to
-					// move to the next row / new row, on a card page to move to the next field
+					// move to the next cell (as Tab), on a card page to move to the next field
 					//. Never swallow it, or the user is stuck in the field. Open the
 					// dropdown with ArrowDown/Alt+ArrowDown/F4 instead.
 					if (!commitTypedInput()) {

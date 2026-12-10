@@ -269,7 +269,6 @@ messages:
   HELP_SEC_CELLS: "Redigering i en liste"
   HELP_CELL_ARROWS: "Lagre og flytt til cellen over / under / til venstre / til høyre"
   HELP_CELL_TAB: "Lagre og flytt til neste / forrige celle (ny rad etter siste celle)"
-  HELP_CELL_ENTER: "Lagre og flytt ned (ny rad etter siste rad)"
   HELP_CELL_PAGE: "Lagre og flytt én side opp / ned"
   HELP_CELL_F2: "Start / stopp redigering av cellen (markør på slutten)"
   HELP_CELL_F8: "Kopier verdien fra raden over"

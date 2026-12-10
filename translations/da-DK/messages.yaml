@@ -269,7 +269,6 @@ messages:
   HELP_SEC_CELLS: "Redigering i en liste"
   HELP_CELL_ARROWS: "Gem og flyt til cellen over / under / til venstre / til højre"
   HELP_CELL_TAB: "Gem og flyt til næste / forrige celle (ny række efter sidste celle)"
-  HELP_CELL_ENTER: "Gem og flyt ned (ny række efter sidste række)"
   HELP_CELL_PAGE: "Gem og flyt én side op / ned"
   HELP_CELL_F2: "Start / stop redigering af cellen (markør i slutningen)"
   HELP_CELL_F8: "Kopier værdien fra rækken over"

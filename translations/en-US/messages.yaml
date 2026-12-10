@@ -269,7 +269,6 @@ messages:
   HELP_SEC_CELLS: "Editing in a list"
   HELP_CELL_ARROWS: "Save and move to the cell above / below / left / right"
   HELP_CELL_TAB: "Save and move to the next / previous cell (a new row after the last cell)"
-  HELP_CELL_ENTER: "Save and move down (a new row after the last row)"
   HELP_CELL_PAGE: "Save and move one page up / down"
   HELP_CELL_F2: "Start / stop editing the cell (cursor at the end)"
   HELP_CELL_F8: "Copy the value from the row above"
