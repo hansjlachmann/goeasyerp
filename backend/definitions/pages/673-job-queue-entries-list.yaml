@@ -39,6 +39,7 @@ page:
   actions:
     # a scheduled report's printout (the PDF the run left in its log entry)
     - name: Show Printout
+      shortcut: Alt+P
       caption: Show Printout
       image: Print
       promoted: true
@@ -71,9 +72,3 @@ page:
             - name: Status
               caption: Status
               run_object: table:Job_Queue_Entry.ShowLine(2)
-
-    # A plain button next to the menu button
-    - name: TEST
-      caption: TEST
-      promoted: true
-      run_object: table:Job_Queue_Entry.Test

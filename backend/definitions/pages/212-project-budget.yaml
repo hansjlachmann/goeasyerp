@@ -85,10 +85,12 @@ page:
       items:
         # the line's resource or resource group: its budget against its capacity per period (pages 227, 231)
         - name: Resource Availability
+          shortcut: Alt+R
           caption: Resource Availability
           image: Calendar
           run_object: table:Project_Budget_Line.ResourceAvailability
         - name: Res. Gr. Availability
+          shortcut: Alt+G
           caption: Res. Gr. Availability
           image: Calendar
           run_object: table:Project_Budget_Line.ResGrAvailability
@@ -108,16 +110,19 @@ page:
       items:
         # the line's budget entries and Starting Date moved by a date formula (form 366)
         - name: Change Budget Dates
+          shortcut: Alt+A
           caption: Change Budget Dates
           image: Calendar
           run_object: table:Project_Budget_Line.ChangeDates
         # Copy Project Budget (report 1296): the lines of another project into this one
         - name: Copy Budget
+          shortcut: Alt+C
           caption: Copy Budget
           image: Copy
           run_object: report:1296
 
     - name: Budget Entries
+      shortcut: Alt+U
       caption: Budget Entries
       image: Entries
       promoted: true
@@ -132,6 +137,7 @@ page:
         - {field: variant_code, value: variant_code}
 
     - name: Quantity Allocated
+      shortcut: Alt+Q
       caption: Quantity Allocated
       image: Calendar
       promoted: true

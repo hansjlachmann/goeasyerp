@@ -200,6 +200,7 @@ page:
           image: Print
           run_object: table:Gen_Journal_Line.PrintCheck
         - name: Void Check
+          shortcut: Alt+C
           caption: Void Check
           image: Cancel
           run_object: table:Gen_Journal_Line.VoidCheck
@@ -238,6 +239,7 @@ page:
             journal_batch_name: journal_batch_name
         # what posting the batch would refuse, per line (report 2 General Journal - Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: report:2

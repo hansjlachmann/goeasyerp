@@ -70,5 +70,5 @@ page:
         - name: Show Document
           caption: Show Document
           image: Document
-          shortcut: Shift+F5
+          shortcut: Shift+F7
           run_object: table:Sales_Invoice_Line.ShowDocument

@@ -53,6 +53,7 @@ page:
 
     # The registers in the list's filters (report 5603 Fixed Asset Register)
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true

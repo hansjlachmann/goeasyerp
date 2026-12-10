@@ -20,6 +20,7 @@ page:
   actions:
     # Make Orders (report 493) on the worksheet of the line: its lines become purchase orders
     - name: Make Orders
+      shortcut: Alt+M
       caption: Make Orders
       image: Post
       promoted: true

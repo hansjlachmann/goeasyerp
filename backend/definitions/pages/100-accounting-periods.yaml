@@ -26,6 +26,7 @@ page:
 
   actions:
     - name: Create Year
+      shortcut: Alt+Y
       caption: Create Year
       image: Calendar
       promoted: true
@@ -33,6 +34,7 @@ page:
       run_object: report:93   # processing-only report: request page, then creates the periods
 
     - name: Close Year
+      shortcut: Alt+C
       caption: Close Year
       image: Approve
       promoted: true

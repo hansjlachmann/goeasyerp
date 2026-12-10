@@ -43,6 +43,7 @@ page:
 
   actions:
     - name: API Tokens
+      shortcut: Alt+A
       caption: API Tokens
       image: Setup
       promoted: true

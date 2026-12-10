@@ -29,6 +29,7 @@ page:
   actions:
     # the routine a Job Queue entry runs: the findings since the last run as an error
     - name: Check Events
+      shortcut: Alt+C
       caption: Check Events
       image: Run
       promoted: true

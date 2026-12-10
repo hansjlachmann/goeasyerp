@@ -132,6 +132,7 @@ page:
           image: Entries
           run_object: table:Item_Ledger_Entry.ShowInvoicingEntries
         - name: Applied Entries
+          shortcut: Alt+A
           caption: Applied Entries
           image: Entries
           run_object: table:Item_Ledger_Entry.ShowAppliedEntries
@@ -147,6 +148,7 @@ page:
 
     # The open reservations of the entry (classic ShowReservationEntries: the entry as the supply)
     - name: Reservation Entries
+      shortcut: Alt+R
       caption: Reservation Entries
       image: Entries
       promoted: true

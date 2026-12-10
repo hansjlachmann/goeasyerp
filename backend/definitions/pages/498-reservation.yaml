@@ -88,6 +88,7 @@ page:
       promoted: true
       run_object: table:Entry_Summary.ShowAvailable
     - name: Reservation Entries
+      shortcut: Alt+R
       caption: Reservation Entries
       image: Entries
       promoted: true

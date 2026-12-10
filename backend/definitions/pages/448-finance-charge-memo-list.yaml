@@ -51,6 +51,7 @@ page:
       promoted: true
 
     - name: Create Finance Charge Memos
+      shortcut: Alt+C
       caption: Create Finance Charge Memos
       image: Calculate
       promoted: true
@@ -75,6 +76,7 @@ page:
       items:
         # what issuing would refuse (codeunit 228: Report Selections F.C.Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: "table:Finance_Charge_Memo_Header.TestReport"
@@ -97,6 +99,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 454
@@ -104,6 +107,7 @@ page:
             - {field: type, const: "0"}
             - {field: "no", value: "no"}
         - name: Customer
+          shortcut: Shift+F5
           caption: Customer
           image: Customer
           run_page: 21

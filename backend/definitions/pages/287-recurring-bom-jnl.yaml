@@ -123,6 +123,7 @@ page:
           run_page_filter_field: item_no
           run_page_filter_value: item_no
         - name: Bill of Materials
+          shortcut: Alt+O
           caption: Bill of Materials
           run_page: 36
           run_page_filter_field: parent_item_no
@@ -157,6 +158,7 @@ page:
       items:
         # what posting the batch would refuse, per line (report 802 BOM Journal - Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: report:802
@@ -181,6 +183,7 @@ page:
 
     # Reservations of the line: the Reservation page (the sources it can reserve from) and its entries
     - name: Reserve
+      shortcut: Alt+R
       caption: Reserve
       image: Lines
       run_object: table:BOM_Journal_Line.ShowReservation

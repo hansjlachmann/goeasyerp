@@ -65,7 +65,7 @@ page:
     - name: Runs
       caption: Runs
       image: History
-      shortcut: Ctrl+F7
+      shortcut: Ctrl+F5
       promoted: true
       run_page: 925
       run_page_filter_field: agent_user_id

@@ -117,11 +117,12 @@ page:
         - name: Customer Ledger Entries
           caption: Customer Ledger Entries
           image: Entries
-          shortcut: Ctrl+F7
+          shortcut: Ctrl+F5
           run_page: 25
           run_page_filter_field: customer_no
           run_page_filter_value: customer_no
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 442
@@ -135,6 +136,7 @@ page:
       promoted: true
       items:
         - name: Create Reminders
+          shortcut: Alt+C
           caption: Create Reminders
           image: New
           run_object: report:188
@@ -152,6 +154,7 @@ page:
       items:
         # what issuing would refuse (codeunit 228: Report Selections Rem.Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: "table:Reminder_Header.TestReport"

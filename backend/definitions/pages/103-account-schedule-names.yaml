@@ -37,6 +37,7 @@ page:
 
     # the schedule's lines (page 104 on the schedule)
     - name: Edit Account Schedule
+      shortcut: Alt+A
       caption: Edit Account Schedule
       image: Lines
       promoted: true
@@ -45,6 +46,7 @@ page:
         schedule: name
 
     - name: Overview
+      shortcut: Alt+O
       caption: Overview
       image: Statistics
       promoted: true
@@ -53,6 +55,7 @@ page:
       run_page_filter_value: name
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true

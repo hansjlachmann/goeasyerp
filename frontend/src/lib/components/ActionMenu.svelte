@@ -5,6 +5,7 @@
 	import ActionButton from './ActionButton.svelte';
 	import MenuPanel from './MenuPanel.svelte';
 	import type { Action } from '#lib/types/pages.js';
+	import { menuShortcut, type Mnemonic } from '#lib/utils/mnemonics.js';
 	import { t, HOME } from '#lib/services/i18n.svelte.js';
 
 	interface Props {
@@ -13,9 +14,11 @@
 		// whether an item can run (e.g. it needs a selected record)
 		itemDisabled?: (item: Action) => boolean;
 		onselect: (item: Action) => void;
+		// the underlined letter: Alt+Shift+letter opens the menu (the page maps the key)
+		mnemonic?: Mnemonic | null;
 	}
 
-	let { action, disabled = false, itemDisabled = () => false, onselect }: Props = $props();
+	let { action, disabled = false, itemDisabled = () => false, onselect, mnemonic = null }: Props = $props();
 
 	let open = $state(false);
 	let x = $state(0);
@@ -33,7 +36,8 @@
 		y = rect.bottom + 4;
 	}
 
-	function openMenu() {
+	// Opened from the page's key (Alt+Shift+letter) too
+	export function openMenu() {
 		if (disabled || !hasItems) return;
 		placeMenu();
 		open = true;
@@ -64,7 +68,8 @@
 		caption={action.caption}
 		image={action.image}
 		disabled={disabled || action.enabled === false}
-		title={action.denied ? t(HOME.MENU_NO_PERMISSION) : undefined}
+		title={action.denied ? t(HOME.MENU_NO_PERMISSION) : mnemonic ? `${action.caption} (${menuShortcut(mnemonic)})` : undefined}
+		{mnemonic}
 		onclick={() => (open ? close() : openMenu())}
 	>
 		{#snippet after()}

@@ -51,6 +51,7 @@ page:
             - {field: type, const: "1"}   # Group(Resource)
             - {field: code, value: "no"}
         - name: Prices
+          shortcut: Alt+P
           caption: Prices
           image: Calculate
           run_page: 204
@@ -64,6 +65,7 @@ page:
       promoted: true
       items:
         - name: Res. Group Availability
+          shortcut: Alt+R
           caption: Res. Group Availability
           image: Calendar
           run_page: 226
@@ -87,6 +89,7 @@ page:
 
 
     - name: Comments
+      shortcut: Alt+M
       caption: Comments
       image: Document
       promoted: true

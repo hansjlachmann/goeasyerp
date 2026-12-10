@@ -29,6 +29,7 @@ page:
 
     # the statement printed with the reports of Report Selections B.Stmt (report 1407)
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true

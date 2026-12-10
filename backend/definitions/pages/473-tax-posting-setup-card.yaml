@@ -60,6 +60,7 @@ page:
       promoted: true
 
     - name: Copy
+      shortcut: Alt+C
       caption: Copy
       image: Copy
       promoted: true

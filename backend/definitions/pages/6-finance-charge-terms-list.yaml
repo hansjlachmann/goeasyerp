@@ -74,6 +74,7 @@ page:
       enabled: true
 
     - name: Texts
+      shortcut: Alt+X
       caption: Texts
       image: Document
       promoted: true
@@ -82,6 +83,7 @@ page:
       run_page_filter_value: code
 
     - name: Currencies
+      shortcut: Alt+C
       caption: Currencies
       image: Calculate
       promoted: true

@@ -51,11 +51,13 @@ page:
 
   actions:
     - name: Find
+      shortcut: Alt+I
       caption: Find
       image: Search
       promoted: true
       apply_header_fields: true   # searches again with the header fields as typed
     - name: Show
+      shortcut: Alt+O
       caption: Show
       image: Entries
       promoted: true
@@ -73,6 +75,7 @@ page:
 
     # the tables found and their entries (report 35 Document Entries)
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true

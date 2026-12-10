@@ -32,6 +32,7 @@ page:
       promoted: true
       items:
         - name: Card
+          shortcut: Shift+F5
           caption: Card
           image: Card
           run_page: 76
@@ -45,6 +46,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124
@@ -52,6 +54,7 @@ page:
             - {field: table_name, const: "4"}   # Resource
             - {field: "no", value: "no"}
         - name: Ledger Entries
+          shortcut: Ctrl+F5
           caption: Ledger Entries
           image: Entries
           run_page: 202
@@ -71,6 +74,7 @@ page:
             - {field: type, const: "0"}   # Resource
             - {field: code, value: "no"}
         - name: Prices
+          shortcut: Alt+P
           caption: Prices
           image: Calculate
           run_page: 204
@@ -84,6 +88,7 @@ page:
       promoted: true
       items:
         - name: Resource Availability
+          shortcut: Alt+R
           caption: Resource Availability
           image: Calendar
           run_page: 225

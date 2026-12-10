@@ -30,6 +30,7 @@ page:
   actions:
     # the refusal again as the error it was, with Show Entries (the G/L entries and totals)
     - name: Show Error
+      shortcut: Alt+O
       caption: Show Error
       image: Info
       promoted: true

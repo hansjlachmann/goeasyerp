@@ -23,6 +23,7 @@ page:
   actions:
     # the fields recorded when a change type says Some Fields
     - name: Fields
+      shortcut: Alt+I
       caption: Fields
       image: Rows
       promoted: true

@@ -35,17 +35,20 @@ page:
   actions:
     # The line the page is for reserves from the selected line / its reservations from it are canceled
     - name: Reserve
+      shortcut: Alt+R
       caption: Reserve
       image: Approve
       promoted: true
       run_object: table:Item_Journal_Line.ReserveAvailable
     - name: Cancel Reservation
+      shortcut: Alt+Shift+R
       caption: Cancel Reservation
       image: Cancel
       promoted: true
       run_object: table:Item_Journal_Line.CancelAvailableReservation
 
     - name: Show Entire Batch
+      shortcut: Alt+O
       caption: Show Entire Batch
       image: Document
       promoted: true

@@ -27,6 +27,7 @@ page:
   actions:
     # The entries the posting wrote
     - name: Project Ledger
+      shortcut: Alt+P
       caption: Project Ledger
       image: Entries
       promoted: true

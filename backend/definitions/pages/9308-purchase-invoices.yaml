@@ -57,6 +57,7 @@ page:
       items:
         # what posting would refuse (codeunit 228: Report Selections P.Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: "table:Purchase_Header.TestReport"
@@ -85,7 +86,7 @@ page:
     - name: Statistics
       caption: Statistics
       image: Statistics
-      shortcut: F9
+      shortcut: F7
       run_page: 161
       run_page_filters:
         - field: document_type

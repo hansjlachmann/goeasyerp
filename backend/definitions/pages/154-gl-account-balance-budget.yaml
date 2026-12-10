@@ -60,6 +60,7 @@ page:
           run_page_filter_field: gl_account_no
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124
@@ -67,6 +68,7 @@ page:
             - {field: table_name, const: "0"}   # G/L Account
             - {field: "no", value: "no"}
         - name: Extended Texts
+          shortcut: Alt+Shift+I
           caption: Extended Texts
           image: Document
           run_page: 391
@@ -87,6 +89,7 @@ page:
       promoted: true
       items:
         - name: Copy Budget
+          shortcut: Alt+C
           caption: Copy Budget
           run_object: report:96
         - name: Import or Export Budget

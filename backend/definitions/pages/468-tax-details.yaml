@@ -60,6 +60,7 @@ page:
 
     # The tax entries of the detail's jurisdiction, tax group and tax type
     - name: Ledger Entries
+      shortcut: Ctrl+F5
       caption: Ledger Entries
       image: Entries
       promoted: true

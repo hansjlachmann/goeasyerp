@@ -88,6 +88,7 @@ page:
   actions:
     # Cancel the selected open entries, each after a question (the classic Cancel Reservation)
     - name: Cancel Reservation
+      shortcut: Alt+Shift+R
       caption: Cancel Reservation
       image: Cancel
       promoted: true

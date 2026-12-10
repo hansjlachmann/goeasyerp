@@ -74,6 +74,7 @@ page:
       enabled: true
 
     - name: Details
+      shortcut: Alt+A
       caption: Details
       image: Lines
       promoted: true
@@ -82,6 +83,7 @@ page:
       run_page_filter_value: code
 
     - name: Ledger Entries
+      shortcut: Ctrl+F5
       caption: Ledger Entries
       image: Entries
       promoted: true

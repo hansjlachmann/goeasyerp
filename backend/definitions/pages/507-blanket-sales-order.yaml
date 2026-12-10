@@ -129,7 +129,7 @@ page:
         - name: Statistics
           caption: Statistics
           image: Statistics
-          shortcut: F9
+          shortcut: F7
           run_page: 160
           run_page_filters:
             - field: document_type
@@ -144,6 +144,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: sell_to_customer_no
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 67
@@ -174,18 +175,21 @@ page:
           run_object: report:292
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
       run_object: codeunit:229.PrintSalesHeader
 
     - name: Send by E-mail
+      shortcut: Alt+L
       caption: Send by E-mail
       image: Email
       promoted: true
       run_object: table:Sales_Header.EmailRecords
 
     - name: Sent E-mails
+      shortcut: Alt+Shift+L
       caption: Sent E-mails
       image: History
       run_page: 927
@@ -195,6 +199,7 @@ page:
 
     # an order of the lines' quantities to ship (the blanket order stays)
     - name: Make Order
+      shortcut: Alt+O
       caption: Make Order
       image: Document
       promoted: true

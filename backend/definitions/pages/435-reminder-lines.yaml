@@ -76,6 +76,7 @@ page:
 
     # the line's extended text, always (codeunit 378)
     - name: Insert Ext. Texts
+      shortcut: Alt+I
       caption: Insert Ext. Texts
       image: Document
       promoted: true

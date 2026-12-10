@@ -55,18 +55,21 @@ page:
       promoted: true
 
     - name: Suggest Item Price Chg. (Item)
+      shortcut: Alt+P
       caption: Suggest Item Price Chg. (Item)
       image: Calculate
       promoted: true
       run_object: report:791
 
     - name: Suggest Item Price Chg. (Price)
+      shortcut: Alt+C
       caption: Suggest Item Price Chg. (Price)
       image: Calculate
       promoted: true
       run_object: report:792
 
     - name: Implement Price Change
+      shortcut: Alt+I
       caption: Implement Price Change
       image: Approve
       promoted: true

@@ -27,6 +27,7 @@ page:
           # the actions of the selected row (its budget line)
           actions:
             - name: Change Budget Dates
+              shortcut: Alt+A
               caption: Change Budget Dates
               image: Calendar
               promoted: true
@@ -38,6 +39,7 @@ page:
               promoted: true
               items:
                 - name: Resource Availability
+                  shortcut: Alt+R
                   caption: Resource Availability
                   image: Calendar
                   run_object: table:Project_Budget_Line.ResourceAvailability
@@ -88,6 +90,7 @@ page:
       run_page: 89
 
     - name: Copy Budget
+      shortcut: Alt+C
       caption: Copy Budget
       image: Copy
       promoted: true

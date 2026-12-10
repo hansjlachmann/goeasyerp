@@ -40,6 +40,7 @@ page:
       promoted: true
 
     - name: Translations
+      shortcut: Alt+R
       caption: Translations
       image: Document
       promoted: true

@@ -140,24 +140,28 @@ page:
     # Reservations of the line: the Reservation page (the sources it can reserve from) and its entries
     # the line's extended text, always (codeunit 378)
     - name: Insert Ext. Texts
+      shortcut: Alt+I
       caption: Insert Ext. Texts
       image: Document
       promoted: true
       run_object: table:Sales_Line.InsertExtendedText(true)
     # the line's bill of materials as a line per component (codeunit 63)
     - name: Explode BOM
+      shortcut: Alt+X
       caption: Explode BOM
       image: Lines
       promoted: true
       run_object: table:Sales_Line.ExplodeBOM
     # the line's phase, task and step from the budget lines of its project (page 216 in lookup mode)
     - name: Get Phase/Task/Step
+      shortcut: Alt+G
       caption: Get Phase/Task/Step
       image: Lines
       promoted: true
       run_object: table:Sales_Line.GetPhaseTaskStep
 
     - name: Reserve
+      shortcut: Alt+R
       caption: Reserve
       image: Lines
       promoted: true

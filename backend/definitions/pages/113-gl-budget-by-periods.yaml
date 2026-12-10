@@ -31,18 +31,21 @@ page:
               promoted: true
               items:
                 - name: Card
+                  shortcut: Shift+F5
                   caption: Card
                   image: Card
                   run_page: 17
                   run_page_filter_field: "no"
                   run_page_filter_value: "no"
                 - name: Ledger Entries
+                  shortcut: Ctrl+F5
                   caption: Ledger Entries
                   image: Entries
                   run_page: 20
                   run_page_filter_field: gl_account_no
                   run_page_filter_value: "no"
                 - name: Comments
+                  shortcut: Alt+M
                   caption: Comments
                   image: Document
                   run_page: 124
@@ -50,6 +53,7 @@ page:
                     - {field: table_name, const: "0"}   # G/L Account
                     - {field: "no", value: "no"}
                 - name: Extended Texts
+                  shortcut: Alt+Shift+I
                   caption: Extended Texts
                   image: Document
                   run_page: 391
@@ -63,6 +67,7 @@ page:
                   run_page_filter_field: "no"
                   run_page_filter_value: "no"
                 - name: Balance/Budget
+                  shortcut: Alt+A
                   caption: Balance/Budget
                   image: Statistics
                   run_page: 154
@@ -107,7 +112,7 @@ page:
     - name: Entries
       caption: Entries
       image: Entries
-      shortcut: Ctrl+F7
+      shortcut: Alt+U
       promoted: true
       run_page: 120
       run_page_filter_field: budget_name
@@ -133,11 +138,13 @@ page:
           image: Import
           run_object: report:83
         - name: Copy Budget
+          shortcut: Alt+C
           caption: Copy Budget
           image: Copy
           run_object: report:96
 
     - name: Trial Balance/Budget
+      shortcut: Alt+R
       caption: Trial Balance/Budget
       image: Print
       promoted: true

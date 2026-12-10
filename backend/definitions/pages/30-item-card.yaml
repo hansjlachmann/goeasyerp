@@ -138,6 +138,7 @@ page:
               run_page_filter_field: item_no
               run_page_filter_value: "no"
             - name: Reservation Entries
+              shortcut: Alt+R
               caption: Reservation Entries
               image: Entries
               run_page: 497
@@ -206,6 +207,7 @@ page:
               caption: Bin
               run_page: 5411
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124
@@ -237,6 +239,7 @@ page:
           run_page_filter_field: item_no
           run_page_filter_value: "no"
         - name: Extended Texts
+          shortcut: Alt+Shift+I
           caption: Extended Texts
           image: Document
           run_page: 391
@@ -244,6 +247,7 @@ page:
             - {field: table_name, const: "2"}   # Item
             - {field: "no", value: "no"}
         - name: Bill of Materials
+          shortcut: Alt+O
           caption: Bill of Materials
           image: Rows
           run_page: 36
@@ -269,18 +273,21 @@ page:
       promoted: true
       items:
         - name: Item/Cust. Discounts
+          shortcut: Alt+I
           caption: Item/Cust. Discounts
           image: Calculate
           run_page: 32
           run_page_filter_field: item_discount_group
           run_page_filter_value: item_cust_disc_gr
         - name: Quantity Discounts
+          shortcut: Alt+Q
           caption: Quantity Discounts
           image: Calculate
           run_page: 34
           run_page_filter_field: code
           run_page_filter_value: sales_qty_disc_code
         - name: Prices
+          shortcut: Alt+P
           caption: Prices
           image: Calculate
           run_page: 33

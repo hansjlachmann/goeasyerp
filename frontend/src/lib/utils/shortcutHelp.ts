@@ -42,6 +42,19 @@ export const shortcutHelpSections: ShortcutHelpSection[] = [
 		]
 	},
 	{
+		title: 'HELP_SEC_ACTIONS',
+		items: [
+			{ keys: ['Alt+Shift+…'], description: 'HELP_ACTION_MENU_LETTER' },
+			{ keys: ['F7'], description: 'HELP_ACTION_STATISTICS' },
+			{ keys: ['Ctrl+F5'], description: 'HELP_ACTION_LEDGER_ENTRIES' },
+			{ keys: ['Shift+F5'], description: 'HELP_ACTION_CARD' },
+			{ keys: ['Shift+F7'], description: 'HELP_ACTION_SHOW_DOCUMENT' },
+			{ keys: ['Ctrl+P'], description: 'HELP_ACTION_PRINT' },
+			{ keys: ['Alt+M'], description: 'HELP_ACTION_COMMENTS' },
+			{ keys: ['Alt+L', 'Alt+Shift+L'], description: 'HELP_ACTION_EMAIL' }
+		]
+	},
+	{
 		title: 'HELP_SEC_DATES',
 		items: [
 			{ keys: ['05', '0509', '050926'], description: 'HELP_DATE_SHORT' },

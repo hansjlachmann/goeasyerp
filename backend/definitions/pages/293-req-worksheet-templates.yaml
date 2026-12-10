@@ -41,6 +41,7 @@ page:
       promoted: true
 
     - name: Names
+      shortcut: Alt+A
       caption: Names
       image: Lines
       promoted: true

@@ -73,6 +73,7 @@ page:
             journal_template_name: journal_template_name
             journal_batch_name: name
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: table:Gen_Journal_Batch.TestReport

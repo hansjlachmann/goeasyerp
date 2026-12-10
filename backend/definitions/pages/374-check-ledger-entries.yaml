@@ -110,6 +110,7 @@ page:
         posting_date: posting_date
 
     - name: Void Check
+      shortcut: Alt+C
       caption: Void Check
       image: Cancel
       promoted: true

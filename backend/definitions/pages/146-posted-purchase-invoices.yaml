@@ -34,6 +34,7 @@ page:
 
   actions:
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
@@ -42,7 +43,7 @@ page:
     - name: Statistics
       caption: Statistics
       image: Statistics
-      shortcut: F9
+      shortcut: F7
       promoted: true
       run_page: 400
       run_page_filter_field: "no"
@@ -59,6 +60,7 @@ page:
         posting_date: posting_date
 
     - name: Comments
+      shortcut: Alt+M
       caption: Comments
       image: Document
       promoted: true

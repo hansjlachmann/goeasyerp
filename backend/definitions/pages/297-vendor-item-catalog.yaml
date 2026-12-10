@@ -49,6 +49,7 @@ page:
       promoted: true
 
     - name: Quantity Discounts
+      shortcut: Alt+Q
       caption: Quantity Discounts
       image: Calculate
       promoted: true

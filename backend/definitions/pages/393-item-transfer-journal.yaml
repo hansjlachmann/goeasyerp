@@ -166,6 +166,7 @@ page:
       items:
         # what posting the batch would refuse, per line (report 702 Inventory Posting - Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: report:702
@@ -190,12 +191,14 @@ page:
 
     # Reservations of the line: the Reservation page (the sources it can reserve from) and its entries
     - name: Reserve
+      shortcut: Alt+R
       caption: Reserve
       image: Lines
       run_object: table:Item_Journal_Line.ShowReservation
       promoted: true
 
     - name: Explode BOM
+      shortcut: Alt+X
       caption: Explode BOM
       image: Rows
       promoted: true

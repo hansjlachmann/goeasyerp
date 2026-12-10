@@ -86,6 +86,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124
@@ -93,6 +94,7 @@ page:
             - {field: table_name, const: "4"}   # Resource
             - {field: "no", value: "no"}
         - name: Extended Texts
+          shortcut: Alt+Shift+I
           caption: Extended Texts
           image: Document
           run_page: 391
@@ -126,6 +128,7 @@ page:
             - {field: type, const: "0"}   # Resource
             - {field: code, value: "no"}
         - name: Prices
+          shortcut: Alt+P
           caption: Prices
           image: Calculate
           run_page: 204
@@ -139,6 +142,7 @@ page:
       promoted: true
       items:
         - name: Resource Availability
+          shortcut: Alt+R
           caption: Resource Availability
           image: Calendar
           run_page: 225

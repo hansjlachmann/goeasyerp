@@ -27,6 +27,7 @@ page:
   actions:
     # The entries the posting wrote
     - name: Resource Ledger
+      shortcut: Alt+R
       caption: Resource Ledger
       image: Entries
       promoted: true

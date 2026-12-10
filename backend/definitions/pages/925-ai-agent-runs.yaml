@@ -54,17 +54,19 @@ page:
     - name: Show Conversation
       caption: Show Conversation
       image: History
-      shortcut: Ctrl+F7
+      shortcut: Ctrl+F5
       promoted: true
       run_object: table:AI_Agent_Run.ShowConversation
 
     - name: Show Records
+      shortcut: Alt+O
       caption: Show Records
       image: Lines
       promoted: true
       run_object: table:AI_Agent_Run.ShowRecords
 
     - name: Show E-mail
+      shortcut: Alt+M
       caption: Show E-mail
       image: Email
       promoted: true
@@ -79,6 +81,7 @@ page:
 
     # the run's e-mail again, as a new run (Needs Review or Failed); the old run is marked reviewed
     - name: Retry
+      shortcut: Alt+R
       caption: Retry
       image: Undo
       promoted: true

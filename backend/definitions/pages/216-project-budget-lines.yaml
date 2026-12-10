@@ -53,6 +53,7 @@ page:
   actions:
 
     - name: Budget Entries
+      shortcut: Alt+U
       caption: Budget Entries
       image: Entries
       promoted: true
@@ -67,12 +68,14 @@ page:
         - {field: variant_code, value: variant_code}
     # the line's resource or resource group: its budget against its capacity per period (pages 227, 231)
     - name: Resource Availability
+      shortcut: Alt+R
       caption: Resource Availability
       image: Calendar
       promoted: true
       run_object: table:Project_Budget_Line.ResourceAvailability
 
     - name: Res. Gr. Availability
+      shortcut: Alt+G
       caption: Res. Gr. Availability
       image: Calendar
       promoted: true
@@ -80,6 +83,7 @@ page:
 
     # the line's budget entries and Starting Date moved by a date formula (form 366)
     - name: Change Budget Dates
+      shortcut: Alt+A
       caption: Change Budget Dates
       image: Calendar
       promoted: true

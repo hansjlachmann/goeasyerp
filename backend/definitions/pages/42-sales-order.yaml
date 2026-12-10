@@ -135,7 +135,7 @@ page:
         - name: Statistics
           caption: Statistics
           image: Statistics
-          shortcut: F9
+          shortcut: F7
           run_page: 402
           run_page_filters:
             - field: document_type
@@ -150,6 +150,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: sell_to_customer_no
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 67
@@ -178,6 +179,7 @@ page:
       items:
         # what posting would refuse (codeunit 228: Report Selections S.Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: "table:Sales_Header.TestReport"
@@ -219,18 +221,21 @@ page:
           run_object: report:292
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
       run_object: codeunit:229.PrintSalesHeader
 
     - name: Send by E-mail
+      shortcut: Alt+L
       caption: Send by E-mail
       image: Email
       promoted: true
       run_object: table:Sales_Header.EmailRecords
 
     - name: Sent E-mails
+      shortcut: Alt+Shift+L
       caption: Sent E-mails
       image: History
       run_page: 927

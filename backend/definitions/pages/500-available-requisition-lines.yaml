@@ -35,17 +35,20 @@ page:
   actions:
     # The line the page is for reserves from the selected line / its reservations from it are canceled
     - name: Reserve
+      shortcut: Alt+R
       caption: Reserve
       image: Approve
       promoted: true
       run_object: table:Requisition_Line.ReserveAvailable
     - name: Cancel Reservation
+      shortcut: Alt+Shift+R
       caption: Cancel Reservation
       image: Cancel
       promoted: true
       run_object: table:Requisition_Line.CancelAvailableReservation
 
     - name: Show Entire Worksheet
+      shortcut: Alt+W
       caption: Show Entire Worksheet
       image: Document
       promoted: true

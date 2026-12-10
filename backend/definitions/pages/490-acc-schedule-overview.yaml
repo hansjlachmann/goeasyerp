@@ -56,6 +56,7 @@ page:
       run_page: 103
 
     - name: Edit Account Schedule
+      shortcut: Alt+A
       caption: Edit Account Schedule
       image: Lines
       promoted: true
@@ -64,6 +65,7 @@ page:
         schedule: name
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true

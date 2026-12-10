@@ -98,6 +98,7 @@ page:
       run_page: 145
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
@@ -106,7 +107,7 @@ page:
     - name: Statistics
       caption: Statistics
       image: Statistics
-      shortcut: F9
+      shortcut: F7
       promoted: true
       run_page: 399
       run_page_filter_field: "no"
@@ -132,6 +133,7 @@ page:
       run_page_filter_value: buy_from_vendor_no
 
     - name: Comments
+      shortcut: Alt+M
       caption: Comments
       image: Document
       promoted: true

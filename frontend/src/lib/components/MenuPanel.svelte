@@ -9,6 +9,7 @@
 	import { portal } from '#lib/actions/portal.js';
 	import type { Action, MenuEntry } from '#lib/types/pages.js';
 	import { t, HOME } from '#lib/services/i18n.svelte.js';
+	import { assignMnemonics, splitCaption } from '#lib/utils/mnemonics.js';
 
 	interface Props {
 		actions: MenuEntry[];
@@ -48,6 +49,8 @@
 	}
 	const menuRows = $derived(rows(actions));
 	const items = $derived(menuRows.filter((r) => !r.heading).map((r) => r.item));
+	// each item's underlined letter: typing it runs the item
+	const itemLetters = $derived(assignMnemonics(items.map((i) => i.caption)));
 
 	function enabled(item: Action): boolean {
 		return item.enabled !== false && !itemDisabled(item);
@@ -115,6 +118,15 @@
 			case 'Tab':
 				onclose(false);
 				break;
+			default:
+				// an item's underlined letter runs it
+				if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
+					const i = itemLetters.findIndex((m) => m?.letter === e.key.toUpperCase());
+					if (i >= 0) {
+						e.preventDefault();
+						pick(items[i]);
+					}
+				}
 		}
 	}
 </script>
@@ -154,6 +166,7 @@
 			</div>
 		{:else}
 			{@const i = items.indexOf(row.item)}
+			{@const label = splitCaption(row.item.caption, itemLetters[i])}
 			<button
 				type="button"
 				class="menu-item"
@@ -165,7 +178,7 @@
 				onclick={() => pick(row.item)}
 			>
 				<span class="menu-label"
-					><ActionIcon name={row.item.image} /><span class="truncate">{row.item.caption}</span>{#if row.item.note}<span class="menu-note">{row.item.note}</span>{/if}</span
+					><ActionIcon name={row.item.image} /><span class="truncate">{label[0]}{#if label[1]}<u class="mnemonic">{label[1]}</u>{label[2]}{/if}</span>{#if row.item.note}<span class="menu-note">{row.item.note}</span>{/if}</span
 				>
 				{#if row.item.shortcut}<span class="menu-shortcut">{row.item.shortcut}</span>{/if}
 			</button>
@@ -228,6 +241,10 @@
 
 	.menu-note {
 		@apply text-xs text-gray-500 whitespace-nowrap;
+	}
+
+	.mnemonic {
+		text-underline-offset: 2px;
 	}
 
 	.menu-shortcut {

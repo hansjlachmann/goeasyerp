@@ -76,6 +76,7 @@ page:
       run_object: table:Job_Queue.Run
 
     - name: Send Test E-mail
+      shortcut: Alt+M
       caption: Send Test E-mail
       image: Email
       promoted: true
@@ -107,7 +108,7 @@ page:
     - name: Log Entries
       caption: Log Entries
       image: Entries
-      shortcut: Ctrl+F7
+      shortcut: Ctrl+F5
       promoted: true
       enabled: true
       run_page: 673

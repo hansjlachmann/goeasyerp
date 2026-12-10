@@ -43,6 +43,7 @@ page:
       enabled: true
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
@@ -58,6 +59,7 @@ page:
           image: Card
           run_page_field: page_id
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 532

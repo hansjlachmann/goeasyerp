@@ -50,6 +50,7 @@ page:
       promoted: true
       items:
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: table:Insurance_Journal_Batch.TestReport

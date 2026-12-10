@@ -39,6 +39,7 @@ page:
   actions:
     # the builder's output
     - name: Show Log
+      shortcut: Alt+L
       caption: Show Log
       image: Document
       promoted: true

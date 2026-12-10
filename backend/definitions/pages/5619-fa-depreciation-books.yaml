@@ -120,6 +120,7 @@ page:
       run_page_filter_value: fa_no
 
     - name: Ledger Entries
+      shortcut: Ctrl+F5
       caption: Ledger Entries
       image: Entries
       promoted: true
@@ -129,6 +130,7 @@ page:
         - {field: depreciation_book_code, value: depreciation_book_code}
 
     - name: Maintenance Ledger Entries
+      shortcut: Alt+M
       caption: Maintenance Ledger Entries
       image: Entries
       promoted: true
@@ -138,6 +140,7 @@ page:
         - {field: depreciation_book_code, value: depreciation_book_code}
 
     - name: Error Ledger Entries
+      shortcut: Alt+L
       caption: Error Ledger Entries
       image: Entries
       promoted: true
@@ -147,6 +150,7 @@ page:
         - {field: depreciation_book_code, value: depreciation_book_code}
 
     - name: Main Asset Statistics
+      shortcut: Alt+A
       caption: Main Asset Statistics
       image: Statistics
       promoted: true
@@ -156,6 +160,7 @@ page:
         - {field: depreciation_book_code, value: depreciation_book_code}
 
     - name: FA Posting Types Overview
+      shortcut: Alt+P
       caption: FA Posting Types Overview
       image: Statistics
       promoted: true

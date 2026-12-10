@@ -35,6 +35,7 @@ page:
 
     # the layout's columns (page 489 on the layout)
     - name: Edit Column Layout Setup
+      shortcut: Alt+C
       caption: Edit Column Layout Setup
       image: Lines
       promoted: true

@@ -47,3 +47,23 @@ describe('shortcuts action', () => {
 		action.destroy();
 	});
 });
+
+describe('AltGr in a field', () => {
+	const key = (init: KeyboardEventInit, target: HTMLElement) => {
+		const e = new KeyboardEvent('keydown', { bubbles: true, ...init });
+		Object.defineProperty(e, 'target', { value: target });
+		return e;
+	};
+
+	it('types @ (AltGr+Q, Ctrl+Alt on Windows) instead of running Ctrl+Alt+Q', () => {
+		const input = document.createElement('input');
+		expect(getShortcutKey(key({ key: '@', code: 'KeyQ', ctrlKey: true, altKey: true }, input))).toBe('@');
+	});
+
+	it('keeps Ctrl+Alt+Q a shortcut outside fields and when it gives the letter', () => {
+		const div = document.createElement('div');
+		const input = document.createElement('input');
+		expect(getShortcutKey(key({ key: '@', code: 'KeyQ', ctrlKey: true, altKey: true }, div))).toBe('Ctrl+Alt+Q');
+		expect(getShortcutKey(key({ key: 'q', code: 'KeyQ', ctrlKey: true, altKey: true }, input))).toBe('Ctrl+Alt+Q');
+	});
+});

@@ -111,7 +111,7 @@ page:
         - name: Ledger Entries
           caption: Ledger Entries
           image: Entries
-          shortcut: Ctrl+F7
+          shortcut: Ctrl+F5
           run_page: 5604
           run_page_filter_field: fa_no
           run_page_filter_value: "no"
@@ -147,6 +147,7 @@ page:
           run_page_filter_field: fa_no
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124

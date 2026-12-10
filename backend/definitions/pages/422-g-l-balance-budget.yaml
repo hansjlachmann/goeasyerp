@@ -46,18 +46,21 @@ page:
       promoted: true
       items:
         - name: Card
+          shortcut: Shift+F5
           caption: Card
           image: Card
           run_page: 17
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Ledger Entries
+          shortcut: Ctrl+F5
           caption: Ledger Entries
           image: Entries
           run_page: 20
           run_page_filter_field: gl_account_no
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124
@@ -65,6 +68,7 @@ page:
             - {field: table_name, const: "0"}   # G/L Account
             - {field: "no", value: "no"}
         - name: Extended Texts
+          shortcut: Alt+Shift+I
           caption: Extended Texts
           image: Document
           run_page: 391
@@ -72,18 +76,21 @@ page:
             - {field: table_name, const: "1"}   # G/L Account
             - {field: "no", value: "no"}
         - name: Balance/Budget
+          shortcut: Alt+A
           caption: Balance/Budget
           image: Statistics
           run_page: 154
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Balance by Dim. 1/2
+          shortcut: Alt+L
           caption: Balance by Dim. 1/2
           image: Statistics
           run_page: 412
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Account Balance
+          shortcut: Alt+C
           caption: Account Balance
           image: Statistics
           run_page: 415

@@ -88,6 +88,7 @@ page:
       enabled: true
 
     - name: Exch. Rates
+      shortcut: Alt+R
       caption: Exch. Rates
       image: Calculate
       promoted: true

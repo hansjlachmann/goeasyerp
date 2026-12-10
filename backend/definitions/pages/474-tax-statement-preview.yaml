@@ -45,6 +45,7 @@ page:
 
   actions:
     - name: Find
+      shortcut: Alt+I
       caption: Find
       image: Search
       promoted: true

@@ -87,6 +87,7 @@ page:
 
     # the statement's amounts for a period (page 474)
     - name: Preview
+      shortcut: Alt+P
       caption: Preview
       image: Search
       promoted: true
@@ -99,12 +100,14 @@ page:
 
     # the printed statement (report 12): period, entries, whole numbers
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
       run_object: report:12
 
     - name: Calc. and Post Tax Settlement
+      shortcut: Alt+C
       caption: Calc. and Post Tax Settlement
       image: Post
       promoted: true

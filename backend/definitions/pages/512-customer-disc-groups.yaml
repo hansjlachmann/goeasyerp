@@ -39,6 +39,7 @@ page:
       enabled: true
 
     - name: Cust./Item Discounts
+      shortcut: Alt+C
       caption: Cust./Item Discounts
       image: Lines
       promoted: true
@@ -47,6 +48,7 @@ page:
       run_page_filter_value: code
 
     - name: Discount Overview
+      shortcut: Alt+O
       caption: Discount Overview
       image: Statistics
       promoted: true

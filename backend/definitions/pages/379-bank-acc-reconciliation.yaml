@@ -90,6 +90,7 @@ page:
 
     # what posting would refuse (Report Selections B.Recon.Test: report 1408)
     - name: Test Report
+      shortcut: Alt+Shift+T
       caption: Test Report
       image: Print
       promoted: true

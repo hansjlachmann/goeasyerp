@@ -20,7 +20,6 @@ func init() {
 	gtables.RegisterJobQueueEntryLogic(jobQueueEntryLogic{})
 	// Functions pages call with the current line (run_object: table:Job_Queue_Entry.<name>)
 	functions.Register("table", gtables.JobQueueEntryTableName, "ShowLineNo", functions.For(jobQueueEntryLogic{}.ShowLineNo))
-	functions.Register("table", gtables.JobQueueEntryTableName, "Test", functions.For(jobQueueEntryLogic{}.Test))
 	functions.Register("table", gtables.JobQueueEntryTableName, "ShowLine", functions.ForArgs(jobQueueEntryLogic{}.ShowLine, "int"))
 	// Show Printout on the log: a scheduled report's PDF (preview, print or download)
 	functions.Register("table", gtables.JobQueueEntryTableName, "ShowPrintout", functions.For(JobQueueEntryShowPrintout), functions.WithDialog())
@@ -55,13 +54,6 @@ func (jobQueueEntryLogic) ShowLine(rec *gtables.JobQueueEntry, args functions.Ar
 	}
 	text := i18n.GetInstance().Message("JOBQUEUEENTRY_SHOW_FIELD", language)
 	return system.Message(text, rec.GetFieldCaption(field, language), value), nil
-}
-
-// Test shows a simple message (button "TEST" on the Job Queue Entries page: a plain action
-// button calling a page function)
-func (jobQueueEntryLogic) Test(rec *gtables.JobQueueEntry) (fcodeunits.Result, error) {
-	text := i18n.GetInstance().Message("JOBQUEUEENTRY_TEST", fcodeunits.CurrentLanguage())
-	return system.Message(text, rec.Entry_no), nil
 }
 
 // ShowLineNo shows the number of the current line in a message (menu item "Test Line 1" on

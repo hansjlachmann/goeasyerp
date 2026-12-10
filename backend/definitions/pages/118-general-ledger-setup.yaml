@@ -61,6 +61,7 @@ page:
     # the Additional Reporting Currency is changed by report 86 (it recalculates the posted
     # entries in the new currency)
     - name: Change Add. Reporting Currency
+      shortcut: Alt+C
       caption: Change Add. Reporting Currency
       image: Calculate
       promoted: true

@@ -70,6 +70,7 @@ page:
       enabled: true
 
     - name: Reset to Default
+      shortcut: Alt+R
       caption: Reset to Default
       image: Undo
       promoted: true

@@ -37,6 +37,7 @@ page:
       promoted: true
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true

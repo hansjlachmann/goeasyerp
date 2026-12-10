@@ -35,6 +35,7 @@ page:
       promoted: true
 
     - name: Item/Cust. Discounts
+      shortcut: Alt+I
       caption: Item/Cust. Discounts
       image: Lines
       promoted: true
@@ -43,6 +44,7 @@ page:
       run_page_filter_value: code
 
     - name: Discount Overview
+      shortcut: Alt+O
       caption: Discount Overview
       image: Statistics
       promoted: true

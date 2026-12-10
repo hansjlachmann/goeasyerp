@@ -35,17 +35,20 @@ page:
   actions:
     # the token is shown once, in the routine's message
     - name: Create API Token
+      shortcut: Alt+C
       caption: Create API Token
       image: New
       promoted: true
       run_object: codeunit:910
     - name: Revoke API Token
+      shortcut: Alt+R
       caption: Revoke API Token
       image: Cancel
       promoted: true
       run_object: table:API_Token.Revoke
     # the addresses an integration calls with a token (page 919)
     - name: API Endpoints
+      shortcut: Alt+A
       caption: API Endpoints
       image: Info
       promoted: true

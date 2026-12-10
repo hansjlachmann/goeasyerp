@@ -66,6 +66,7 @@ page:
 
     # A component that is a bill of materials itself becomes its own components (codeunit 51)
     - name: Explode BOM
+      shortcut: Alt+X
       caption: Explode BOM
       image: Rows
       promoted: true

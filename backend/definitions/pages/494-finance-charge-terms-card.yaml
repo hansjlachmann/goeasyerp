@@ -61,6 +61,7 @@ page:
       enabled: true
 
     - name: Texts
+      shortcut: Alt+X
       caption: Texts
       image: Document
       promoted: true

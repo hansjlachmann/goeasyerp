@@ -46,6 +46,7 @@ page:
       enabled: true
 
     - name: Setup
+      shortcut: Alt+U
       caption: Setup
       image: Setup
       promoted: true

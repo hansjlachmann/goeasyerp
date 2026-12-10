@@ -53,6 +53,7 @@ page:
       promoted: true
 
     - name: Create Reminders
+      shortcut: Alt+C
       caption: Create Reminders
       image: Calculate
       promoted: true
@@ -77,6 +78,7 @@ page:
       items:
         # what issuing would refuse (codeunit 228: Report Selections Rem.Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: "table:Reminder_Header.TestReport"
@@ -99,6 +101,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 442
@@ -106,6 +109,7 @@ page:
             - {field: type, const: "0"}
             - {field: "no", value: "no"}
         - name: Customer
+          shortcut: Shift+F5
           caption: Customer
           image: Customer
           run_page: 21

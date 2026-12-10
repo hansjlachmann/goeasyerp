@@ -37,13 +37,14 @@ page:
     - name: Entries
       caption: Entries
       image: Entries
-      shortcut: Ctrl+F7
+      shortcut: Alt+U
       promoted: true
       run_page: 120
       run_page_filter_field: budget_name
       run_page_filter_value: name
 
     - name: Copy Budget
+      shortcut: Alt+C
       caption: Copy Budget
       image: Copy
       promoted: true

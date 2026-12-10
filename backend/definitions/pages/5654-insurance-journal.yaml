@@ -115,6 +115,7 @@ page:
       items:
         # what posting the batch would refuse, per line (report 5622)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: report:5622

@@ -52,6 +52,7 @@ page:
       enabled: true
 
     - name: Beginning Text
+      shortcut: Alt+G
       caption: Beginning Text
       image: Edit
       promoted: true
@@ -63,6 +64,7 @@ page:
         - {field: position, const: "0"}
 
     - name: Ending Text
+      shortcut: Alt+I
       caption: Ending Text
       image: Edit
       promoted: true
@@ -74,6 +76,7 @@ page:
         - {field: position, const: "1"}
 
     - name: Currencies
+      shortcut: Alt+C
       caption: Currencies
       image: Calculate
       promoted: true

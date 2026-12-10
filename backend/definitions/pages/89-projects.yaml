@@ -65,6 +65,7 @@ page:
       promoted: true
       items:
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124
@@ -79,6 +80,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Ledger Entries
+          shortcut: Ctrl+F5
           caption: Ledger Entries
           image: Entries
           run_page: 92
@@ -98,12 +100,14 @@ page:
           run_page_params:
             project: "no"
         - name: Budget Entries
+          shortcut: Alt+U
           caption: Budget Entries
           image: Entries
           run_page: 220
           run_page_filter_field: project_no
           run_page_filter_value: "no"
         - name: Quantity Allocated
+          shortcut: Alt+Q
           caption: Quantity Allocated
           image: Calendar
           run_page: 215
@@ -119,6 +123,7 @@ page:
           image: Calendar
           run_page: 228
         - name: Resource Availability
+          shortcut: Alt+R
           caption: Resource Availability
           image: Calendar
           run_page: 225
@@ -128,6 +133,7 @@ page:
           run_page: 226
 
     - name: Prices
+      shortcut: Alt+P
       caption: Prices
       image: Calculate
       promoted: true

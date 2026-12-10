@@ -40,6 +40,7 @@ page:
 
     # The role's permissions (table data, codeunits, reports); new lines get the role
     - name: Permissions
+      shortcut: Alt+P
       caption: Permissions
       image: Setup
       promoted: true

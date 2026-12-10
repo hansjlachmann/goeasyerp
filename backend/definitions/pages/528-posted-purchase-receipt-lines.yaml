@@ -72,5 +72,5 @@ page:
         - name: Show Document
           caption: Show Document
           image: Document
-          shortcut: Shift+F5
+          shortcut: Shift+F7
           run_object: table:Purch_Rcpt_Line.ShowDocument

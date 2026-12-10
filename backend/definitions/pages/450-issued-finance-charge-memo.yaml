@@ -66,18 +66,21 @@ page:
       run_page: 452
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
       run_object: table:Issued_Fin_Charge_Memo_Header.PrintRecords
 
     - name: Send by E-mail
+      shortcut: Alt+L
       caption: Send by E-mail
       image: Email
       promoted: true
       run_object: table:Issued_Fin_Charge_Memo_Header.EmailRecords
 
     - name: Sent E-mails
+      shortcut: Alt+Shift+L
       caption: Sent E-mails
       image: History
       run_page: 927
@@ -95,6 +98,7 @@ page:
       run_page_filter_value: customer_no
 
     - name: Comments
+      shortcut: Alt+M
       caption: Comments
       image: Document
       promoted: true

@@ -40,11 +40,13 @@ page:
 
   actions:
     - name: Download
+      shortcut: Alt+O
       caption: Download
       image: Export
       promoted: true
       file_url: /api/attachments/{entry_no}/download
     - name: Preview
+      shortcut: Alt+P
       caption: Preview
       image: Search
       promoted: true

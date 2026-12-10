@@ -41,5 +41,6 @@ page:
           caption: Item Ledger
           run_object: table:BOM_Register.ShowItemLedger
         - name: Resource Ledger
+          shortcut: Alt+R
           caption: Resource Ledger
           run_object: table:BOM_Register.ShowResLedger

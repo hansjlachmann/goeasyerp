@@ -161,6 +161,7 @@ page:
       items:
         # what posting the batch would refuse, per line (report 702 Inventory Posting - Test)
         - name: Test Report
+          shortcut: Alt+Shift+T
           caption: Test Report
           image: Print
           run_object: report:702
@@ -185,6 +186,7 @@ page:
 
     # The batch as a counting sheet (report 722 Phys. Inventory List, the journal as its context)
     - name: Phys. Inventory List
+      shortcut: Alt+P
       caption: Phys. Inventory List
       image: Print
       run_object: report:722
@@ -192,12 +194,14 @@ page:
 
     # Fill the batch with the items' quantities on inventory (report 790, the journal as its context)
     - name: Calculate Inventory
+      shortcut: Alt+C
       caption: Calculate Inventory
       image: Calculate
       run_object: report:790
       promoted: true
 
     - name: Reserve
+      shortcut: Alt+R
       caption: Reserve
       image: Lines
       promoted: true

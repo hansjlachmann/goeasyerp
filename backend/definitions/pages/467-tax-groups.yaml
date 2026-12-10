@@ -39,6 +39,7 @@ page:
       enabled: true
 
     - name: Details
+      shortcut: Alt+A
       caption: Details
       image: Lines
       promoted: true

@@ -41,6 +41,7 @@ page:
 
     # the template's statements (page 320)
     - name: Statement Names
+      shortcut: Alt+A
       caption: Statement Names
       image: List
       promoted: true

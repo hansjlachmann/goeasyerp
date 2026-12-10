@@ -188,11 +188,13 @@ page:
           image: Calculate
           run_object: report:699
         - name: Make Orders
+          shortcut: Alt+M
           caption: Make Orders
           image: Document
           run_object: report:493
         # Reservations of the line: the Reservation page (the sources it can reserve from) and its entries
         - name: Reserve
+          shortcut: Alt+R
           caption: Reserve
           image: Lines
           run_object: table:Requisition_Line.ShowReservation

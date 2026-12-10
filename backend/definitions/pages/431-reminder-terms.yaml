@@ -48,6 +48,7 @@ page:
       enabled: true
 
     - name: Levels
+      shortcut: Alt+L
       caption: Levels
       image: List
       promoted: true

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { assignMnemonics, menuShortcut, takenMenuLetters } from '#lib/utils/mnemonics.js';
 	import { fillerRowCount, roomBelowRows } from '#lib/utils/fillerRows.js';
 	import { fileActionPath, openFile } from '#lib/utils/fileAction.js';
 	import { rootFontScale, scaledWidth, watchRootLayout } from '#lib/utils/fontScale.js';
@@ -964,6 +965,23 @@
 			return hidden.length > 0 ? { name: '__more_actions', caption: t(LIST.MORE_ACTIONS), image: 'Run', items: hidden } : null;
 		})()
 	);
+
+	// The action bar's menu buttons (then the Actions menu) and their underlined letters:
+	// Alt+Shift+letter opens one (utils/mnemonics.ts); a letter an action's key uses is left out
+	const barMenus = $derived<Action[]>([
+		...(page?.page?.actions ?? []).filter((a) => a.promoted && a.items?.length),
+		...(moreActions ? [moreActions] : [])
+	]);
+	const menuLetters = $derived(
+		assignMnemonics(
+			barMenus.map((m) => m.caption),
+			takenMenuLetters(allActions().map((a) => a.shortcut))
+		)
+	);
+	const menuRefs: Record<string, { openMenu: () => void } | undefined> = $state({});
+	function menuLetter(action: Action) {
+		return menuLetters[barMenus.indexOf(action)] ?? null;
+	}
 
 	// ---- The row menu (right-click on a row, Shift+F10, the context menu key) ----
 	// Every action of the page, as on the action bar (menu buttons as sub-menus), for the
@@ -2759,6 +2777,11 @@
 				map[normalizedShortcut] = () => handleAction(action.name);
 			}
 		});
+		// Alt+Shift+letter opens a menu button (its underlined letter)
+		barMenus.forEach((menu, i) => {
+			const letter = menuLetters[i];
+			if (letter && menu.enabled !== false) map[menuShortcut(letter)] = () => menuRefs[menu.name]?.openMenu();
+		});
 
 		// Add navigation shortcuts only when in navigation mode
 		if (isNavigation) {
@@ -3537,7 +3560,9 @@
 					{#if action.items}
 						<!-- A menu button: its items need a record when they run something -->
 						<ActionMenu
+							bind:this={menuRefs[action.name]}
 							{action}
+							mnemonic={menuLetter(action)}
 							itemDisabled={menuItemDisabled}
 							onselect={handleMenuItem}
 						/>
@@ -3554,7 +3579,7 @@
 				{/each}
 				{#if moreActions}
 					<!-- The actions without a button of their own -->
-					<ActionMenu action={moreActions} itemDisabled={entryDisabled} onselect={runEntry} />
+					<ActionMenu bind:this={menuRefs[moreActions.name]} action={moreActions} mnemonic={menuLetter(moreActions)} itemDisabled={entryDisabled} onselect={runEntry} />
 				{/if}
 
 		{/snippet}

@@ -76,6 +76,7 @@ page:
           shortcut: Shift+F5
           run_object: table:Requisition_Line.ShowEntireWorksheet
         - name: Reservation Entries
+          shortcut: Alt+R
           caption: Reservation Entries
           image: Entries
           run_object: table:Requisition_Line.ShowReservationEntries

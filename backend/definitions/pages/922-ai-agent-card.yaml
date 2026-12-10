@@ -128,6 +128,7 @@ page:
 
     # connects, logs in and opens the inbox; no e-mail is read
     - name: Test Mailbox
+      shortcut: Alt+M
       caption: Test Mailbox
       image: Email
       promoted: true
@@ -135,6 +136,7 @@ page:
 
     # the Job Queue entries of routine 911 for this agent; a new one is filled in
     - name: Schedule
+      shortcut: Alt+C
       caption: Schedule
       image: Calendar
       promoted: true
@@ -147,7 +149,7 @@ page:
     - name: Runs
       caption: Runs
       image: History
-      shortcut: Ctrl+F7
+      shortcut: Ctrl+F5
       promoted: true
       run_page: 925
       run_page_filter_field: agent_user_id

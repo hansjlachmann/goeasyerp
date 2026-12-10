@@ -38,6 +38,7 @@ page:
       promoted: true
 
     - name: Batches
+      shortcut: Alt+A
       caption: Batches
       image: Lines
       promoted: true

@@ -27,6 +27,7 @@ page:
   actions:
     # the keys of the deleted records as a file (to find them in a backup)
     - name: Export Keys
+      shortcut: Alt+K
       caption: Export Keys
       image: Export
       promoted: true

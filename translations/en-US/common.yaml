@@ -337,7 +337,6 @@ common:
     audit_report: "Audit Report"
     app_build_setup: "App Build Setup"
     main_menu_text: "Main Menu Text"
-    test: "TEST"
     test_line_1: "Test Line 1"
     test_line_2: "Test Line 2"
     job_queue: "Job Queue"

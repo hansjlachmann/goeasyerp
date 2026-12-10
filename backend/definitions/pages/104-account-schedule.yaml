@@ -66,18 +66,21 @@ page:
 
     # G/L accounts of a filter as lines, before the current line (classic Insert Accounts)
     - name: Insert Accounts
+      shortcut: Alt+I
       caption: Insert Accounts
       image: Rows
       promoted: true
       run_object: report:900
 
     - name: Set Up Column Layouts
+      shortcut: Alt+U
       caption: Set Up Column Layouts
       image: Setup
       promoted: true
       run_page: 489
 
     - name: Overview
+      shortcut: Alt+O
       caption: Overview
       image: Statistics
       promoted: true
@@ -86,6 +89,7 @@ page:
       run_page_filter_value: schedule_name
 
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true

@@ -27,6 +27,7 @@ page:
   actions:
     # The entries the posting wrote (codeunit 5655 Insurance Reg.-Show Ledger)
     - name: Coverage Ledger
+      shortcut: Alt+C
       caption: Coverage Ledger
       image: Entries
       promoted: true

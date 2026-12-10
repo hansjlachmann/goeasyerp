@@ -100,6 +100,7 @@ page:
 
     # The entry that closed the entry and the entries it closed (forms 61/62)
     - name: Applied Entries
+      shortcut: Alt+A
       caption: Applied Entries
       image: Navigate
       promoted: true

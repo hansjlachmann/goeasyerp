@@ -80,7 +80,7 @@ page:
     - name: Coverage Ledger Entries
       caption: Coverage Ledger Entries
       image: Entries
-      shortcut: Ctrl+F7
+      shortcut: Ctrl+F5
       promoted: true
       run_page: 5647
       run_page_filter_field: insurance_no
@@ -96,12 +96,14 @@ page:
       run_page_filter_value: "no"
 
     - name: Total Value Insured per FA
+      shortcut: Alt+I
       caption: Total Value Insured per FA
       image: Statistics
       promoted: true
       run_page: 5622
 
     - name: Comments
+      shortcut: Alt+M
       caption: Comments
       image: Document
       promoted: true

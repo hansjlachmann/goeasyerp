@@ -36,18 +36,21 @@ page:
 
   actions:
     - name: Print
+      shortcut: Ctrl+P
       caption: Print
       image: Print
       promoted: true
       run_object: table:Issued_Reminder_Header.PrintRecords
 
     - name: Send by E-mail
+      shortcut: Alt+L
       caption: Send by E-mail
       image: Email
       promoted: true
       run_object: table:Issued_Reminder_Header.EmailRecords
 
     - name: Sent E-mails
+      shortcut: Alt+Shift+L
       caption: Sent E-mails
       image: History
       run_page: 927
@@ -78,6 +81,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 442
@@ -85,6 +89,7 @@ page:
             - {field: type, const: "1"}
             - {field: "no", value: "no"}
         - name: Customer
+          shortcut: Shift+F5
           caption: Customer
           image: Customer
           run_page: 21

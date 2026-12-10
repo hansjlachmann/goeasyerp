@@ -127,12 +127,14 @@ page:
 
     # the batch's period's item entries with other EU countries as lines (report 594)
     - name: Get Entries
+      shortcut: Alt+G
       caption: Get Entries
       image: Import
       promoted: true
       run_object: report:594
 
     - name: Checklist Report
+      shortcut: Alt+C
       caption: Checklist Report
       image: Print
       promoted: true
@@ -140,6 +142,7 @@ page:
 
     # the declaration of one type as a printed form (report 501)
     - name: Form
+      shortcut: Alt+O
       caption: Form
       image: Print
       promoted: true
@@ -147,6 +150,7 @@ page:
 
     # the declaration as a file (report 593); the batch is then Reported
     - name: Make Diskette
+      shortcut: Alt+M
       caption: Make Diskette
       image: Export
       promoted: true

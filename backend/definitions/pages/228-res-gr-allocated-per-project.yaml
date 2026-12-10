@@ -30,6 +30,7 @@ page:
               promoted: true
               items:
                 - name: Card
+                  shortcut: Shift+F5
                   caption: Card
                   image: Card
                   run_page: 88
@@ -43,6 +44,7 @@ page:
                   run_page_filter_field: "no"
                   run_page_filter_value: "no"
                 - name: Comments
+                  shortcut: Alt+M
                   caption: Comments
                   image: Document
                   run_page: 124
@@ -50,6 +52,7 @@ page:
                     - {field: table_name, const: "5"}   # Project
                     - {field: "no", value: "no"}
                 - name: Ledger Entries
+                  shortcut: Ctrl+F5
                   caption: Ledger Entries
                   image: Entries
                   run_page: 92
@@ -78,6 +81,7 @@ page:
   # the card's resource group: its availability and prices
   actions:
     - name: Res. Group Availability
+      shortcut: Alt+R
       caption: Res. Group Availability
       image: Calendar
       promoted: true
@@ -86,6 +90,7 @@ page:
       run_page_filter_value: "no"
 
     - name: Prices
+      shortcut: Alt+P
       caption: Prices
       image: Calculate
       promoted: true

@@ -40,6 +40,7 @@ page:
 
     # the location's bins
     - name: Bins
+      shortcut: Alt+I
       caption: Bins
       image: Rows
       promoted: true

@@ -68,6 +68,7 @@ page:
           shortcut: Shift+F5
           run_object: table:BOM_Journal_Line.ShowEntireBatch
         - name: Reservation Entries
+          shortcut: Alt+R
           caption: Reservation Entries
           image: Entries
           run_object: table:BOM_Journal_Line.ShowReservationEntries

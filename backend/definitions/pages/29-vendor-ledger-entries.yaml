@@ -72,6 +72,7 @@ page:
 
     # Undo the entry's latest application (the application register, table 905)
     - name: Unapply Entries
+      shortcut: Alt+U
       caption: Unapply Entries
       image: Undo
       promoted: true
@@ -79,6 +80,7 @@ page:
 
     # The applications of the entry (applied and unapplied)
     - name: Applications
+      shortcut: Alt+P
       caption: Applications
       image: History
       promoted: true
@@ -91,6 +93,7 @@ page:
 
     # The entry that closed the entry and the entries it closed (forms 61/62)
     - name: Applied Entries
+      shortcut: Alt+A
       caption: Applied Entries
       image: Navigate
       promoted: true
@@ -98,6 +101,7 @@ page:
 
     # Report 411 Vendor - Payment Receipt for the payment under the cursor (ContextTable)
     - name: Payment Receipt
+      shortcut: Alt+Y
       caption: Payment Receipt
       image: Print
       run_object: report:411

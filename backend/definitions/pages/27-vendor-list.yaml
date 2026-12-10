@@ -99,12 +99,14 @@ page:
       promoted: true
       items:
         - name: Ledger Entries
+          shortcut: Ctrl+F5
           caption: Ledger Entries
           image: Entries
           run_page: 29
           run_page_filter_field: vendor_no
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124

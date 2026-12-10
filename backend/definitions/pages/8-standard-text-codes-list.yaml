@@ -39,6 +39,7 @@ page:
       enabled: true
 
     - name: Extended Texts
+      shortcut: Alt+Shift+I
       caption: Extended Texts
       image: Document
       promoted: true

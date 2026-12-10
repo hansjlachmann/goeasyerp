@@ -104,13 +104,14 @@ page:
     - name: Ledger Entries
       caption: Ledger Entries
       image: Entries
-      shortcut: Ctrl+F7
+      shortcut: Ctrl+F5
       promoted: true
       run_page: 20
       run_page_filter_field: gl_account_no
       run_page_filter_value: no
 
     - name: Balance/Budget
+      shortcut: Alt+A
       caption: Balance/Budget
       image: Statistics
       promoted: true
@@ -119,6 +120,7 @@ page:
       run_page_filter_value: "no"
 
     - name: Comments
+      shortcut: Alt+M
       caption: Comments
       image: Document
       promoted: true
@@ -128,6 +130,7 @@ page:
         - {field: "no", value: "no"}
 
     - name: Extended Texts
+      shortcut: Alt+Shift+I
       caption: Extended Texts
       image: Document
       promoted: true
@@ -164,6 +167,7 @@ page:
           run_page: 414
 
     - name: Account Balance
+      shortcut: Alt+C
       caption: Account Balance
       image: Calendar
       promoted: true
@@ -172,6 +176,7 @@ page:
       run_page_filter_value: "no"
 
     - name: Balance by Dim. 1/2
+      shortcut: Alt+L
       caption: Balance by Dim. 1/2
       image: Statistics
       promoted: true
@@ -180,6 +185,7 @@ page:
       run_page_filter_value: "no"
 
     - name: Receivables-Payables
+      shortcut: Alt+R
       caption: Receivables-Payables
       image: Statistics
       promoted: true

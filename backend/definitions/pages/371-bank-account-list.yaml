@@ -98,11 +98,12 @@ page:
         - name: Ledger Entries
           caption: Ledger Entries
           image: Entries
-          shortcut: Ctrl+F7
+          shortcut: Ctrl+F5
           run_page: 372
           run_page_filter_field: bank_account_no
           run_page_filter_value: "no"
         - name: Check Ledger Entries
+          shortcut: Alt+C
           caption: Check Ledger Entries
           image: Entries
           run_page: 374
@@ -122,6 +123,7 @@ page:
           run_page_filter_field: "no"
           run_page_filter_value: "no"
         - name: Comments
+          shortcut: Alt+M
           caption: Comments
           image: Document
           run_page: 124

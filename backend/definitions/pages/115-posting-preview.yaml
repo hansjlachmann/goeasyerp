@@ -24,6 +24,7 @@ page:
 
   actions:
     - name: Show
+      shortcut: Alt+O
       caption: Show
       image: Entries
       promoted: true

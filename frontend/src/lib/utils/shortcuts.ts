@@ -22,6 +22,10 @@ function normalizeKeyName(key: string): string {
 
 // Parse keyboard event to shortcut string (e.g., "Alt+N", "F5")
 export function getShortcutKey(event: KeyboardEvent): string {
+	// A character typed with AltGr into a field is text, never a shortcut: on Windows AltGr is
+	// Ctrl+Alt, and AltGr+Q types @ with Nordic keyboards (it would run Ctrl+Alt+Q, Navigate)
+	if (typedWithAltGr(event)) return event.key;
+
 	const parts: string[] = [];
 
 	if (event.ctrlKey || event.metaKey) parts.push('Ctrl');
@@ -39,6 +43,16 @@ export function getShortcutKey(event: KeyboardEvent): string {
 	parts.push(key);
 
 	return parts.join('+');
+}
+
+// Ctrl+Alt (AltGr) gave a character other than the key's own letter, in a field that takes text
+export function typedWithAltGr(event: KeyboardEvent): boolean {
+	if (!event.ctrlKey || !event.altKey || event.key.length !== 1) return false;
+	const altGraph = typeof event.getModifierState === 'function' && event.getModifierState('AltGraph');
+	const ownLetter = /^Key[A-Z]$/.test(event.code) && event.key.toUpperCase() === event.code.slice(-1);
+	if (!altGraph && ownLetter) return false;
+	const target = event.target as HTMLElement | null;
+	return !!target && (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable);
 }
 
 // Normalize a shortcut string from page definitions

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { assignMnemonics, menuShortcut, takenMenuLetters } from '#lib/utils/mnemonics.js';
 	import { untrack } from 'svelte';
 	import Modal from '../Modal.svelte';
 	import { pageNavigator } from '#lib/utils/pageNavigator.js';
@@ -470,6 +471,23 @@
 		})()
 	);
 
+	// The action bar's menu buttons (then the Actions menu) and their underlined letters:
+	// Alt+Shift+letter opens one (utils/mnemonics.ts); a letter an action's key uses is left out
+	const barMenus = $derived<Action[]>([
+		...(page?.page?.actions ?? []).filter((a) => a.promoted && a.items?.length),
+		...(moreActions ? [moreActions] : [])
+	]);
+	const menuLetters = $derived(
+		assignMnemonics(
+			barMenus.map((m) => m.caption),
+			takenMenuLetters(allActions().map((a) => a.shortcut))
+		)
+	);
+	const menuRefs: Record<string, { openMenu: () => void } | undefined> = $state({});
+	function menuLetter(action: Action) {
+		return menuLetters[barMenus.indexOf(action)] ?? null;
+	}
+
 	function runCardAction(action: Action) {
 		if (isBackToList(action)) {
 			// Over the list (modal card): close the card; a card page: open the list on this
@@ -517,6 +535,11 @@
 				if (onbacktolist && normalizedShortcut === 'Escape') return;
 				map[normalizedShortcut] = () => runCardAction(action);
 			}
+		});
+		// Alt+Shift+letter opens a menu button (its underlined letter)
+		barMenus.forEach((menu, i) => {
+			const letter = menuLetters[i];
+			if (letter && menu.enabled !== false) map[menuShortcut(letter)] = () => menuRefs[menu.name]?.openMenu();
 		});
 
 		// Add navigation shortcuts if enabled
@@ -886,7 +909,7 @@
 		{#snippet leftActions()}
 			{#each page.page.actions?.filter((a) => a.promoted) || [] as action}
 				{#if action.items}
-					<ActionMenu {action} itemDisabled={(item) => !!item.run_object && checkIsNewRecord()} onselect={runCardAction} />
+					<ActionMenu bind:this={menuRefs[action.name]} {action} mnemonic={menuLetter(action)} itemDisabled={(item) => !!item.run_object && checkIsNewRecord()} onselect={runCardAction} />
 				{:else}
 					<ActionButton
 						caption={action.caption}
@@ -902,7 +925,9 @@
 			{#if moreActions}
 				<!-- The actions without a button of their own -->
 				<ActionMenu
+					bind:this={menuRefs[moreActions.name]}
 					action={moreActions}
+					mnemonic={menuLetter(moreActions)}
 					itemDisabled={(item) => !moreActions.items?.includes(item) && !!item.run_object && checkIsNewRecord()}
 					onselect={runCardAction}
 				/>
