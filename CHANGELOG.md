@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.219](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.218...v0.1.219) (2026-12-10)
+
+
+### Features
+
+* shortcut keys shown the macOS way (⌘P, ⌥⇧T) with My Settings' Shortcut Keys ([7223e4c](https://github.com/hansjlachmann/goeasyerp/commit/7223e4ca7d829ce44f79cf42d4bb8ad272f9b87e))
+* table and page extensions name the object they extend (extends_table: Customer, extends: Customer Card) ([478ad83](https://github.com/hansjlachmann/goeasyerp/commit/478ad833449dbabd34346370c21348355dae0a98))
+
 ## [0.1.218](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.217...v0.1.218) (2026-12-10)
 
 
