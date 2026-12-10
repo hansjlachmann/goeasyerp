@@ -161,9 +161,19 @@ test("Tab, wrap-around, section toggle and focus guard on a Sales Order card", a
     await expect.poll(async () => (await active(page)).id).toBe(id);
   });
 
-  await test.step("a click elsewhere is not overruled", async () => {
+  await test.step("a click on an empty area keeps the cursor in the field", async () => {
+    // utils/focusKeeper.ts: an area that cannot hold the cursor does not take it away
     const id = await focusField(page, 2);
     await page.mouse.click(5, 300);
+    await page.waitForTimeout(300);
+    const a = await active(page);
+    expect(a.where).toBe("card");
+    expect(a.id).toBe(id);
+  });
+
+  await test.step("a click on the lines is not overruled", async () => {
+    const id = await focusField(page, 2);
+    await page.locator(".subpage-part tbody tr").first().click();
     await page.waitForTimeout(300);
     const a = await active(page);
     expect(a.where !== "card" || a.id !== id).toBe(true);

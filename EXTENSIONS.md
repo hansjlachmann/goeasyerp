@@ -160,6 +160,7 @@ layout:
         width: 100
 actions:
   - name: Loyalty Tiers         # a button, after (or before:) an action
+    shortcut: Alt+Y             # every button needs one (see below)
     after: Sales
     promoted: true
     run_page: 50000
@@ -176,6 +177,13 @@ actions:
 | Something with the `source` or `name` of an existing one | Refused: an app adds, it never replaces |
 | Unknown keys in an extension file, an anchor that does not exist | Refused, naming it |
 | Everything added | Marked with the app (`app: <id>`): left out while the app is disabled |
+
+**Keyboard shortcuts.** Every action an app adds that is not a menu button needs a `shortcut:`
+(a menu item may have one); the build's test refuses the app otherwise. Write it as
+`Ctrl+Alt+Shift+Key`, in that order; it must not be used by another action of the page, an
+action with the same name has the same key on every page, and the keys the browsers or the pages
+keep are refused (Ctrl+F7 the list's filter pane, Alt+D/E/F/V/S/B/T/H, F1, F3, F5, F6, F10, F12 …).
+Free keys are usually an Alt+letter or an F-key with Shift, Ctrl or Alt.
 
 ## 6. The main menu — menus/<file>.extend.yaml
 

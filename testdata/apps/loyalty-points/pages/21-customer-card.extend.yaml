@@ -17,6 +17,7 @@ layout:
 actions:
   - name: Loyalty Tiers
     caption: Loyalty Tiers
+    shortcut: Alt+Y
     in: Customer
     after: Statistics
     run_page: 50000

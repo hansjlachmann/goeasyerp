@@ -9,6 +9,7 @@ layout:
 actions:
   - name: Loyalty Tiers
     caption: Loyalty Tiers
+    shortcut: Alt+Y
     after: Sales
     promoted: true
     run_page: 50000
