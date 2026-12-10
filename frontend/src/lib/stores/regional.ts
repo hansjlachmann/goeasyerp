@@ -6,6 +6,7 @@ import { writable, derived, get } from 'svelte/store';
 import { browser } from '$app/env';
 import { api, type MySettings } from '#lib/services/api.js';
 import { setRegional, setRegionalLanguage } from '#lib/utils/regional.js';
+import { setShortcutKeys } from '#lib/utils/shortcutDisplay.svelte.js';
 import { currentLanguage } from './session';
 
 const cacheKey = 'regional-cache';
@@ -30,9 +31,10 @@ function adopt(s: MySettings) {
 	const before = get(regional);
 	regional.set(s);
 	setRegional(s);
+	setShortcutKeys(s.shortcut_keys);
 	if (browser) {
 		try {
-			localStorage.setItem(cacheKey, JSON.stringify({ date_format: s.date_format, number_format: s.number_format, show_tips: s.show_tips }));
+			localStorage.setItem(cacheKey, JSON.stringify({ date_format: s.date_format, number_format: s.number_format, show_tips: s.show_tips, shortcut_keys: s.shortcut_keys }));
 		} catch {
 			// no browser storage (private window): the settings come from the server
 		}
@@ -65,5 +67,6 @@ if (browser) {
 	const c = cached();
 	regional.set(c);
 	setRegional(c);
+	setShortcutKeys(c.shortcut_keys);
 	currentLanguage.subscribe((lang) => setRegionalLanguage(lang));
 }

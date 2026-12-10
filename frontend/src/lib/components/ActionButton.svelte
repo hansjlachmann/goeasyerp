@@ -5,6 +5,7 @@
 	import type { Snippet } from 'svelte';
 	import ActionIcon from './icons/ActionIcon.svelte';
 	import { splitCaption, type Mnemonic } from '#lib/utils/mnemonics.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 
 	interface Props {
 		caption: string;
@@ -21,7 +22,8 @@
 
 	let { caption, image, shortcut, title, disabled = false, active = false, tabindex, onclick, after, mnemonic }: Props = $props();
 	const parts = $derived(splitCaption(caption, mnemonic));
-	const tooltip = $derived(title ?? (shortcut ? `${caption} (${shortcut})` : caption));
+	const shown = $derived(shortcut ? formatShortcut(shortcut) : '');
+	const tooltip = $derived(title ?? (shown ? `${caption} (${shown})` : caption));
 </script>
 
 <button
@@ -35,7 +37,7 @@
 >
 	<ActionIcon name={image} />
 	{#if caption}<span class="action-caption">{parts[0]}{#if parts[1]}<u class="mnemonic">{parts[1]}</u>{parts[2]}{/if}</span>{/if}
-	{#if shortcut}<span class="action-shortcut">{shortcut}</span>{/if}
+	{#if shown}<span class="action-shortcut">{shown}</span>{/if}
 	{@render after?.()}
 </button>
 

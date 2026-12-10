@@ -29,6 +29,7 @@
 //	OnValidate_Work_date(rec *gtables.UserPersonalization) error
 //	OnValidate_Amount_font(rec *gtables.UserPersonalization) error
 //	OnValidate_Hide_tips(rec *gtables.UserPersonalization) error
+//	OnValidate_Shortcut_keys(rec *gtables.UserPersonalization) error
 package tables
 
 import (
@@ -153,6 +154,23 @@ func (o UserPersonalizationAmount_font) IsValid() bool {
 	return o >= 0 && o < 2
 }
 
+// UserPersonalizationShortcut_keys represents the shortcut_keys option field
+type UserPersonalizationShortcut_keys int
+
+// String returns the text representation of UserPersonalizationShortcut_keys
+func (o UserPersonalizationShortcut_keys) String() string {
+	options := []string{"Automatic", "Windows and Linux", "macOS"}
+	if o >= 0 && int(o) < len(options) {
+		return options[o]
+	}
+	return ""
+}
+
+// IsValid checks if the UserPersonalizationShortcut_keys value is within valid range
+func (o UserPersonalizationShortcut_keys) IsValid() bool {
+	return o >= 0 && o < 3
+}
+
 // UserPersonalization represents Table 2000000073: User_Personalization
 // (generated from the table definition). Its business logic — the table and field
 // triggers — is in business-logic/tables, registered with RegisterUserPersonalizationLogic.
@@ -174,6 +192,7 @@ type UserPersonalization struct {
 	Work_date         types.Date                       `db:"work_date"`
 	Amount_font       UserPersonalizationAmount_font   `db:"amount_font"`
 	Hide_tips         bool                             `db:"hide_tips"`
+	Shortcut_keys     UserPersonalizationShortcut_keys `db:"shortcut_keys"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -289,6 +308,17 @@ var UserPersonalization_Amount_font = struct {
 	Monospace: 1,
 }
 
+// UserPersonalization_Shortcut_keys provides named constants for the shortcut_keys option field (FieldName.OptionValue syntax)
+var UserPersonalization_Shortcut_keys = struct {
+	Automatic       UserPersonalizationShortcut_keys
+	WindowsAndLinux UserPersonalizationShortcut_keys
+	MacOS           UserPersonalizationShortcut_keys
+}{
+	Automatic:       0,
+	WindowsAndLinux: 1,
+	MacOS:           2,
+}
+
 // ========================================
 // Field numbers (field IDs)
 // ========================================
@@ -313,6 +343,7 @@ var UserPersonalization_FieldNo = struct {
 	Work_date         int
 	Amount_font       int
 	Hide_tips         int
+	Shortcut_keys     int
 }{
 	User_id:           1,
 	Light_theme:       2,
@@ -331,6 +362,7 @@ var UserPersonalization_FieldNo = struct {
 	Work_date:         15,
 	Amount_font:       16,
 	Hide_tips:         17,
+	Shortcut_keys:     18,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -675,7 +707,8 @@ func GetUserPersonalizationTableSchema() string {
 		number_format INTEGER CHECK (number_format >= 0 AND number_format <= 4),
 		work_date TEXT,
 		amount_font INTEGER CHECK (amount_font >= 0 AND amount_font <= 1),
-		hide_tips INTEGER
+		hide_tips INTEGER,
+		shortcut_keys INTEGER CHECK (shortcut_keys >= 0 AND shortcut_keys <= 2)
 	`
 }
 
@@ -698,7 +731,8 @@ func GetUserPersonalizationPostgresTableSchema() string {
 		number_format INTEGER CHECK (number_format >= 0 AND number_format <= 4),
 		work_date TIMESTAMP,
 		amount_font INTEGER CHECK (amount_font >= 0 AND amount_font <= 1),
-		hide_tips BOOLEAN
+		hide_tips BOOLEAN,
+		shortcut_keys INTEGER CHECK (shortcut_keys >= 0 AND shortcut_keys <= 2)
 	`
 }
 
@@ -1670,6 +1704,7 @@ func (t *UserPersonalization) Init() {
 	t.Work_date = *new(types.Date)
 	t.Amount_font = 0
 	t.Hide_tips = *new(bool)
+	t.Shortcut_keys = 0
 	t.applyDefaults()
 }
 
@@ -1766,6 +1801,8 @@ func (t *UserPersonalization) fieldRef(i int) any {
 		return &t.Amount_font
 	case 16:
 		return &t.Hide_tips
+	case 17:
+		return &t.Shortcut_keys
 	}
 	return nil
 }
@@ -2020,6 +2057,21 @@ var userPersonalizationFields = &tables.TableFields{
 			Kind:    tables.KindBool,
 			Trigger: "OnValidate_Hide_tips",
 		},
+		{
+			Info: tables.FieldInfo{
+				No:         18,
+				Name:       "shortcut_keys",
+				Type:       tables.FieldTypeOption,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindOption,
+			Trigger: "OnValidate_Shortcut_keys",
+			Options: []string{"Automatic", "Windows and Linux", "macOS"},
+		},
 	},
 }
 
@@ -2057,6 +2109,7 @@ func (t *UserPersonalization) GetOptionFields() map[string][]string {
 		"date_format":   {"Language Default", "DD.MM.YY", "DD.MM.YYYY", "DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"},
 		"number_format": {"Language Default", "Comma Thousands Point Decimals", "Point Thousands Comma Decimals", "Space Thousands Comma Decimals", "Point Decimals"},
 		"amount_font":   {"Text Font", "Monospace"},
+		"shortcut_keys": {"Automatic", "Windows and Linux", "macOS"},
 	}
 }
 

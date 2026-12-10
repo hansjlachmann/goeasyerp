@@ -6,6 +6,7 @@
 	import MenuPanel from './MenuPanel.svelte';
 	import type { Action } from '#lib/types/pages.js';
 	import { menuShortcut, type Mnemonic } from '#lib/utils/mnemonics.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 	import { t, HOME } from '#lib/services/i18n.svelte.js';
 
 	interface Props {
@@ -68,7 +69,7 @@
 		caption={action.caption}
 		image={action.image}
 		disabled={disabled || action.enabled === false}
-		title={action.denied ? t(HOME.MENU_NO_PERMISSION) : mnemonic ? `${action.caption} (${menuShortcut(mnemonic)})` : undefined}
+		title={action.denied ? t(HOME.MENU_NO_PERMISSION) : mnemonic ? `${action.caption} (${formatShortcut(menuShortcut(mnemonic))})` : undefined}
 		{mnemonic}
 		onclick={() => (open ? close() : openMenu())}
 	>

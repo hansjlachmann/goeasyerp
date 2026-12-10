@@ -13,6 +13,7 @@
 	import { onMount, tick } from 'svelte';
 	import type { MenuDefinition, MenuItem } from '#lib/types/pages.js';
 	import { t, HOME } from '#lib/services/i18n.svelte.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 	import { visibleRows, searchMenu, parentKeys, type MenuRow, type MenuSearchResult } from '#lib/utils/mainMenu.js';
 	import ObjectRunner from '../ObjectRunner.svelte';
 
@@ -226,8 +227,8 @@
 			bind:value={query}
 			class="search"
 			type="search"
-			placeholder={t(HOME.MENU_SEARCH)}
-			aria-label={t(HOME.MENU_SEARCH)}
+			placeholder={t(HOME.MENU_SEARCH, formatShortcut('Ctrl+F'))}
+			aria-label={t(HOME.MENU_SEARCH, formatShortcut('Ctrl+F'))}
 			onkeydown={handleSearchKeydown}
 		/>
 	</nav>

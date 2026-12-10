@@ -405,6 +405,7 @@ tables:
       work_date: "Work Date"
       amount_font: "Amount Font"
       hide_tips: "Hide Tips"
+      shortcut_keys: "Shortcut Keys"
 
     # Option field values
     options:
@@ -437,6 +438,10 @@ tables:
       amount_font:
         text_font: "Text Font"
         monospace: "Monospace"
+      shortcut_keys:
+        automatic: "Automatic"
+        windows_and_linux: "Windows and Linux"
+        macos: "macOS"
 
   # Theme (Table 901)
   theme:

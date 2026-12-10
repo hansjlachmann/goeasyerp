@@ -133,6 +133,16 @@ table:
       db_name: hide_tips
       caption: Hide Tips
 
+    # How keyboard shortcuts are shown (My Settings): Automatic — by the browser's platform —,
+    # or always the Windows/Linux names (Ctrl+P) or the macOS symbols (⌘P). Display only: the
+    # keys work the same everywhere (⌘ counts as Ctrl, ⌥ as Alt)
+    - name: shortcut_keys
+      no: 18
+      type: Option
+      db_name: shortcut_keys
+      caption: Shortcut Keys
+      options: ["Automatic", "Windows and Linux", "macOS"]
+
   keys:
     - name: Primary
       fields: [user_id]

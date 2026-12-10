@@ -10,6 +10,7 @@
 	import type { Action, MenuEntry } from '#lib/types/pages.js';
 	import { t, HOME } from '#lib/services/i18n.svelte.js';
 	import { assignMnemonics, splitCaption } from '#lib/utils/mnemonics.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 
 	interface Props {
 		actions: MenuEntry[];
@@ -180,7 +181,7 @@
 				<span class="menu-label"
 					><ActionIcon name={row.item.image} /><span class="truncate">{label[0]}{#if label[1]}<u class="mnemonic">{label[1]}</u>{label[2]}{/if}</span>{#if row.item.note}<span class="menu-note">{row.item.note}</span>{/if}</span
 				>
-				{#if row.item.shortcut}<span class="menu-shortcut">{row.item.shortcut}</span>{/if}
+				{#if row.item.shortcut}<span class="menu-shortcut">{formatShortcut(row.item.shortcut)}</span>{/if}
 			</button>
 		{/if}
 	{/each}

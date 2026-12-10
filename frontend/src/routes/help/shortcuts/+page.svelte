@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { t, HELP } from '#lib/services/i18n.svelte.js';
 	import { shortcutHelpSections } from '#lib/utils/shortcutHelp.js';
+	import { formatShortcut, shortcutStyle } from '#lib/utils/shortcutDisplay.svelte.js';
 
 	// Keyboard Shortcuts help, opened from the user menu as a detached window
 	// (window.open). The root layout renders it without the menu bar.
@@ -43,6 +44,10 @@
 		</button>
 	</header>
 
+	{#if shortcutStyle() === 'macos'}
+		<p class="mac-note text-sm text-gray-700 dark:text-gray-300" data-mac-note>{t(HELP.MAC_NOTE)}</p>
+	{/if}
+
 	{#each shortcutHelpSections as section (section.title)}
 		<section class="help-section">
 			<h2 class="text-base font-semibold text-blue-600 dark:text-blue-400 mb-2">{t(section.title)}</h2>
@@ -58,10 +63,10 @@
 						<tr>
 							<td class="keys-col">
 								{#each item.keys as key, i (key)}
-									{#if i > 0}<span class="key-sep">/</span>{/if}<kbd>{key}</kbd>
+									{#if i > 0}<span class="key-sep">/</span>{/if}<kbd>{formatShortcut(key)}</kbd>
 								{/each}
 							</td>
-							<td class="text-gray-700 dark:text-gray-300">{t(item.description)}</td>
+							<td class="text-gray-700 dark:text-gray-300">{t(item.description, ...(item.params ?? []).map(formatShortcut))}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -107,6 +112,10 @@
 		padding: 0.375rem 0.5rem;
 		border-bottom: 1px solid #f0f0f0;
 		vertical-align: top;
+	}
+
+	.mac-note {
+		margin: 0 0 1rem;
 	}
 
 	.keys-col {

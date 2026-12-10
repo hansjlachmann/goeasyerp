@@ -16,14 +16,16 @@ import (
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
 
-// My Settings: a user's regional settings — date format, number format, work date — and whether
-// tips are shown, kept in User_Personalization (the options by index, the API by their format text)
+// My Settings: a user's regional settings — date format, number format, work date —, whether
+// tips are shown and how shortcut keys are shown, kept in User_Personalization (the options by index, the API by their format text)
 
 // dateFormats and numberFormats: the API's names of the options (index = option number;
 // "" = the language's)
 var (
 	dateFormats   = []string{"", "dd.mm.yy", "dd.mm.yyyy", "dd/mm/yyyy", "mm/dd/yyyy", "yyyy-mm-dd"}
 	numberFormats = []string{"", "1,234.56", "1.234,56", "1 234,56", "1234.56"}
+	// shortcutKeys: how shortcuts are shown ("" = by the browser's platform)
+	shortcutKeys = []string{"", "standard", "macos"}
 )
 
 // mySettings is the body of GET/PUT /api/my-settings (PUT changes the fields sent)
@@ -32,6 +34,7 @@ type mySettings struct {
 	NumberFormat *string `json:"number_format,omitempty"`
 	WorkDate     *string `json:"work_date,omitempty"` // ISO; "" = today
 	ShowTips     *bool   `json:"show_tips,omitempty"` // tips for new users (stored as Hide Tips)
+	ShortcutKeys *string `json:"shortcut_keys,omitempty"` // "", "standard" or "macos"
 	Today        string  `json:"today,omitempty"`     // the server's date (GET)
 }
 
@@ -83,6 +86,7 @@ func settingsOf(rec *gtables.UserPersonalization) mySettings {
 		NumberFormat: str(optionName(numberFormats, int(rec.Number_format))),
 		WorkDate:     str(rec.Work_date.String()),
 		ShowTips:     &showTips,
+		ShortcutKeys: str(optionName(shortcutKeys, int(rec.Shortcut_keys))),
 		Today:        types.Today().String(),
 	}
 }
@@ -138,6 +142,13 @@ func (h *MySettingsHandler) SaveMySettings(c *fiber.Ctx) error {
 	}
 	if in.ShowTips != nil {
 		rec.Hide_tips = !*in.ShowTips
+	}
+	if in.ShortcutKeys != nil {
+		i := optionIndex(shortcutKeys, *in.ShortcutKeys)
+		if i < 0 {
+			return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.InvalidValue("shortcut_keys", *in.ShortcutKeys).Message(language)))
+		}
+		rec.Shortcut_keys = gtables.UserPersonalizationShortcut_keys(i)
 	}
 	var ok bool
 	if exists {

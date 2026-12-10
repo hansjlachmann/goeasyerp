@@ -1,6 +1,6 @@
 <script lang="ts">
-	// My Settings (user menu): the user's date format, number format and work date, and whether
-	// tips are shown. Each change
+	// My Settings (user menu): the user's date format, number format and work date, whether
+	// tips are shown and how shortcut keys are shown. Each change
 	// is saved at once (the backend keeps them per user; the work date goes back to today at the
 	// next login) and the app shows dates and numbers with them.
 	import Modal from '#lib/components/Modal.svelte';
@@ -10,6 +10,8 @@
 	import { regional, saveRegional } from '#lib/stores/regional.js';
 	import { currentLanguage } from '#lib/stores/session.js';
 	import { formatDateRegional, formatNumberText } from '#lib/utils/regional.js';
+	import { formatShortcut, platformShortcutStyle } from '#lib/utils/shortcutDisplay.svelte.js';
+	import { formatShortcutAs } from '#lib/utils/shortcuts.js';
 	import type { MySettings } from '#lib/services/api.js';
 
 	interface Props {
@@ -20,6 +22,12 @@
 	/** The formats offered ('' = the language's) */
 	const dateFormats = ['', 'dd.mm.yy', 'dd.mm.yyyy', 'dd/mm/yyyy', 'mm/dd/yyyy', 'yyyy-mm-dd'];
 	const numberFormats = ['', '1,234.56', '1.234,56', '1 234,56', '1234.56'];
+	/** How shortcuts are shown ('' = by this browser's platform), each with an example key */
+	const shortcutKeys = [
+		{ value: '', label: MYSET.SHORTCUT_KEYS_AUTOMATIC, style: platformShortcutStyle() },
+		{ value: 'standard', label: MYSET.SHORTCUT_KEYS_STANDARD, style: 'standard' as const },
+		{ value: 'macos', label: MYSET.SHORTCUT_KEYS_MACOS, style: 'macos' as const }
+	];
 
 	const settings = $derived($regional);
 	let busy = $state(false);
@@ -74,6 +82,13 @@
 				<DateInput id="my-work-date" class="work-date-input" value={settings.work_date || settings.today} onchange={(iso) => save({ work_date: iso === settings.today ? '' : iso })} />
 				<button type="button" class="today-btn" disabled={busy || isToday} onclick={() => save({ work_date: '' })}>{t(MYSET.TODAY)}</button>
 			</div>
+
+			<label for="my-shortcut-keys">{t(MYSET.SHORTCUT_KEYS)}</label>
+			<select id="my-shortcut-keys" value={settings.shortcut_keys ?? ''} disabled={busy} onchange={(e) => save({ shortcut_keys: e.currentTarget.value })}>
+				{#each shortcutKeys as k (k.value)}
+					<option value={k.value}>{t(k.label)} ({formatShortcutAs('Ctrl+Alt+Q', k.style)})</option>
+				{/each}
+			</select>
 		</div>
 		<p class="hint">{t(MYSET.WORK_DATE_HINT)}</p>
 
@@ -82,7 +97,7 @@
 			<span data-preview-date>{previewDate}</span>
 			<span data-preview-number>{previewNumber}</span>
 		</div>
-		<p class="hint">{t(MYSET.ENTRY_HINT)}</p>
+		<p class="hint">{t(MYSET.ENTRY_HINT, formatShortcut('Alt+↓'))}</p>
 
 		<label class="show-tips">
 			<input type="checkbox" checked={settings.show_tips !== false} disabled={busy} onchange={(e) => save({ show_tips: e.currentTarget.checked })} />

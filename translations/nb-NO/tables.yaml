@@ -405,6 +405,7 @@ tables:
       work_date: "Arbeidsdato"
       amount_font: "Skrift for beløp"
       hide_tips: "Skjul tips"
+      shortcut_keys: "Hurtigtaster"
 
     # Option field values
     options:
@@ -437,6 +438,10 @@ tables:
       amount_font:
         text_font: "Samme som tekst"
         monospace: "Fast bredde"
+      shortcut_keys:
+        automatic: "Automatisk"
+        windows_and_linux: "Windows og Linux"
+        macos: "macOS"
 
   # Tema (Table 901)
   theme:

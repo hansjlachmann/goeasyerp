@@ -10,6 +10,7 @@
 	import { toast } from '#lib/stores/toast.js';
 	import { confirm } from '#lib/stores/confirm.js';
 	import { t, MSG, ERR, DLG, BTN, LIST, HOME } from '#lib/services/i18n.svelte.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ModalCardPage from './ModalCardPage.svelte';
 	import PageRenderer from './PageRenderer.svelte';
@@ -3204,7 +3205,7 @@
 	function handlePasteRecords() {
 		const clip = loadClipboard();
 		if (!clip || clip.records.length === 0) {
-			toast.info(t(MSG.CLIPBOARD_EMPTY));
+			toast.info(t(MSG.CLIPBOARD_EMPTY, formatShortcut('Ctrl+C')));
 			return;
 		}
 		if (clip.table !== page.page.source_table) {
@@ -3624,7 +3625,7 @@
 					<input
 						type="text"
 						class="search-input"
-						placeholder={t(LIST.SEARCH_PLACEHOLDER)}
+						placeholder={t(LIST.SEARCH_PLACEHOLDER, formatShortcut('Ctrl+F'))}
 						bind:value={searchQuery}
 						bind:this={searchInputElement}
 						oninput={handleSearchInput}

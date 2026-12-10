@@ -11,6 +11,7 @@
 	import { createNavigationActions, canNavigatePrevious, canNavigateNext } from '#lib/utils/navigationHelpers.js';
 	import { withNavigationQuery, type NavigationQuery } from '#lib/utils/recordNavigation.js';
 	import { t, MODAL } from '#lib/services/i18n.svelte.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 
 	interface Props {
 		open?: boolean;
@@ -201,7 +202,7 @@
 				onclick={toggleFullscreen}
 				class="control-btn"
 				tabindex="-1"
-				title={`${modalSize === 'fullscreen' ? t(MODAL.EXIT_FULLSCREEN) : t(MODAL.FULLSCREEN)} (Ctrl+Shift+F12)`}
+				title={`${modalSize === 'fullscreen' ? t(MODAL.EXIT_FULLSCREEN) : t(MODAL.FULLSCREEN)} (${formatShortcut('Ctrl+Shift+F12')})`}
 				aria-label={modalSize === 'fullscreen' ? t(MODAL.EXIT_FULLSCREEN) : t(MODAL.FULLSCREEN)}
 			>
 				{#if modalSize === 'fullscreen'}

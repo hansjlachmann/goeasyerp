@@ -1,10 +1,11 @@
-// Content of the Keyboard Shortcuts help window (/help/shortcuts). Key names are shown as
-// written; titles and descriptions are translation keys (translations/{lang}/messages.yaml).
+// Content of the Keyboard Shortcuts help window (/help/shortcuts). Key names are written as in
+// the page definitions and shown in the user's style (formatShortcut: Ctrl+P, or ⌘P); titles and descriptions are translation keys (translations/{lang}/messages.yaml).
 // Keep this in step with the keyboard tables in CLAUDE.md when shortcuts change.
 
 export interface ShortcutHelpItem {
 	keys: string[]; // alternatives, e.g. ['Alt+N', 'Ctrl+Insert']
 	description: string; // translation key
+	params?: string[]; // keys named in the description (%1 …), shown in the user's style
 }
 
 export interface ShortcutHelpSection {
@@ -93,7 +94,7 @@ export const shortcutHelpSections: ShortcutHelpSection[] = [
 			{ keys: ['Ctrl+D'], description: 'HELP_LIST_DELETE' },
 			{ keys: ['Right-Click', 'Shift+F10'], description: 'HELP_LIST_ROW_MENU' },
 			{ keys: ['Ctrl+F'], description: 'HELP_LIST_SEARCH' },
-			{ keys: ['Ctrl+F7'], description: 'HELP_LIST_FILTER_PANE' },
+			{ keys: ['Ctrl+F7'], description: 'HELP_LIST_FILTER_PANE', params: ['Alt+↓'] },
 			{ keys: ['Ctrl+Alt+Q'], description: 'HELP_LIST_NAVIGATE' },
 			{ keys: ['Ctrl+Alt+F9'], description: 'HELP_PREVIEW_POSTING' },
 			{ keys: ['Shift+F11'], description: 'HELP_POST_PRINT' },

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Button from './Button.svelte';
 	import { t, HELP, MODAL } from '#lib/services/i18n.svelte.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 	import type { Snippet } from 'svelte';
 
 	interface Action {
@@ -59,7 +60,7 @@
 					<Button variant={action.variant || 'secondary'} onclick={action.onClick}>
 						{action.label}
 						{#if action.shortcut}
-							<span class="ml-2 text-xs opacity-70">({action.shortcut})</span>
+							<span class="ml-2 text-xs opacity-70">({formatShortcut(action.shortcut)})</span>
 						{/if}
 					</Button>
 				{/each}

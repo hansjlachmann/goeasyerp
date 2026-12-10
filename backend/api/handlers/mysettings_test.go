@@ -34,14 +34,17 @@ func TestMySettings(t *testing.T) {
 
 	_, out := getJSON(t, app, "/api/my-settings")
 	data, _ := out["data"].(map[string]interface{})
-	if data["date_format"] != "" || data["number_format"] != "" || data["work_date"] != "" || data["today"] != types.Today().String() {
+	if data["date_format"] != "" || data["number_format"] != "" || data["work_date"] != "" || data["shortcut_keys"] != "" || data["today"] != types.Today().String() {
 		t.Fatalf("defaults %v", data)
 	}
-	code, out := putJSON(t, app, "/api/my-settings", `{"date_format":"dd.mm.yy","number_format":"1 234,56","work_date":"2026-09-05"}`)
+	code, out := putJSON(t, app, "/api/my-settings", `{"date_format":"dd.mm.yy","number_format":"1 234,56","work_date":"2026-09-05","shortcut_keys":"macos"}`)
 	if code != 200 {
 		t.Fatalf("save: %d %v", code, out["error"])
 	}
-	for _, body := range []string{`{"date_format":"dd-mm"}`, `{"number_format":"1_234"}`, `{"work_date":"5 Sept"}`} {
+	if data, _ := out["data"].(map[string]interface{}); data["shortcut_keys"] != "macos" {
+		t.Errorf("shortcut keys %v", data["shortcut_keys"])
+	}
+	for _, body := range []string{`{"date_format":"dd-mm"}`, `{"number_format":"1_234"}`, `{"work_date":"5 Sept"}`, `{"shortcut_keys":"mac"}`} {
 		if code, _ := putJSON(t, app, "/api/my-settings", body); code != 400 {
 			t.Errorf("%s taken: %d", body, code)
 		}

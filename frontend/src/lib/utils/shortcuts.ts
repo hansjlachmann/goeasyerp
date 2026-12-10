@@ -157,3 +157,54 @@ export function createShortcutMap(actions: {
 
 	return map;
 }
+
+// --- Showing shortcuts (My Settings: Shortcut Keys; utils/shortcutDisplay.svelte.ts) ---
+
+/** standard: the names as written (Ctrl+P); macos: Apple's symbols (⌘P) */
+export type ShortcutStyle = 'standard' | 'macos';
+
+const MAC_MODIFIERS: Record<string, string> = { Ctrl: '⌘', Alt: '⌥', Shift: '⇧' };
+// Apple's order of modifier symbols: Control, Option, Shift, Command
+const MAC_ORDER = ['⌃', '⌥', '⇧', '⌘'];
+const MAC_KEYS: Record<string, string> = {
+	Enter: '↩',
+	Esc: '⎋',
+	Escape: '⎋',
+	Backspace: '⌫',
+	Delete: '⌦',
+	Del: '⌦',
+	Tab: '⇥',
+	PgUp: '⇞',
+	PageUp: '⇞',
+	PgDn: '⇟',
+	PageDown: '⇟',
+	Home: '↖',
+	End: '↘',
+	Up: '↑',
+	Down: '↓',
+	Left: '←',
+	Right: '→',
+	ArrowUp: '↑',
+	ArrowDown: '↓',
+	ArrowLeft: '←',
+	ArrowRight: '→'
+};
+
+/**
+ * A shortcut as written in the page definitions (Ctrl+Alt+Shift+Key) in a style: as written, or
+ * with the macOS symbols in Apple's order and no plus signs (Ctrl+Alt+Q → ⌥⌘Q). Words that are
+ * not keys (Click, Right-Click, 05) stay as they are.
+ */
+export function formatShortcutAs(shortcut: string, style: ShortcutStyle): string {
+	if (style !== 'macos' || !shortcut) return shortcut;
+	const parts = shortcut.split('+');
+	// "+" itself as the key (Ctrl++): the empty parts at the end
+	let key = parts.pop() ?? '';
+	if (key === '' && parts.length > 0 && parts[parts.length - 1] === '') {
+		parts.pop();
+		key = '+';
+	}
+	if (!parts.every((p) => p in MAC_MODIFIERS)) return shortcut; // not a key combination
+	const mods = parts.map((p) => MAC_MODIFIERS[p]).sort((a, b) => MAC_ORDER.indexOf(a) - MAC_ORDER.indexOf(b));
+	return mods.join('') + (MAC_KEYS[key] ?? key);
+}

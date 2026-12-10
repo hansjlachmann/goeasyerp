@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getShortcutKey, commonShortcuts, shortcuts } from '../shortcuts';
+import { getShortcutKey, commonShortcuts, shortcuts, formatShortcutAs } from '../shortcuts';
 
 function key(init: Partial<KeyboardEvent>): KeyboardEvent {
 	return { ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, code: '', key: '', ...init } as KeyboardEvent;
@@ -65,5 +65,44 @@ describe('AltGr in a field', () => {
 		const input = document.createElement('input');
 		expect(getShortcutKey(key({ key: '@', code: 'KeyQ', ctrlKey: true, altKey: true }, div))).toBe('Ctrl+Alt+Q');
 		expect(getShortcutKey(key({ key: 'q', code: 'KeyQ', ctrlKey: true, altKey: true }, input))).toBe('Ctrl+Alt+Q');
+	});
+});
+
+describe('formatShortcutAs', () => {
+	it('keeps the names as written in the standard style', () => {
+		expect(formatShortcutAs('Ctrl+Alt+Q', 'standard')).toBe('Ctrl+Alt+Q');
+		expect(formatShortcutAs('F7', 'standard')).toBe('F7');
+	});
+
+	it('shows the macOS symbols in Apple order without plus signs', () => {
+		expect(formatShortcutAs('Ctrl+P', 'macos')).toBe('⌘P');
+		expect(formatShortcutAs('Alt+Shift+T', 'macos')).toBe('⌥⇧T');
+		expect(formatShortcutAs('Ctrl+Alt+Q', 'macos')).toBe('⌥⌘Q');
+		expect(formatShortcutAs('Ctrl+Shift+F12', 'macos')).toBe('⇧⌘F12');
+		expect(formatShortcutAs('Ctrl+Alt+F9', 'macos')).toBe('⌥⌘F9');
+		expect(formatShortcutAs('Shift+F11', 'macos')).toBe('⇧F11');
+		expect(formatShortcutAs('Alt+↓', 'macos')).toBe('⌥↓');
+		expect(formatShortcutAs('Alt+Shift+…', 'macos')).toBe('⌥⇧…');
+	});
+
+	it('shows the special keys as their symbols', () => {
+		expect(formatShortcutAs('Enter', 'macos')).toBe('↩');
+		expect(formatShortcutAs('Esc', 'macos')).toBe('⎋');
+		expect(formatShortcutAs('Backspace', 'macos')).toBe('⌫');
+		expect(formatShortcutAs('Delete', 'macos')).toBe('⌦');
+		expect(formatShortcutAs('Shift+Tab', 'macos')).toBe('⇧⇥');
+		expect(formatShortcutAs('Ctrl+Up', 'macos')).toBe('⌘↑');
+		expect(formatShortcutAs('PgUp', 'macos')).toBe('⇞');
+		expect(formatShortcutAs('Ctrl+Home', 'macos')).toBe('⌘↖');
+		expect(formatShortcutAs('F7', 'macos')).toBe('F7');
+	});
+
+	it('leaves words that are not keys alone', () => {
+		expect(formatShortcutAs('Click+Drag', 'macos')).toBe('Click+Drag');
+		expect(formatShortcutAs('Right-Click', 'macos')).toBe('Right-Click');
+		expect(formatShortcutAs('Ctrl+Click', 'macos')).toBe('⌘Click');
+		expect(formatShortcutAs('mo … su', 'macos')).toBe('mo … su');
+		expect(formatShortcutAs('Ctrl++', 'macos')).toBe('⌘+');
+		expect(formatShortcutAs('', 'macos')).toBe('');
 	});
 });

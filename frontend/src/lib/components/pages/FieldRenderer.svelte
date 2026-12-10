@@ -7,6 +7,7 @@
 	import DateInput from '../DateInput.svelte';
 	import { currentLanguage } from '#lib/stores/session.js';
 	import { t, MSG } from '#lib/services/i18n.svelte.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 	import LookupDropdown from './LookupDropdown.svelte';
 	import OptionDropdown from './OptionDropdown.svelte';
 
@@ -282,8 +283,8 @@
 						type="button"
 						class="assist-edit"
 						tabindex="-1"
-						title={t(MSG.ASSIST_EDIT)}
-						aria-label={t(MSG.ASSIST_EDIT)}
+						title={t(MSG.ASSIST_EDIT, formatShortcut('Shift+F2'))}
+						aria-label={t(MSG.ASSIST_EDIT, formatShortcut('Shift+F2'))}
 						onclick={() => onassistedit()}>…</button
 					>
 				{/if}

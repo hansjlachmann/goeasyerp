@@ -13,6 +13,7 @@
 	import { currentLanguage } from '#lib/stores/session.js';
 	import { toast } from '#lib/stores/toast.js';
 	import { t, DATE } from '#lib/services/i18n.svelte.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 
 	interface Props extends Omit<HTMLInputAttributes, 'value' | 'onchange' | 'onblur' | 'onkeydown'> {
 		value: string | null | undefined;
@@ -190,8 +191,8 @@
 			type="button"
 			class="calendar-button"
 			tabindex="-1"
-			title={t(DATE.CALENDAR)}
-			aria-label={t(DATE.CALENDAR)}
+			title={t(DATE.CALENDAR, formatShortcut('Alt+↓'))}
+			aria-label={t(DATE.CALENDAR, formatShortcut('Alt+↓'))}
 			onmousedown={(e) => e.preventDefault()}
 			onclick={() => {
 				if (calendarOpen) calendarOpen = false;

@@ -118,7 +118,11 @@ export const MYSET = {
 	TODAY: 'MYSET_TODAY',
 	PREVIEW: 'MYSET_PREVIEW',
 	SHOW_TIPS: 'MYSET_SHOW_TIPS',
-	SHOW_TIPS_HINT: 'MYSET_SHOW_TIPS_HINT'
+	SHOW_TIPS_HINT: 'MYSET_SHOW_TIPS_HINT',
+	SHORTCUT_KEYS: 'MYSET_SHORTCUT_KEYS', // how shortcuts are shown
+	SHORTCUT_KEYS_AUTOMATIC: 'MYSET_SHORTCUT_KEYS_AUTOMATIC',
+	SHORTCUT_KEYS_STANDARD: 'MYSET_SHORTCUT_KEYS_STANDARD',
+	SHORTCUT_KEYS_MACOS: 'MYSET_SHORTCUT_KEYS_MACOS'
 } as const;
 
 export const TIP = {
@@ -330,7 +334,8 @@ export const HELP = {
 	TITLE: 'HELP_TITLE',
 	CLOSE: 'HELP_CLOSE',
 	COL_KEYS: 'HELP_COL_KEYS',
-	COL_ACTION: 'HELP_COL_ACTION'
+	COL_ACTION: 'HELP_COL_ACTION',
+	MAC_NOTE: 'HELP_MAC_NOTE' // the help window's note for macOS keyboards
 } as const;
 
 export const PICTURE = {
@@ -357,6 +362,8 @@ export const ATTACH = {
 } as const;
 
 export const CARD = {
+	PREVIOUS_RECORD: 'CARD_PREVIOUS_RECORD', // the card's previous/next record buttons
+	NEXT_RECORD: 'CARD_NEXT_RECORD',
 	SAVE_FIRST: 'CARD_SAVE_FIRST', // a subpage of a record that is not saved yet
 	SAVE_FIRST_FILES: 'CARD_SAVE_FIRST_FILES', // the attachments of a record that is not saved yet
 	NO_RECORD: 'CARD_NO_RECORD',

@@ -3,6 +3,8 @@
 	 * Edge navigation buttons component (classic ERP style)
 	 * Displays previous/next buttons on the left and right edges of a card
 	 */
+	import { t, CARD } from '#lib/services/i18n.svelte.js';
+	import { formatShortcut } from '#lib/utils/shortcutDisplay.svelte.js';
 	interface Props {
 		onPrevious?: () => void;
 		onNext?: () => void;
@@ -24,8 +26,8 @@
 	tabindex="-1"
 	onclick={onPrevious}
 	disabled={!canNavigatePrevious}
-	title="Previous Record (Ctrl+Up)"
-	aria-label="Previous Record"
+	title="{t(CARD.PREVIOUS_RECORD)} ({formatShortcut('Ctrl+Shift+↑')})"
+	aria-label={t(CARD.PREVIOUS_RECORD)}
 >
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
@@ -44,8 +46,8 @@
 	tabindex="-1"
 	onclick={onNext}
 	disabled={!canNavigateNext}
-	title="Next Record (Ctrl+Down)"
-	aria-label="Next Record"
+	title="{t(CARD.NEXT_RECORD)} ({formatShortcut('Ctrl+Shift+↓')})"
+	aria-label={t(CARD.NEXT_RECORD)}
 >
 	<svg
 		xmlns="http://www.w3.org/2000/svg"

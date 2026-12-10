@@ -20,7 +20,7 @@ messages:
   MSG_RECORD_COPIED: "1 post kopiert"
   MSG_RECORDS_PASTED: "%1 poster limt inn"
   MSG_RECORDS_PASTED_REPLACED: "%1 poster limt inn (%2 nye, %3 erstattet)"
-  MSG_CLIPBOARD_EMPTY: "Det er ingen kopierte poster å lime inn. Merk poster og trykk Ctrl+C først."
+  MSG_CLIPBOARD_EMPTY: "Det er ingen kopierte poster å lime inn. Merk poster og trykk %1 først."
   MSG_CLIPBOARD_OTHER_TABLE: "De kopierte postene er fra en annen tabell (%1); de kan bare limes inn i samme tabell."
   MSG_RECORD_SAVED: "Post lagret"
   MSG_RECORD_DELETED_SUCCESS: "Post slettet"
@@ -43,7 +43,7 @@ messages:
   MSG_NO_MENU_ITEMS: "Ingen menyelementer tilgjengelig"
   MSG_CODEUNIT_SUCCESS: "Operasjon fullført"
   MSG_JOB_COMPLETED: "Jobb fullført"
-  MSG_ASSIST_EDIT: "Velg (Shift+F2)"
+  MSG_ASSIST_EDIT: "Velg (%1)"
 
   # Error Messages
   ERR_FAILED_DELETE: "Kunne ikke slette post"
@@ -114,7 +114,7 @@ messages:
   HOME_MENU_NO_PERMISSION: "Du har ikke tillatelse til å kjøre dette"
   HOME_MENU_NO_RESULTS: "Fant ingen menyvalg"
   HOME_MENU_SEARCH_RESULTS: "Søkeresultater"
-  HOME_MENU_SEARCH: "Søk i menyen… (Ctrl+F)"
+  HOME_MENU_SEARCH: "Søk i menyen… (%1)"
   HOME_MENU_MODULES: "Moduler"
 
   # MenuBar
@@ -155,12 +155,16 @@ messages:
   MYSET_NUMBER_FORMAT: "Tallformat"
   MYSET_WORK_DATE: "Arbeidsdato"
   MYSET_WORK_DATE_HINT: "Nye bilag og kladdelinjer får arbeidsdatoen, og korte datoer fylles ut fra den. Den blir dagens dato igjen ved neste pålogging."
-  MYSET_ENTRY_HINT: "Skriv datoer kort: 05 (denne måneden), 0509, 050926, t (i dag), w (arbeidsdato), ma…sø (ukedag), +1w, -3d, cm (slutten av måneden). Alt+↓ åpner en kalender."
+  MYSET_ENTRY_HINT: "Skriv datoer kort: 05 (denne måneden), 0509, 050926, t (i dag), w (arbeidsdato), ma…sø (ukedag), +1w, -3d, cm (slutten av måneden). %1 åpner en kalender."
   MYSET_LANGUAGE_DEFAULT: "Språkets standard"
   MYSET_TODAY: "I dag"
   MYSET_PREVIEW: "Forhåndsvisning"
   MYSET_SHOW_TIPS: "Vis tips"
   MYSET_SHOW_TIPS_HINT: "Korte tips som hjelper deg i gang, for eksempel i hovedmenyen og på et nytt kort."
+  MYSET_SHORTCUT_KEYS: "Hurtigtaster"
+  MYSET_SHORTCUT_KEYS_AUTOMATIC: "Automatisk"
+  MYSET_SHORTCUT_KEYS_STANDARD: "Windows og Linux"
+  MYSET_SHORTCUT_KEYS_MACOS: "macOS"
 
   # Tips for new users (utils/tips.ts; My Settings: Show tips)
   TIP_LABEL: "Tips"
@@ -169,7 +173,7 @@ messages:
   TIP_MAIN_MENU: "Bruk piltastene for å flytte i menyen, og trykk Enter for å åpne menypunktet."
   TIP_NEW_NUMBER: "Trykk Enter i Nr.-feltet for å få neste nummer."
   DATE_INVALID: "%1 er ikke en gyldig dato."
-  DATE_CALENDAR: "Kalender (Alt+↓)"
+  DATE_CALENDAR: "Kalender (%1)"
   DATE_PREV_MONTH: "Forrige måned"
   DATE_NEXT_MONTH: "Neste måned"
   APPEARANCE_TITLE: "Utseende"
@@ -263,7 +267,8 @@ messages:
   HELP_LIST_DELETE: "Slett valgt(e) post(er)"
   HELP_LIST_ROW_MENU: "Radmenyen: Rediger, Ny, Slett og sidens handlinger for raden (Slett: de merkede radene)"
   HELP_LIST_SEARCH: "Søk"
-  HELP_LIST_FILTER_PANE: "Vis/skjul filterrute — feltvelger i fokus: Alt+↓, Enter, skriv verdi, Enter"
+  HELP_LIST_FILTER_PANE: "Vis/skjul filterrute — feltvelger i fokus: %1, Enter, skriv verdi, Enter"
+  HELP_MAC_NOTE: "På Mac: ⌘ er Command, ⌥ Option, ⇧ Shift. De fleste Mac-tastaturer trenger Fn for F1–F12; uten tastene Home, End, PgUp og PgDn trykker du Fn+← / Fn+→ / Fn+↑ / Fn+↓, og Alt+N i stedet for Ctrl+Insert."
   HELP_LIST_NAVIGATE: "Naviger: alle poster for radens bilag (postlister)"
   HELP_PREVIEW_POSTING: "Forhåndsvis bokføring: postene Bokfør ville skrive, ingenting lagres (bilag, kladder)"
   HELP_POST_PRINT: "Bokfør og skriv ut: bokfør kladden og skriv ut journalen (kladder, bilag)"
@@ -306,6 +311,8 @@ messages:
 
   # Card Page
   CARD_NO_RECORD: "Ingen post lastet"
+  CARD_PREVIOUS_RECORD: "Forrige post"
+  CARD_NEXT_RECORD: "Neste post"
   CARD_SELECT_OR_CREATE: "Velg en post fra listen eller opprett en ny."
   CARD_CREATE_NEW: "Opprett ny"
   CARD_CLEAR_FORM: "Tøm skjema"
@@ -337,7 +344,7 @@ messages:
   CARD_SAVE_FIRST_FILES: "Lagre posten først for å legge ved filer."
 
   # List Page
-  LIST_SEARCH_PLACEHOLDER: "Søk... (Ctrl+F)"
+  LIST_SEARCH_PLACEHOLDER: "Søk... (%1)"
   LIST_CLEAR_SEARCH: "Tøm søk"
   LIST_TOGGLE_ROW_NUMBERS: "Vis/skjul radnumre"
   LIST_CUSTOMIZE_COLUMNS: "Tilpass kolonner"

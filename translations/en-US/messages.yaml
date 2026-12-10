@@ -20,7 +20,7 @@ messages:
   MSG_RECORD_COPIED: "1 record copied"
   MSG_RECORDS_PASTED: "%1 records pasted"
   MSG_RECORDS_PASTED_REPLACED: "%1 records pasted (%2 new, %3 replaced)"
-  MSG_CLIPBOARD_EMPTY: "There are no copied records to paste. Select records and press Ctrl+C first."
+  MSG_CLIPBOARD_EMPTY: "There are no copied records to paste. Select records and press %1 first."
   MSG_CLIPBOARD_OTHER_TABLE: "The copied records are from another table (%1); they can only be pasted into the same table."
   MSG_RECORD_SAVED: "Record saved successfully"
   MSG_RECORD_DELETED_SUCCESS: "Record deleted successfully"
@@ -43,7 +43,7 @@ messages:
   MSG_NO_MENU_ITEMS: "No menu items available"
   MSG_CODEUNIT_SUCCESS: "Operation completed successfully"
   MSG_JOB_COMPLETED: "Job completed successfully"
-  MSG_ASSIST_EDIT: "Choose (Shift+F2)"
+  MSG_ASSIST_EDIT: "Choose (%1)"
 
   # Error Messages
   ERR_FAILED_DELETE: "Failed to delete record"
@@ -114,7 +114,7 @@ messages:
   HOME_MENU_NO_PERMISSION: "You do not have permission to run this"
   HOME_MENU_NO_RESULTS: "No menu entries found"
   HOME_MENU_SEARCH_RESULTS: "Search results"
-  HOME_MENU_SEARCH: "Search the menu… (Ctrl+F)"
+  HOME_MENU_SEARCH: "Search the menu… (%1)"
   HOME_MENU_MODULES: "Modules"
 
   # MenuBar
@@ -155,12 +155,16 @@ messages:
   MYSET_NUMBER_FORMAT: "Number format"
   MYSET_WORK_DATE: "Work date"
   MYSET_WORK_DATE_HINT: "New documents and journal lines get the work date, and short date entries are filled from it. It goes back to today at the next login."
-  MYSET_ENTRY_HINT: "Type dates short: 05 (this month), 0509, 050926, t (today), w (work date), mo…su (weekday), +1w, -3d, cm (end of month). Alt+↓ opens a calendar."
+  MYSET_ENTRY_HINT: "Type dates short: 05 (this month), 0509, 050926, t (today), w (work date), mo…su (weekday), +1w, -3d, cm (end of month). %1 opens a calendar."
   MYSET_LANGUAGE_DEFAULT: "Language default"
   MYSET_TODAY: "Today"
   MYSET_PREVIEW: "Preview"
   MYSET_SHOW_TIPS: "Show tips"
   MYSET_SHOW_TIPS_HINT: "Short tips that help you get started, for example in the main menu and on a new card."
+  MYSET_SHORTCUT_KEYS: "Shortcut keys"
+  MYSET_SHORTCUT_KEYS_AUTOMATIC: "Automatic"
+  MYSET_SHORTCUT_KEYS_STANDARD: "Windows and Linux"
+  MYSET_SHORTCUT_KEYS_MACOS: "macOS"
 
   # Tips for new users (utils/tips.ts; My Settings: Show tips)
   TIP_LABEL: "Tip"
@@ -169,7 +173,7 @@ messages:
   TIP_MAIN_MENU: "Use the arrow keys to move in the menu and press Enter to open the menu item."
   TIP_NEW_NUMBER: "Press Enter in the No. field to get the next number."
   DATE_INVALID: "%1 is not a valid date."
-  DATE_CALENDAR: "Calendar (Alt+↓)"
+  DATE_CALENDAR: "Calendar (%1)"
   DATE_PREV_MONTH: "Previous month"
   DATE_NEXT_MONTH: "Next month"
   APPEARANCE_TITLE: "Appearance"
@@ -263,7 +267,8 @@ messages:
   HELP_LIST_DELETE: "Delete the selected record(s)"
   HELP_LIST_ROW_MENU: "The row menu: Edit, New, Delete and the page's actions for the row (Delete: the selected rows)"
   HELP_LIST_SEARCH: "Search"
-  HELP_LIST_FILTER_PANE: "Show/hide filter pane — field picker focused: Alt+↓, Enter, type value, Enter"
+  HELP_LIST_FILTER_PANE: "Show/hide filter pane — field picker focused: %1, Enter, type value, Enter"
+  HELP_MAC_NOTE: "On a Mac: ⌘ is Command, ⌥ Option, ⇧ Shift. Most Mac keyboards need Fn for F1–F12; without Home, End, PgUp and PgDn keys press Fn+← / Fn+→ / Fn+↑ / Fn+↓, and Alt+N instead of Ctrl+Insert."
   HELP_LIST_NAVIGATE: "Navigate: all entries of the row's document (entry lists)"
   HELP_PREVIEW_POSTING: "Preview Posting: the entries Post would write, nothing is saved (documents, journals)"
   HELP_POST_PRINT: "Post and Print: post the journal and print its register (journals, documents)"
@@ -306,6 +311,8 @@ messages:
 
   # Card Page
   CARD_NO_RECORD: "No record loaded"
+  CARD_PREVIOUS_RECORD: "Previous record"
+  CARD_NEXT_RECORD: "Next record"
   CARD_SELECT_OR_CREATE: "Select a record from the list or create a new one."
   CARD_CREATE_NEW: "Create New"
   CARD_CLEAR_FORM: "Clear Form"
@@ -337,7 +344,7 @@ messages:
   CARD_SAVE_FIRST_FILES: "Save the record first to attach files."
 
   # List Page
-  LIST_SEARCH_PLACEHOLDER: "Search... (Ctrl+F)"
+  LIST_SEARCH_PLACEHOLDER: "Search... (%1)"
   LIST_CLEAR_SEARCH: "Clear search"
   LIST_TOGGLE_ROW_NUMBERS: "Toggle row numbers"
   LIST_CUSTOMIZE_COLUMNS: "Customize columns"

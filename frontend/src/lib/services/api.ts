@@ -680,5 +680,6 @@ export interface MySettings {
 	number_format: string;
 	work_date: string;
 	show_tips?: boolean; // tips for new users (default on)
+	shortcut_keys?: string; // how shortcuts are shown: '' automatic, 'standard', 'macos'
 	today?: string;
 }
