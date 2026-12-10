@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fillerRowCount, roomBelowRows } from '#lib/utils/fillerRows.js';
 	import { fileActionPath, openFile } from '#lib/utils/fileAction.js';
 	import { rootFontScale, scaledWidth, watchRootLayout } from '#lib/utils/fontScale.js';
 	import type { PageDefinition, Field } from '#lib/types/pages.js';
@@ -169,6 +170,33 @@
 	// Quick search state
 	let searchQuery = $state('');
 	let searchInputElement = $state<HTMLInputElement | null>(null); // none in a subpage
+
+	// A subpage's blank rows below its lines (classic look; utils/fillerRows.ts): as many as fit
+	// below the last line, none when the lines fill the subpage (it scrolls) or more are not loaded
+	let tableContainerElement = $state<HTMLDivElement | null>(null);
+	let fillerRows = $state(0);
+	$effect(() => {
+		const container = tableContainerElement;
+		if (!subpage || !container) return;
+		let frame = 0;
+		const measure = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(() => {
+				const { room, rowHeight } = roomBelowRows(container);
+				const count = moreBelow ? 0 : fillerRowCount(room, rowHeight);
+				if (count !== fillerRows) fillerRows = count;
+			});
+		};
+		const observer = new ResizeObserver(measure);
+		observer.observe(container);
+		const table = container.querySelector('table');
+		if (table) observer.observe(table);
+		measure();
+		return () => {
+			cancelAnimationFrame(frame);
+			observer.disconnect();
+		};
+	});
 
 	// Sort state
 	let sortField = $state<string | null>(null);
@@ -2339,6 +2367,11 @@
 		}
 	}
 
+	// A click on a subpage's blank row starts a new line where the trailing blank row would
+	const fillerStartsLine = $derived(
+		!!page.page.editable && !page.page.posted && (!isNavigation || editOnClick) && !searchQuery.trim()
+	);
+
 	// Handle click on the trailing blank row: start a new record at the end
 	async function handlePlaceholderRowClick() {
 		if (isNavigation && editOnClick) {
@@ -3628,7 +3661,7 @@
 			/>
 		{/if}
 
-		<div class="table-container" onscroll={handleTableScroll}>
+		<div class="table-container" bind:this={tableContainerElement} onscroll={handleTableScroll}>
 		<table class="table">
 			<thead>
 				<tr>
@@ -4115,6 +4148,23 @@
 							</td>
 						{/each}
 					</tr>
+				{/if}
+				{#if subpage && !moreBelow}
+					<!-- A subpage's blank rows down to its bottom (classic look): not records; a click
+					     in edit mode starts a new line at the end, as the trailing blank row -->
+					{#each { length: fillerRows } as _, fillerIndex (fillerIndex)}
+						<tr class="filler-row" class:startable={fillerStartsLine} aria-hidden="true" onclick={fillerStartsLine ? handlePlaceholderRowClick : undefined}>
+							<td class="row-selector"></td>
+							{#if showRowNumbers}
+								<td class="row-number-cell"></td>
+							{/if}
+							{#each visibleColumns() as _field}
+								<td class="p-0 border-r border-b border-gray-200 dark:border-gray-700">
+									<div class="read-cell-content"></div>
+								</td>
+							{/each}
+						</tr>
+					{/each}
 				{/if}
 		</tbody>
 		</table>
@@ -4955,6 +5005,21 @@
 
 	/* Trailing blank row (new-record affordance) */
 	.placeholder-row {
+		cursor: pointer;
+	}
+
+	/* A subpage's blank rows below its lines: plain, never highlighted */
+	.table tbody tr.filler-row,
+	.table tbody tr.filler-row:hover {
+		@apply bg-surface;
+	}
+
+	:global(.dark) .table tbody tr.filler-row,
+	:global(.dark) .table tbody tr.filler-row:hover {
+		@apply bg-gray-900;
+	}
+
+	.filler-row.startable {
 		cursor: pointer;
 	}
 
