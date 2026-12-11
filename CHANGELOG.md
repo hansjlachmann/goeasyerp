@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.220](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.219...v0.1.220) (2026-12-10)
+
+
+### Features
+
+* export every list to Excel or CSV (Export menu, Alt+Shift+X) ([aaff93f](https://github.com/hansjlachmann/goeasyerp/commit/aaff93ffaa3fde4c185258e8d07158dc9ea03bd0))
+
 ## [0.1.219](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.218...v0.1.219) (2026-12-10)
 
 
