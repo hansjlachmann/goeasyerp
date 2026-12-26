@@ -1,0 +1,1934 @@
+# Swedish (Sweden) translations for pages (words from docs/translation-glossary.md)
+# Page captions
+
+pages:
+  # Customer pages
+  customer_card:
+    caption: "Kundkort"
+  customer_list:
+    caption: "Kundlista"
+
+  # Customer Ledger Entry pages
+  customer_ledger_entries:
+    caption: "Kundreskontratransaktioner"
+
+  # Payment Terms pages
+  payment_terms_card:
+    caption: "Betalningsvillkorskort"
+  payment_terms_list:
+    caption: "Betalningsvillkor"
+
+  # Country/Region pages
+  countries_regions:
+    caption: "Länder/regioner"
+
+  # User pages
+  user_card:
+    caption: "Användarkort"
+  user_list:
+    caption: "Användare"
+  users:
+    caption: "Användare"
+
+  # Language pages
+  languages:
+    caption: "Språk"
+
+  # Theme pages
+  themes:
+    caption: "Teman"
+
+  installed_apps:
+    caption: "Installerade appar"
+
+  app_builds:
+    caption: "Appbyggen"
+  app_audit_exceptions:
+    caption: "Undantag från appgranskning"
+
+  app_build_setup:
+    caption: "Inställningar för appbygge"
+
+  main_menu_text:
+    caption: "Huvudmenytext"
+
+  # Menu pages
+  menus:
+    caption: "Menyer"
+
+  # Company pages
+  companies:
+    caption: "Företag"
+
+  # User Role pages
+  user_role_card:
+    caption: "Rollkort"
+  user_role_list:
+    caption: "Användarroller"
+  user_roles:
+    caption: "Användarroller"
+
+  # User Member pages
+  user_member_list:
+    caption: "Användarmedlemskap"
+  user_members:
+    caption: "Användarmedlemskap"
+
+  # Permission pages
+  permission_list:
+    caption: "Behörigheter"
+  permissions:
+    caption: "Behörigheter"
+
+  # Job Queue pages
+  job_queue_list:
+    caption: "Jobbkö"
+    fields:
+      object_caption_to_run: "Objektnamn att köra"
+  job_queue_card:
+    caption: "Jobbkökort"
+  job_queue_entries_list:
+    caption: "Jobbköposter"
+
+  # Master data lists (migration step 1)
+  general_ledger_entries:
+    caption: "Redovisningstransaktioner"
+  source_codes:
+    caption: "Källkoder"
+  reason_codes:
+    caption: "Orsakskoder"
+  chart_of_accounts:
+    caption: "Kontoplan"
+  g/l_account_card:
+    caption: "Redovisningskontokort"
+  g/l_account_list:
+    caption: "Redovisningskontolista"
+  currencies:
+    caption: "Valutor"
+  currency_card:
+    caption: "Valutakort"
+  currency_exchange_rates:
+    caption: "Valutakurser"
+  general_ledger_setup:
+    caption: "Redovisningsinställningar"
+  gen_business_posting_groups:
+    caption: "Affärsbokföringsgrupper"
+  gen_product_posting_groups:
+    caption: "Produktbokföringsgrupper"
+  tax_area_list:
+    caption: "Skatteområden"
+  tax_area:
+    caption: "Skatteområde"
+  tax_groups:
+    caption: "Skattegrupper"
+  tax_business_posting_groups:
+    caption: "Momsaffärsbokföringsgrupper"
+  tax_product_posting_groups:
+    caption: "Momsproduktbokföringsgrupper"
+  finance_charge_terms:
+    caption: "Räntevillkor"
+  finance_charge_terms_card:
+    caption: "Räntevillkorskort"
+  price_groups:
+    caption: "Prisgrupper"
+  standard_text_codes:
+    caption: "Standardtextkoder"
+  shipment_methods:
+    caption: "Leveransvillkor"
+  dimension_1_values:
+    caption: "Dimension 1 värden"
+  dimension_2_values:
+    caption: "Dimension 2 värden"
+  salespeople_purchasers:
+    caption: "Säljare/inköpare"
+  locations:
+    caption: "Lagerställen"
+
+  # Customer preparation: posting groups, codes, reminders, number series, sales setup
+  customer_posting_groups:
+    caption: "Kundbokföringsgrupper"
+  post_codes:
+    caption: "Postnummer"
+  territories:
+    caption: "Distrikt"
+  payment_methods:
+    caption: "Betalningssätt"
+  shipping_agents:
+    caption: "Speditörer"
+  reminder_terms:
+    caption: "Påminnelsevillkor"
+  reminder_levels:
+    caption: "Påminnelsenivåer"
+  reminder_text:
+    caption: "Påminnelsetext"
+  customer_disc_groups:
+    caption: "Kundrabattgrupper"
+  no_series:
+    caption: "Nummerserier"
+  no_series_lines:
+    caption: "Nummerserierader"
+  no_series_relationships:
+    caption: "Nummerseriesamband"
+  sales_receivables_setup:
+    caption: "Inställningar försäljning och kundfordringar"
+
+  # Customer: accounting periods, comments, ship-to addresses, bank accounts
+  accounting_periods:
+    caption: "Redovisningsperioder"
+  comment_sheet:
+    caption: "Kommentarblad"
+  ship_to_address:
+    caption: "Leveransadress"
+  ship_to_address_list:
+    caption: "Leveransadresslista"
+  customer_bank_account_card:
+    caption: "Kundbankkontokort"
+  customer_bank_account_list:
+    caption: "Kundbankkontolista"
+  customer_statistics:
+    caption: "Kundstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      total_lcy: "Totalt (SEK)"
+      balance_due_to_date_lcy: "Förfallet saldo (SEK)"
+      this_period_name: "Period"
+      this_period_sales_lcy: "Försäljning (SEK)"
+      this_period_profit_lcy: "Täckningsbidrag (SEK)"
+      this_period_profit_pct: "Täckningsgrad %"
+      this_period_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      this_period_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      this_period_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      this_period_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      this_period_payments_lcy: "Betalningar (SEK)"
+      this_period_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+      this_year_name: "Period"
+      this_year_sales_lcy: "Försäljning (SEK)"
+      this_year_profit_lcy: "Täckningsbidrag (SEK)"
+      this_year_profit_pct: "Täckningsgrad %"
+      this_year_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      this_year_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      this_year_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      this_year_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      this_year_payments_lcy: "Betalningar (SEK)"
+      this_year_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+      last_year_name: "Period"
+      last_year_sales_lcy: "Försäljning (SEK)"
+      last_year_profit_lcy: "Täckningsbidrag (SEK)"
+      last_year_profit_pct: "Täckningsgrad %"
+      last_year_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      last_year_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      last_year_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      last_year_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      last_year_payments_lcy: "Betalningar (SEK)"
+      last_year_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+      to_date_name: "Period"
+      to_date_sales_lcy: "Försäljning (SEK)"
+      to_date_profit_lcy: "Täckningsbidrag (SEK)"
+      to_date_profit_pct: "Täckningsgrad %"
+      to_date_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      to_date_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      to_date_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      to_date_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      to_date_payments_lcy: "Betalningar (SEK)"
+      to_date_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+
+  # Vendor pages
+  vendor_card:
+    caption: "Leverantörskort"
+  vendor_list:
+    caption: "Leverantörslista"
+  vendor_ledger_entries:
+    caption: "Leverantörsreskontratransaktioner"
+  vendor_posting_groups:
+    caption: "Leverantörsbokföringsgrupper"
+  purchases_payables_setup:
+    caption: "Inställningar inköp och leverantörsskulder"
+  order_address:
+    caption: "Orderadress"
+  order_address_list:
+    caption: "Orderadresslista"
+  vendor_bank_account_card:
+    caption: "Leverantörsbankkontokort"
+  vendor_bank_account_list:
+    caption: "Leverantörsbankkontolista"
+  vendor_statistics:
+    caption: "Leverantörsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      total_lcy: "Totalt (SEK)"
+      balance_due_to_date_lcy: "Förfallet saldo (SEK)"
+      this_period_name: "Period"
+      this_period_purchases_lcy: "Inköp (SEK)"
+      this_period_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      this_period_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      this_period_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      this_period_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      this_period_payments_lcy: "Betalningar (SEK)"
+      this_period_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+      this_year_name: "Period"
+      this_year_purchases_lcy: "Inköp (SEK)"
+      this_year_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      this_year_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      this_year_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      this_year_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      this_year_payments_lcy: "Betalningar (SEK)"
+      this_year_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+      last_year_name: "Period"
+      last_year_purchases_lcy: "Inköp (SEK)"
+      last_year_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      last_year_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      last_year_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      last_year_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      last_year_payments_lcy: "Betalningar (SEK)"
+      last_year_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+      to_date_name: "Period"
+      to_date_purchases_lcy: "Inköp (SEK)"
+      to_date_inv_discounts_lcy: "Fakturarabatter (SEK)"
+      to_date_pmt_discounts_lcy: "Kassarabatter (SEK)"
+      to_date_fin_charge_memo_amounts_lcy: "Räntefakturabelopp (SEK)"
+      to_date_cr_memo_amounts_lcy: "Kreditnotabelopp (SEK)"
+      to_date_payments_lcy: "Betalningar (SEK)"
+      to_date_reminder_amounts_lcy: "Påminnelsebelopp (SEK)"
+
+  # Bank pages
+  bank_account_card:
+    caption: "Bankkontokort"
+  bank_account_list:
+    caption: "Bankkontolista"
+  bank_account_ledger_entries:
+    caption: "Banktransaktioner"
+  bank_account_posting_groups:
+    caption: "Bankkontobokföringsgrupper"
+  check_ledger_entries:
+    caption: "Checktransaktioner"
+  bank_account_balance:
+    caption: "Bankkontosaldo"
+  bank_account_statistics:
+    caption: "Bankkontostatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      this_period_name: "Period"
+      this_period_net_change: "Förändring"
+      this_period_net_change_lcy: "Förändring (SEK)"
+      this_year_name: "Period"
+      this_year_net_change: "Förändring"
+      this_year_net_change_lcy: "Förändring (SEK)"
+      last_year_name: "Period"
+      last_year_net_change: "Förändring"
+      last_year_net_change_lcy: "Förändring (SEK)"
+      to_date_name: "Period"
+      to_date_net_change: "Förändring"
+      to_date_net_change_lcy: "Förändring (SEK)"
+
+  # Fixed asset pages
+  fixed_asset_card:
+    caption: "Anläggningskort"
+  fixed_asset_list:
+    caption: "Anläggningslista"
+  fixed_asset_statistics:
+    caption: "Anläggningsstatistik"
+  fa_ledger_entries:
+    caption: "Anläggningstransaktioner"
+  fixed_asset_setup:
+    caption: "Inställningar anläggningstillgångar"
+  depreciation_book_card:
+    caption: "Avskrivningsbokkort"
+  depreciation_book_list:
+    caption: "Avskrivningsbokslista"
+  fa_posting_group_card:
+    caption: "Anläggningsbokföringsgruppkort"
+  fa_posting_groups:
+    caption: "Anläggningsbokföringsgrupper"
+  fa_classes:
+    caption: "Tillgångsklasser"
+  fa_subclasses:
+    caption: "Tillgångsunderklasser"
+  fa_locations:
+    caption: "Tillgångsplatser"
+  fa_depreciation_books:
+    caption: "Anläggningens avskrivningsböcker"
+  maintenance_registration:
+    caption: "Underhållsregistrering"
+  maintenance_ledger_entries:
+    caption: "Underhållstransaktioner"
+  maintenance:
+    caption: "Underhåll"
+  insurance_card:
+    caption: "Försäkringskort"
+  insurance_list:
+    caption: "Försäkringslista"
+  ins_coverage_ledger_entries:
+    caption: "Försäkringstransaktioner"
+  insurance_types:
+    caption: "Försäkringstyper"
+  main_asset_components:
+    caption: "Huvudtillgångskomponenter"
+  insurance_statistics:
+    caption: "Försäkringsstatistik"
+    fields:  # the calculated field (OnAfterGetRecord)
+      over_underinsured: "Över-/underförsäkrad"
+
+  # General journal and posting
+  general_journal:
+    caption: "Redovisningsjournal"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Journalnamn"
+      account_name: "Kontonamn"
+      bal_account_name: "Motkontonamn"
+      balance: "Saldo"
+      total_balance: "Totalt saldo"
+  recurring_general_journal:
+    caption: "Periodisk redovisningsjournal"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Journalnamn"
+      account_name: "Kontonamn"
+      balance: "Saldo"
+      total_balance: "Totalt saldo"
+  allocations:
+    caption: "Fördelningar"
+    fields:  # the footer (calculated)
+      allocation_amount: "Belopp"
+      total_allocation_amount: "Totalt belopp"
+  bank_acc_reconciliation:
+    caption: "Bankavstämning"
+    fields:
+      total_balance: "Totalt saldo"
+      total_difference: "Total differens"
+  bank_acc_reconciliation_lines:
+    caption: "Rader"
+  apply_bank_acc_ledger_entries:
+    caption: "Utjämna banktransaktioner"
+    fields:
+      applied: "Utjämnad"
+      statement_amount: "Kontoutdragsbelopp"
+      applied_amount: "Utjämnat belopp"
+      difference: "Differens"
+  apply_check_ledger_entries:
+    caption: "Utjämna checktransaktioner"
+    fields:
+      applied: "Utjämnad"
+      statement_amount: "Kontoutdragsbelopp"
+      applied_amount: "Utjämnat belopp"
+      difference: "Differens"
+  bank_account_statement:
+    caption: "Kontoutdrag"
+  bank_account_statement_lines:
+    caption: "Rader"
+  bank_acc_reconciliation_list:
+    caption: "Bankavstämningar"
+  bank_account_statement_list:
+    caption: "Kontoutdrag"
+  exch_rate_adjmt_registers:
+    caption: "Valutajusteringsregister"
+  tax_statement:
+    caption: "Momsdeklaration"
+    fields:
+      statement_name: "Namn"
+  tax_statement_preview:
+    caption: "Momsdeklaration – förhandsgranskning"
+    fields:
+      column_amount: "Kolumnbelopp"
+      date_filter: "Datumfilter"
+  tax_statement_templates:
+    caption: "Momsdeklarationsmallar"
+  tax_statement_template_list:
+    caption: "Momsdeklarationsmallar"
+  tax_statement_names:
+    caption: "Momsdeklarationsnamn"
+  sales_journal:
+    caption: "Försäljningsjournal"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Journalnamn"
+      account_name: "Kontonamn"
+      bal_account_name: "Motkontonamn"
+      balance: "Saldo"
+      total_balance: "Totalt saldo"
+  purchase_journal:
+    caption: "Inköpsjournal"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Journalnamn"
+      account_name: "Kontonamn"
+      bal_account_name: "Motkontonamn"
+      balance: "Saldo"
+      total_balance: "Totalt saldo"
+  cash_receipt_journal:
+    caption: "Inbetalningsjournal"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Journalnamn"
+      account_name: "Kontonamn"
+      bal_account_name: "Motkontonamn"
+      balance: "Saldo"
+      total_balance: "Totalt saldo"
+  payment_journal:
+    caption: "Utbetalningsjournal"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Journalnamn"
+      account_name: "Kontonamn"
+      bal_account_name: "Motkontonamn"
+      balance: "Saldo"
+      total_balance: "Totalt saldo"
+  general_journal_templates:
+    caption: "Journalmallar för redovisning"
+  general_journal_template_list:
+    caption: "Lista över journalmallar för redovisning"
+  general_journal_batches:
+    caption: "Journalnamn för redovisning"
+  g_l_registers:
+    caption: "Redovisningsregister"
+  source_code_setup:
+    caption: "Inställningar källkoder"
+  user_setup:
+    caption: "Användarinställningar"
+  apply_customer_entries:
+    caption: "Utjämna kundtransaktioner"
+    fields:  # the totals under the list (calculated)
+      appln_amount: "Belopp"
+      applied_amount: "Utjämnat belopp"
+      appln_balance: "Saldo"
+  apply_vendor_entries:
+    caption: "Utjämna leverantörstransaktioner"
+    fields:  # the totals under the list (calculated)
+      appln_amount: "Belopp"
+      applied_amount: "Utjämnat belopp"
+      appln_balance: "Saldo"
+
+  # Sales tax
+  general_posting_setup_card:
+    caption: "Bokföringsinställningskort"
+  general_posting_setup:
+    caption: "Bokföringsinställningar"
+  tax_entries:
+    caption: "Momstransaktioner"
+  tax_area_lines:
+    caption: "Skatteområdesrader"
+  tax_jurisdictions:
+    caption: "Skattemyndigheter"
+  tax_details:
+    caption: "Skattedetaljer"
+  tax_posting_setup_card:
+    caption: "Momsbokföringsinställningskort"
+  tax_posting_setup:
+    caption: "Momsbokföringsinställningar"
+
+  # Items
+  item_list:
+    caption: "Artikellista"
+  item_card:
+    caption: "Artikelkort"
+  units_of_measure:
+    caption: "Enheter"
+  unit_of_measure_translation:
+    caption: "Enhetsöversättning"
+  item_units_of_measure:
+    caption: "Artikelenheter"
+  item_variants:
+    caption: "Artikelvarianter"
+  item_translations:
+    caption: "Artikelöversättningar"
+  item_vendor_catalog:
+    caption: "Artikelleverantörskatalog"
+  vendor_item_catalog:
+    caption: "Leverantörens artikelkatalog"
+  inventory_posting_groups:
+    caption: "Lagerbokföringsgrupper"
+  inventory_setup:
+    caption: "Lagerinställningar"
+
+  # Item prices and discounts
+  item_prices:
+    caption: "Artikelpriser"
+  purchase_qty_discounts:
+    caption: "Inköpsmängdrabatter"
+  currencies_for_fin_chrg_terms:
+    caption: "Valutor för räntevillkor"
+  currencies_for_reminder_level:
+    caption: "Valutor för påminnelsenivå"
+  item_cust_discount_overview:
+    caption: "Rabattöversikt artikel/kund"
+  cust_item_discount_overview:
+    caption: "Rabattöversikt kund/artikel"
+  sales_qty_discounts:
+    caption: "Försäljningsmängdrabatter"
+  cust_item_discounts:
+    caption: "Kund-/artikelrabatter"
+  item_cust_discounts:
+    caption: "Artikel-/kundrabatter"
+  item_disc_groups:
+    caption: "Artikelrabattgrupper"
+
+  # Item journals and item ledger
+  item_journal:
+    caption: "Artikeljournal"
+    fields:
+      journal_batch_name: "Journalnamn"
+      item_description: "Artikelbeskrivning"
+  recurring_item_jnl:
+    caption: "Periodisk artikeljournal"
+    fields:
+      journal_batch_name: "Journalnamn"
+      item_description: "Artikelbeskrivning"
+  item_journal_templates:
+    caption: "Artikeljournalmallar"
+  item_journal_template_list:
+    caption: "Lista över artikeljournalmallar"
+  item_journal_batches:
+    caption: "Artikeljournalnamn"
+  item_registers:
+    caption: "Artikelregister"
+  item_ledger_entries:
+    caption: "Artikeltransaktioner"
+  item_application_entries:
+    caption: "Artikelutjämningstransaktioner"
+
+  # Item transfer and phys. inventory journals
+  item_transfer_journal:
+    caption: "Artikelöverföringsjournal"
+    fields:
+      journal_batch_name: "Journalnamn"
+      item_description: "Artikelbeskrivning"
+  phys_inventory_journal:
+    caption: "Inventeringsjournal"
+    fields:
+      journal_batch_name: "Journalnamn"
+      item_description: "Artikelbeskrivning"
+  phys_inventory_ledger_entries:
+    caption: "Inventeringstransaktioner"
+  item_picture:
+    caption: "Artikelbild"
+  resource_list:
+    caption: "Resurslista"
+  resource_card:
+    caption: "Resurskort"
+  resource_groups:
+    caption: "Resursgrupper"
+  resource_costs:
+    caption: "Resurskostnader"
+  resource_prices:
+    caption: "Resurspriser"
+  work_types:
+    caption: "Arbetstyper"
+  rounding_methods:
+    caption: "Avrundningsmetoder"
+  resource_price_changes:
+    caption: "Resursprisändringar"
+  navigate:
+    caption: "Navigera"
+    fields:
+      ext_document_no: "Externt verifikationsnr"
+      contact_type: "Affärskontakttyp"
+      contact_no: "Affärskontaktnr"
+    options:
+      contact_type:
+        vendor: "Leverantör"
+        customer: "Kund"
+  posting_preview:
+    caption: "Förhandsgranskning av bokföring"
+  sales_quotes:
+    caption: "Försäljningsofferter"
+  sales_quote:
+    caption: "Försäljningsoffert"
+  sales_quote_subform:
+    caption: "Rader"
+  sales_orders:
+    caption: "Försäljningsorder"
+  sales_order:
+    caption: "Försäljningsorder"
+  sales_order_subform:
+    caption: "Rader"
+  sales_invoices:
+    caption: "Försäljningsfakturor"
+  sales_invoice:
+    caption: "Försäljningsfaktura"
+  sales_invoice_subform:
+    caption: "Rader"
+  sales_credit_memos:
+    caption: "Försäljningskreditnotor"
+  sales_credit_memo:
+    caption: "Försäljningskreditnota"
+  sales_cr_memo_subform:
+    caption: "Rader"
+  posted_sales_shipments:
+    caption: "Bokförda följesedlar"
+  posted_sales_shipment:
+    caption: "Bokförd följesedel"
+  posted_sales_shpt_subform:
+    caption: "Rader"
+  posted_sales_invoices:
+    caption: "Bokförda försäljningsfakturor"
+  posted_sales_invoice:
+    caption: "Bokförd försäljningsfaktura"
+  posted_sales_invoice_subform:
+    caption: "Rader"
+  posted_sales_credit_memos:
+    caption: "Bokförda försäljningskreditnotor"
+  posted_sales_credit_memo:
+    caption: "Bokförd försäljningskreditnota"
+  posted_sales_cr_memo_subform:
+    caption: "Rader"
+  get_shipment_lines:
+    caption: "Hämta leveransrader"
+  sales_shipment_statistics:
+    caption: "Följesedelsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+  sales_invoice_statistics:
+    caption: "Försäljningsfakturastatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Belopp"
+      inv_discount_amount: "Fakturarabattbelopp"
+      total: "Totalt"
+      tax_amount: "Momsbelopp"
+      total_incl_tax: "Totalt inkl. moms"
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+      sales_lcy: "Försäljning (SEK)"
+      cost_lcy: "Kostnad (SEK)"
+      profit_lcy: "Täckningsbidrag (SEK)"
+      profit_pct: "Täckningsgrad %"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  sales_credit_memo_statistics:
+    caption: "Försäljningskreditnotastatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Belopp"
+      inv_discount_amount: "Fakturarabattbelopp"
+      total: "Totalt"
+      tax_amount: "Momsbelopp"
+      total_incl_tax: "Totalt inkl. moms"
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+      sales_lcy: "Försäljning (SEK)"
+      cost_lcy: "Kostnad (SEK)"
+      profit_lcy: "Täckningsbidrag (SEK)"
+      profit_pct: "Täckningsgrad %"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  purchase_receipt_statistics:
+    caption: "Inleveransstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+  purchase_invoice_statistics:
+    caption: "Leverantörsfakturastatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Belopp"
+      inv_discount_amount: "Fakturarabattbelopp"
+      total: "Totalt"
+      tax_amount: "Momsbelopp"
+      total_incl_tax: "Totalt inkl. moms"
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+      amount_lcy: "Belopp (SEK)"
+      balance_lcy: "Saldo (SEK)"
+  purch_credit_memo_statistics:
+    caption: "Leverantörskreditnotastatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Belopp"
+      inv_discount_amount: "Fakturarabattbelopp"
+      total: "Totalt"
+      tax_amount: "Momsbelopp"
+      total_incl_tax: "Totalt inkl. moms"
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+      amount_lcy: "Belopp (SEK)"
+      balance_lcy: "Saldo (SEK)"
+  extended_text_list:
+    caption: "Utökade texter"
+  extended_text:
+    caption: "Utökad text"
+  extended_text_lines:
+    caption: "Utökade textrader"
+  sales_statistics:
+    caption: "Försäljningsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Belopp"
+      inv_discount_amount: "Fakturarabattbelopp"
+      total: "Totalt"
+      tax_amount: "Momsbelopp"
+      total_incl_tax: "Totalt inkl. moms"
+      sales_lcy: "Försäljning (SEK)"
+      cost_lcy: "Kostnad (SEK)"
+      profit_lcy: "Täckningsbidrag (SEK)"
+      profit_pct: "Täckningsgrad %"
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  cust_invoice_discounts:
+    caption: "Kundfakturarabatter"
+  sales_comment_sheet:
+    caption: "Försäljningskommentarblad"
+  purchase_quotes:
+    caption: "Inköpsofferter"
+  purchase_quote:
+    caption: "Inköpsoffert"
+  purchase_orders:
+    caption: "Inköpsorder"
+  purchase_order:
+    caption: "Inköpsorder"
+  purchase_quote_subform:
+    caption: "Rader"
+  purchase_order_subform:
+    caption: "Rader"
+  get_receipt_lines:
+    caption: "Hämta inleveransrader"
+  purchase_invoices:
+    caption: "Leverantörsfakturor"
+  purchase_invoice:
+    caption: "Leverantörsfaktura"
+  purch_invoice_subform:
+    caption: "Rader"
+  purchase_credit_memos:
+    caption: "Leverantörskreditnotor"
+  purchase_credit_memo:
+    caption: "Leverantörskreditnota"
+  purch_cr_memo_subform:
+    caption: "Rader"
+  posted_purchase_receipts:
+    caption: "Bokförda inleveranser"
+  posted_purchase_receipt:
+    caption: "Bokförd inleverans"
+  posted_purchase_rcpt_subform:
+    caption: "Rader"
+  posted_purchase_invoices:
+    caption: "Bokförda leverantörsfakturor"
+  posted_purchase_invoice:
+    caption: "Bokförd leverantörsfaktura"
+  posted_purch_invoice_subform:
+    caption: "Rader"
+  posted_purchase_credit_memos:
+    caption: "Bokförda leverantörskreditnotor"
+  posted_purchase_credit_memo:
+    caption: "Bokförd leverantörskreditnota"
+  posted_purch_cr_memo_subform:
+    caption: "Rader"
+  purch_comment_sheet:
+    caption: "Inköpskommentarblad"
+  vend_invoice_discounts:
+    caption: "Leverantörsfakturarabatter"
+  purchase_statistics:
+    caption: "Inköpsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Belopp"
+      inv_discount_amount: "Fakturarabattbelopp"
+      total: "Totalt"
+      tax_amount: "Momsbelopp"
+      total_incl_tax: "Totalt inkl. moms"
+      purchase_lcy: "Inköp (SEK)"
+      quantity: "Antal"
+      parcels: "Kolli"
+      net_weight: "Nettovikt"
+      gross_weight: "Bruttovikt"
+      volume: "Volym"
+      balance_lcy: "Saldo (SEK)"
+  company_information:
+    caption: "Företagsinformation"
+  res_capacity_entries:
+    caption: "Resurskapacitetstransaktioner"
+  resources_setup:
+    caption: "Resursinställningar"
+  resource_picture:
+    caption: "Resursbild"
+  resource_journal:
+    caption: "Resursjournal"
+    fields:
+      resource_name: "Resursnamn"
+  recurring_resource_jnl:
+    caption: "Periodisk resursjournal"
+    fields:
+      resource_name: "Resursnamn"
+  resource_journal_templates:
+    caption: "Resursjournalmallar"
+  res_journal_template_list:
+    caption: "Lista över resursjournalmallar"
+  resource_jnl_batches:
+    caption: "Resursjournalnamn"
+  resource_registers:
+    caption: "Resursregister"
+  resource_ledger_entries:
+    caption: "Resurstransaktioner"
+  bill_of_materials:
+    caption: "Struktur"
+  bom_journal:
+    caption: "Strukturjournal"
+    fields:
+      item_description: "Artikelbeskrivning"
+  recurring_bom_jnl:
+    caption: "Periodisk strukturjournal"
+    fields:
+      item_description: "Artikelbeskrivning"
+  bom_journal_templates:
+    caption: "Strukturjournalmallar"
+  bom_journal_template_list:
+    caption: "Lista över strukturjournalmallar"
+  bom_journal_batches:
+    caption: "Strukturjournalnamn"
+  bom_registers:
+    caption: "Strukturregister"
+  bom_ledger_entries:
+    caption: "Strukturtransaktioner"
+  account_schedule_names:
+    caption: "Kontoschemanamn"
+  account_schedule:
+    caption: "Kontoschema"
+  acc_sched_column_layout_names:
+    caption: "Kolumnlayoutnamn för kontoscheman"
+  account_schedule_column_layout:
+    caption: "Kolumnlayout för kontoschema"
+  acc_schedule_overview:
+    caption: "Kontoschemaöversikt"
+  g_l_budget_by_periods:
+    caption: "Redovisningsbudget per period"
+  g_l_budget_entries:
+    caption: "Redovisningsbudgettransaktioner"
+  g_l_budget_names:
+    caption: "Redovisningsbudgetnamn"
+  receivables_payables:
+    caption: "Fordringar-skulder"
+    fields:
+      receivables_payables: "Fordringar-skulder"
+  g_l_account_balance_budget:
+    caption: "Redovisningskonto saldo/budget"
+    fields:
+      budget_pct: "Saldo/budget (%)"
+  resource_capacity:
+    caption: "Resurskapacitet"
+  res_group_capacity:
+    caption: "Resursgruppskapacitet"
+  blanket_sales_order:
+    caption: "Ramavtalsorder (försäljning)"
+  blanket_sales_order_subform:
+    caption: "Rader"
+  blanket_sales_orders:
+    caption: "Ramavtalsorder (försäljning)"
+  blanket_purchase_order:
+    caption: "Inköpsramavtal"
+  blanket_purchase_order_subform:
+    caption: "Rader"
+  blanket_purchase_orders:
+    caption: "Inköpsramavtal"
+  transaction_types:
+    caption: "Transaktionstyper"
+  transport_methods:
+    caption: "Transportsätt"
+  tariff_numbers:
+    caption: "Varukoder"
+  entry_exit_points:
+    caption: "In-/utförselorter"
+  areas:
+    caption: "Områden"
+  transaction_specifications:
+    caption: "Transaktionsspecifikationer"
+  intrastat_journal_templates:
+    caption: "Intrastatjournalmallar"
+  intrastat_jnl_template_list:
+    caption: "Lista över Intrastatjournalmallar"
+  intrastat_jnl_batches:
+    caption: "Intrastatjournalnamn"
+  intrastat_journal:
+    caption: "Intrastatjournal"
+    fields:
+      statistical_value_to_line: "Statistiskt värde"
+      total_statistical_value: "Totalt statistiskt värde"
+  applied_invoicing_item_entries:
+    caption: "Utjämnade fakturerade artikeltransaktioner"
+  closing_item_appln_entries:
+    caption: "Stängande artikelutjämningar"
+  requisition_lines:
+    caption: "Inköpsförslagsrader"
+  item_journal_lines:
+    caption: "Artikeljournalrader"
+  bom_journal_lines:
+    caption: "Strukturjournalrader"
+  items_by_location:
+    caption: "Artiklar per lagerställe"
+  main_asset_statistics:
+    caption: "Huvudtillgångsstatistik"
+    fields:
+      first_acquisition_date: "Anskaffningsdatum"
+      first_g_l_acquisition_date: "Anskaffningsdatum i redovisningen"
+      first_disposal_date: "Avyttringsdatum"
+      total_acquisition_cost: "Anskaffningsvärde"
+      total_depreciation: "Avskrivning"
+      total_write_down: "Nedskrivning"
+      total_appreciation: "Uppskrivning"
+      total_custom_1: "Anpassad 1"
+      total_custom_2: "Anpassad 2"
+      total_book_value: "Bokfört värde"
+      total_depreciable_basis: "Avskrivningsunderlag"
+      total_salvage_value: "Restvärde"
+      total_maintenance: "Underhåll"
+      total_proceeds_on_disposal: "Försäljningsintäkt"
+      total_gain_loss: "Vinst/förlust"
+  fa_error_ledger_entries:
+    caption: "Felaktiga anläggningstransaktioner"
+  fixed_asset_picture:
+    caption: "Anläggningsbild"
+  total_value_insured_per_fa:
+    caption: "Totalt försäkringsvärde per tillgång"
+  fa_posting_types_overview:
+    caption: "Översikt anläggningsbokföringstyper"
+  item_availability_by_periods:
+    caption: "Artikeltillgänglighet per period"
+    fields:
+      net_change: "Lager"
+      expected_inventory: "Förväntat lager"
+      available_inventory: "Tillgängligt lager"
+  item_availability_by_location:
+    caption: "Artikeltillgänglighet per lagerställe"
+    fields:
+      net_change: "Lager"
+      expected_inventory: "Förväntat lager"
+      available_inventory: "Tillgängligt lager"
+  item_availability_by_variant:
+    caption: "Artikeltillgänglighet per variant"
+    fields:
+      net_change: "Lager"
+      expected_inventory: "Förväntat lager"
+      available_inventory: "Tillgängligt lager"
+  item_turnover:
+    caption: "Artikelomsättning"
+  resource_availability:
+    caption: "Resurstillgänglighet"
+    fields:
+      capacity_after_orders: "Kapacitet efter order"
+      capacity_after_quotes: "Kapacitet efter offerter"
+  res_group_availability:
+    caption: "Resursgruppstillgänglighet"
+    fields:
+      capacity_after_orders: "Kapacitet efter order"
+      capacity_after_quotes: "Kapacitet efter offerter"
+  fixed_asset_journal:
+    caption: "Anläggningsjournal"
+    fields:
+      fa_description: "Anläggningsbeskrivning"
+  recurring_fixed_asset_journal:
+    caption: "Periodisk anläggningsjournal"
+    fields:
+      fa_description: "Anläggningsbeskrivning"
+  fa_journal_templates:
+    caption: "Anläggningsjournalmallar"
+  fa_journal_template_list:
+    caption: "Lista över anläggningsjournalmallar"
+  fa_journal_batches:
+    caption: "Anläggningsjournalnamn"
+  insurance_journal:
+    caption: "Försäkringsjournal"
+    fields:
+      insurance_description: "Försäkringsbeskrivning"
+      fa_description_footer: "Anläggningsbeskrivning"
+  insurance_journal_templates:
+    caption: "Försäkringsjournalmallar"
+  insurance_jnl_template_list:
+    caption: "Lista över försäkringsjournalmallar"
+  insurance_journal_batches:
+    caption: "Försäkringsjournalnamn"
+  insurance_registers:
+    caption: "Försäkringsregister"
+  reminder:
+    caption: "Betalningspåminnelse"
+  reminder_lines:
+    caption: "Påminnelserader"
+  reminder_list:
+    caption: "Betalningspåminnelser"
+  issued_reminder:
+    caption: "Utfärdad betalningspåminnelse"
+  issued_reminder_lines:
+    caption: "Utfärdade påminnelserader"
+  issued_reminder_list:
+    caption: "Utfärdade betalningspåminnelser"
+  reminder_comment_sheet:
+    caption: "Påminnelsekommentarblad"
+  reminder_fin_charge_entries:
+    caption: "Påminnelse-/räntefakturatransaktioner"
+  finance_charge_text:
+    caption: "Räntefakturatext"
+  finance_charge_memo:
+    caption: "Räntefaktura"
+  finance_charge_memo_lines:
+    caption: "Räntefakturarader"
+  finance_charge_memo_list:
+    caption: "Räntefakturor"
+  issued_finance_charge_memo:
+    caption: "Utfärdad räntefaktura"
+  issued_fin_charge_memo_lines:
+    caption: "Utfärdade räntefakturarader"
+  issued_fin_charge_memo_list:
+    caption: "Utfärdade räntefakturor"
+  fin_charge_comment_sheet:
+    caption: "Räntefakturakommentarblad"
+  fa_reclass_journal:
+    caption: "Anläggningsomklassificeringsjournal"
+    fields:
+      fa_description: "Anläggningsbeskrivning"
+      new_fa_description: "Ny anläggningsbeskrivning"
+  fa_reclass_journal_templates:
+    caption: "Mallar för omklassificeringsjournal"
+  fa_reclass_jnl_template_list:
+    caption: "Lista över mallar för anläggningsomklassificering"
+  fa_reclass_journal_batches:
+    caption: "Journalnamn för anläggningsomklassificering"
+  fa_registers:
+    caption: "Anläggningsregister"
+  fa_posting_type_setup:
+    caption: "Inställningar anläggningsbokföringstyp"
+  fa_journal_setup:
+    caption: "Inställningar anläggningsjournal"
+  fixed_asset_g_l_journal:
+    caption: "Anläggningsredovisningsjournal"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Journalnamn"
+      account_name: "Kontonamn"
+      bal_account_name: "Motkontonamn"
+      balance: "Saldo"
+      total_balance: "Totalt saldo"
+  fa_allocations:
+    caption: "Anläggningsfördelningar"
+  depreciation_table_list:
+    caption: "Avskrivningstabeller"
+  depreciation_table_card:
+    caption: "Avskrivningstabellkort"
+  depreciation_table_lines:
+    caption: "Rader"
+  entry_applications:
+    caption: "Transaktionsutjämningar"
+  objects:
+    caption: "Objekt"
+  report_selection_sales:
+    caption: "Rapportval – försäljning"
+    options:
+      usage:
+        quote: "Offert"
+        blanket_order: "Ramavtalsorder"
+        order: "Order"
+        invoice: "Faktura"
+        credit_memo: "Kreditnota"
+        shipment: "Leverans"
+        sales_document_test: "Försäljningsdokument – test"
+  report_selection_purchase:
+    caption: "Rapportval – inköp"
+    options:
+      usage:
+        quote: "Offert"
+        blanket_order: "Ramavtalsorder"
+        order: "Order"
+        invoice: "Faktura"
+        credit_memo: "Kreditnota"
+        receipt: "Inleverans"
+        purchase_document_test: "Inköpsdokument – test"
+  report_selection_reminder:
+    caption: "Rapportval – påminnelse"
+    options:
+      usage:
+        reminder: "Betalningspåminnelse"
+        fin_charge: "Räntefaktura"
+        reminder_test: "Påminnelse – test"
+        fin_charge_test: "Räntefaktura – test"
+  report_selection_bank_acc:
+    caption: "Rapportval – bankkonto"
+    options:
+      usage:
+        statement: "Kontoutdrag"
+        reconciliation_test: "Avstämning – test"
+        check: "Check"
+  printer_selections:
+    caption: "Skrivarval"
+  item_price_changes:
+    caption: "Artikelprisändringar"
+  req_worksheet:
+    caption: "Inköpsförslag"
+    fields:
+      no_description: "Beskrivning"
+      buy_from_vendor_name: "Leverantörsnamn"
+  recurring_req_worksheet:
+    caption: "Periodiskt inköpsförslag"
+    fields:
+      no_description: "Beskrivning"
+      buy_from_vendor_name: "Leverantörsnamn"
+  req_worksheet_template_list:
+    caption: "Lista över inköpsförslagsmallar"
+  req_worksheet_templates:
+    caption: "Inköpsförslagsmallar"
+  req_wksh_names:
+    caption: "Inköpsförslagsnamn"
+  requisition_methods:
+    caption: "Anskaffningsmetoder"
+  date_compr_registers:
+    caption: "Datumkomprimeringsregister"
+  user_time_registers:
+    caption: "Användartidsregister"
+  setup_checklist:
+    caption: "Checklista för inställningar"
+  setup_checklist_comment_sheet:
+    caption: "Kommentarblad för installationschecklista"
+  business_units:
+    caption: "Koncernföretag"
+  reservation_setup:
+    caption: "Reservationsinställningar"
+  reservation_entries:
+    caption: "Reservationstransaktioner"
+    fields:
+      reserved_for: "Reserverad för"
+      reserved_from: "Reserverad från"
+  reservation:
+    caption: "Reservation"
+    fields:
+      item_no: "Artikelnr"
+      variant_code: "Variantkod"
+      location_code: "Lagerställekod"
+      shipment_date: "Leveransdatum"
+      valid_to_date: "Giltig till-datum"
+      qty_to_reserve: "Antal att reservera"
+      qty_reserved: "Reserverat antal"
+      unreserved_quantity: "Oreserverat antal"
+      optional_lines: "Valfria rader"
+  available_sales_lines:
+    caption: "Tillgängligt – försäljningsrader"
+    fields:
+      available_quantity: "Tillgängligt antal"
+      current_reserved_quantity: "Aktuellt reserverat antal"
+  available_requisition_lines:
+    caption: "Tillgängligt – inköpsförslagsrader"
+    fields:
+      available_quantity: "Tillgängligt antal"
+      current_reserved_quantity: "Aktuellt reserverat antal"
+  available_purchase_lines:
+    caption: "Tillgängligt – inköpsrader"
+    fields:
+      available_quantity: "Tillgängligt antal"
+      current_reserved_quantity: "Aktuellt reserverat antal"
+  available_item_jnl_lines:
+    caption: "Tillgängligt – artikeljournalrader"
+    fields:
+      available_quantity: "Tillgängligt antal"
+      current_reserved_quantity: "Aktuellt reserverat antal"
+  available_bom_jnl_lines:
+    caption: "Tillgängligt – strukturjournalrader"
+    fields:
+      available_quantity: "Tillgängligt antal"
+      current_reserved_quantity: "Aktuellt reserverat antal"
+  available_item_ledg_entries:
+    caption: "Tillgängligt – artikeltransaktioner"
+    fields:
+      available_quantity: "Tillgängligt antal"
+      current_reserved_quantity: "Aktuellt reserverat antal"
+  bins:
+    caption: "Lagerplatser"
+  item_availability_by_bin:
+    caption: "Artikeltillgänglighet per lagerplats"
+    fields:
+      net_change: "Lager"
+      expected_inventory: "Förväntat lager"
+      available_inventory: "Tillgängligt lager"
+  items_by_bin:
+    caption: "Artiklar per lagerplats"
+
+  # Projects
+  projects:
+    caption: "Projekt"
+  project_card:
+    caption: "Projektkort"
+  project_posting_groups:
+    caption: "Projektbokföringsgrupper"
+  project_budget:
+    caption: "Projektbudget"
+  project_quantity_allocated:
+    caption: "Projekt – fördelat antal"
+  project_budget_lines:
+    caption: "Projektbudget (fas/aktivitet/steg)"
+  project_budget_entries:
+    caption: "Projektbudgettransaktioner"
+  projects_setup:
+    caption: "Projektinställningar"
+  phases:
+    caption: "Faser"
+  tasks:
+    caption: "Aktiviteter"
+  steps:
+    caption: "Steg"
+
+  # Project journal and ledger
+  project_journal_templates:
+    caption: "Projektjournalmallar"
+  project_journal_template_list:
+    caption: "Lista över projektjournalmallar"
+  project_jnl_batches:
+    caption: "Projektjournalnamn"
+  project_registers:
+    caption: "Projektregister"
+  project_journal:
+    caption: "Projektjournal"
+    fields:
+      project_description: "Projektbeskrivning"
+      account_name: "Kontonamn"
+  recurring_project_jnl:
+    caption: "Periodisk projektjournal"
+    fields:
+      project_description: "Projektbeskrivning"
+      account_name: "Kontonamn"
+  project_ledger_entries:
+    caption: "Projekttransaktioner"
+  resource_allocated_per_project:
+    caption: "Resurs tilldelad per projekt"
+  res_gr_allocated_per_project:
+    caption: "Resursgrupp tilldelad per projekt"
+  resource_availability_project:
+    caption: "Resurstillgänglighet (projekt)"
+    fields:
+      capacity: "Kapacitet"
+      capacity_after_orders: "Kapacitet efter order"
+      capacity_after_quotes: "Kapacitet efter offerter"
+  res_gr_availability_project:
+    caption: "Resursgruppstillgänglighet (projekt)"
+    fields:
+      capacity: "Kapacitet"
+      capacity_after_orders: "Kapacitet efter order"
+      capacity_after_quotes: "Kapacitet efter offerter"
+  applied_project_entries:
+    caption: "Utjämnade projekttransaktioner"
+  project_journal_reconcile:
+    caption: "Projektjournal – avstämning"
+  project_statistics:
+    caption: "Projektstatistik"
+    fields:
+      res_budget_price: "Resurser – totalt pris"
+      res_budget_cost: "Resurser – total kostnad"
+      res_budget_profit: "Resurser – täckningsbidrag"
+      res_budget_profit_pct: "Resurser – täckningsgrad %"
+      res_invoiced_price: "Resurser – fakturerat pris"
+      res_usage_price: "Resurser – totalt pris"
+      res_excess_invoicing: "Resurser – överfakturering"
+      res_excess_inv_pct: "Resurser – överfakturering %"
+      res_usage_cost: "Resurser – total kostnad"
+      res_inv_profit: "Resurser – täckningsbidrag"
+      res_inv_profit_pct: "Resurser – täckningsgrad %"
+      item_budget_price: "Artiklar – totalt pris"
+      item_budget_cost: "Artiklar – total kostnad"
+      item_budget_profit: "Artiklar – täckningsbidrag"
+      item_budget_profit_pct: "Artiklar – täckningsgrad %"
+      item_invoiced_price: "Artiklar – fakturerat pris"
+      item_usage_price: "Artiklar – totalt pris"
+      item_excess_invoicing: "Artiklar – överfakturering"
+      item_excess_inv_pct: "Artiklar – överfakturering %"
+      item_usage_cost: "Artiklar – total kostnad"
+      item_inv_profit: "Artiklar – täckningsbidrag"
+      item_inv_profit_pct: "Artiklar – täckningsgrad %"
+      misc_budget_price: "Övrigt – totalt pris"
+      misc_budget_cost: "Övrigt – total kostnad"
+      misc_budget_profit: "Övrigt – täckningsbidrag"
+      misc_budget_profit_pct: "Övrigt – täckningsgrad %"
+      misc_invoiced_price: "Övrigt – fakturerat pris"
+      misc_usage_price: "Övrigt – totalt pris"
+      misc_excess_invoicing: "Övrigt – överfakturering"
+      misc_excess_inv_pct: "Övrigt – överfakturering %"
+      misc_usage_cost: "Övrigt – total kostnad"
+      misc_inv_profit: "Övrigt – täckningsbidrag"
+      misc_inv_profit_pct: "Övrigt – täckningsgrad %"
+      total_budget_price: "Totalt – totalt pris"
+      total_budget_cost: "Totalt – total kostnad"
+      total_budget_profit: "Totalt – täckningsbidrag"
+      total_budget_profit_pct: "Totalt – täckningsgrad %"
+      total_invoiced_price: "Totalt – fakturerat pris"
+      total_usage_price: "Totalt – totalt pris"
+      total_excess_invoicing: "Totalt – överfakturering"
+      total_excess_inv_pct: "Totalt – överfakturering %"
+      total_usage_cost: "Totalt – total kostnad"
+      total_inv_profit: "Totalt – täckningsbidrag"
+      total_inv_profit_pct: "Totalt – täckningsgrad %"
+  document_attachments:
+    caption: "Dokumentbilagor"
+    fields:
+      record: "Post"
+  bulk_deletes:
+    caption: "Massborttagningar"
+  code_coverage:
+    caption: "Kodtäckning"
+  code_coverage_lines:
+    caption: "Kodtäckningsrader"
+  ai_agents:
+    caption: "AI-agenter"
+  ai_agent_card:
+    caption: "AI-agentkort"
+  ai_skills:
+    caption: "AI-färdigheter"
+  ai_agent_skills:
+    caption: "AI-agentens färdigheter"
+  ai_agent_runs:
+    caption: "AI-agentkörningar"
+  ai_skill_card:
+    caption: "AI-färdighetskort"
+  ai_providers:
+    caption: "AI-leverantörer"
+  sent_e_mails:
+    caption: "Skickade e-postmeddelanden"
+  sent_e_mail:
+    caption: "Skickat e-postmeddelande"
+  api_endpoints:
+    caption: "API-slutpunkter"
+  api_tokens:
+    caption: "API-token"
+  security_events:
+    caption: "Säkerhetshändelser"
+  change_log_setup:
+    caption: "Inställningar ändringslogg"
+  change_log_setup_table_list:
+    caption: "Inställningar för ändringslogg (tabeller)"
+  change_log_setup_field_list:
+    caption: "Inställningar för ändringslogg (fält)"
+  change_log_entries:
+    caption: "Ändringsloggposter"
+  refused_postings:
+    caption: "Nekade bokföringar"
+
+  # Statistics and applied entries (classic forms 61/62, 153, 155/156, 223/230, 302–304, 402/403,
+  # 437–453, 481/482)
+  applied_customer_entries:
+    caption: "Utjämnade kundtransaktioner"
+  applied_vendor_entries:
+    caption: "Utjämnade leverantörstransaktioner"
+  item_statistics:
+    caption: "Artikelstatistik"
+    fields:
+      quantity_on_hand: "Lager"
+      qty_on_purch_order: "Antal på inköpsorder"
+      qty_on_sales_order: "Antal på försäljningsorder"
+      qty_available: "Tillgängligt lager"
+      this_period_name: "Period"
+      this_period_sales_qty: "Försäljning (antal)"
+      this_period_negative_adjmt_qty: "Negativ justering (antal)"
+      this_period_decreases_qty: "Minskningar (antal)"
+      this_period_sales_lcy: "Försäljning (SEK)"
+      this_period_cogs_lcy: "Kostnad sålda varor (SEK)"
+      this_period_profit_lcy: "Täckningsbidrag (SEK)"
+      this_period_profit_pct: "Täckningsgrad %"
+      this_period_purchases_qty: "Inköp (antal)"
+      this_period_positive_adjmt_qty: "Positiv justering (antal)"
+      this_period_transferred_qty: "Överfört (antal)"
+      this_period_increases_qty: "Ökningar (antal)"
+      this_period_purchases_lcy: "Inköp (SEK)"
+      this_year_name: "Period"
+      this_year_sales_qty: "Försäljning (antal)"
+      this_year_negative_adjmt_qty: "Negativ justering (antal)"
+      this_year_decreases_qty: "Minskningar (antal)"
+      this_year_sales_lcy: "Försäljning (SEK)"
+      this_year_cogs_lcy: "Kostnad sålda varor (SEK)"
+      this_year_profit_lcy: "Täckningsbidrag (SEK)"
+      this_year_profit_pct: "Täckningsgrad %"
+      this_year_purchases_qty: "Inköp (antal)"
+      this_year_positive_adjmt_qty: "Positiv justering (antal)"
+      this_year_transferred_qty: "Överfört (antal)"
+      this_year_increases_qty: "Ökningar (antal)"
+      this_year_purchases_lcy: "Inköp (SEK)"
+      last_year_name: "Period"
+      last_year_sales_qty: "Försäljning (antal)"
+      last_year_negative_adjmt_qty: "Negativ justering (antal)"
+      last_year_decreases_qty: "Minskningar (antal)"
+      last_year_sales_lcy: "Försäljning (SEK)"
+      last_year_cogs_lcy: "Kostnad sålda varor (SEK)"
+      last_year_profit_lcy: "Täckningsbidrag (SEK)"
+      last_year_profit_pct: "Täckningsgrad %"
+      last_year_purchases_qty: "Inköp (antal)"
+      last_year_positive_adjmt_qty: "Positiv justering (antal)"
+      last_year_transferred_qty: "Överfört (antal)"
+      last_year_increases_qty: "Ökningar (antal)"
+      last_year_purchases_lcy: "Inköp (SEK)"
+      to_date_name: "Period"
+      to_date_sales_qty: "Försäljning (antal)"
+      to_date_negative_adjmt_qty: "Negativ justering (antal)"
+      to_date_decreases_qty: "Minskningar (antal)"
+      to_date_sales_lcy: "Försäljning (SEK)"
+      to_date_cogs_lcy: "Kostnad sålda varor (SEK)"
+      to_date_profit_lcy: "Täckningsbidrag (SEK)"
+      to_date_profit_pct: "Täckningsgrad %"
+      to_date_purchases_qty: "Inköp (antal)"
+      to_date_positive_adjmt_qty: "Positiv justering (antal)"
+      to_date_transferred_qty: "Överfört (antal)"
+      to_date_increases_qty: "Ökningar (antal)"
+      to_date_purchases_lcy: "Inköp (SEK)"
+  customer_sales:
+    caption: "Kundförsäljning"
+  vendor_purchases:
+    caption: "Leverantörsinköp"
+  resource_statistics:
+    caption: "Resursstatistik"
+    fields:
+      this_period_name: "Period"
+      this_period_capacity: "Kapacitet"
+      this_period_unused_capacity: "Outnyttjad kapacitet"
+      this_period_not_chargeable_units: "Ej debiterbart (enheter)"
+      this_period_not_chargeable_price: "Ej debiterbart (pris)"
+      this_period_chargeable_units: "Debiterbart (enheter)"
+      this_period_chargeable_price: "Debiterbart (pris)"
+      this_period_chargeable_pct: "Debiterbart %"
+      this_period_invoiced: "Fakturerat"
+      this_period_invoiced_pct: "Fakturerat %"
+      this_period_usage_cost: "Förbrukning (kostnad)"
+      this_period_profit: "Täckningsbidrag"
+      this_period_profit_pct: "Täckningsgrad %"
+      this_year_name: "Period"
+      this_year_capacity: "Kapacitet"
+      this_year_unused_capacity: "Outnyttjad kapacitet"
+      this_year_not_chargeable_units: "Ej debiterbart (enheter)"
+      this_year_not_chargeable_price: "Ej debiterbart (pris)"
+      this_year_chargeable_units: "Debiterbart (enheter)"
+      this_year_chargeable_price: "Debiterbart (pris)"
+      this_year_chargeable_pct: "Debiterbart %"
+      this_year_invoiced: "Fakturerat"
+      this_year_invoiced_pct: "Fakturerat %"
+      this_year_usage_cost: "Förbrukning (kostnad)"
+      this_year_profit: "Täckningsbidrag"
+      this_year_profit_pct: "Täckningsgrad %"
+      last_year_name: "Period"
+      last_year_capacity: "Kapacitet"
+      last_year_unused_capacity: "Outnyttjad kapacitet"
+      last_year_not_chargeable_units: "Ej debiterbart (enheter)"
+      last_year_not_chargeable_price: "Ej debiterbart (pris)"
+      last_year_chargeable_units: "Debiterbart (enheter)"
+      last_year_chargeable_price: "Debiterbart (pris)"
+      last_year_chargeable_pct: "Debiterbart %"
+      last_year_invoiced: "Fakturerat"
+      last_year_invoiced_pct: "Fakturerat %"
+      last_year_usage_cost: "Förbrukning (kostnad)"
+      last_year_profit: "Täckningsbidrag"
+      last_year_profit_pct: "Täckningsgrad %"
+      total_capacity: "Kapacitet"
+      total_unused_capacity: "Outnyttjad kapacitet"
+      total_not_chargeable_units: "Ej debiterbart (enheter)"
+      total_not_chargeable_price: "Ej debiterbart (pris)"
+      total_chargeable_units: "Debiterbart (enheter)"
+      total_chargeable_price: "Debiterbart (pris)"
+      total_chargeable_pct: "Debiterbart %"
+      total_invoiced: "Fakturerat"
+      total_invoiced_pct: "Fakturerat %"
+      total_usage_cost: "Förbrukning (kostnad)"
+      total_profit: "Täckningsbidrag"
+      total_profit_pct: "Täckningsgrad %"
+  res_gr_statistics:
+    caption: "Resursgruppsstatistik"
+    fields:
+      this_period_name: "Period"
+      this_period_capacity: "Kapacitet"
+      this_period_unused_capacity: "Outnyttjad kapacitet"
+      this_period_not_chargeable_units: "Ej debiterbart (enheter)"
+      this_period_not_chargeable_price: "Ej debiterbart (pris)"
+      this_period_chargeable_units: "Debiterbart (enheter)"
+      this_period_chargeable_price: "Debiterbart (pris)"
+      this_period_chargeable_pct: "Debiterbart %"
+      this_period_invoiced: "Fakturerat"
+      this_period_invoiced_pct: "Fakturerat %"
+      this_period_usage_cost: "Förbrukning (kostnad)"
+      this_period_profit: "Täckningsbidrag"
+      this_period_profit_pct: "Täckningsgrad %"
+      this_year_name: "Period"
+      this_year_capacity: "Kapacitet"
+      this_year_unused_capacity: "Outnyttjad kapacitet"
+      this_year_not_chargeable_units: "Ej debiterbart (enheter)"
+      this_year_not_chargeable_price: "Ej debiterbart (pris)"
+      this_year_chargeable_units: "Debiterbart (enheter)"
+      this_year_chargeable_price: "Debiterbart (pris)"
+      this_year_chargeable_pct: "Debiterbart %"
+      this_year_invoiced: "Fakturerat"
+      this_year_invoiced_pct: "Fakturerat %"
+      this_year_usage_cost: "Förbrukning (kostnad)"
+      this_year_profit: "Täckningsbidrag"
+      this_year_profit_pct: "Täckningsgrad %"
+      last_year_name: "Period"
+      last_year_capacity: "Kapacitet"
+      last_year_unused_capacity: "Outnyttjad kapacitet"
+      last_year_not_chargeable_units: "Ej debiterbart (enheter)"
+      last_year_not_chargeable_price: "Ej debiterbart (pris)"
+      last_year_chargeable_units: "Debiterbart (enheter)"
+      last_year_chargeable_price: "Debiterbart (pris)"
+      last_year_chargeable_pct: "Debiterbart %"
+      last_year_invoiced: "Fakturerat"
+      last_year_invoiced_pct: "Fakturerat %"
+      last_year_usage_cost: "Förbrukning (kostnad)"
+      last_year_profit: "Täckningsbidrag"
+      last_year_profit_pct: "Täckningsgrad %"
+      total_capacity: "Kapacitet"
+      total_unused_capacity: "Outnyttjad kapacitet"
+      total_not_chargeable_units: "Ej debiterbart (enheter)"
+      total_not_chargeable_price: "Ej debiterbart (pris)"
+      total_chargeable_units: "Debiterbart (enheter)"
+      total_chargeable_price: "Debiterbart (pris)"
+      total_chargeable_pct: "Debiterbart %"
+      total_invoiced: "Fakturerat"
+      total_invoiced_pct: "Fakturerat %"
+      total_usage_cost: "Förbrukning (kostnad)"
+      total_profit: "Täckningsbidrag"
+      total_profit_pct: "Täckningsgrad %"
+  customer_entry_statistics:
+    caption: "Kundtransaktionsstatistik"
+    fields:
+      last_payment_date: "Datum"
+      last_payment_document_no: "Verifikationsnr"
+      last_payment_currency_code: "Valutakod"
+      last_payment_amount: "Belopp"
+      last_payment_remaining_amount: "Restbelopp"
+      last_invoice_date: "Datum"
+      last_invoice_document_no: "Verifikationsnr"
+      last_invoice_currency_code: "Valutakod"
+      last_invoice_amount: "Belopp"
+      last_invoice_remaining_amount: "Restbelopp"
+      last_credit_memo_date: "Datum"
+      last_credit_memo_document_no: "Verifikationsnr"
+      last_credit_memo_currency_code: "Valutakod"
+      last_credit_memo_amount: "Belopp"
+      last_credit_memo_remaining_amount: "Restbelopp"
+      last_fin_charge_memo_date: "Datum"
+      last_fin_charge_memo_document_no: "Verifikationsnr"
+      last_fin_charge_memo_currency_code: "Valutakod"
+      last_fin_charge_memo_amount: "Belopp"
+      last_fin_charge_memo_remaining_amount: "Restbelopp"
+      last_reminder_date: "Datum"
+      last_reminder_document_no: "Verifikationsnr"
+      last_reminder_currency_code: "Valutakod"
+      last_reminder_amount: "Belopp"
+      last_reminder_remaining_amount: "Restbelopp"
+      remaining_amt_lcy_payment: "Betalningar"
+      remaining_amt_lcy_invoice: "Fakturor"
+      remaining_amt_lcy_credit_memo: "Kreditnotor"
+      remaining_amt_lcy_fin_charge_memo: "Räntefakturor"
+      remaining_amt_lcy_reminder: "Betalningspåminnelser"
+      this_period_name: "Period"
+      this_period_no_of_payments: "Betalningar"
+      this_period_no_of_invoices: "Fakturor"
+      this_period_no_of_credit_memos: "Kreditnotor"
+      this_period_no_of_fin_charge_memos: "Räntefakturor"
+      this_period_no_of_reminders: "Betalningspåminnelser"
+      this_period_avg_collection_period: "Genomsnittlig kredittid (dagar)"
+      this_period_largest_balance_lcy: "Största saldo (SEK)"
+      this_year_name: "Period"
+      this_year_no_of_payments: "Betalningar"
+      this_year_no_of_invoices: "Fakturor"
+      this_year_no_of_credit_memos: "Kreditnotor"
+      this_year_no_of_fin_charge_memos: "Räntefakturor"
+      this_year_no_of_reminders: "Betalningspåminnelser"
+      this_year_avg_collection_period: "Genomsnittlig kredittid (dagar)"
+      this_year_largest_balance_lcy: "Största saldo (SEK)"
+      last_year_name: "Period"
+      last_year_no_of_payments: "Betalningar"
+      last_year_no_of_invoices: "Fakturor"
+      last_year_no_of_credit_memos: "Kreditnotor"
+      last_year_no_of_fin_charge_memos: "Räntefakturor"
+      last_year_no_of_reminders: "Betalningspåminnelser"
+      last_year_avg_collection_period: "Genomsnittlig kredittid (dagar)"
+      last_year_largest_balance_lcy: "Största saldo (SEK)"
+  vendor_entry_statistics:
+    caption: "Leverantörstransaktionsstatistik"
+    fields:
+      last_payment_date: "Datum"
+      last_payment_document_no: "Verifikationsnr"
+      last_payment_currency_code: "Valutakod"
+      last_payment_amount: "Belopp"
+      last_payment_remaining_amount: "Restbelopp"
+      last_invoice_date: "Datum"
+      last_invoice_document_no: "Verifikationsnr"
+      last_invoice_currency_code: "Valutakod"
+      last_invoice_amount: "Belopp"
+      last_invoice_remaining_amount: "Restbelopp"
+      last_credit_memo_date: "Datum"
+      last_credit_memo_document_no: "Verifikationsnr"
+      last_credit_memo_currency_code: "Valutakod"
+      last_credit_memo_amount: "Belopp"
+      last_credit_memo_remaining_amount: "Restbelopp"
+      last_fin_charge_memo_date: "Datum"
+      last_fin_charge_memo_document_no: "Verifikationsnr"
+      last_fin_charge_memo_currency_code: "Valutakod"
+      last_fin_charge_memo_amount: "Belopp"
+      last_fin_charge_memo_remaining_amount: "Restbelopp"
+      last_reminder_date: "Datum"
+      last_reminder_document_no: "Verifikationsnr"
+      last_reminder_currency_code: "Valutakod"
+      last_reminder_amount: "Belopp"
+      last_reminder_remaining_amount: "Restbelopp"
+      remaining_amt_lcy_payment: "Betalningar"
+      remaining_amt_lcy_invoice: "Fakturor"
+      remaining_amt_lcy_credit_memo: "Kreditnotor"
+      remaining_amt_lcy_fin_charge_memo: "Räntefakturor"
+      remaining_amt_lcy_reminder: "Betalningspåminnelser"
+      this_period_name: "Period"
+      this_period_no_of_payments: "Betalningar"
+      this_period_no_of_invoices: "Fakturor"
+      this_period_no_of_credit_memos: "Kreditnotor"
+      this_period_no_of_fin_charge_memos: "Räntefakturor"
+      this_period_no_of_reminders: "Betalningspåminnelser"
+      this_period_pmt_disc_received_lcy: "Erhållen kassarabatt (SEK)"
+      this_period_pmt_disc_missed_lcy: "Förlorad kassarabatt (SEK)"
+      this_year_name: "Period"
+      this_year_no_of_payments: "Betalningar"
+      this_year_no_of_invoices: "Fakturor"
+      this_year_no_of_credit_memos: "Kreditnotor"
+      this_year_no_of_fin_charge_memos: "Räntefakturor"
+      this_year_no_of_reminders: "Betalningspåminnelser"
+      this_year_pmt_disc_received_lcy: "Erhållen kassarabatt (SEK)"
+      this_year_pmt_disc_missed_lcy: "Förlorad kassarabatt (SEK)"
+      last_year_name: "Period"
+      last_year_no_of_payments: "Betalningar"
+      last_year_no_of_invoices: "Fakturor"
+      last_year_no_of_credit_memos: "Kreditnotor"
+      last_year_no_of_fin_charge_memos: "Räntefakturor"
+      last_year_no_of_reminders: "Betalningspåminnelser"
+      last_year_pmt_disc_received_lcy: "Erhållen kassarabatt (SEK)"
+      last_year_pmt_disc_missed_lcy: "Förlorad kassarabatt (SEK)"
+  item_entry_statistics:
+    caption: "Artikeltransaktionsstatistik"
+    fields:
+      receipt_date: "Datum"
+      receipt_document_no: "Verifikationsnr"
+      receipt_quantity: "Antal"
+      receipt_unit_amount: "Enhetsbelopp"
+      receipt_amount: "Belopp"
+      purchase_date: "Datum"
+      purchase_document_no: "Verifikationsnr"
+      purchase_quantity: "Antal"
+      purchase_unit_amount: "Enhetsbelopp"
+      purchase_amount: "Belopp"
+      positive_adjmt_date: "Datum"
+      positive_adjmt_document_no: "Verifikationsnr"
+      positive_adjmt_quantity: "Antal"
+      positive_adjmt_unit_amount: "Enhetsbelopp"
+      positive_adjmt_amount: "Belopp"
+      shipment_date: "Datum"
+      shipment_document_no: "Verifikationsnr"
+      shipment_quantity: "Antal"
+      shipment_unit_amount: "Enhetsbelopp"
+      shipment_amount: "Belopp"
+      sale_date: "Datum"
+      sale_document_no: "Verifikationsnr"
+      sale_quantity: "Antal"
+      sale_unit_amount: "Enhetsbelopp"
+      sale_amount: "Belopp"
+      negative_adjmt_date: "Datum"
+      negative_adjmt_document_no: "Verifikationsnr"
+      negative_adjmt_quantity: "Antal"
+      negative_adjmt_unit_amount: "Enhetsbelopp"
+      negative_adjmt_amount: "Belopp"
+      next_receipt_date: "Datum"
+      next_receipt_order_no: "Ordernr"
+      next_receipt_quantity: "Antal"
+      next_receipt_unit_amount: "Enhetsbelopp"
+      next_receipt_qty_on_order: "Antal på order"
+      last_receipt_date: "Datum"
+      last_receipt_order_no: "Ordernr"
+      last_receipt_quantity: "Antal"
+      last_receipt_unit_amount: "Enhetsbelopp"
+      last_receipt_qty_on_order: "Antal på order"
+      next_shipment_date: "Datum"
+      next_shipment_order_no: "Ordernr"
+      next_shipment_quantity: "Antal"
+      next_shipment_unit_amount: "Enhetsbelopp"
+      next_shipment_qty_on_order: "Antal på order"
+      last_shipment_date: "Datum"
+      last_shipment_order_no: "Ordernr"
+      last_shipment_quantity: "Antal"
+      last_shipment_unit_amount: "Enhetsbelopp"
+      last_shipment_qty_on_order: "Antal på order"
+  sales_order_statistics:
+    caption: "Försäljningsorderstatistik"
+    fields:
+      general_line_amount: "Belopp"
+      general_inv_discount_amount: "Fakturarabattbelopp"
+      general_total: "Totalt"
+      general_tax_amount: "Momsbelopp"
+      general_total_incl_tax: "Totalt inkl. moms"
+      general_sales_lcy: "Försäljning (SEK)"
+      general_cost_lcy: "Kostnad (SEK)"
+      general_profit_lcy: "Täckningsbidrag (SEK)"
+      general_profit_pct: "Täckningsgrad %"
+      general_quantity: "Antal"
+      general_parcels: "Kolli"
+      general_net_weight: "Nettovikt"
+      general_gross_weight: "Bruttovikt"
+      general_volume: "Volym"
+      invoicing_line_amount: "Belopp"
+      invoicing_inv_discount_amount: "Fakturarabattbelopp"
+      invoicing_total: "Totalt"
+      invoicing_tax_amount: "Momsbelopp"
+      invoicing_total_incl_tax: "Totalt inkl. moms"
+      invoicing_sales_lcy: "Försäljning (SEK)"
+      invoicing_cost_lcy: "Kostnad (SEK)"
+      invoicing_profit_lcy: "Täckningsbidrag (SEK)"
+      invoicing_profit_pct: "Täckningsgrad %"
+      invoicing_quantity: "Antal"
+      invoicing_parcels: "Kolli"
+      invoicing_net_weight: "Nettovikt"
+      invoicing_gross_weight: "Bruttovikt"
+      invoicing_volume: "Volym"
+      shipping_line_amount: "Belopp"
+      shipping_inv_discount_amount: "Fakturarabattbelopp"
+      shipping_total: "Totalt"
+      shipping_tax_amount: "Momsbelopp"
+      shipping_total_incl_tax: "Totalt inkl. moms"
+      shipping_sales_lcy: "Försäljning (SEK)"
+      shipping_cost_lcy: "Kostnad (SEK)"
+      shipping_profit_lcy: "Täckningsbidrag (SEK)"
+      shipping_profit_pct: "Täckningsgrad %"
+      shipping_quantity: "Antal"
+      shipping_parcels: "Kolli"
+      shipping_net_weight: "Nettovikt"
+      shipping_gross_weight: "Bruttovikt"
+      shipping_volume: "Volym"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  purchase_order_statistics:
+    caption: "Inköpsorderstatistik"
+    fields:
+      general_line_amount: "Belopp"
+      general_inv_discount_amount: "Fakturarabattbelopp"
+      general_total: "Totalt"
+      general_tax_amount: "Momsbelopp"
+      general_total_incl_tax: "Totalt inkl. moms"
+      general_purchase_lcy: "Inköp (SEK)"
+      general_quantity: "Antal"
+      general_parcels: "Kolli"
+      general_net_weight: "Nettovikt"
+      general_gross_weight: "Bruttovikt"
+      general_volume: "Volym"
+      invoicing_line_amount: "Belopp"
+      invoicing_inv_discount_amount: "Fakturarabattbelopp"
+      invoicing_total: "Totalt"
+      invoicing_tax_amount: "Momsbelopp"
+      invoicing_total_incl_tax: "Totalt inkl. moms"
+      invoicing_purchase_lcy: "Inköp (SEK)"
+      invoicing_quantity: "Antal"
+      invoicing_parcels: "Kolli"
+      invoicing_net_weight: "Nettovikt"
+      invoicing_gross_weight: "Bruttovikt"
+      invoicing_volume: "Volym"
+      receiving_line_amount: "Belopp"
+      receiving_inv_discount_amount: "Fakturarabattbelopp"
+      receiving_total: "Totalt"
+      receiving_tax_amount: "Momsbelopp"
+      receiving_total_incl_tax: "Totalt inkl. moms"
+      receiving_purchase_lcy: "Inköp (SEK)"
+      receiving_quantity: "Antal"
+      receiving_parcels: "Kolli"
+      receiving_net_weight: "Nettovikt"
+      receiving_gross_weight: "Bruttovikt"
+      receiving_volume: "Volym"
+      balance_lcy: "Saldo (SEK)"
+  reminder_statistics:
+    caption: "Påminnelsestatistik"
+    fields:
+      reminder_total: "Påminnelse totalt"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_lcy_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  issued_reminder_statistics:
+    caption: "Statistik för utfärdad påminnelse"
+    fields:
+      reminder_total: "Påminnelse totalt"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_lcy_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  finance_charge_memo_statistics:
+    caption: "Räntefakturastatistik"
+    fields:
+      fin_chrg_memo_total: "Räntefaktura totalt"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_lcy_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  issued_fin_charge_memo_stat:
+    caption: "Statistik för utfärdad räntefaktura"
+    fields:
+      fin_chrg_memo_total: "Räntefaktura totalt"
+      balance_lcy: "Saldo (SEK)"
+      credit_limit_lcy: "Kreditgräns (SEK)"
+      credit_limit_lcy_expended_pct: "Utnyttjad % av kreditgräns (SEK)"
+  customer_stats_by_currencies:
+    caption: "Kundstatistik per valuta"
+    fields:
+      total_amount: "Totalt"
+  vendor_stats_by_currencies:
+    caption: "Leverantörsstatistik per valuta"
+    fields:
+      total_amount: "Totalt"
+
+  # G/L balance and budget views (classic forms 408–422)
+  g_l_balance_by_periods:
+    caption: "Redovisningssaldo per period"
+  g_l_balance_by_dimension_1:
+    caption: "Redovisningssaldo per Dimension 1"
+  g_l_balance_by_dimension_2:
+    caption: "Redovisningssaldo per Dimension 2"
+  g_l_balance_by_business_units:
+    caption: "Redovisningssaldo per koncernföretag"
+  g_l_acc_balance_by_dim_1_2:
+    caption: "Redovisningskontosaldo per dim. 1/2"
+  g_l_balance:
+    caption: "Redovisningssaldo"
+  g_l_account_balance:
+    caption: "Redovisningskontosaldo"
+  g_l_budget_by_dimension_1:
+    caption: "Redovisningsbudget per Dimension 1"
+  g_l_budget_by_dimension_2:
+    caption: "Redovisningsbudget per Dimension 2"
+  g_l_budget_by_business_units:
+    caption: "Redovisningsbudget per koncernföretag"
+  g_l_acc_budget_by_dim_1_2:
+    caption: "Redovisningskontobudget per dim. 1/2"
+  g_l_balance_budget:
+    caption: "Redovisningssaldo/budget"
+  reconciliation:
+    caption: "Avstämning"
+    fields:
+      "no": "Konto"
+
+  # Line lists (classic forms 37, 516–530)
+  sales_lines:
+    caption: "Försäljningsrader"
+  purchase_lines:
+    caption: "Inköpsrader"
+  posted_sales_shipment_lines:
+    caption: "Bokförda följesedelsrader"
+  posted_sales_invoice_lines:
+    caption: "Bokförda försäljningsfakturarader"
+  posted_sales_credit_memo_lines:
+    caption: "Bokförda försäljningskreditnotarader"
+  posted_purchase_receipt_lines:
+    caption: "Bokförda inleveransrader"
+  posted_purchase_invoice_lines:
+    caption: "Bokförda leverantörsfakturarader"
+  posted_purchase_cr_memo_lines:
+    caption: "Bokförda leverantörskreditnotarader"
+  where_used_list:
+    caption: "Används i"
+  check_preview:
+    caption: "Förhandsgranskning av check"
+    fields:
+      company_addr_1: "Företag"
+      company_addr_2: "Adress"
+      company_addr_3: "Adress"
+      company_addr_4: "Adress"
+      check_amount: "Belopp"
+      number_text_1: "Belopp i bokstäver"
+      number_text_2: " "
+      pay_to_1: "Betala till"
+      pay_to_2: "Adress"
+      pay_to_3: "Adress"
+      pay_to_4: "Adress"
+      check_status_text: "Status"
