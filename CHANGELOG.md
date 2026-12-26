@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.252](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.251...v0.1.252) (2026-12-26)
+
+
+### Bug Fixes
+
+* checks write one hundred and one thousand in the Danish and Norwegian form ([71f4406](https://github.com/hansjlachmann/goeasyerp/commit/71f4406e7f419afef1e53f822160cb1fd2d8cbc7))
+* checks write one million and one billion in the singular in Danish and Norwegian ([f17bc34](https://github.com/hansjlachmann/goeasyerp/commit/f17bc34f16709cb6e4bb410ac567525020197e07))
+* checks write the amount in words with Danish and Norwegian number words ([c0ab1d0](https://github.com/hansjlachmann/goeasyerp/commit/c0ab1d021b2b43684122b4ede2b4779a879a912d))
+* the job queue is called Jobkø in Danish and Jobbkø in the Norwegian main menu ([afe6140](https://github.com/hansjlachmann/goeasyerp/commit/afe6140a3ff5e24575e049b77016506296ac330d))
+
 ## [0.1.251](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.250...v0.1.251) (2026-12-23)
 
 
