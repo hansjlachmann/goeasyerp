@@ -162,8 +162,9 @@ func (m *CheckManagement) VoidCheck(genJnlLine *gtables.GenJournalLine) error {
 
 // FormatNoText writes an amount in words on two lines of at most 80 characters, as a check
 // prints it ("**** ONE THOUSAND TWO HUNDRED THIRTY FOUR AND 56/100 NOK"): the words of the
-// language, tens and ones joined as the language joins them, the currency code (blank: the
-// local currency's)
+// language, tens and ones joined as the language joins them, one hundred and one thousand in
+// the language's own form ("ETT HUNDRE", "ET TUSIND"), the currency code (blank: the local
+// currency's)
 func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]string, error) {
 	message := func(key string) string { return i18n.GetInstance().Message(key, language) }
 	onesText := strings.Split(message("CHECK_WORDS_ONES"), ",")
@@ -210,7 +211,14 @@ func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]st
 			tens := (group % 100) / 10
 			ones := group % 10
 			printExponent := false
-			if hundreds > 0 {
+			if hundreds == 1 {
+				printExponent = true
+				err := addToNoText(message("CHECK_WORDS_ONE_HUNDRED"))
+				if err != nil {
+					return noText, err
+				}
+			}
+			if hundreds > 1 {
 				printExponent = true
 				err := addToNoText(word(onesText, int(hundreds)))
 				if err == nil {
@@ -231,11 +239,19 @@ func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]st
 					return noText, err
 				}
 			} else {
-				if tens*10+ones > 0 {
-					printExponent = true
-					err := addToNoText(word(onesText, int(tens*10+ones)))
+				if group == 1 && exponent == 2 {
+					// "ONE THOUSAND", "ETT TUSEN", "ET TUSIND": the language's own form
+					err := addToNoText(message("CHECK_WORDS_ONE_THOUSAND"))
 					if err != nil {
 						return noText, err
+					}
+				} else {
+					if tens*10+ones > 0 {
+						printExponent = true
+						err := addToNoText(word(onesText, int(tens*10+ones)))
+						if err != nil {
+							return noText, err
+						}
 					}
 				}
 			}
