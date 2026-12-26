@@ -1,0 +1,376 @@
+# Codeunit captions (the Object table's Object Caption, Object Translation 377): codeunits.<number>.caption
+codeunits:
+  "65":
+    caption: "Försäljning – hämta fas/aktivitet/steg"
+  "75":
+    caption: "Inköp – hämta fas/aktivitet/steg"
+  "215":
+    caption: "Projektjournal – hämta fas/aktivitet/steg"
+  "3":
+    caption: "Redovisningskonto – indentera"
+  "6":
+    caption: "Räkenskapsår – stäng"
+  "7":
+    caption: "Redovisningsbudget – öppna"
+  "8":
+    caption: "Kontoschema – hantering"
+  "11":
+    caption: "Redovisningsjournal – kontrollera rad"
+  "12":
+    caption: "Redovisningsjournal – bokför rad"
+  "13":
+    caption: "Redovisningsjournal – bokför journalnamn"
+  "14":
+    caption: "Redovisningsjournal – visa transaktioner"
+  "15":
+    caption: "Redovisningsjournal – visa kort"
+  "21":
+    caption: "Artikeljournal – kontrollera rad"
+  "22":
+    caption: "Artikeljournal – bokför rad"
+  "23":
+    caption: "Artikeljournal – bokför journalnamn"
+  "31":
+    caption: "Strukturjournal – kontrollera rad"
+  "32":
+    caption: "Strukturjournal – bokför rad"
+  "33":
+    caption: "Strukturjournal – bokför journalnamn"
+  "51":
+    caption: "Struktur – expandera"
+  "52":
+    caption: "Artikel – hitta pris"
+  "54":
+    caption: "Struktur – beräkna kostnad"
+  "60":
+    caption: "Försäljning – beräkna rabatt"
+  "61":
+    caption: "Försäljning – rabatt (ja/nej)"
+  "76":
+    caption: "Inköp – hämta direktleverans"
+  "64":
+    caption: "Försäljning – hämta leverans"
+  "70":
+    caption: "Inköp – beräkna rabatt"
+  "71":
+    caption: "Inköp – rabatt (ja/nej)"
+  "74":
+    caption: "Inköp – hämta inleverans"
+  "80":
+    caption: "Försäljning – bokför"
+  "81":
+    caption: "Försäljning – bokför (ja/nej)"
+  "82":
+    caption: "Försäljning – bokför och skriv ut"
+  "83":
+    caption: "Försäljning – offert till order (ja/nej)"
+  "84":
+    caption: "Ramavtalsorder till order (ja/nej)"
+  "86":
+    caption: "Försäljning – offert till order"
+  "87":
+    caption: "Ramavtalsorder till order"
+  "90":
+    caption: "Inköp – bokför"
+  "91":
+    caption: "Inköp – bokför (ja/nej)"
+  "92":
+    caption: "Inköp – bokför och skriv ut"
+  "93":
+    caption: "Inköp – offertförfrågan till order (ja/nej)"
+  "94":
+    caption: "Inköpsramavtal till order (ja/nej)"
+  "96":
+    caption: "Inköp – offertförfrågan till order"
+  "97":
+    caption: "Inköpsramavtal till order"
+  "101":
+    caption: "Kundtransaktion – ange utjämnings-ID"
+  "111":
+    caption: "Leverantörstransaktion – ange utjämnings-ID"
+  "201":
+    caption: "Projektjournal – kontrollera rad"
+  "202":
+    caption: "Projektjournal – bokför rad"
+  "203":
+    caption: "Projektjournal – bokför journalnamn"
+  "211":
+    caption: "Resursjournal – kontrollera rad"
+  "212":
+    caption: "Resursjournal – bokför rad"
+  "213":
+    caption: "Resursjournal – bokför journalnamn"
+  "228":
+    caption: "Testrapport – skriv ut"
+  "229":
+    caption: "Dokument – skriv ut"
+  "233":
+    caption: "Redovisningsjournal – bokför journalnamn (ja/nej)"
+  "234":
+    caption: "Redovisningsjournal – bokför journalnamn och skriv ut"
+  "243":
+    caption: "Artikeljournal – bokför journalnamn (ja/nej)"
+  "244":
+    caption: "Artikeljournal – bokför journalnamn och skriv ut"
+  "253":
+    caption: "Strukturjournal – bokför journalnamn (ja/nej)"
+  "254":
+    caption: "Strukturjournal – bokför journalnamn och skriv ut"
+  "273":
+    caption: "Resursjournal – bokför journalnamn (ja/nej)"
+  "274":
+    caption: "Resursjournal – bokför journalnamn och skriv ut"
+  "283":
+    caption: "Projektjournal – bokför journalnamn (ja/nej)"
+  "284":
+    caption: "Projektjournal – bokför journalnamn och skriv ut"
+  "311":
+    caption: "Artikel – kontrollera tillgänglighet"
+  "312":
+    caption: "Kund – kontrollera kreditgräns"
+  "63":
+    caption: "Försäljning – expandera struktur"
+  "73":
+    caption: "Inköp – expandera struktur"
+  "367":
+    caption: "Checkhantering"
+  "372":
+    caption: "Bankavstämning – bokför och skriv ut"
+  "378":
+    caption: "Överför utökad text"
+  "379":
+    caption: "Överför gamla utökade textrader"
+  "216":
+    caption: "Projekttransaktion – ange utjämnings-ID"
+  "220":
+    caption: "Resurs – hitta kostnad"
+  "221":
+    caption: "Resurs – hitta pris"
+  "225":
+    caption: "Redovisningsjournal – utjämna"
+  "226":
+    caption: "Kundtransaktion – utjämna bokförda transaktioner"
+  "227":
+    caption: "Leverantörstransaktion – utjämna bokförda transaktioner"
+  "230":
+    caption: "Redovisningsjournal – hantering"
+  "231":
+    caption: "Redovisningsjournal – bokför"
+  "232":
+    caption: "Redovisningsjournal – bokför och skriv ut"
+  "240":
+    caption: "Artikeljournal – hantering"
+  "241":
+    caption: "Artikeljournal – bokför"
+  "242":
+    caption: "Artikeljournal – bokför och skriv ut"
+  "246":
+    caption: "Artikeljournal – expandera struktur"
+  "250":
+    caption: "Strukturjournal – hantering"
+  "251":
+    caption: "Strukturjournal – bokför"
+  "252":
+    caption: "Strukturjournal – bokför och skriv ut"
+  "255":
+    caption: "Strukturregister – visa artikeltransaktioner"
+  "256":
+    caption: "Strukturregister – visa resurstransaktioner"
+  "270":
+    caption: "Resursjournal – hantering"
+  "271":
+    caption: "Resursjournal – bokför"
+  "272":
+    caption: "Resursjournal – bokför och skriv ut"
+  "280":
+    caption: "Projektjournal – hantering"
+  "281":
+    caption: "Projektjournal – bokför"
+  "282":
+    caption: "Projektjournal – bokför och skriv ut"
+  "313":
+    caption: "Försäljning – utskriven"
+  "314":
+    caption: "Försäljningsleverans – utskriven"
+  "315":
+    caption: "Försäljningsfaktura – utskriven"
+  "316":
+    caption: "Försäljningskreditnota – utskriven"
+  "317":
+    caption: "Inköpshuvud – utskrivet"
+  "318":
+    caption: "Inleverans – utskriven"
+  "319":
+    caption: "Leverantörsfaktura – utskriven"
+  "320":
+    caption: "Leverantörskreditnota – utskriven"
+  "330":
+    caption: "Inköpsförslag – hantering"
+  "333":
+    caption: "Inköpsförslag – skapa order"
+  "340":
+    caption: "Momsdeklaration – hantering"
+  "350":
+    caption: "Intrastatjournal – hantering"
+  "356":
+    caption: "Datumkomprimering – hantering"
+  "358":
+    caption: "Datumfilter – beräkna"
+  "361":
+    caption: "Flytta transaktioner"
+  "365":
+    caption: "Formatera adress"
+  "366":
+    caption: "Byt konto i redovisningsjournalrad"
+  "401":
+    caption: "Försäljningshuvud – utjämna"
+  "402":
+    caption: "Inköpshuvud – utjämna"
+  "370":
+    caption: "Bankavstämning – bokför"
+  "371":
+    caption: "Bankavstämning – bokför (ja/nej)"
+  "374":
+    caption: "Bankavstämning – utjämna transaktioner"
+  "375":
+    caption: "Banktransaktion – ange avstämningsnr"
+  "376":
+    caption: "Checktransaktion – ange avstämningsnr"
+  "392":
+    caption: "Betalningspåminnelse – skapa"
+  "393":
+    caption: "Betalningspåminnelse – utfärda"
+  "394":
+    caption: "Räntefaktura – skapa"
+  "395":
+    caption: "Räntefaktura – utfärda"
+  "396":
+    caption: "Nummerserie – hantering"
+  "398":
+    caption: "Beräkna försäljningsskatt"
+  "399":
+    caption: "Kopiera momsinställningar från företag"
+  "400":
+    caption: "Reservation – hantering"
+  "405":
+    caption: "Artikeltransaktion – redigera"
+  "406":
+    caption: "Checklista för inställningar – hantering"
+  "455":
+    caption: "Jobbkö – skicka testmeddelande"
+  "901":
+    caption: "Skapa demodata"
+  "902":
+    caption: "Kontrollera SIFT"
+  "903":
+    caption: "Extern rapportkörning"
+  "904":
+    caption: "Redovisningskontroll"
+  "909":
+    caption: "Varningar för säkerhetshändelser"
+  "910":
+    caption: "API-token"
+  "911":
+    caption: "AI-agentkörning"
+  "912":
+    caption: "Rensa AI-agentkörningar"
+  "906":
+    caption: "Förhandsgranskning av bokföring"
+  "907":
+    caption: "Jobbkö – aviseringar"
+  "908":
+    caption: "Dokument via e-post"
+  "990":
+    caption: "Hej världen"
+  "991":
+    caption: "Förloppsdemo"
+  "5400":
+    caption: "Tillgänglighet – hantering"
+  "5402":
+    caption: "Enheter – hantering"
+  "5600":
+    caption: "Infoga anläggningstransaktion"
+  "5601":
+    caption: "Anläggningstillgång – infoga redovisningskonto"
+  "5602":
+    caption: "Anläggningstillgång – hämta redovisningskontonr"
+  "5604":
+    caption: "Skapa anläggningstransaktion"
+  "5605":
+    caption: "Beräkna avyttring"
+  "5606":
+    caption: "Anläggningstillgång – kontrollera konsistens"
+  "5607":
+    caption: "Anläggningstillgång – automatisk transaktion"
+  "5610":
+    caption: "Beräkna avskrivning"
+  "5611":
+    caption: "Beräkna planenlig avskrivning"
+  "5612":
+    caption: "Beräkna anpassad avskrivning 1"
+  "5613":
+    caption: "Beräkna avskrivning på anskaffningsvärde"
+  "5615":
+    caption: "Budgeterad avskrivning"
+  "5617":
+    caption: "Anläggningstillgång – datumberäkning"
+  "5618":
+    caption: "Beräkna tabellavskrivning"
+  "5623":
+    caption: "Anläggningstillgång – flytta transaktioner"
+  "5624":
+    caption: "Annullera anläggningstransaktioner"
+  "5626":
+    caption: "Anläggningstillgång – allmän rapport"
+  "5631":
+    caption: "Anläggningsjournal – kontrollera rad"
+  "5632":
+    caption: "Anläggningsjournal – bokför rad"
+  "5633":
+    caption: "Anläggningsjournal – bokför journalnamn"
+  "5636":
+    caption: "Anläggningsjournal – bokför"
+  "5637":
+    caption: "Anläggningsjournal – bokför journalnamn (ja/nej)"
+  "5638":
+    caption: "Anläggningsjournal – hantering"
+  "5639":
+    caption: "Anläggningstillgång – hämta journal"
+  "5640":
+    caption: "Duplicera avskrivningsbok"
+  "5641":
+    caption: "Omklassificering – kontrollera rad"
+  "5642":
+    caption: "Omklassificering – överför rad"
+  "5643":
+    caption: "Omklassificering – överför journalnamn"
+  "5644":
+    caption: "Omklassificeringsjournal – överför"
+  "5645":
+    caption: "Omklassificeringsjournal – överför journalnamn"
+  "5646":
+    caption: "Omklassificeringsjournal – hantering"
+  "5647":
+    caption: "Skapa underhållstransaktion"
+  "5651":
+    caption: "Försäkringsjournal – kontrollera rad"
+  "5652":
+    caption: "Försäkringsjournal – bokför rad"
+  "5653":
+    caption: "Försäkringsjournal – bokför journalnamn"
+  "5654":
+    caption: "Försäkringsjournal – bokför"
+  "5655":
+    caption: "Försäkringsjournal – bokför journalnamn (ja/nej)"
+  "5656":
+    caption: "Försäkringsjournal – hantering"
+  "5657":
+    caption: "Skapa försäkringstransaktion"
+  "5670":
+    caption: "Anläggningsjournal – bokför och skriv ut"
+  "5671":
+    caption: "Anläggningsjournal – bokför journalnamn och skriv ut"
+  "5672":
+    caption: "Försäkringsjournal – bokför och skriv ut"
+  "5673":
+    caption: "Försäkringsjournal – bokför journalnamn och skriv ut"
