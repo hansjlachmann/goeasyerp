@@ -93,3 +93,38 @@ func TestAmountInWordsOneHundredAndOneThousand(t *testing.T) {
 		}
 	}
 }
+
+// German: "one" is EINS alone, EIN inside a tens-and-ones word (the ones first) and EINE
+// before million and billion
+func TestAmountInWordsGerman(t *testing.T) {
+	cases := []struct {
+		amount string
+		want   string
+	}{
+		{"1", "**** EINS UND 0/100 X"},
+		{"21", "**** EINUNDZWANZIG UND 0/100 X"},
+		{"35", "**** FÜNFUNDDREISSIG UND 0/100 X"},
+		{"30", "**** DREISSIG UND 0/100 X"},
+		{"100", "**** EINHUNDERT UND 0/100 X"},
+		{"121", "**** EINHUNDERT EINUNDZWANZIG UND 0/100 X"},
+		{"1000", "**** EINTAUSEND UND 0/100 X"},
+		{"2001", "**** ZWEI TAUSEND EINS UND 0/100 X"},
+		{"1000000", "**** EINE MILLION UND 0/100 X"},
+		{"2000000", "**** ZWEI MILLIONEN UND 0/100 X"},
+		{"21000000", "**** EINUNDZWANZIG MILLIONEN UND 0/100 X"},
+		{"1000000000", "**** EINE MILLIARDE UND 0/100 X"},
+	}
+	for _, c := range cases {
+		amount, err := types.NewDecimalFromString(c.amount)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := FormatNoText(amount, "X", "de-DE")
+		if err != nil {
+			t.Fatalf("%s: %v", c.amount, err)
+		}
+		if got[0] != c.want || got[1] != "" {
+			t.Errorf("%s = %q, want %q", c.amount, got, c.want)
+		}
+	}
+}

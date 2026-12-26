@@ -33,8 +33,8 @@ func TestLanguages(t *testing.T) {
 		t.Error("fr-FR is complete")
 	}
 	// a text the language does not have yet: English
-	if got, want := ts.Message("CHECK_WORDS_AND", "de-DE"), ts.Message("CHECK_WORDS_AND", "en-US"); got != want {
-		t.Errorf("de-DE text %q, want the English %q", got, want)
+	if got, want := ts.Message("CHECK_WORDS_AND", "sv-SE"), ts.Message("CHECK_WORDS_AND", "en-US"); got != want {
+		t.Errorf("sv-SE text %q, want the English %q", got, want)
 	}
 	// the supported languages are the application's, in the picker's order
 	codes := ts.GetSupportedLanguages()

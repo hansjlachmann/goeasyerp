@@ -176,6 +176,10 @@ func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]st
 	// how the language joins tens and ones: %1 the tens, %2 the ones ("TWENTY ONE",
 	// "TJUEEN", "ENOGTYVE")
 	tensAndOnesText := message("CHECK_WORDS_TENS_AND_ONES")
+	// "one" inside a tens-and-ones word ("EINUNDZWANZIG", not "EINS") and before million
+	// and billion ("EINE MILLION"); blank: the first of the ones
+	oneInTensText := message("CHECK_WORDS_ONE_IN_TENS")
+	oneBeforeMillionText := message("CHECK_WORDS_ONE_BEFORE_MILLION")
 	var noText [2]string
 	noTextIndex := 0
 	noText[0] = "****"
@@ -235,7 +239,11 @@ func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]st
 				printExponent = true
 				tensAndOnes := word(tensText, int(tens))
 				if ones > 0 {
-					tensAndOnes = i18n.SubstituteParams(tensAndOnesText, tensAndOnes, word(onesText, int(ones)))
+					onesWord := word(onesText, int(ones))
+					if ones == 1 && oneInTensText != "" {
+						onesWord = oneInTensText
+					}
+					tensAndOnes = i18n.SubstituteParams(tensAndOnesText, tensAndOnes, onesWord)
 				}
 				err := addToNoText(tensAndOnes)
 				if err != nil {
@@ -251,7 +259,11 @@ func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]st
 				} else {
 					if tens*10+ones > 0 {
 						printExponent = true
-						err := addToNoText(word(onesText, int(tens*10+ones)))
+						onesWord := word(onesText, int(tens*10+ones))
+						if group == 1 && exponent > 2 && oneBeforeMillionText != "" {
+							onesWord = oneBeforeMillionText
+						}
+						err := addToNoText(onesWord)
 						if err != nil {
 							return noText, err
 						}
