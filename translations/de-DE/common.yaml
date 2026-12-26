@@ -793,7 +793,7 @@ common:
     tax_entries: "USt.-Posten"
     tax_posting_group: "USt.-Buchungsgruppe"
     tax_posting_setup: "USt.-Buchungsmatrix"
-    tax_statement_templates: "USt.-Meldungsvorlagen"
+    tax_statement_templates: "USt.-Voranmeldungsvorlagen"
     tax_statements: "USt.-Voranmeldungen"
     trail_codes: "Prüfpfadcodes"
     transaction_specifications: "Verfahren"

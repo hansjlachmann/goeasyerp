@@ -699,7 +699,7 @@ messages:
   DLG_NO_FILE: "Keine Datei ausgewählt"
   GEN_JNL_TEMPLATE_DESCRIPTION: "%1 Buch.-Blatt"
   GEN_JNL_RECURRING_TEMPLATE_DESCRIPTION: "Wiederk. Fibu Buch.-Blatt"
-  TAX_STMT_TEMPLATE_DESCRIPTION: "USt.-Meldung"
+  TAX_STMT_TEMPLATE_DESCRIPTION: "USt.-Voranmeldung"
   TAX_STMT_DEFAULT_NAME: "Standardmeldung"
   ACC_SCHED_DEFAULT_SCHEDULE: "Standardschema"
   ACC_SCHED_DEFAULT_COLUMNS: "Standardspalten"

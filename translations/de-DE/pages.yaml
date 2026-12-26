@@ -1,0 +1,1934 @@
+# German (Germany) translations for pages (words from docs/translation-glossary.md)
+# Page captions
+
+pages:
+  # Customer pages
+  customer_card:
+    caption: "Debitorenkarte"
+  customer_list:
+    caption: "Debitorenübersicht"
+
+  # Customer Ledger Entry pages
+  customer_ledger_entries:
+    caption: "Debitorenposten"
+
+  # Payment Terms pages
+  payment_terms_card:
+    caption: "Zahlungsbedingungskarte"
+  payment_terms_list:
+    caption: "Zahlungsbedingungen"
+
+  # Country/Region pages
+  countries_regions:
+    caption: "Länder/Regionen"
+
+  # User pages
+  user_card:
+    caption: "Benutzerkarte"
+  user_list:
+    caption: "Benutzer"
+  users:
+    caption: "Benutzer"
+
+  # Language pages
+  languages:
+    caption: "Sprachen"
+
+  # Theme pages
+  themes:
+    caption: "Designs"
+
+  installed_apps:
+    caption: "Installierte Apps"
+
+  app_builds:
+    caption: "App-Builds"
+  app_audit_exceptions:
+    caption: "App-Prüfungsausnahmen"
+
+  app_build_setup:
+    caption: "App-Build-Einrichtung"
+
+  main_menu_text:
+    caption: "Hauptmenütext"
+
+  # Menu pages
+  menus:
+    caption: "Menüs"
+
+  # Company pages
+  companies:
+    caption: "Mandanten"
+
+  # User Role pages
+  user_role_card:
+    caption: "Benutzerrollenkarte"
+  user_role_list:
+    caption: "Benutzerrollen"
+  user_roles:
+    caption: "Benutzerrollen"
+
+  # User Member pages
+  user_member_list:
+    caption: "Benutzermitglieder"
+  user_members:
+    caption: "Benutzermitglieder"
+
+  # Permission pages
+  permission_list:
+    caption: "Berechtigungen"
+  permissions:
+    caption: "Berechtigungen"
+
+  # Job Queue pages
+  job_queue_list:
+    caption: "Aufgabenwarteschlange"
+    fields:
+      object_caption_to_run: "Auszuführende Objektbezeichnung"
+  job_queue_card:
+    caption: "Aufgabenwarteschlangenkarte"
+  job_queue_entries_list:
+    caption: "Aufgabenwarteschlangenposten"
+
+  # Master data lists (migration step 1)
+  general_ledger_entries:
+    caption: "Sachposten"
+  source_codes:
+    caption: "Herkunftscodes"
+  reason_codes:
+    caption: "Ursachencodes"
+  chart_of_accounts:
+    caption: "Kontenplan"
+  g/l_account_card:
+    caption: "Sachkontokarte"
+  g/l_account_list:
+    caption: "Sachkontenübersicht"
+  currencies:
+    caption: "Währungen"
+  currency_card:
+    caption: "Währungskarte"
+  currency_exchange_rates:
+    caption: "Wechselkurse"
+  general_ledger_setup:
+    caption: "Finanzbuchhaltungs-Einrichtung"
+  gen_business_posting_groups:
+    caption: "Geschäftsbuchungsgruppen"
+  gen_product_posting_groups:
+    caption: "Produktbuchungsgruppen"
+  tax_area_list:
+    caption: "Steuergebietsübersicht"
+  tax_area:
+    caption: "Steuergebiet"
+  tax_groups:
+    caption: "Steuergruppen"
+  tax_business_posting_groups:
+    caption: "USt.-Geschäftsbuchungsgruppen"
+  tax_product_posting_groups:
+    caption: "USt.-Produktbuchungsgruppen"
+  finance_charge_terms:
+    caption: "Zinskonditionen"
+  finance_charge_terms_card:
+    caption: "Zinskonditionenkarte"
+  price_groups:
+    caption: "Preisgruppen"
+  standard_text_codes:
+    caption: "Standardtextcodes"
+  shipment_methods:
+    caption: "Lieferbedingungen"
+  dimension_1_values:
+    caption: "Dimension 1-Werte"
+  dimension_2_values:
+    caption: "Dimension 2-Werte"
+  salespeople_purchasers:
+    caption: "Verkäufer/Einkäufer"
+  locations:
+    caption: "Lagerorte"
+
+  # Customer preparation: posting groups, codes, reminders, number series, sales setup
+  customer_posting_groups:
+    caption: "Debitorenbuchungsgruppen"
+  post_codes:
+    caption: "Postleitzahlen"
+  territories:
+    caption: "Gebiete"
+  payment_methods:
+    caption: "Zahlungsformen"
+  shipping_agents:
+    caption: "Zusteller"
+  reminder_terms:
+    caption: "Mahnmethoden"
+  reminder_levels:
+    caption: "Mahnstufen"
+  reminder_text:
+    caption: "Mahntext"
+  customer_disc_groups:
+    caption: "Debitorenrabattgruppen"
+  no_series:
+    caption: "Nummernserien"
+  no_series_lines:
+    caption: "Nummernserienzeilen"
+  no_series_relationships:
+    caption: "Nummernserienbeziehungen"
+  sales_receivables_setup:
+    caption: "Debitoren & Verkauf Einrichtung"
+
+  # Customer: accounting periods, comments, ship-to addresses, bank accounts
+  accounting_periods:
+    caption: "Buchungsperioden"
+  comment_sheet:
+    caption: "Bemerkungsblatt"
+  ship_to_address:
+    caption: "Lieferadresse"
+  ship_to_address_list:
+    caption: "Lieferadressenübersicht"
+  customer_bank_account_card:
+    caption: "Debitorenbankkontokarte"
+  customer_bank_account_list:
+    caption: "Debitorenbankkontenübersicht"
+  customer_statistics:
+    caption: "Debitorenstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      total_lcy: "Gesamt (MW)"
+      balance_due_to_date_lcy: "Fälliger Saldo (MW)"
+      this_period_name: "Periode"
+      this_period_sales_lcy: "Verkauf (MW)"
+      this_period_profit_lcy: "DB (MW)"
+      this_period_profit_pct: "DB %"
+      this_period_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      this_period_pmt_discounts_lcy: "Skontobeträge (MW)"
+      this_period_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      this_period_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      this_period_payments_lcy: "Zahlungen (MW)"
+      this_period_reminder_amounts_lcy: "Mahnbeträge (MW)"
+      this_year_name: "Periode"
+      this_year_sales_lcy: "Verkauf (MW)"
+      this_year_profit_lcy: "DB (MW)"
+      this_year_profit_pct: "DB %"
+      this_year_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      this_year_pmt_discounts_lcy: "Skontobeträge (MW)"
+      this_year_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      this_year_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      this_year_payments_lcy: "Zahlungen (MW)"
+      this_year_reminder_amounts_lcy: "Mahnbeträge (MW)"
+      last_year_name: "Periode"
+      last_year_sales_lcy: "Verkauf (MW)"
+      last_year_profit_lcy: "DB (MW)"
+      last_year_profit_pct: "DB %"
+      last_year_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      last_year_pmt_discounts_lcy: "Skontobeträge (MW)"
+      last_year_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      last_year_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      last_year_payments_lcy: "Zahlungen (MW)"
+      last_year_reminder_amounts_lcy: "Mahnbeträge (MW)"
+      to_date_name: "Periode"
+      to_date_sales_lcy: "Verkauf (MW)"
+      to_date_profit_lcy: "DB (MW)"
+      to_date_profit_pct: "DB %"
+      to_date_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      to_date_pmt_discounts_lcy: "Skontobeträge (MW)"
+      to_date_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      to_date_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      to_date_payments_lcy: "Zahlungen (MW)"
+      to_date_reminder_amounts_lcy: "Mahnbeträge (MW)"
+
+  # Vendor pages
+  vendor_card:
+    caption: "Kreditorenkarte"
+  vendor_list:
+    caption: "Kreditorenübersicht"
+  vendor_ledger_entries:
+    caption: "Kreditorenposten"
+  vendor_posting_groups:
+    caption: "Kreditorenbuchungsgruppen"
+  purchases_payables_setup:
+    caption: "Kreditoren & Einkauf Einrichtung"
+  order_address:
+    caption: "Bestelladresse"
+  order_address_list:
+    caption: "Bestelladressenübersicht"
+  vendor_bank_account_card:
+    caption: "Kreditorenbankkontokarte"
+  vendor_bank_account_list:
+    caption: "Kreditorenbankkontenübersicht"
+  vendor_statistics:
+    caption: "Kreditorenstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      total_lcy: "Gesamt (MW)"
+      balance_due_to_date_lcy: "Fälliger Saldo (MW)"
+      this_period_name: "Periode"
+      this_period_purchases_lcy: "Einkauf (MW)"
+      this_period_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      this_period_pmt_discounts_lcy: "Skontobeträge (MW)"
+      this_period_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      this_period_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      this_period_payments_lcy: "Zahlungen (MW)"
+      this_period_reminder_amounts_lcy: "Mahnbeträge (MW)"
+      this_year_name: "Periode"
+      this_year_purchases_lcy: "Einkauf (MW)"
+      this_year_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      this_year_pmt_discounts_lcy: "Skontobeträge (MW)"
+      this_year_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      this_year_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      this_year_payments_lcy: "Zahlungen (MW)"
+      this_year_reminder_amounts_lcy: "Mahnbeträge (MW)"
+      last_year_name: "Periode"
+      last_year_purchases_lcy: "Einkauf (MW)"
+      last_year_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      last_year_pmt_discounts_lcy: "Skontobeträge (MW)"
+      last_year_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      last_year_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      last_year_payments_lcy: "Zahlungen (MW)"
+      last_year_reminder_amounts_lcy: "Mahnbeträge (MW)"
+      to_date_name: "Periode"
+      to_date_purchases_lcy: "Einkauf (MW)"
+      to_date_inv_discounts_lcy: "Rechnungsrabatte (MW)"
+      to_date_pmt_discounts_lcy: "Skontobeträge (MW)"
+      to_date_fin_charge_memo_amounts_lcy: "Zinsrechnungsbeträge (MW)"
+      to_date_cr_memo_amounts_lcy: "Gutschriftsbeträge (MW)"
+      to_date_payments_lcy: "Zahlungen (MW)"
+      to_date_reminder_amounts_lcy: "Mahnbeträge (MW)"
+
+  # Bank pages
+  bank_account_card:
+    caption: "Bankkontokarte"
+  bank_account_list:
+    caption: "Bankkontenübersicht"
+  bank_account_ledger_entries:
+    caption: "Bankkontoposten"
+  bank_account_posting_groups:
+    caption: "Bankkontobuchungsgruppen"
+  check_ledger_entries:
+    caption: "Scheckposten"
+  bank_account_balance:
+    caption: "Bankkontosaldo"
+  bank_account_statistics:
+    caption: "Bankkontostatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      this_period_name: "Periode"
+      this_period_net_change: "Bewegung"
+      this_period_net_change_lcy: "Bewegung (MW)"
+      this_year_name: "Periode"
+      this_year_net_change: "Bewegung"
+      this_year_net_change_lcy: "Bewegung (MW)"
+      last_year_name: "Periode"
+      last_year_net_change: "Bewegung"
+      last_year_net_change_lcy: "Bewegung (MW)"
+      to_date_name: "Periode"
+      to_date_net_change: "Bewegung"
+      to_date_net_change_lcy: "Bewegung (MW)"
+
+  # Fixed asset pages
+  fixed_asset_card:
+    caption: "Anlagenkarte"
+  fixed_asset_list:
+    caption: "Anlagenübersicht"
+  fixed_asset_statistics:
+    caption: "Anlagenstatistik"
+  fa_ledger_entries:
+    caption: "Anlagenposten"
+  fixed_asset_setup:
+    caption: "Anlagen Einrichtung"
+  depreciation_book_card:
+    caption: "AfA-Buchkarte"
+  depreciation_book_list:
+    caption: "AfA-Buchübersicht"
+  fa_posting_group_card:
+    caption: "Anlagenbuchungsgruppenkarte"
+  fa_posting_groups:
+    caption: "Anlagenbuchungsgruppen"
+  fa_classes:
+    caption: "Anlagenklassen"
+  fa_subclasses:
+    caption: "Anlagenunterklassen"
+  fa_locations:
+    caption: "Anlagenstandorte"
+  fa_depreciation_books:
+    caption: "Anlagen-AfA-Bücher"
+  maintenance_registration:
+    caption: "Wartungsregistrierung"
+  maintenance_ledger_entries:
+    caption: "Wartungsposten"
+  maintenance:
+    caption: "Wartung"
+  insurance_card:
+    caption: "Versicherungskarte"
+  insurance_list:
+    caption: "Versicherungsübersicht"
+  ins_coverage_ledger_entries:
+    caption: "Versicherungsdeckungsposten"
+  insurance_types:
+    caption: "Versicherungsarten"
+  main_asset_components:
+    caption: "Hauptanlagenkomponenten"
+  insurance_statistics:
+    caption: "Versicherungsstatistik"
+    fields:  # the calculated field (OnAfterGetRecord)
+      over_underinsured: "Über-/Unterversichert"
+
+  # General journal and posting
+  general_journal:
+    caption: "Fibu Buch.-Blatt"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Buch.-Blattname"
+      account_name: "Kontoname"
+      bal_account_name: "Gegenkontoname"
+      balance: "Saldo"
+      total_balance: "Gesamtsaldo"
+  recurring_general_journal:
+    caption: "Wiederk. Fibu Buch.-Blatt"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Buch.-Blattname"
+      account_name: "Kontoname"
+      balance: "Saldo"
+      total_balance: "Gesamtsaldo"
+  allocations:
+    caption: "Verteilungen"
+    fields:  # the footer (calculated)
+      allocation_amount: "Betrag"
+      total_allocation_amount: "Gesamtbetrag"
+  bank_acc_reconciliation:
+    caption: "Bankkontoabstimmung"
+    fields:
+      total_balance: "Gesamtsaldo"
+      total_difference: "Gesamtdifferenz"
+  bank_acc_reconciliation_lines:
+    caption: "Zeilen"
+  apply_bank_acc_ledger_entries:
+    caption: "Bankkontoposten ausgleichen"
+    fields:
+      applied: "Ausgeglichen"
+      statement_amount: "Auszugsbetrag"
+      applied_amount: "Ausgeglichener Betrag"
+      difference: "Differenz"
+  apply_check_ledger_entries:
+    caption: "Scheckposten ausgleichen"
+    fields:
+      applied: "Ausgeglichen"
+      statement_amount: "Auszugsbetrag"
+      applied_amount: "Ausgeglichener Betrag"
+      difference: "Differenz"
+  bank_account_statement:
+    caption: "Bankkontoauszug"
+  bank_account_statement_lines:
+    caption: "Zeilen"
+  bank_acc_reconciliation_list:
+    caption: "Bankkontoabstimmungen"
+  bank_account_statement_list:
+    caption: "Bankkontoauszüge"
+  exch_rate_adjmt_registers:
+    caption: "Wechselkursregulierungsjournale"
+  tax_statement:
+    caption: "USt.-Voranmeldung"
+    fields:
+      statement_name: "Name"
+  tax_statement_preview:
+    caption: "USt.-Voranmeldung Vorschau"
+    fields:
+      column_amount: "Spaltenbetrag"
+      date_filter: "Datumsfilter"
+  tax_statement_templates:
+    caption: "USt.-Voranmeldungsvorlagen"
+  tax_statement_template_list:
+    caption: "USt.-Voranmeldungsvorlagenübersicht"
+  tax_statement_names:
+    caption: "USt.-Voranmeldungsnamen"
+  sales_journal:
+    caption: "Verkaufs-Buch.-Blatt"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Buch.-Blattname"
+      account_name: "Kontoname"
+      bal_account_name: "Gegenkontoname"
+      balance: "Saldo"
+      total_balance: "Gesamtsaldo"
+  purchase_journal:
+    caption: "Einkaufs-Buch.-Blatt"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Buch.-Blattname"
+      account_name: "Kontoname"
+      bal_account_name: "Gegenkontoname"
+      balance: "Saldo"
+      total_balance: "Gesamtsaldo"
+  cash_receipt_journal:
+    caption: "Zahlungseingangs-Buch.-Blatt"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Buch.-Blattname"
+      account_name: "Kontoname"
+      bal_account_name: "Gegenkontoname"
+      balance: "Saldo"
+      total_balance: "Gesamtsaldo"
+  payment_journal:
+    caption: "Zahlungsausgangs-Buch.-Blatt"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Buch.-Blattname"
+      account_name: "Kontoname"
+      bal_account_name: "Gegenkontoname"
+      balance: "Saldo"
+      total_balance: "Gesamtsaldo"
+  general_journal_templates:
+    caption: "Fibu Buch.-Blattvorlagen"
+  general_journal_template_list:
+    caption: "Fibu Buch.-Blattvorlagenübersicht"
+  general_journal_batches:
+    caption: "Fibu Buch.-Blattnamen"
+  g_l_registers:
+    caption: "Sachkontenjournale"
+  source_code_setup:
+    caption: "Herkunftscode Einrichtung"
+  user_setup:
+    caption: "Benutzer Einrichtung"
+  apply_customer_entries:
+    caption: "Debitorenposten ausgleichen"
+    fields:  # the totals under the list (calculated)
+      appln_amount: "Betrag"
+      applied_amount: "Ausgeglichener Betrag"
+      appln_balance: "Saldo"
+  apply_vendor_entries:
+    caption: "Kreditorenposten ausgleichen"
+    fields:  # the totals under the list (calculated)
+      appln_amount: "Betrag"
+      applied_amount: "Ausgeglichener Betrag"
+      appln_balance: "Saldo"
+
+  # Sales tax
+  general_posting_setup_card:
+    caption: "Buchungsmatrix Einrichtung Karte"
+  general_posting_setup:
+    caption: "Buchungsmatrix Einrichtung"
+  tax_entries:
+    caption: "USt.-Posten"
+  tax_area_lines:
+    caption: "Steuergebietszeilen"
+  tax_jurisdictions:
+    caption: "Steuerhoheiten"
+  tax_details:
+    caption: "Steuerdetails"
+  tax_posting_setup_card:
+    caption: "USt.-Buchungsmatrix Karte"
+  tax_posting_setup:
+    caption: "USt.-Buchungsmatrix Einrichtung"
+
+  # Items
+  item_list:
+    caption: "Artikelübersicht"
+  item_card:
+    caption: "Artikelkarte"
+  units_of_measure:
+    caption: "Einheiten"
+  unit_of_measure_translation:
+    caption: "Einheitenübersetzung"
+  item_units_of_measure:
+    caption: "Artikeleinheiten"
+  item_variants:
+    caption: "Artikelvarianten"
+  item_translations:
+    caption: "Artikelübersetzungen"
+  item_vendor_catalog:
+    caption: "Artikel-Kreditorenkatalog"
+  vendor_item_catalog:
+    caption: "Kreditoren-Artikelkatalog"
+  inventory_posting_groups:
+    caption: "Lagerbuchungsgruppen"
+  inventory_setup:
+    caption: "Lager Einrichtung"
+
+  # Item prices and discounts
+  item_prices:
+    caption: "Artikelpreise"
+  purchase_qty_discounts:
+    caption: "Einkaufsmengenrabatte"
+  currencies_for_fin_chrg_terms:
+    caption: "Währungen für Zinskonditionen"
+  currencies_for_reminder_level:
+    caption: "Währungen für Mahnstufe"
+  item_cust_discount_overview:
+    caption: "Artikel/Debitor-Rabattübersicht"
+  cust_item_discount_overview:
+    caption: "Debitor/Artikel-Rabattübersicht"
+  sales_qty_discounts:
+    caption: "Verkaufsmengenrabatte"
+  cust_item_discounts:
+    caption: "Debitor/Artikel-Rabatte"
+  item_cust_discounts:
+    caption: "Artikel/Debitor-Rabatte"
+  item_disc_groups:
+    caption: "Artikelrabattgruppen"
+
+  # Item journals and item ledger
+  item_journal:
+    caption: "Artikel-Buch.-Blatt"
+    fields:
+      journal_batch_name: "Buch.-Blattname"
+      item_description: "Artikelbeschreibung"
+  recurring_item_jnl:
+    caption: "Wiederk. Artikel-Buch.-Blatt"
+    fields:
+      journal_batch_name: "Buch.-Blattname"
+      item_description: "Artikelbeschreibung"
+  item_journal_templates:
+    caption: "Artikel-Buch.-Blattvorlagen"
+  item_journal_template_list:
+    caption: "Artikel-Buch.-Blattvorlagenübersicht"
+  item_journal_batches:
+    caption: "Artikel-Buch.-Blattnamen"
+  item_registers:
+    caption: "Artikeljournale"
+  item_ledger_entries:
+    caption: "Artikelposten"
+  item_application_entries:
+    caption: "Artikelausgleichsposten"
+
+  # Item transfer and phys. inventory journals
+  item_transfer_journal:
+    caption: "Umlagerungs-Buch.-Blatt"
+    fields:
+      journal_batch_name: "Buch.-Blattname"
+      item_description: "Artikelbeschreibung"
+  phys_inventory_journal:
+    caption: "Inventur-Buch.-Blatt"
+    fields:
+      journal_batch_name: "Buch.-Blattname"
+      item_description: "Artikelbeschreibung"
+  phys_inventory_ledger_entries:
+    caption: "Inventurposten"
+  item_picture:
+    caption: "Artikelbild"
+  resource_list:
+    caption: "Ressourcenübersicht"
+  resource_card:
+    caption: "Ressourcenkarte"
+  resource_groups:
+    caption: "Ressourcengruppen"
+  resource_costs:
+    caption: "Ressourcenkosten"
+  resource_prices:
+    caption: "Ressourcenpreise"
+  work_types:
+    caption: "Arbeitstypen"
+  rounding_methods:
+    caption: "Rundungsmethoden"
+  resource_price_changes:
+    caption: "Ressourcenpreisänderungen"
+  navigate:
+    caption: "Navigieren"
+    fields:
+      ext_document_no: "Externe Belegnr."
+      contact_type: "Geschäftskontaktart"
+      contact_no: "Geschäftskontaktnr."
+    options:
+      contact_type:
+        vendor: "Kreditor"
+        customer: "Debitor"
+  posting_preview:
+    caption: "Buchungsvorschau"
+  sales_quotes:
+    caption: "Verkaufsangebote"
+  sales_quote:
+    caption: "Verkaufsangebot"
+  sales_quote_subform:
+    caption: "Zeilen"
+  sales_orders:
+    caption: "Verkaufsaufträge"
+  sales_order:
+    caption: "Verkaufsauftrag"
+  sales_order_subform:
+    caption: "Zeilen"
+  sales_invoices:
+    caption: "Verkaufsrechnungen"
+  sales_invoice:
+    caption: "Verkaufsrechnung"
+  sales_invoice_subform:
+    caption: "Zeilen"
+  sales_credit_memos:
+    caption: "Verkaufsgutschriften"
+  sales_credit_memo:
+    caption: "Verkaufsgutschrift"
+  sales_cr_memo_subform:
+    caption: "Zeilen"
+  posted_sales_shipments:
+    caption: "Geb. Verkaufslieferungen"
+  posted_sales_shipment:
+    caption: "Geb. Verkaufslieferung"
+  posted_sales_shpt_subform:
+    caption: "Zeilen"
+  posted_sales_invoices:
+    caption: "Geb. Verkaufsrechnungen"
+  posted_sales_invoice:
+    caption: "Geb. Verkaufsrechnung"
+  posted_sales_invoice_subform:
+    caption: "Zeilen"
+  posted_sales_credit_memos:
+    caption: "Geb. Verkaufsgutschriften"
+  posted_sales_credit_memo:
+    caption: "Geb. Verkaufsgutschrift"
+  posted_sales_cr_memo_subform:
+    caption: "Zeilen"
+  get_shipment_lines:
+    caption: "Lieferzeilen holen"
+  sales_shipment_statistics:
+    caption: "Verkaufslieferungsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+  sales_invoice_statistics:
+    caption: "Verkaufsrechnungsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Betrag"
+      inv_discount_amount: "Rechnungsrabattbetrag"
+      total: "Summe"
+      tax_amount: "USt.-Betrag"
+      total_incl_tax: "Summe inkl. USt."
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+      sales_lcy: "Verkauf (MW)"
+      cost_lcy: "Kosten (MW)"
+      profit_lcy: "DB (MW)"
+      profit_pct: "DB %"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  sales_credit_memo_statistics:
+    caption: "Verkaufsgutschriftsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Betrag"
+      inv_discount_amount: "Rechnungsrabattbetrag"
+      total: "Summe"
+      tax_amount: "USt.-Betrag"
+      total_incl_tax: "Summe inkl. USt."
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+      sales_lcy: "Verkauf (MW)"
+      cost_lcy: "Kosten (MW)"
+      profit_lcy: "DB (MW)"
+      profit_pct: "DB %"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  purchase_receipt_statistics:
+    caption: "Einkaufslieferungsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+  purchase_invoice_statistics:
+    caption: "Einkaufsrechnungsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Betrag"
+      inv_discount_amount: "Rechnungsrabattbetrag"
+      total: "Summe"
+      tax_amount: "USt.-Betrag"
+      total_incl_tax: "Summe inkl. USt."
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+      amount_lcy: "Betrag (MW)"
+      balance_lcy: "Saldo (MW)"
+  purch_credit_memo_statistics:
+    caption: "Einkaufsgutschriftsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Betrag"
+      inv_discount_amount: "Rechnungsrabattbetrag"
+      total: "Summe"
+      tax_amount: "USt.-Betrag"
+      total_incl_tax: "Summe inkl. USt."
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+      amount_lcy: "Betrag (MW)"
+      balance_lcy: "Saldo (MW)"
+  extended_text_list:
+    caption: "Textbausteinübersicht"
+  extended_text:
+    caption: "Textbaustein"
+  extended_text_lines:
+    caption: "Textbausteinzeilen"
+  sales_statistics:
+    caption: "Verkaufsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Betrag"
+      inv_discount_amount: "Rechnungsrabattbetrag"
+      total: "Summe"
+      tax_amount: "USt.-Betrag"
+      total_incl_tax: "Summe inkl. USt."
+      sales_lcy: "Verkauf (MW)"
+      cost_lcy: "Kosten (MW)"
+      profit_lcy: "DB (MW)"
+      profit_pct: "DB %"
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  cust_invoice_discounts:
+    caption: "Debitorenrechnungsrabatte"
+  sales_comment_sheet:
+    caption: "Verkaufsbemerkungsblatt"
+  purchase_quotes:
+    caption: "Einkaufsanfragen"
+  purchase_quote:
+    caption: "Einkaufsanfrage"
+  purchase_orders:
+    caption: "Bestellungen"
+  purchase_order:
+    caption: "Bestellung"
+  purchase_quote_subform:
+    caption: "Zeilen"
+  purchase_order_subform:
+    caption: "Zeilen"
+  get_receipt_lines:
+    caption: "Wareneingangszeilen holen"
+  purchase_invoices:
+    caption: "Einkaufsrechnungen"
+  purchase_invoice:
+    caption: "Einkaufsrechnung"
+  purch_invoice_subform:
+    caption: "Zeilen"
+  purchase_credit_memos:
+    caption: "Einkaufsgutschriften"
+  purchase_credit_memo:
+    caption: "Einkaufsgutschrift"
+  purch_cr_memo_subform:
+    caption: "Zeilen"
+  posted_purchase_receipts:
+    caption: "Geb. Einkaufslieferungen"
+  posted_purchase_receipt:
+    caption: "Geb. Einkaufslieferung"
+  posted_purchase_rcpt_subform:
+    caption: "Zeilen"
+  posted_purchase_invoices:
+    caption: "Geb. Einkaufsrechnungen"
+  posted_purchase_invoice:
+    caption: "Geb. Einkaufsrechnung"
+  posted_purch_invoice_subform:
+    caption: "Zeilen"
+  posted_purchase_credit_memos:
+    caption: "Geb. Einkaufsgutschriften"
+  posted_purchase_credit_memo:
+    caption: "Geb. Einkaufsgutschrift"
+  posted_purch_cr_memo_subform:
+    caption: "Zeilen"
+  purch_comment_sheet:
+    caption: "Einkaufsbemerkungsblatt"
+  vend_invoice_discounts:
+    caption: "Kreditorenrechnungsrabatte"
+  purchase_statistics:
+    caption: "Einkaufsstatistik"
+    fields:  # the calculated fields (OnAfterGetRecord)
+      line_amount: "Betrag"
+      inv_discount_amount: "Rechnungsrabattbetrag"
+      total: "Summe"
+      tax_amount: "USt.-Betrag"
+      total_incl_tax: "Summe inkl. USt."
+      purchase_lcy: "Einkauf (MW)"
+      quantity: "Menge"
+      parcels: "Packstücke"
+      net_weight: "Nettogewicht"
+      gross_weight: "Bruttogewicht"
+      volume: "Volumen"
+      balance_lcy: "Saldo (MW)"
+  company_information:
+    caption: "Firmendaten"
+  res_capacity_entries:
+    caption: "Ressourcenkapazitätsposten"
+  resources_setup:
+    caption: "Ressourcen Einrichtung"
+  resource_picture:
+    caption: "Ressourcenbild"
+  resource_journal:
+    caption: "Ressourcen-Buch.-Blatt"
+    fields:
+      resource_name: "Ressourcenname"
+  recurring_resource_jnl:
+    caption: "Wiederk. Ressourcen-Buch.-Blatt"
+    fields:
+      resource_name: "Ressourcenname"
+  resource_journal_templates:
+    caption: "Ressourcen-Buch.-Blattvorlagen"
+  res_journal_template_list:
+    caption: "Ressourcen-Buch.-Blattvorlagenübersicht"
+  resource_jnl_batches:
+    caption: "Ressourcen-Buch.-Blattnamen"
+  resource_registers:
+    caption: "Ressourcenjournale"
+  resource_ledger_entries:
+    caption: "Ressourcenposten"
+  bill_of_materials:
+    caption: "Stückliste"
+  bom_journal:
+    caption: "Stücklisten-Buch.-Blatt"
+    fields:
+      item_description: "Artikelbeschreibung"
+  recurring_bom_jnl:
+    caption: "Wiederk. Stücklisten-Buch.-Blatt"
+    fields:
+      item_description: "Artikelbeschreibung"
+  bom_journal_templates:
+    caption: "Stücklisten-Buch.-Blattvorlagen"
+  bom_journal_template_list:
+    caption: "Stücklisten-Buch.-Blattvorlagenübersicht"
+  bom_journal_batches:
+    caption: "Stücklisten-Buch.-Blattnamen"
+  bom_registers:
+    caption: "Stücklistenjournale"
+  bom_ledger_entries:
+    caption: "Stücklistenposten"
+  account_schedule_names:
+    caption: "Kontenschemanamen"
+  account_schedule:
+    caption: "Kontenschema"
+  acc_sched_column_layout_names:
+    caption: "Spaltenlayoutnamen"
+  account_schedule_column_layout:
+    caption: "Kontenschema-Spaltenlayout"
+  acc_schedule_overview:
+    caption: "Kontenschemaübersicht"
+  g_l_budget_by_periods:
+    caption: "Sachkontenbudget nach Perioden"
+  g_l_budget_entries:
+    caption: "Sachkontenbudgetposten"
+  g_l_budget_names:
+    caption: "Sachkontenbudgetnamen"
+  receivables_payables:
+    caption: "Forderungen-Verbindlichkeiten"
+    fields:
+      receivables_payables: "Forderungen-Verbindlichkeiten"
+  g_l_account_balance_budget:
+    caption: "Sachkontosaldo/Budget"
+    fields:
+      budget_pct: "Saldo/Budget (%)"
+  resource_capacity:
+    caption: "Ressourcenkapazität"
+  res_group_capacity:
+    caption: "Ressourcengruppenkapazität"
+  blanket_sales_order:
+    caption: "Verkaufsrahmenauftrag"
+  blanket_sales_order_subform:
+    caption: "Zeilen"
+  blanket_sales_orders:
+    caption: "Verkaufsrahmenaufträge"
+  blanket_purchase_order:
+    caption: "Rahmenbestellung"
+  blanket_purchase_order_subform:
+    caption: "Zeilen"
+  blanket_purchase_orders:
+    caption: "Rahmenbestellungen"
+  transaction_types:
+    caption: "Art des Geschäfts"
+  transport_methods:
+    caption: "Verkehrszweige"
+  tariff_numbers:
+    caption: "Warennummern"
+  entry_exit_points:
+    caption: "Einladehäfen/Entladehäfen"
+  areas:
+    caption: "Bundesregionen"
+  transaction_specifications:
+    caption: "Verfahren"
+  intrastat_journal_templates:
+    caption: "Intrastat-Buch.-Blattvorlagen"
+  intrastat_jnl_template_list:
+    caption: "Intrastat-Buch.-Blattvorlagenübersicht"
+  intrastat_jnl_batches:
+    caption: "Intrastat-Buch.-Blattnamen"
+  intrastat_journal:
+    caption: "Intrastat-Buch.-Blatt"
+    fields:
+      statistical_value_to_line: "Statistischer Wert"
+      total_statistical_value: "Statistischer Wert gesamt"
+  applied_invoicing_item_entries:
+    caption: "Ausgeglichene fakturierte Artikelposten"
+  closing_item_appln_entries:
+    caption: "Schließende Artikelausgleichsposten"
+  requisition_lines:
+    caption: "Bestellvorschlagszeilen"
+  item_journal_lines:
+    caption: "Artikel-Buch.-Blattzeilen"
+  bom_journal_lines:
+    caption: "Stücklisten-Buch.-Blattzeilen"
+  items_by_location:
+    caption: "Artikel nach Lagerort"
+  main_asset_statistics:
+    caption: "Hauptanlagenstatistik"
+    fields:
+      first_acquisition_date: "Anschaffungsdatum"
+      first_g_l_acquisition_date: "Fibu-Anschaffungsdatum"
+      first_disposal_date: "Abgangsdatum"
+      total_acquisition_cost: "Anschaffungskosten"
+      total_depreciation: "AfA"
+      total_write_down: "Sonder-AfA"
+      total_appreciation: "Zuschreibung"
+      total_custom_1: "Benutzerdef. 1"
+      total_custom_2: "Benutzerdef. 2"
+      total_book_value: "Buchwert"
+      total_depreciable_basis: "AfA-Bemessungsgrundlage"
+      total_salvage_value: "Restwert"
+      total_maintenance: "Wartung"
+      total_proceeds_on_disposal: "Erlös bei Abgang"
+      total_gain_loss: "Gewinn/Verlust"
+  fa_error_ledger_entries:
+    caption: "Anlagenfehlerposten"
+  fixed_asset_picture:
+    caption: "Anlagenbild"
+  total_value_insured_per_fa:
+    caption: "Versicherungswert gesamt pro Anlage"
+  fa_posting_types_overview:
+    caption: "Anlagenbuchungsartenübersicht"
+  item_availability_by_periods:
+    caption: "Artikelverfügbarkeit nach Perioden"
+    fields:
+      net_change: "Lagerbestand"
+      expected_inventory: "Erwarteter Lagerbestand"
+      available_inventory: "Verfügbarer Lagerbestand"
+  item_availability_by_location:
+    caption: "Artikelverfügbarkeit nach Lagerort"
+    fields:
+      net_change: "Lagerbestand"
+      expected_inventory: "Erwarteter Lagerbestand"
+      available_inventory: "Verfügbarer Lagerbestand"
+  item_availability_by_variant:
+    caption: "Artikelverfügbarkeit nach Variante"
+    fields:
+      net_change: "Lagerbestand"
+      expected_inventory: "Erwarteter Lagerbestand"
+      available_inventory: "Verfügbarer Lagerbestand"
+  item_turnover:
+    caption: "Artikelumsatz"
+  resource_availability:
+    caption: "Ressourcenverfügbarkeit"
+    fields:
+      capacity_after_orders: "Kapazität nach Aufträgen"
+      capacity_after_quotes: "Kapazität nach Angeboten"
+  res_group_availability:
+    caption: "Ressourcengruppenverfügbarkeit"
+    fields:
+      capacity_after_orders: "Kapazität nach Aufträgen"
+      capacity_after_quotes: "Kapazität nach Angeboten"
+  fixed_asset_journal:
+    caption: "Anlagen-Buch.-Blatt"
+    fields:
+      fa_description: "Anlagenbeschreibung"
+  recurring_fixed_asset_journal:
+    caption: "Wiederk. Anlagen-Buch.-Blatt"
+    fields:
+      fa_description: "Anlagenbeschreibung"
+  fa_journal_templates:
+    caption: "Anlagen-Buch.-Blattvorlagen"
+  fa_journal_template_list:
+    caption: "Anlagen-Buch.-Blattvorlagenübersicht"
+  fa_journal_batches:
+    caption: "Anlagen-Buch.-Blattnamen"
+  insurance_journal:
+    caption: "Versicherungs-Buch.-Blatt"
+    fields:
+      insurance_description: "Versicherungsbeschreibung"
+      fa_description_footer: "Anlagenbeschreibung"
+  insurance_journal_templates:
+    caption: "Versicherungs-Buch.-Blattvorlagen"
+  insurance_jnl_template_list:
+    caption: "Versicherungs-Buch.-Blattvorlagenübersicht"
+  insurance_journal_batches:
+    caption: "Versicherungs-Buch.-Blattnamen"
+  insurance_registers:
+    caption: "Versicherungsjournale"
+  reminder:
+    caption: "Mahnung"
+  reminder_lines:
+    caption: "Mahnungszeilen"
+  reminder_list:
+    caption: "Mahnungen"
+  issued_reminder:
+    caption: "Registrierte Mahnung"
+  issued_reminder_lines:
+    caption: "Registrierte Mahnungszeilen"
+  issued_reminder_list:
+    caption: "Registrierte Mahnungen"
+  reminder_comment_sheet:
+    caption: "Mahnungsbemerkungsblatt"
+  reminder_fin_charge_entries:
+    caption: "Mahnungs-/Zinsrechnungsposten"
+  finance_charge_text:
+    caption: "Zinsrechnungstext"
+  finance_charge_memo:
+    caption: "Zinsrechnung"
+  finance_charge_memo_lines:
+    caption: "Zinsrechnungszeilen"
+  finance_charge_memo_list:
+    caption: "Zinsrechnungen"
+  issued_finance_charge_memo:
+    caption: "Registrierte Zinsrechnung"
+  issued_fin_charge_memo_lines:
+    caption: "Registrierte Zinsrechnungszeilen"
+  issued_fin_charge_memo_list:
+    caption: "Registrierte Zinsrechnungen"
+  fin_charge_comment_sheet:
+    caption: "Zinsrechnungsbemerkungsblatt"
+  fa_reclass_journal:
+    caption: "Anlagenumbuchungsblatt"
+    fields:
+      fa_description: "Anlagenbeschreibung"
+      new_fa_description: "Neue Anlagenbeschreibung"
+  fa_reclass_journal_templates:
+    caption: "Anlagenumbuchungsblattvorlagen"
+  fa_reclass_jnl_template_list:
+    caption: "Anlagenumbuchungsblattvorlagenübersicht"
+  fa_reclass_journal_batches:
+    caption: "Anlagenumbuchungsblattnamen"
+  fa_registers:
+    caption: "Anlagenjournale"
+  fa_posting_type_setup:
+    caption: "Anlagenbuchungsart Einrichtung"
+  fa_journal_setup:
+    caption: "Anlagen-Buch.-Blatt Einrichtung"
+  fixed_asset_g_l_journal:
+    caption: "Anlagen Fibu Buch.-Blatt"
+    fields:  # the batch above the lines and the footer (calculated)
+      journal_batch_name: "Buch.-Blattname"
+      account_name: "Kontoname"
+      bal_account_name: "Gegenkontoname"
+      balance: "Saldo"
+      total_balance: "Gesamtsaldo"
+  fa_allocations:
+    caption: "Anlagenverteilungen"
+  depreciation_table_list:
+    caption: "AfA-Tabellenübersicht"
+  depreciation_table_card:
+    caption: "AfA-Tabellenkarte"
+  depreciation_table_lines:
+    caption: "Zeilen"
+  entry_applications:
+    caption: "Postenausgleiche"
+  objects:
+    caption: "Objekte"
+  report_selection_sales:
+    caption: "Berichtsauswahl - Verkauf"
+    options:
+      usage:
+        quote: "Angebot"
+        blanket_order: "Rahmenauftrag"
+        order: "Auftrag"
+        invoice: "Rechnung"
+        credit_memo: "Gutschrift"
+        shipment: "Lieferung"
+        sales_document_test: "Verkaufsbeleg - Test"
+  report_selection_purchase:
+    caption: "Berichtsauswahl - Einkauf"
+    options:
+      usage:
+        quote: "Angebot"
+        blanket_order: "Rahmenauftrag"
+        order: "Auftrag"
+        invoice: "Rechnung"
+        credit_memo: "Gutschrift"
+        receipt: "Wareneingang"
+        purchase_document_test: "Einkaufsbeleg - Test"
+  report_selection_reminder:
+    caption: "Berichtsauswahl - Mahnung"
+    options:
+      usage:
+        reminder: "Mahnung"
+        fin_charge: "Zinsrechnung"
+        reminder_test: "Mahnung Test"
+        fin_charge_test: "Zinsrechnung Test"
+  report_selection_bank_acc:
+    caption: "Berichtsauswahl - Bankkonto"
+    options:
+      usage:
+        statement: "Kontoauszug"
+        reconciliation_test: "Abstimmung - Test"
+        check: "Scheck"
+  printer_selections:
+    caption: "Druckerauswahl"
+  item_price_changes:
+    caption: "Artikelpreisänderungen"
+  req_worksheet:
+    caption: "Bestellvorschlag"
+    fields:
+      no_description: "Beschreibung"
+      buy_from_vendor_name: "Eink. von Name"
+  recurring_req_worksheet:
+    caption: "Wiederk. Bestellvorschlag"
+    fields:
+      no_description: "Beschreibung"
+      buy_from_vendor_name: "Eink. von Name"
+  req_worksheet_template_list:
+    caption: "Bestellvorschlagsvorlagenübersicht"
+  req_worksheet_templates:
+    caption: "Bestellvorschlagsvorlagen"
+  req_wksh_names:
+    caption: "Bestellvorschlagsnamen"
+  requisition_methods:
+    caption: "Beschaffungsmethoden"
+  date_compr_registers:
+    caption: "Datumskomprimierungsjournale"
+  user_time_registers:
+    caption: "Benutzerzeitjournale"
+  setup_checklist:
+    caption: "Einrichtungscheckliste"
+  setup_checklist_comment_sheet:
+    caption: "Einrichtungscheckliste Bemerkungsblatt"
+  business_units:
+    caption: "Konzernmandanten"
+  reservation_setup:
+    caption: "Reservierung Einrichtung"
+  reservation_entries:
+    caption: "Reservierungsposten"
+    fields:
+      reserved_for: "Reserviert für"
+      reserved_from: "Reserviert aus"
+  reservation:
+    caption: "Reservierung"
+    fields:
+      item_no: "Artikelnr."
+      variant_code: "Variantencode"
+      location_code: "Lagerortcode"
+      shipment_date: "Warenausg.-Datum"
+      valid_to_date: "Gültig bis"
+      qty_to_reserve: "Zu reservierende Menge"
+      qty_reserved: "Reservierte Menge"
+      unreserved_quantity: "Nicht reservierte Menge"
+      optional_lines: "Optionale Zeilen"
+  available_sales_lines:
+    caption: "Verfügbar - Verkaufszeilen"
+    fields:
+      available_quantity: "Verfügbare Menge"
+      current_reserved_quantity: "Aktuell reservierte Menge"
+  available_requisition_lines:
+    caption: "Verfügbar - Bestellvorschlagszeilen"
+    fields:
+      available_quantity: "Verfügbare Menge"
+      current_reserved_quantity: "Aktuell reservierte Menge"
+  available_purchase_lines:
+    caption: "Verfügbar - Einkaufszeilen"
+    fields:
+      available_quantity: "Verfügbare Menge"
+      current_reserved_quantity: "Aktuell reservierte Menge"
+  available_item_jnl_lines:
+    caption: "Verfügbar - Artikel-Buch.-Blattzeilen"
+    fields:
+      available_quantity: "Verfügbare Menge"
+      current_reserved_quantity: "Aktuell reservierte Menge"
+  available_bom_jnl_lines:
+    caption: "Verfügbar - Stücklisten-Buch.-Blattzeilen"
+    fields:
+      available_quantity: "Verfügbare Menge"
+      current_reserved_quantity: "Aktuell reservierte Menge"
+  available_item_ledg_entries:
+    caption: "Verfügbar - Artikelposten"
+    fields:
+      available_quantity: "Verfügbare Menge"
+      current_reserved_quantity: "Aktuell reservierte Menge"
+  bins:
+    caption: "Lagerplätze"
+  item_availability_by_bin:
+    caption: "Artikelverfügbarkeit nach Lagerplatz"
+    fields:
+      net_change: "Lagerbestand"
+      expected_inventory: "Erwarteter Lagerbestand"
+      available_inventory: "Verfügbarer Lagerbestand"
+  items_by_bin:
+    caption: "Artikel nach Lagerplatz"
+
+  # Projects
+  projects:
+    caption: "Projekte"
+  project_card:
+    caption: "Projektkarte"
+  project_posting_groups:
+    caption: "Projektbuchungsgruppen"
+  project_budget:
+    caption: "Projektbudget"
+  project_quantity_allocated:
+    caption: "Zugeordnete Projektmenge"
+  project_budget_lines:
+    caption: "Projektbudget (Phase/Aufgabe/Schritt)"
+  project_budget_entries:
+    caption: "Projektbudgetposten"
+  projects_setup:
+    caption: "Projekte Einrichtung"
+  phases:
+    caption: "Phasen"
+  tasks:
+    caption: "Aufgaben"
+  steps:
+    caption: "Schritte"
+
+  # Project journal and ledger
+  project_journal_templates:
+    caption: "Projekt-Buch.-Blattvorlagen"
+  project_journal_template_list:
+    caption: "Projekt-Buch.-Blattvorlagenübersicht"
+  project_jnl_batches:
+    caption: "Projekt-Buch.-Blattnamen"
+  project_registers:
+    caption: "Projektjournale"
+  project_journal:
+    caption: "Projekt-Buch.-Blatt"
+    fields:
+      project_description: "Projektbeschreibung"
+      account_name: "Kontoname"
+  recurring_project_jnl:
+    caption: "Wiederk. Projekt-Buch.-Blatt"
+    fields:
+      project_description: "Projektbeschreibung"
+      account_name: "Kontoname"
+  project_ledger_entries:
+    caption: "Projektposten"
+  resource_allocated_per_project:
+    caption: "Zugeordnete Ressource pro Projekt"
+  res_gr_allocated_per_project:
+    caption: "Zugeordnete Ressourcengruppe pro Projekt"
+  resource_availability_project:
+    caption: "Ressourcenverfügbarkeit (Projekt)"
+    fields:
+      capacity: "Kapazität"
+      capacity_after_orders: "Kapazität nach Aufträgen"
+      capacity_after_quotes: "Kapazität nach Angeboten"
+  res_gr_availability_project:
+    caption: "Ressourcengruppenverfügbarkeit (Projekt)"
+    fields:
+      capacity: "Kapazität"
+      capacity_after_orders: "Kapazität nach Aufträgen"
+      capacity_after_quotes: "Kapazität nach Angeboten"
+  applied_project_entries:
+    caption: "Ausgeglichene Projektposten"
+  project_journal_reconcile:
+    caption: "Projekt-Buch.-Blatt abstimmen"
+  project_statistics:
+    caption: "Projektstatistik"
+    fields:
+      res_budget_price: "Ressourcen – Gesamtpreis"
+      res_budget_cost: "Ressourcen – Gesamtkosten"
+      res_budget_profit: "Ressourcen – DB"
+      res_budget_profit_pct: "Ressourcen – DB %"
+      res_invoiced_price: "Ressourcen – Fakturierter Preis"
+      res_usage_price: "Ressourcen – Gesamtpreis"
+      res_excess_invoicing: "Ressourcen – Mehrfakturierung"
+      res_excess_inv_pct: "Ressourcen – Mehrfakturierung %"
+      res_usage_cost: "Ressourcen – Gesamtkosten"
+      res_inv_profit: "Ressourcen – DB"
+      res_inv_profit_pct: "Ressourcen – DB %"
+      item_budget_price: "Artikel – Gesamtpreis"
+      item_budget_cost: "Artikel – Gesamtkosten"
+      item_budget_profit: "Artikel – DB"
+      item_budget_profit_pct: "Artikel – DB %"
+      item_invoiced_price: "Artikel – Fakturierter Preis"
+      item_usage_price: "Artikel – Gesamtpreis"
+      item_excess_invoicing: "Artikel – Mehrfakturierung"
+      item_excess_inv_pct: "Artikel – Mehrfakturierung %"
+      item_usage_cost: "Artikel – Gesamtkosten"
+      item_inv_profit: "Artikel – DB"
+      item_inv_profit_pct: "Artikel – DB %"
+      misc_budget_price: "Sonstiges – Gesamtpreis"
+      misc_budget_cost: "Sonstiges – Gesamtkosten"
+      misc_budget_profit: "Sonstiges – DB"
+      misc_budget_profit_pct: "Sonstiges – DB %"
+      misc_invoiced_price: "Sonstiges – Fakturierter Preis"
+      misc_usage_price: "Sonstiges – Gesamtpreis"
+      misc_excess_invoicing: "Sonstiges – Mehrfakturierung"
+      misc_excess_inv_pct: "Sonstiges – Mehrfakturierung %"
+      misc_usage_cost: "Sonstiges – Gesamtkosten"
+      misc_inv_profit: "Sonstiges – DB"
+      misc_inv_profit_pct: "Sonstiges – DB %"
+      total_budget_price: "Gesamt – Gesamtpreis"
+      total_budget_cost: "Gesamt – Gesamtkosten"
+      total_budget_profit: "Gesamt – DB"
+      total_budget_profit_pct: "Gesamt – DB %"
+      total_invoiced_price: "Gesamt – Fakturierter Preis"
+      total_usage_price: "Gesamt – Gesamtpreis"
+      total_excess_invoicing: "Gesamt – Mehrfakturierung"
+      total_excess_inv_pct: "Gesamt – Mehrfakturierung %"
+      total_usage_cost: "Gesamt – Gesamtkosten"
+      total_inv_profit: "Gesamt – DB"
+      total_inv_profit_pct: "Gesamt – DB %"
+  document_attachments:
+    caption: "Belegdateianhänge"
+    fields:
+      record: "Datensatz"
+  bulk_deletes:
+    caption: "Massenlöschungen"
+  code_coverage:
+    caption: "Codeabdeckung"
+  code_coverage_lines:
+    caption: "Codeabdeckungszeilen"
+  ai_agents:
+    caption: "KI-Agenten"
+  ai_agent_card:
+    caption: "KI-Agentenkarte"
+  ai_skills:
+    caption: "KI-Fähigkeiten"
+  ai_agent_skills:
+    caption: "KI-Agentenfähigkeiten"
+  ai_agent_runs:
+    caption: "KI-Agentenausführungen"
+  ai_skill_card:
+    caption: "KI-Fähigkeitskarte"
+  ai_providers:
+    caption: "KI-Anbieter"
+  sent_e_mails:
+    caption: "Gesendete E-Mails"
+  sent_e_mail:
+    caption: "Gesendete E-Mail"
+  api_endpoints:
+    caption: "API-Endpunkte"
+  api_tokens:
+    caption: "API-Token"
+  security_events:
+    caption: "Sicherheitsereignisse"
+  change_log_setup:
+    caption: "Änderungsprotokoll Einrichtung"
+  change_log_setup_table_list:
+    caption: "Änderungsprotokoll Einrichtung (Tabelle) Übersicht"
+  change_log_setup_field_list:
+    caption: "Änderungsprotokoll Einrichtung (Feld) Übersicht"
+  change_log_entries:
+    caption: "Änderungsprotokollposten"
+  refused_postings:
+    caption: "Abgelehnte Buchungen"
+
+  # Statistics and applied entries (classic forms 61/62, 153, 155/156, 223/230, 302–304, 402/403,
+  # 437–453, 481/482)
+  applied_customer_entries:
+    caption: "Ausgeglichene Debitorenposten"
+  applied_vendor_entries:
+    caption: "Ausgeglichene Kreditorenposten"
+  item_statistics:
+    caption: "Artikelstatistik"
+    fields:
+      quantity_on_hand: "Lagerbestand"
+      qty_on_purch_order: "Menge in Bestellung"
+      qty_on_sales_order: "Menge in Auftrag"
+      qty_available: "Verfügbarer Lagerbestand"
+      this_period_name: "Periode"
+      this_period_sales_qty: "Verkauf (Menge)"
+      this_period_negative_adjmt_qty: "Abgang (Menge)"
+      this_period_decreases_qty: "Abgänge (Menge)"
+      this_period_sales_lcy: "Verkauf (MW)"
+      this_period_cogs_lcy: "Wareneinsatz (MW)"
+      this_period_profit_lcy: "DB (MW)"
+      this_period_profit_pct: "DB %"
+      this_period_purchases_qty: "Einkauf (Menge)"
+      this_period_positive_adjmt_qty: "Zugang (Menge)"
+      this_period_transferred_qty: "Umgelagert (Menge)"
+      this_period_increases_qty: "Zugänge (Menge)"
+      this_period_purchases_lcy: "Einkauf (MW)"
+      this_year_name: "Periode"
+      this_year_sales_qty: "Verkauf (Menge)"
+      this_year_negative_adjmt_qty: "Abgang (Menge)"
+      this_year_decreases_qty: "Abgänge (Menge)"
+      this_year_sales_lcy: "Verkauf (MW)"
+      this_year_cogs_lcy: "Wareneinsatz (MW)"
+      this_year_profit_lcy: "DB (MW)"
+      this_year_profit_pct: "DB %"
+      this_year_purchases_qty: "Einkauf (Menge)"
+      this_year_positive_adjmt_qty: "Zugang (Menge)"
+      this_year_transferred_qty: "Umgelagert (Menge)"
+      this_year_increases_qty: "Zugänge (Menge)"
+      this_year_purchases_lcy: "Einkauf (MW)"
+      last_year_name: "Periode"
+      last_year_sales_qty: "Verkauf (Menge)"
+      last_year_negative_adjmt_qty: "Abgang (Menge)"
+      last_year_decreases_qty: "Abgänge (Menge)"
+      last_year_sales_lcy: "Verkauf (MW)"
+      last_year_cogs_lcy: "Wareneinsatz (MW)"
+      last_year_profit_lcy: "DB (MW)"
+      last_year_profit_pct: "DB %"
+      last_year_purchases_qty: "Einkauf (Menge)"
+      last_year_positive_adjmt_qty: "Zugang (Menge)"
+      last_year_transferred_qty: "Umgelagert (Menge)"
+      last_year_increases_qty: "Zugänge (Menge)"
+      last_year_purchases_lcy: "Einkauf (MW)"
+      to_date_name: "Periode"
+      to_date_sales_qty: "Verkauf (Menge)"
+      to_date_negative_adjmt_qty: "Abgang (Menge)"
+      to_date_decreases_qty: "Abgänge (Menge)"
+      to_date_sales_lcy: "Verkauf (MW)"
+      to_date_cogs_lcy: "Wareneinsatz (MW)"
+      to_date_profit_lcy: "DB (MW)"
+      to_date_profit_pct: "DB %"
+      to_date_purchases_qty: "Einkauf (Menge)"
+      to_date_positive_adjmt_qty: "Zugang (Menge)"
+      to_date_transferred_qty: "Umgelagert (Menge)"
+      to_date_increases_qty: "Zugänge (Menge)"
+      to_date_purchases_lcy: "Einkauf (MW)"
+  customer_sales:
+    caption: "Debitorenverkäufe"
+  vendor_purchases:
+    caption: "Kreditoreneinkäufe"
+  resource_statistics:
+    caption: "Ressourcenstatistik"
+    fields:
+      this_period_name: "Periode"
+      this_period_capacity: "Kapazität"
+      this_period_unused_capacity: "Ungenutzte Kapazität"
+      this_period_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      this_period_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      this_period_chargeable_units: "Abrechenbar (Einheiten)"
+      this_period_chargeable_price: "Abrechenbar (Preis)"
+      this_period_chargeable_pct: "Abrechenbar %"
+      this_period_invoiced: "Fakturiert"
+      this_period_invoiced_pct: "Fakturiert %"
+      this_period_usage_cost: "Verbrauch (Kosten)"
+      this_period_profit: "DB"
+      this_period_profit_pct: "DB %"
+      this_year_name: "Periode"
+      this_year_capacity: "Kapazität"
+      this_year_unused_capacity: "Ungenutzte Kapazität"
+      this_year_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      this_year_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      this_year_chargeable_units: "Abrechenbar (Einheiten)"
+      this_year_chargeable_price: "Abrechenbar (Preis)"
+      this_year_chargeable_pct: "Abrechenbar %"
+      this_year_invoiced: "Fakturiert"
+      this_year_invoiced_pct: "Fakturiert %"
+      this_year_usage_cost: "Verbrauch (Kosten)"
+      this_year_profit: "DB"
+      this_year_profit_pct: "DB %"
+      last_year_name: "Periode"
+      last_year_capacity: "Kapazität"
+      last_year_unused_capacity: "Ungenutzte Kapazität"
+      last_year_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      last_year_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      last_year_chargeable_units: "Abrechenbar (Einheiten)"
+      last_year_chargeable_price: "Abrechenbar (Preis)"
+      last_year_chargeable_pct: "Abrechenbar %"
+      last_year_invoiced: "Fakturiert"
+      last_year_invoiced_pct: "Fakturiert %"
+      last_year_usage_cost: "Verbrauch (Kosten)"
+      last_year_profit: "DB"
+      last_year_profit_pct: "DB %"
+      total_capacity: "Kapazität"
+      total_unused_capacity: "Ungenutzte Kapazität"
+      total_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      total_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      total_chargeable_units: "Abrechenbar (Einheiten)"
+      total_chargeable_price: "Abrechenbar (Preis)"
+      total_chargeable_pct: "Abrechenbar %"
+      total_invoiced: "Fakturiert"
+      total_invoiced_pct: "Fakturiert %"
+      total_usage_cost: "Verbrauch (Kosten)"
+      total_profit: "DB"
+      total_profit_pct: "DB %"
+  res_gr_statistics:
+    caption: "Ressourcengruppenstatistik"
+    fields:
+      this_period_name: "Periode"
+      this_period_capacity: "Kapazität"
+      this_period_unused_capacity: "Ungenutzte Kapazität"
+      this_period_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      this_period_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      this_period_chargeable_units: "Abrechenbar (Einheiten)"
+      this_period_chargeable_price: "Abrechenbar (Preis)"
+      this_period_chargeable_pct: "Abrechenbar %"
+      this_period_invoiced: "Fakturiert"
+      this_period_invoiced_pct: "Fakturiert %"
+      this_period_usage_cost: "Verbrauch (Kosten)"
+      this_period_profit: "DB"
+      this_period_profit_pct: "DB %"
+      this_year_name: "Periode"
+      this_year_capacity: "Kapazität"
+      this_year_unused_capacity: "Ungenutzte Kapazität"
+      this_year_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      this_year_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      this_year_chargeable_units: "Abrechenbar (Einheiten)"
+      this_year_chargeable_price: "Abrechenbar (Preis)"
+      this_year_chargeable_pct: "Abrechenbar %"
+      this_year_invoiced: "Fakturiert"
+      this_year_invoiced_pct: "Fakturiert %"
+      this_year_usage_cost: "Verbrauch (Kosten)"
+      this_year_profit: "DB"
+      this_year_profit_pct: "DB %"
+      last_year_name: "Periode"
+      last_year_capacity: "Kapazität"
+      last_year_unused_capacity: "Ungenutzte Kapazität"
+      last_year_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      last_year_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      last_year_chargeable_units: "Abrechenbar (Einheiten)"
+      last_year_chargeable_price: "Abrechenbar (Preis)"
+      last_year_chargeable_pct: "Abrechenbar %"
+      last_year_invoiced: "Fakturiert"
+      last_year_invoiced_pct: "Fakturiert %"
+      last_year_usage_cost: "Verbrauch (Kosten)"
+      last_year_profit: "DB"
+      last_year_profit_pct: "DB %"
+      total_capacity: "Kapazität"
+      total_unused_capacity: "Ungenutzte Kapazität"
+      total_not_chargeable_units: "Nicht abrechenbar (Einheiten)"
+      total_not_chargeable_price: "Nicht abrechenbar (Preis)"
+      total_chargeable_units: "Abrechenbar (Einheiten)"
+      total_chargeable_price: "Abrechenbar (Preis)"
+      total_chargeable_pct: "Abrechenbar %"
+      total_invoiced: "Fakturiert"
+      total_invoiced_pct: "Fakturiert %"
+      total_usage_cost: "Verbrauch (Kosten)"
+      total_profit: "DB"
+      total_profit_pct: "DB %"
+  customer_entry_statistics:
+    caption: "Debitorenpostenstatistik"
+    fields:
+      last_payment_date: "Datum"
+      last_payment_document_no: "Belegnr."
+      last_payment_currency_code: "Währungscode"
+      last_payment_amount: "Betrag"
+      last_payment_remaining_amount: "Restbetrag"
+      last_invoice_date: "Datum"
+      last_invoice_document_no: "Belegnr."
+      last_invoice_currency_code: "Währungscode"
+      last_invoice_amount: "Betrag"
+      last_invoice_remaining_amount: "Restbetrag"
+      last_credit_memo_date: "Datum"
+      last_credit_memo_document_no: "Belegnr."
+      last_credit_memo_currency_code: "Währungscode"
+      last_credit_memo_amount: "Betrag"
+      last_credit_memo_remaining_amount: "Restbetrag"
+      last_fin_charge_memo_date: "Datum"
+      last_fin_charge_memo_document_no: "Belegnr."
+      last_fin_charge_memo_currency_code: "Währungscode"
+      last_fin_charge_memo_amount: "Betrag"
+      last_fin_charge_memo_remaining_amount: "Restbetrag"
+      last_reminder_date: "Datum"
+      last_reminder_document_no: "Belegnr."
+      last_reminder_currency_code: "Währungscode"
+      last_reminder_amount: "Betrag"
+      last_reminder_remaining_amount: "Restbetrag"
+      remaining_amt_lcy_payment: "Zahlungen"
+      remaining_amt_lcy_invoice: "Rechnungen"
+      remaining_amt_lcy_credit_memo: "Gutschriften"
+      remaining_amt_lcy_fin_charge_memo: "Zinsrechnungen"
+      remaining_amt_lcy_reminder: "Mahnungen"
+      this_period_name: "Periode"
+      this_period_no_of_payments: "Zahlungen"
+      this_period_no_of_invoices: "Rechnungen"
+      this_period_no_of_credit_memos: "Gutschriften"
+      this_period_no_of_fin_charge_memos: "Zinsrechnungen"
+      this_period_no_of_reminders: "Mahnungen"
+      this_period_avg_collection_period: "Durchschn. Einzugszeit (Tage)"
+      this_period_largest_balance_lcy: "Größter Saldo (MW)"
+      this_year_name: "Periode"
+      this_year_no_of_payments: "Zahlungen"
+      this_year_no_of_invoices: "Rechnungen"
+      this_year_no_of_credit_memos: "Gutschriften"
+      this_year_no_of_fin_charge_memos: "Zinsrechnungen"
+      this_year_no_of_reminders: "Mahnungen"
+      this_year_avg_collection_period: "Durchschn. Einzugszeit (Tage)"
+      this_year_largest_balance_lcy: "Größter Saldo (MW)"
+      last_year_name: "Periode"
+      last_year_no_of_payments: "Zahlungen"
+      last_year_no_of_invoices: "Rechnungen"
+      last_year_no_of_credit_memos: "Gutschriften"
+      last_year_no_of_fin_charge_memos: "Zinsrechnungen"
+      last_year_no_of_reminders: "Mahnungen"
+      last_year_avg_collection_period: "Durchschn. Einzugszeit (Tage)"
+      last_year_largest_balance_lcy: "Größter Saldo (MW)"
+  vendor_entry_statistics:
+    caption: "Kreditorenpostenstatistik"
+    fields:
+      last_payment_date: "Datum"
+      last_payment_document_no: "Belegnr."
+      last_payment_currency_code: "Währungscode"
+      last_payment_amount: "Betrag"
+      last_payment_remaining_amount: "Restbetrag"
+      last_invoice_date: "Datum"
+      last_invoice_document_no: "Belegnr."
+      last_invoice_currency_code: "Währungscode"
+      last_invoice_amount: "Betrag"
+      last_invoice_remaining_amount: "Restbetrag"
+      last_credit_memo_date: "Datum"
+      last_credit_memo_document_no: "Belegnr."
+      last_credit_memo_currency_code: "Währungscode"
+      last_credit_memo_amount: "Betrag"
+      last_credit_memo_remaining_amount: "Restbetrag"
+      last_fin_charge_memo_date: "Datum"
+      last_fin_charge_memo_document_no: "Belegnr."
+      last_fin_charge_memo_currency_code: "Währungscode"
+      last_fin_charge_memo_amount: "Betrag"
+      last_fin_charge_memo_remaining_amount: "Restbetrag"
+      last_reminder_date: "Datum"
+      last_reminder_document_no: "Belegnr."
+      last_reminder_currency_code: "Währungscode"
+      last_reminder_amount: "Betrag"
+      last_reminder_remaining_amount: "Restbetrag"
+      remaining_amt_lcy_payment: "Zahlungen"
+      remaining_amt_lcy_invoice: "Rechnungen"
+      remaining_amt_lcy_credit_memo: "Gutschriften"
+      remaining_amt_lcy_fin_charge_memo: "Zinsrechnungen"
+      remaining_amt_lcy_reminder: "Mahnungen"
+      this_period_name: "Periode"
+      this_period_no_of_payments: "Zahlungen"
+      this_period_no_of_invoices: "Rechnungen"
+      this_period_no_of_credit_memos: "Gutschriften"
+      this_period_no_of_fin_charge_memos: "Zinsrechnungen"
+      this_period_no_of_reminders: "Mahnungen"
+      this_period_pmt_disc_received_lcy: "Erhaltenes Skonto (MW)"
+      this_period_pmt_disc_missed_lcy: "Verpasstes Skonto (MW)"
+      this_year_name: "Periode"
+      this_year_no_of_payments: "Zahlungen"
+      this_year_no_of_invoices: "Rechnungen"
+      this_year_no_of_credit_memos: "Gutschriften"
+      this_year_no_of_fin_charge_memos: "Zinsrechnungen"
+      this_year_no_of_reminders: "Mahnungen"
+      this_year_pmt_disc_received_lcy: "Erhaltenes Skonto (MW)"
+      this_year_pmt_disc_missed_lcy: "Verpasstes Skonto (MW)"
+      last_year_name: "Periode"
+      last_year_no_of_payments: "Zahlungen"
+      last_year_no_of_invoices: "Rechnungen"
+      last_year_no_of_credit_memos: "Gutschriften"
+      last_year_no_of_fin_charge_memos: "Zinsrechnungen"
+      last_year_no_of_reminders: "Mahnungen"
+      last_year_pmt_disc_received_lcy: "Erhaltenes Skonto (MW)"
+      last_year_pmt_disc_missed_lcy: "Verpasstes Skonto (MW)"
+  item_entry_statistics:
+    caption: "Artikelpostenstatistik"
+    fields:
+      receipt_date: "Datum"
+      receipt_document_no: "Belegnr."
+      receipt_quantity: "Menge"
+      receipt_unit_amount: "Betrag pro Einheit"
+      receipt_amount: "Betrag"
+      purchase_date: "Datum"
+      purchase_document_no: "Belegnr."
+      purchase_quantity: "Menge"
+      purchase_unit_amount: "Betrag pro Einheit"
+      purchase_amount: "Betrag"
+      positive_adjmt_date: "Datum"
+      positive_adjmt_document_no: "Belegnr."
+      positive_adjmt_quantity: "Menge"
+      positive_adjmt_unit_amount: "Betrag pro Einheit"
+      positive_adjmt_amount: "Betrag"
+      shipment_date: "Datum"
+      shipment_document_no: "Belegnr."
+      shipment_quantity: "Menge"
+      shipment_unit_amount: "Betrag pro Einheit"
+      shipment_amount: "Betrag"
+      sale_date: "Datum"
+      sale_document_no: "Belegnr."
+      sale_quantity: "Menge"
+      sale_unit_amount: "Betrag pro Einheit"
+      sale_amount: "Betrag"
+      negative_adjmt_date: "Datum"
+      negative_adjmt_document_no: "Belegnr."
+      negative_adjmt_quantity: "Menge"
+      negative_adjmt_unit_amount: "Betrag pro Einheit"
+      negative_adjmt_amount: "Betrag"
+      next_receipt_date: "Datum"
+      next_receipt_order_no: "Auftragsnr."
+      next_receipt_quantity: "Menge"
+      next_receipt_unit_amount: "Betrag pro Einheit"
+      next_receipt_qty_on_order: "Menge in Bestellung"
+      last_receipt_date: "Datum"
+      last_receipt_order_no: "Auftragsnr."
+      last_receipt_quantity: "Menge"
+      last_receipt_unit_amount: "Betrag pro Einheit"
+      last_receipt_qty_on_order: "Menge in Bestellung"
+      next_shipment_date: "Datum"
+      next_shipment_order_no: "Auftragsnr."
+      next_shipment_quantity: "Menge"
+      next_shipment_unit_amount: "Betrag pro Einheit"
+      next_shipment_qty_on_order: "Menge in Bestellung"
+      last_shipment_date: "Datum"
+      last_shipment_order_no: "Auftragsnr."
+      last_shipment_quantity: "Menge"
+      last_shipment_unit_amount: "Betrag pro Einheit"
+      last_shipment_qty_on_order: "Menge in Bestellung"
+  sales_order_statistics:
+    caption: "Verkaufsauftragsstatistik"
+    fields:
+      general_line_amount: "Betrag"
+      general_inv_discount_amount: "Rechnungsrabattbetrag"
+      general_total: "Summe"
+      general_tax_amount: "USt.-Betrag"
+      general_total_incl_tax: "Summe inkl. USt."
+      general_sales_lcy: "Verkauf (MW)"
+      general_cost_lcy: "Kosten (MW)"
+      general_profit_lcy: "DB (MW)"
+      general_profit_pct: "DB %"
+      general_quantity: "Menge"
+      general_parcels: "Packstücke"
+      general_net_weight: "Nettogewicht"
+      general_gross_weight: "Bruttogewicht"
+      general_volume: "Volumen"
+      invoicing_line_amount: "Betrag"
+      invoicing_inv_discount_amount: "Rechnungsrabattbetrag"
+      invoicing_total: "Summe"
+      invoicing_tax_amount: "USt.-Betrag"
+      invoicing_total_incl_tax: "Summe inkl. USt."
+      invoicing_sales_lcy: "Verkauf (MW)"
+      invoicing_cost_lcy: "Kosten (MW)"
+      invoicing_profit_lcy: "DB (MW)"
+      invoicing_profit_pct: "DB %"
+      invoicing_quantity: "Menge"
+      invoicing_parcels: "Packstücke"
+      invoicing_net_weight: "Nettogewicht"
+      invoicing_gross_weight: "Bruttogewicht"
+      invoicing_volume: "Volumen"
+      shipping_line_amount: "Betrag"
+      shipping_inv_discount_amount: "Rechnungsrabattbetrag"
+      shipping_total: "Summe"
+      shipping_tax_amount: "USt.-Betrag"
+      shipping_total_incl_tax: "Summe inkl. USt."
+      shipping_sales_lcy: "Verkauf (MW)"
+      shipping_cost_lcy: "Kosten (MW)"
+      shipping_profit_lcy: "DB (MW)"
+      shipping_profit_pct: "DB %"
+      shipping_quantity: "Menge"
+      shipping_parcels: "Packstücke"
+      shipping_net_weight: "Nettogewicht"
+      shipping_gross_weight: "Bruttogewicht"
+      shipping_volume: "Volumen"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  purchase_order_statistics:
+    caption: "Bestellungsstatistik"
+    fields:
+      general_line_amount: "Betrag"
+      general_inv_discount_amount: "Rechnungsrabattbetrag"
+      general_total: "Summe"
+      general_tax_amount: "USt.-Betrag"
+      general_total_incl_tax: "Summe inkl. USt."
+      general_purchase_lcy: "Einkauf (MW)"
+      general_quantity: "Menge"
+      general_parcels: "Packstücke"
+      general_net_weight: "Nettogewicht"
+      general_gross_weight: "Bruttogewicht"
+      general_volume: "Volumen"
+      invoicing_line_amount: "Betrag"
+      invoicing_inv_discount_amount: "Rechnungsrabattbetrag"
+      invoicing_total: "Summe"
+      invoicing_tax_amount: "USt.-Betrag"
+      invoicing_total_incl_tax: "Summe inkl. USt."
+      invoicing_purchase_lcy: "Einkauf (MW)"
+      invoicing_quantity: "Menge"
+      invoicing_parcels: "Packstücke"
+      invoicing_net_weight: "Nettogewicht"
+      invoicing_gross_weight: "Bruttogewicht"
+      invoicing_volume: "Volumen"
+      receiving_line_amount: "Betrag"
+      receiving_inv_discount_amount: "Rechnungsrabattbetrag"
+      receiving_total: "Summe"
+      receiving_tax_amount: "USt.-Betrag"
+      receiving_total_incl_tax: "Summe inkl. USt."
+      receiving_purchase_lcy: "Einkauf (MW)"
+      receiving_quantity: "Menge"
+      receiving_parcels: "Packstücke"
+      receiving_net_weight: "Nettogewicht"
+      receiving_gross_weight: "Bruttogewicht"
+      receiving_volume: "Volumen"
+      balance_lcy: "Saldo (MW)"
+  reminder_statistics:
+    caption: "Mahnungsstatistik"
+    fields:
+      reminder_total: "Mahnungssumme"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_lcy_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  issued_reminder_statistics:
+    caption: "Registrierte Mahnungsstatistik"
+    fields:
+      reminder_total: "Mahnungssumme"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_lcy_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  finance_charge_memo_statistics:
+    caption: "Zinsrechnungsstatistik"
+    fields:
+      fin_chrg_memo_total: "Zinsrechnungssumme"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_lcy_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  issued_fin_charge_memo_stat:
+    caption: "Registrierte Zinsrechnungsstatistik"
+    fields:
+      fin_chrg_memo_total: "Zinsrechnungssumme"
+      balance_lcy: "Saldo (MW)"
+      credit_limit_lcy: "Kreditlimit (MW)"
+      credit_limit_lcy_expended_pct: "Ausgeschöpftes Kreditlimit in % (MW)"
+  customer_stats_by_currencies:
+    caption: "Debitorenstatistik nach Währungen"
+    fields:
+      total_amount: "Summe"
+  vendor_stats_by_currencies:
+    caption: "Kreditorenstatistik nach Währungen"
+    fields:
+      total_amount: "Summe"
+
+  # G/L balance and budget views (classic forms 408–422)
+  g_l_balance_by_periods:
+    caption: "Sachkontensaldo nach Perioden"
+  g_l_balance_by_dimension_1:
+    caption: "Sachkontensaldo nach Dimension 1"
+  g_l_balance_by_dimension_2:
+    caption: "Sachkontensaldo nach Dimension 2"
+  g_l_balance_by_business_units:
+    caption: "Sachkontensaldo nach Konzernmandanten"
+  g_l_acc_balance_by_dim_1_2:
+    caption: "Sachkontosaldo nach Dim. 1/2"
+  g_l_balance:
+    caption: "Sachkontensaldo"
+  g_l_account_balance:
+    caption: "Sachkontosaldo"
+  g_l_budget_by_dimension_1:
+    caption: "Sachkontenbudget nach Dimension 1"
+  g_l_budget_by_dimension_2:
+    caption: "Sachkontenbudget nach Dimension 2"
+  g_l_budget_by_business_units:
+    caption: "Sachkontenbudget nach Konzernmandanten"
+  g_l_acc_budget_by_dim_1_2:
+    caption: "Sachkontobudget nach Dim. 1/2"
+  g_l_balance_budget:
+    caption: "Sachkontensaldo/Budget"
+  reconciliation:
+    caption: "Abstimmung"
+    fields:
+      "no": "Konto"
+
+  # Line lists (classic forms 37, 516–530)
+  sales_lines:
+    caption: "Verkaufszeilen"
+  purchase_lines:
+    caption: "Einkaufszeilen"
+  posted_sales_shipment_lines:
+    caption: "Geb. Verkaufslieferzeilen"
+  posted_sales_invoice_lines:
+    caption: "Geb. Verkaufsrechnungszeilen"
+  posted_sales_credit_memo_lines:
+    caption: "Geb. Verkaufsgutschriftszeilen"
+  posted_purchase_receipt_lines:
+    caption: "Geb. Einkaufslieferzeilen"
+  posted_purchase_invoice_lines:
+    caption: "Geb. Einkaufsrechnungszeilen"
+  posted_purchase_cr_memo_lines:
+    caption: "Geb. Einkaufsgutschriftszeilen"
+  where_used_list:
+    caption: "Verwendungsnachweis"
+  check_preview:
+    caption: "Scheckvorschau"
+    fields:
+      company_addr_1: "Mandant"
+      company_addr_2: "Adresse"
+      company_addr_3: "Adresse"
+      company_addr_4: "Adresse"
+      check_amount: "Betrag"
+      number_text_1: "Betrag in Worten"
+      number_text_2: " "
+      pay_to_1: "Zahlen Sie gegen diesen Scheck an"
+      pay_to_2: "Adresse"
+      pay_to_3: "Adresse"
+      pay_to_4: "Adresse"
+      check_status_text: "Status"
