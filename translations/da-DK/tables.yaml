@@ -322,7 +322,7 @@ tables:
 
   # Job Queue (Table 472)
   job_queue:
-    caption: "Opgavekø"
+    caption: "Jobkø"
     fields:
       no: "Nr."
       description: "Beskrivelse"
@@ -364,10 +364,10 @@ tables:
 
   # Job Queue Entry (Table 474)
   job_queue_entry:
-    caption: "Opgavekøpost"
+    caption: "Jobkøpost"
     fields:
       entry_no: "Løbenr."
-      job_queue_no: "Opgavekønr."
+      job_queue_no: "Jobkønr."
       status: "Status"
       user_id: "Bruger-id"
       description: "Beskrivelse"

@@ -82,13 +82,13 @@ pages:
 
   # Job Queue pages
   job_queue_list:
-    caption: "Opgavekø"
+    caption: "Jobkø"
     fields:
       object_caption_to_run: "Objekttekst, der skal køres"
   job_queue_card:
-    caption: "Opgavekøkort"
+    caption: "Jobkøkort"
   job_queue_entries_list:
-    caption: "Opgavekøposter"
+    caption: "Jobkøposter"
 
   # Master data lists (migration step 1)
   general_ledger_entries:

@@ -866,7 +866,7 @@ common:
     smtp_setup: "SMTP-oppsett"
     companies: "Selskaper"
     menus: "Menyer"
-    job_queue: "Oppgavekø"
+    job_queue: "Jobbkø"
     user_roles: "Brukerroller"
     user_members: "Brukertilganger"
     permissions: "Rettigheter"
