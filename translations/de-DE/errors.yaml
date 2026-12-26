@@ -163,7 +163,7 @@ errors:
   ERR_FA_NOT_TOGETHER_WITH: "%1 darf nicht zusammen mit %2 = %3 angegeben werden."
   ERR_FA_NOT_WITH_ERROR_ENTRY: "%1 darf nicht angegeben werden, wenn %2 angegeben ist."
   ERR_FA_NOT_DIFFERENT_THAN: "%1 unterscheidet sich nicht von %2."
-  ERR_FA_MAIN_ASSET_POSTING: "Anlage %1 im AfA-Buch %2 ist eine Hauptanlage: Buchung auf Hauptanlagen zulassen muss in der Anlageneinrichtung Ja sein."
+  ERR_FA_MAIN_ASSET_POSTING: "Anlage %1 im AfA-Buch %2 ist eine Hauptanlage: Buchung auf Hauptanlagen zulassen muss in der Anlagen Einrichtung Ja sein."
   ERR_FA_FIRST_ACQUISITION: "Der erste Posten der Anlage %1 im AfA-Buch %2 muss Anschaffungskosten sein."
   ERR_FA_DISPOSED: "Anlage %1 ist im AfA-Buch %2 abgegangen."
   ERR_FA_MUST_NOT_BE_POSITIVE: "%5 darf am %4 für Anlage %2 im AfA-Buch %3 nicht positiv sein."
