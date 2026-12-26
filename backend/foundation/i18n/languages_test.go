@@ -1,6 +1,10 @@
 package i18n
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
 
 // The languages of the application: German and Swedish can be chosen while their texts are not
 // complete; a missing text is shown in English, and every letter case of a code is the language
@@ -32,9 +36,26 @@ func TestLanguages(t *testing.T) {
 	if LanguageComplete("fr-FR") {
 		t.Error("fr-FR is complete")
 	}
-	// a text the language does not have yet: English
-	if got, want := ts.Translate("reports.5.caption", "sv-SE"), ts.Translate("reports.5.caption", "en-US"); got != want {
-		t.Errorf("sv-SE text %q, want the English %q", got, want)
+	// a text the language does not have (yet): English
+	dir := t.TempDir()
+	for lang, text := range map[string]string{
+		"en-US": "messages:\n  ONLY_IN_ENGLISH: \"Only in English\"\n",
+		"sv-SE": "messages:\n  BOTH: \"Båda\"\n",
+	} {
+		err := os.MkdirAll(filepath.Join(dir, lang), 0o755)
+		if err == nil {
+			err = os.WriteFile(filepath.Join(dir, lang, "messages.yaml"), []byte(text), 0o644)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	fallback := &TranslationService{translations: make(map[string]map[string]string), defaultLang: "en-US"}
+	if err := fallback.LoadDir(dir); err != nil {
+		t.Fatal(err)
+	}
+	if got := fallback.Message("ONLY_IN_ENGLISH", "sv-SE"); got != "Only in English" {
+		t.Errorf("sv-SE text %q, want the English %q", got, "Only in English")
 	}
 	// the supported languages are the application's, in the picker's order
 	codes := ts.GetSupportedLanguages()
