@@ -1,0 +1,376 @@
+# Codeunit captions (the Object table's Object Caption, Object Translation 377): codeunits.<number>.caption
+codeunits:
+  "65":
+    caption: "Verkauf – Phase/Aufgabe/Schritt holen"
+  "75":
+    caption: "Einkauf – Phase/Aufgabe/Schritt holen"
+  "215":
+    caption: "Projekt-Buch.-Blatt – Phase/Aufgabe/Schritt holen"
+  "3":
+    caption: "Sachkonto – einrücken"
+  "6":
+    caption: "Geschäftsjahr – abschließen"
+  "7":
+    caption: "Sachkontenbudget – öffnen"
+  "8":
+    caption: "Kontenschema – Verwaltung"
+  "11":
+    caption: "Fibu Buch.-Blatt – Zeile prüfen"
+  "12":
+    caption: "Fibu Buch.-Blatt – Zeile buchen"
+  "13":
+    caption: "Fibu Buch.-Blatt – Stapel buchen"
+  "14":
+    caption: "Fibu Buch.-Blatt – Posten anzeigen"
+  "15":
+    caption: "Fibu Buch.-Blatt – Karte anzeigen"
+  "21":
+    caption: "Artikel-Buch.-Blatt – Zeile prüfen"
+  "22":
+    caption: "Artikel-Buch.-Blatt – Zeile buchen"
+  "23":
+    caption: "Artikel-Buch.-Blatt – Stapel buchen"
+  "31":
+    caption: "Stücklisten-Buch.-Blatt – Zeile prüfen"
+  "32":
+    caption: "Stücklisten-Buch.-Blatt – Zeile buchen"
+  "33":
+    caption: "Stücklisten-Buch.-Blatt – Stapel buchen"
+  "51":
+    caption: "Stückliste – auflösen"
+  "52":
+    caption: "Artikel – Preis finden"
+  "54":
+    caption: "Stückliste – Kosten berechnen"
+  "60":
+    caption: "Verkauf – Rabatt berechnen"
+  "61":
+    caption: "Verkauf – Rabatt (Ja/Nein)"
+  "76":
+    caption: "Einkauf – Direktlieferung holen"
+  "64":
+    caption: "Verkauf – Lieferung holen"
+  "70":
+    caption: "Einkauf – Rabatt berechnen"
+  "71":
+    caption: "Einkauf – Rabatt (Ja/Nein)"
+  "74":
+    caption: "Einkauf – Wareneingang holen"
+  "80":
+    caption: "Verkauf – buchen"
+  "81":
+    caption: "Verkauf – buchen (Ja/Nein)"
+  "82":
+    caption: "Verkauf – buchen und drucken"
+  "83":
+    caption: "Verkauf – Angebot in Auftrag (Ja/Nein)"
+  "84":
+    caption: "Verkaufsrahmenauftrag in Auftrag (Ja/Nein)"
+  "86":
+    caption: "Verkauf – Angebot in Auftrag"
+  "87":
+    caption: "Verkaufsrahmenauftrag in Auftrag"
+  "90":
+    caption: "Einkauf – buchen"
+  "91":
+    caption: "Einkauf – buchen (Ja/Nein)"
+  "92":
+    caption: "Einkauf – buchen und drucken"
+  "93":
+    caption: "Einkauf – Anfrage in Bestellung (Ja/Nein)"
+  "94":
+    caption: "Rahmenbestellung in Bestellung (Ja/Nein)"
+  "96":
+    caption: "Einkauf – Anfrage in Bestellung"
+  "97":
+    caption: "Rahmenbestellung in Bestellung"
+  "101":
+    caption: "Debitorenposten – Ausgleichs-ID setzen"
+  "111":
+    caption: "Kreditorenposten – Ausgleichs-ID setzen"
+  "201":
+    caption: "Projekt-Buch.-Blatt – Zeile prüfen"
+  "202":
+    caption: "Projekt-Buch.-Blatt – Zeile buchen"
+  "203":
+    caption: "Projekt-Buch.-Blatt – Stapel buchen"
+  "211":
+    caption: "Ressourcen-Buch.-Blatt – Zeile prüfen"
+  "212":
+    caption: "Ressourcen-Buch.-Blatt – Zeile buchen"
+  "213":
+    caption: "Ressourcen-Buch.-Blatt – Stapel buchen"
+  "228":
+    caption: "Testbericht – drucken"
+  "229":
+    caption: "Beleg – drucken"
+  "233":
+    caption: "Fibu Buch.-Blatt – Stapel buchen (Ja/Nein)"
+  "234":
+    caption: "Fibu Buch.-Blatt – Stapel buchen und drucken"
+  "243":
+    caption: "Artikel-Buch.-Blatt – Stapel buchen (Ja/Nein)"
+  "244":
+    caption: "Artikel-Buch.-Blatt – Stapel buchen und drucken"
+  "253":
+    caption: "Stücklisten-Buch.-Blatt – Stapel buchen (Ja/Nein)"
+  "254":
+    caption: "Stücklisten-Buch.-Blatt – Stapel buchen und drucken"
+  "273":
+    caption: "Ressourcen-Buch.-Blatt – Stapel buchen (Ja/Nein)"
+  "274":
+    caption: "Ressourcen-Buch.-Blatt – Stapel buchen und drucken"
+  "283":
+    caption: "Projekt-Buch.-Blatt – Stapel buchen (Ja/Nein)"
+  "284":
+    caption: "Projekt-Buch.-Blatt – Stapel buchen und drucken"
+  "311":
+    caption: "Artikel – Verfügbarkeit prüfen"
+  "312":
+    caption: "Debitor – Kreditlimit prüfen"
+  "63":
+    caption: "Verkauf – Stückliste auflösen"
+  "73":
+    caption: "Einkauf – Stückliste auflösen"
+  "367":
+    caption: "Scheckverwaltung"
+  "372":
+    caption: "Bankkontoabstimmung – buchen und drucken"
+  "378":
+    caption: "Textbaustein übertragen"
+  "379":
+    caption: "Alte Textbausteinzeilen übertragen"
+  "216":
+    caption: "Projektposten – Ausgleichs-ID setzen"
+  "220":
+    caption: "Ressource – Kosten finden"
+  "221":
+    caption: "Ressource – Preis finden"
+  "225":
+    caption: "Fibu Buch.-Blatt – ausgleichen"
+  "226":
+    caption: "Debitorenposten – gebuchte Posten ausgleichen"
+  "227":
+    caption: "Kreditorenposten – gebuchte Posten ausgleichen"
+  "230":
+    caption: "Fibu Buch.-Blatt – Verwaltung"
+  "231":
+    caption: "Fibu Buch.-Blatt – buchen"
+  "232":
+    caption: "Fibu Buch.-Blatt – buchen und drucken"
+  "240":
+    caption: "Artikel-Buch.-Blatt – Verwaltung"
+  "241":
+    caption: "Artikel-Buch.-Blatt – buchen"
+  "242":
+    caption: "Artikel-Buch.-Blatt – buchen und drucken"
+  "246":
+    caption: "Artikel-Buch.-Blatt – Stückliste auflösen"
+  "250":
+    caption: "Stücklisten-Buch.-Blatt – Verwaltung"
+  "251":
+    caption: "Stücklisten-Buch.-Blatt – buchen"
+  "252":
+    caption: "Stücklisten-Buch.-Blatt – buchen und drucken"
+  "255":
+    caption: "Stücklistenjournal – Artikelposten anzeigen"
+  "256":
+    caption: "Stücklistenjournal – Ressourcenposten anzeigen"
+  "270":
+    caption: "Ressourcen-Buch.-Blatt – Verwaltung"
+  "271":
+    caption: "Ressourcen-Buch.-Blatt – buchen"
+  "272":
+    caption: "Ressourcen-Buch.-Blatt – buchen und drucken"
+  "280":
+    caption: "Projekt-Buch.-Blatt – Verwaltung"
+  "281":
+    caption: "Projekt-Buch.-Blatt – buchen"
+  "282":
+    caption: "Projekt-Buch.-Blatt – buchen und drucken"
+  "313":
+    caption: "Verkauf – gedruckt"
+  "314":
+    caption: "Verkaufslieferung – gedruckt"
+  "315":
+    caption: "Verkaufsrechnung – gedruckt"
+  "316":
+    caption: "Verkaufsgutschrift – gedruckt"
+  "317":
+    caption: "Einkaufskopf – gedruckt"
+  "318":
+    caption: "Einkaufswareneingang – gedruckt"
+  "319":
+    caption: "Einkaufsrechnung – gedruckt"
+  "320":
+    caption: "Einkaufsgutschrift – gedruckt"
+  "330":
+    caption: "Bestellvorschlag – Verwaltung"
+  "333":
+    caption: "Bestellvorschlag – Bestellung erstellen"
+  "340":
+    caption: "USt.-Meldung – Verwaltung"
+  "350":
+    caption: "Intrastat-Buch.-Blatt – Verwaltung"
+  "356":
+    caption: "Datumskomprimierung – Verwaltung"
+  "358":
+    caption: "Datumsfilter – berechnen"
+  "361":
+    caption: "Posten verschieben"
+  "365":
+    caption: "Adresse formatieren"
+  "366":
+    caption: "Konto in Fibu Buch.-Blattzeile tauschen"
+  "401":
+    caption: "Verkaufskopf – ausgleichen"
+  "402":
+    caption: "Einkaufskopf – ausgleichen"
+  "370":
+    caption: "Bankkontoabstimmung – buchen"
+  "371":
+    caption: "Bankkontoabstimmung – buchen (Ja/Nein)"
+  "374":
+    caption: "Bankkontoabstimmung – Posten ausgleichen"
+  "375":
+    caption: "Bankkontoposten – Abstimmungsnr. setzen"
+  "376":
+    caption: "Scheckposten – Abstimmungsnr. setzen"
+  "392":
+    caption: "Mahnung – erstellen"
+  "393":
+    caption: "Mahnung – registrieren"
+  "394":
+    caption: "Zinsrechnung – erstellen"
+  "395":
+    caption: "Zinsrechnung – registrieren"
+  "396":
+    caption: "Nummernserie – Verwaltung"
+  "398":
+    caption: "Verkaufssteuer berechnen"
+  "399":
+    caption: "Steuereinrichtung aus Mandant kopieren"
+  "400":
+    caption: "Reservierung – Verwaltung"
+  "405":
+    caption: "Artikelposten – bearbeiten"
+  "406":
+    caption: "Einrichtungscheckliste – Verwaltung"
+  "455":
+    caption: "Aufgabenwarteschlange – Test-E-Mail senden"
+  "901":
+    caption: "Demodaten erstellen"
+  "902":
+    caption: "SIFT prüfen"
+  "903":
+    caption: "Externe Berichtsausführung"
+  "904":
+    caption: "Sachkonten-Saldenprüfung"
+  "909":
+    caption: "Sicherheitsereignis-Warnungen"
+  "910":
+    caption: "API-Token"
+  "911":
+    caption: "KI-Agent-Ausführung"
+  "912":
+    caption: "KI-Agent-Ausführungen bereinigen"
+  "906":
+    caption: "Buchungsvorschau"
+  "907":
+    caption: "Aufgabenwarteschlange – Benachrichtigungen"
+  "908":
+    caption: "Beleg-E-Mail"
+  "990":
+    caption: "Hallo Welt"
+  "991":
+    caption: "Fortschrittsdemo"
+  "5400":
+    caption: "Verfügbarkeit – Verwaltung"
+  "5402":
+    caption: "Einheiten – Verwaltung"
+  "5600":
+    caption: "Anlagenposten einfügen"
+  "5601":
+    caption: "Anlage – Sachkonto einfügen"
+  "5602":
+    caption: "Anlage – Sachkontonr. holen"
+  "5604":
+    caption: "Anlagenposten erstellen"
+  "5605":
+    caption: "Abgang berechnen"
+  "5606":
+    caption: "Anlage – Konsistenz prüfen"
+  "5607":
+    caption: "Anlage – automatischer Posten"
+  "5610":
+    caption: "AfA berechnen"
+  "5611":
+    caption: "Planmäßige AfA berechnen"
+  "5612":
+    caption: "Benutzerdef. AfA 1 berechnen"
+  "5613":
+    caption: "AfA auf Anschaffungskosten berechnen"
+  "5615":
+    caption: "Budgetierte AfA"
+  "5617":
+    caption: "Anlage – Datumsberechnung"
+  "5618":
+    caption: "Tabellen-AfA berechnen"
+  "5623":
+    caption: "Anlage – Posten verschieben"
+  "5624":
+    caption: "Anlagenposten stornieren"
+  "5626":
+    caption: "Anlage – allgemeiner Bericht"
+  "5631":
+    caption: "Anlagen-Buch.-Blatt – Zeile prüfen"
+  "5632":
+    caption: "Anlagen-Buch.-Blatt – Zeile buchen"
+  "5633":
+    caption: "Anlagen-Buch.-Blatt – Stapel buchen"
+  "5636":
+    caption: "Anlagen-Buch.-Blatt – buchen"
+  "5637":
+    caption: "Anlagen-Buch.-Blatt – Stapel buchen (Ja/Nein)"
+  "5638":
+    caption: "Anlagen-Buch.-Blatt – Verwaltung"
+  "5639":
+    caption: "Anlage – Buch.-Blatt holen"
+  "5640":
+    caption: "AfA-Buch duplizieren"
+  "5641":
+    caption: "Anlagenumbuchung – Zeile prüfen"
+  "5642":
+    caption: "Anlagenumbuchung – Zeile übertragen"
+  "5643":
+    caption: "Anlagenumbuchung – Stapel übertragen"
+  "5644":
+    caption: "Anlagenumbuchungsblatt – übertragen"
+  "5645":
+    caption: "Anlagenumbuchungsblatt – Stapel übertragen"
+  "5646":
+    caption: "Anlagenumbuchungsblatt – Verwaltung"
+  "5647":
+    caption: "Wartungsposten erstellen"
+  "5651":
+    caption: "Versicherungs-Buch.-Blatt – Zeile prüfen"
+  "5652":
+    caption: "Versicherungs-Buch.-Blatt – Zeile buchen"
+  "5653":
+    caption: "Versicherungs-Buch.-Blatt – Stapel buchen"
+  "5654":
+    caption: "Versicherungs-Buch.-Blatt – buchen"
+  "5655":
+    caption: "Versicherungs-Buch.-Blatt – Stapel buchen (Ja/Nein)"
+  "5656":
+    caption: "Versicherungs-Buch.-Blatt – Verwaltung"
+  "5657":
+    caption: "Versicherungsdeckungsposten erstellen"
+  "5670":
+    caption: "Anlagen-Buch.-Blatt – buchen und drucken"
+  "5671":
+    caption: "Anlagen-Buch.-Blatt – Stapel buchen und drucken"
+  "5672":
+    caption: "Versicherungs-Buch.-Blatt – buchen und drucken"
+  "5673":
+    caption: "Versicherungs-Buch.-Blatt – Stapel buchen und drucken"
