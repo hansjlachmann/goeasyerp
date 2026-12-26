@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.255](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.254...v0.1.255) (2026-12-26)
+
+
+### Features
+
+* Swedish report texts ([3ad4efc](https://github.com/hansjlachmann/goeasyerp/commit/3ad4efc0216a413de8535a1cca786bc2f05f06fc))
+
 ## [0.1.254](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.253...v0.1.254) (2026-12-26)
 
 
