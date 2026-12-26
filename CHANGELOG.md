@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.253](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.252...v0.1.253) (2026-12-26)
+
+
+### Features
+
+* German and Swedish can be chosen as languages, with English texts until they are translated ([db334d4](https://github.com/hansjlachmann/goeasyerp/commit/db334d4302349156eeee41979ee44bf3c61a9de9))
+* German error messages ([80c32fe](https://github.com/hansjlachmann/goeasyerp/commit/80c32fe68c74da7598d2a819c34869c743d2a4ba))
+* German messages, and amounts in words in German on checks ([aa93358](https://github.com/hansjlachmann/goeasyerp/commit/aa933584448e1a0caaee85a86d4427aa0f22ac1f))
+* German names of the routines ([d4a4277](https://github.com/hansjlachmann/goeasyerp/commit/d4a42776aeb098dd5425c21b19868215ea095f96))
+* German page captions ([175e1ca](https://github.com/hansjlachmann/goeasyerp/commit/175e1ca6df5ba81653d3324679889dc02235da31))
+* German texts for menus, actions, sections and common terms ([1184b46](https://github.com/hansjlachmann/goeasyerp/commit/1184b46c41e94047c196c17d216501f9158a241d))
+
+
+### Documentation
+
+* add a translation glossary with German and Swedish term proposals ([30d97df](https://github.com/hansjlachmann/goeasyerp/commit/30d97dfd8a24f7a9ef189a76be82ef2e43bee31b))
+* the third-party notice covers translations ([b210f61](https://github.com/hansjlachmann/goeasyerp/commit/b210f613428b6af2fc75cbb5b68d5a2e25abe277))
+
 ## [0.1.252](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.251...v0.1.252) (2026-12-26)
 
 
