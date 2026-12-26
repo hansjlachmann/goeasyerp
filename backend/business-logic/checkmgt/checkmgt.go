@@ -163,13 +163,16 @@ func (m *CheckManagement) VoidCheck(genJnlLine *gtables.GenJournalLine) error {
 // FormatNoText writes an amount in words on two lines of at most 80 characters, as a check
 // prints it ("**** ONE THOUSAND TWO HUNDRED THIRTY FOUR AND 56/100 NOK"): the words of the
 // language, tens and ones joined as the language joins them, one hundred and one thousand in
-// the language's own form ("ETT HUNDRE", "ET TUSIND"), the currency code (blank: the local
+// the language's own form ("ETT HUNDRE", "ET TUSIND"), one million and one billion in the
+// singular ("EN MILLION"), the currency code (blank: the local
 // currency's)
 func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]string, error) {
 	message := func(key string) string { return i18n.GetInstance().Message(key, language) }
 	onesText := strings.Split(message("CHECK_WORDS_ONES"), ",")
 	tensText := strings.Split(message("CHECK_WORDS_TENS"), ",")
 	exponentText := strings.Split(message("CHECK_WORDS_EXPONENTS"), ",")
+	// after one: "ONE MILLION", "EN MILLION" (not "EN MILLIONER")
+	exponentOneText := strings.Split(message("CHECK_WORDS_EXPONENTS_ONE"), ",")
 	// how the language joins tens and ones: %1 the tens, %2 the ones ("TWENTY ONE",
 	// "TJUEEN", "ENOGTYVE")
 	tensAndOnesText := message("CHECK_WORDS_TENS_AND_ONES")
@@ -256,7 +259,11 @@ func FormatNoText(no types.Decimal, currencyCode string, language string) ([2]st
 				}
 			}
 			if printExponent && exponent > 1 {
-				err := addToNoText(word(exponentText, exponent-1))
+				exponentWords := exponentText
+				if group == 1 {
+					exponentWords = exponentOneText
+				}
+				err := addToNoText(word(exponentWords, exponent-1))
 				if err != nil {
 					return noText, err
 				}

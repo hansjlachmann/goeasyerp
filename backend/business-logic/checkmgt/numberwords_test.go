@@ -45,7 +45,8 @@ func TestAmountInWordsJoinsTensAndOnesByLanguage(t *testing.T) {
 }
 
 // One hundred and one thousand take the language's own form: "ETT HUNDRE", "ET TUSIND";
-// more of them the plain words ("TO HUNDRE", "TO TUSIND")
+// more of them the plain words ("TO HUNDRE", "TO TUSIND"); one million and one billion
+// are singular ("EN MILLION")
 func TestAmountInWordsOneHundredAndOneThousand(t *testing.T) {
 	cases := []struct {
 		language string
@@ -67,6 +68,16 @@ func TestAmountInWordsOneHundredAndOneThousand(t *testing.T) {
 		{"da-DK", "300", "**** TRE HUNDREDE OG 0/100 X"},
 		{"da-DK", "11000", "**** ELLEVE TUSIND OG 0/100 X"},
 		{"da-DK", "1", "**** EN OG 0/100 X"},
+		// one million and one billion in the singular, more in the plural
+		{"en-US", "1000000", "**** ONE MILLION AND 0/100 X"},
+		{"nb-NO", "1000000", "**** EN MILLION OG 0/100 X"},
+		{"nb-NO", "2000000", "**** TO MILLIONER OG 0/100 X"},
+		{"nb-NO", "1001000", "**** EN MILLION ETT TUSEN OG 0/100 X"},
+		{"nb-NO", "1000000000", "**** EN MILLIARD OG 0/100 X"},
+		{"nb-NO", "3000000000", "**** TRE MILLIARDER OG 0/100 X"},
+		{"da-DK", "1000000", "**** EN MILLION OG 0/100 X"},
+		{"da-DK", "21000000", "**** ENOGTYVE MILLIONER OG 0/100 X"},
+		{"da-DK", "1000000000", "**** EN MILLIARD OG 0/100 X"},
 	}
 	for _, c := range cases {
 		amount, err := types.NewDecimalFromString(c.amount)
