@@ -98,6 +98,10 @@ func language(header string) string {
 			return "nb-NO"
 		case strings.HasPrefix(tag, "da"):
 			return "da-DK"
+		case strings.HasPrefix(tag, "de"):
+			return "de-DE"
+		case strings.HasPrefix(tag, "sv"):
+			return "sv-SE"
 		case strings.HasPrefix(tag, "en"):
 			return "en-US"
 		}

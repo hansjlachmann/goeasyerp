@@ -43,6 +43,14 @@ describe('date entry', () => {
 		expect(dateEntryToIso('fr', opts)).toBe('2026-09-18');
 		expect(dateEntryToIso('søn', opts)).toBe('2026-09-20');
 		expect(dateEntryToIso('tors', opts)).toBe('2026-09-17');
+		// German and Swedish
+		expect(dateEntryToIso('di', opts)).toBe('2026-09-15');
+		expect(dateEntryToIso('mi', opts)).toBe('2026-09-16');
+		expect(dateEntryToIso('do', opts)).toBe('2026-09-17');
+		expect(dateEntryToIso('so', opts)).toBe('2026-09-20');
+		expect(dateEntryToIso('må', opts)).toBe('2026-09-14');
+		expect(dateEntryToIso('lö', opts)).toBe('2026-09-19');
+		expect(dateEntryToIso('sö', opts)).toBe('2026-09-20');
 		expect(dateEntryToIso('+1w', opts)).toBe('2026-09-22');
 		expect(dateEntryToIso('-3d', opts)).toBe('2026-09-12');
 		expect(dateEntryToIso('cm', opts)).toBe('2026-09-30');
@@ -111,5 +119,11 @@ describe('regional formats', () => {
 		expect(formatDateRegional('2026-09-05', 'nb-NO')).toBe('05.09.2026');
 		expect(formatNumberText('1234.5', 'en-US')).toBe('1,234.5');
 		expect(fromDecimalInput('1,234.5', 'en-US')).toBe('1234.5');
+		expect(dateOrder('de-DE')).toBe('DMY');
+		expect(formatDateRegional('2026-09-05', 'de-DE')).toBe('05.09.2026');
+		expect(fromDecimalInput('1.234,5', 'de-DE')).toBe('1234.5');
+		expect(dateOrder('sv-SE')).toBe('YMD');
+		expect(formatDateRegional('2026-09-05', 'sv-SE')).toBe('2026-09-05');
+		expect(fromDecimalInput('1 234,5', 'sv-SE')).toBe('1234.5');
 	});
 });

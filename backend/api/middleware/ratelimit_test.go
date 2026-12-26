@@ -7,6 +7,8 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
 )
 
 func TestAcceptedLanguage(t *testing.T) {
@@ -146,5 +148,16 @@ func TestLoginRateLimitCountsFailures(t *testing.T) {
 	}
 	if got := limitedRequest(t, failing, "2001:db8:9:9::ff", ""); got != fiber.StatusTooManyRequests {
 		t.Errorf("failure 11 from the same /64: %d, want 429", got)
+	}
+}
+
+// German and Swedish browsers get their language among the application's languages (also a
+// regional variant: de-AT, sv-FI)
+func TestAcceptedLanguageGermanSwedish(t *testing.T) {
+	for header, want := range map[string]string{"de-AT,de;q=0.9": "de-DE", "sv-FI": "sv-SE", "de-DE": "de-DE"} {
+		got := acceptedLanguage(header, i18n.LanguageCodes())
+		if got != want {
+			t.Errorf("acceptedLanguage(%q) = %q, want %q", header, got, want)
+		}
 	}
 }

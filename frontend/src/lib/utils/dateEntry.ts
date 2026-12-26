@@ -1,8 +1,8 @@
 // Date entry: what the user types in a date field, read as classic ERP did — short digits
 // filled from the work date (05 = the 5th of the work date's month, 0509, 050926, 05092026), any
 // separator (5.9, 5/9/26, 2026-09-05), t = today, w = the work date, weekdays (mo, tu … — also
-// Norwegian and Danish) of the work date's week, and date formulas from the work date (+1W, -3D,
-// CM, -1M+CM). Day and month follow the user's date order (My Settings). A C before a date is
+// Norwegian, Danish, German and Swedish) of the work date's week, and date formulas from the
+// work date (+1W, -3D, CM, -1M+CM). Day and month follow the user's date order (My Settings). A C before a date is
 // its closing date (C311226 = C2026-12-31: the period end closing entries are posted on).
 
 import { applyDateFormula } from './dateFormula';
@@ -11,13 +11,13 @@ import { dateOrder, getWorkDate, type DateOrder } from './regional';
 /** Weekday names (≥ 2 letters of them) in the languages of the app: index 1 = Monday … 7 */
 const weekdayNames: string[][] = [
 	[],
-	['monday', 'mandag'],
-	['tuesday', 'tirsdag'],
-	['wednesday', 'onsdag'],
-	['thursday', 'torsdag'],
-	['friday', 'fredag'],
-	['saturday', 'lørdag', 'lordag'],
-	['sunday', 'søndag', 'sondag']
+	['monday', 'mandag', 'montag', 'måndag'],
+	['tuesday', 'tirsdag', 'dienstag', 'tisdag'],
+	['wednesday', 'onsdag', 'mittwoch'],
+	['thursday', 'torsdag', 'donnerstag'],
+	['friday', 'fredag', 'freitag'],
+	['saturday', 'lørdag', 'lordag', 'samstag', 'lördag'],
+	['sunday', 'søndag', 'sondag', 'sonntag', 'söndag']
 ];
 
 /** A two-digit year in the window 1930–2029 */
@@ -86,7 +86,7 @@ export function parseDateEntry(input: string, options: { locale?: string; order?
 
 	if (text === 't' || text === 'today') return today;
 	if (text === 'w' || text === 'workdate') return new Date(base.getFullYear(), base.getMonth(), base.getDate());
-	if (/^[a-zæøå]{2,}$/.test(text)) {
+	if (/^[a-zæøåäö]{2,}$/.test(text)) {
 		for (let weekday = 1; weekday <= 7; weekday++) {
 			if (weekdayNames[weekday].some((name) => name.startsWith(text))) {
 				const isoWeekday = base.getDay() === 0 ? 7 : base.getDay();

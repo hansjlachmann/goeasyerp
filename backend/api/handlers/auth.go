@@ -212,8 +212,13 @@ func (h *AuthHandler) Login(c *fiber.Ctx) error {
 		userLang = "en-US"
 	}
 
-	// Look up the translation_key from the Language table
+	// Look up the translation_key from the Language table; without one, the application
+	// language of the user's code (DE-DE → de-DE), else English
 	translationKey := "en-US" // Default
+	appLanguage, ok := i18n.LookupLanguage(userLang)
+	if ok {
+		translationKey = appLanguage.Code
+	}
 	var lang gtables.Language
 	lang.InitWithDBType(h.db, company, h.dbType)
 	if lang.Get(types.NewCode(userLang)) {
@@ -488,10 +493,9 @@ func (h *AuthHandler) SetLanguage(c *fiber.Ctx) error {
 		return c.Status(400).JSON(apitypes.NewErrorResponse(apperrors.LanguageRequired().Message("en-US")))
 	}
 
-	// Validate language code (must be one of supported languages)
-	supportedLanguages := []string{"en-US", "nb-NO", "da-DK"}
+	// Validate language code (must be one of the application's languages, i18n.Languages)
 	valid := false
-	for _, lang := range supportedLanguages {
+	for _, lang := range i18n.LanguageCodes() {
 		if lang == requestBody.Language {
 			valid = true
 			break
@@ -641,10 +645,9 @@ func (h *AuthHandler) SetCompany(c *fiber.Ctx) error {
 // GetLanguages returns supported languages
 // GET /api/auth/languages
 func (h *AuthHandler) GetLanguages(c *fiber.Ctx) error {
-	languages := []map[string]string{
-		{"code": "en-US", "name": "English (US)"},
-		{"code": "da-DK", "name": "Dansk"},
-		{"code": "nb-NO", "name": "Norsk (Bokmål)"},
+	languages := []map[string]string{}
+	for _, l := range i18n.Languages() {
+		languages = append(languages, map[string]string{"code": l.Code, "name": l.Name})
 	}
 
 	response := apitypes.NewSuccessResponse(languages)

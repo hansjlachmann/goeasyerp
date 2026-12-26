@@ -256,7 +256,7 @@ func value(kind Kind, s string) (interface{}, error) {
 		}
 		return n, nil
 	case KindDecimal:
-		// A decimal comma (nb-NO, da-DK) is read as the decimal point
+		// A decimal comma (nb-NO, da-DK, de-DE, sv-SE) is read as the decimal point
 		if !strings.Contains(s, ".") {
 			s = strings.Replace(s, ",", ".", 1)
 		}
@@ -269,7 +269,7 @@ func value(kind Kind, s string) (interface{}, error) {
 		switch strings.ToLower(s) {
 		case "yes", "true", "1", "ja":
 			return true, nil
-		case "no", "false", "0", "nei", "nej":
+		case "no", "false", "0", "nei", "nej", "nein":
 			return false, nil
 		}
 		return nil, fmt.Errorf("%q is not Yes or No", s)

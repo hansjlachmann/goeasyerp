@@ -206,15 +206,12 @@ func SessionLanguageID() string {
 	return strings.ToUpper(SessionLanguage())
 }
 
-// CanonicalLanguage returns the supported language matching language in any letter case, else
-// the default language
+// CanonicalLanguage returns the language of the application matching language in any letter
+// case ("DE-DE" → "de-DE"), else the default language
 func (s *TranslationService) CanonicalLanguage(language string) string {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	for lang := range s.translations {
-		if strings.EqualFold(lang, language) {
-			return lang
-		}
+	l, ok := LookupLanguage(language)
+	if ok {
+		return l.Code
 	}
 	return s.defaultLang
 }
@@ -363,16 +360,10 @@ func SubstituteParams(template string, params ...string) string {
 	return b.String()
 }
 
-// GetSupportedLanguages returns list of available languages
+// GetSupportedLanguages returns the codes of the languages of the application (Languages),
+// also those whose texts are not complete yet
 func (s *TranslationService) GetSupportedLanguages() []string {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-
-	langs := make([]string, 0, len(s.translations))
-	for lang := range s.translations {
-		langs = append(langs, lang)
-	}
-	return langs
+	return LanguageCodes()
 }
 
 // GetDefaultLanguage returns the default language

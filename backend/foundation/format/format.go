@@ -21,6 +21,8 @@ var numberFormats = map[string]numberFormat{
 	"en-US": {",", ".", "01/02/2006"},
 	"nb-NO": {" ", ",", "02.01.2006"},
 	"da-DK": {".", ",", "02.01.2006"},
+	"de-DE": {".", ",", "02.01.2006"},
+	"sv-SE": {" ", ",", "2006-01-02"},
 }
 
 // regionalDateLayouts and regionalNumberFormats: the user's own formats (My Settings) as Go date

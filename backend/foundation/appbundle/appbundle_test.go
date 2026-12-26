@@ -182,7 +182,7 @@ func TestMaintenanceHandler(t *testing.T) {
 	if !body.Failed || strings.Contains(body.Error, "go build failed") || strings.Contains(body.Error, "%") || body.Title == "APP_MAINTENANCE_TITLE_FAILED" {
 		t.Errorf("a failed build: %+v", body)
 	}
-	if language("da,en;q=0.5") != "da-DK" || language("fr") != "en-US" {
+	if language("da,en;q=0.5") != "da-DK" || language("fr") != "en-US" || language("de-AT") != "de-DE" || language("sv") != "sv-SE" {
 		t.Error("language")
 	}
 }

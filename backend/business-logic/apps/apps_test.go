@@ -223,7 +223,7 @@ func TestCodeunitCaptionsTranslated(t *testing.T) {
 		if key.objectType != gtables.Object_Type.Codeunit {
 			continue
 		}
-		for _, language := range ts.GetSupportedLanguages() {
+		for _, language := range i18n.CompleteLanguages() {
 			k := fmt.Sprintf("codeunits.%d.caption", key.id)
 			if text := ts.Translate(k, language); text == k {
 				t.Errorf("codeunit %d has no caption in %s (%s in translations/%s/codeunits.yaml)", key.id, language, k, language)

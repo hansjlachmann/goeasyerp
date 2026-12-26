@@ -37,6 +37,20 @@ func TestDecimalInLanguage(t *testing.T) {
 			want:     "1.234.567,89",
 		},
 		{
+			name:     "de-DE dot thousands and comma decimal",
+			amount:   "1234567.891",
+			places:   "2:2",
+			language: "de-DE",
+			want:     "1.234.567,89",
+		},
+		{
+			name:     "sv-SE space thousands and comma decimal",
+			amount:   "1234567.891",
+			places:   "2:2",
+			language: "sv-SE",
+			want:     "1 234 567,89",
+		},
+		{
 			name:     "blank places defaults to 0:5",
 			amount:   "1234.5",
 			places:   "",
@@ -89,7 +103,7 @@ func TestDecimalInLanguage(t *testing.T) {
 			name:     "unsupported language falls back to en-US",
 			amount:   "1234.5",
 			places:   "",
-			language: "sv-SE",
+			language: "fr-FR",
 			want:     "1,234.5",
 		},
 	}
@@ -132,9 +146,21 @@ func TestDateInLanguage(t *testing.T) {
 			want:     "07.03.2026",
 		},
 		{
-			name:     "sv-SE falls back to en-US",
+			name:     "de-DE",
+			date:     date,
+			language: "de-DE",
+			want:     "07.03.2026",
+		},
+		{
+			name:     "sv-SE",
 			date:     date,
 			language: "sv-SE",
+			want:     "2026-03-07",
+		},
+		{
+			name:     "fr-FR falls back to en-US",
+			date:     date,
+			language: "fr-FR",
 			want:     "03/07/2026",
 		},
 		{
