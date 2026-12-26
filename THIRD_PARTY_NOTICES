@@ -18,8 +18,8 @@ Snapshots: 748fdaa43f5b0b95f6f4add417882d0eecc4b812 (29 June 2026)
            27f13242ac335d7d2204ead00a715ee18e4cc828 (14 November 2026)
 Used in:   business logic in backend/business-logic (Go adaptations of the
            application's table, codeunit and report logic) and related
-           definitions, captions and messages in backend/definitions and
-           translations/en-US
+           definitions, captions, messages and translations in
+           backend/definitions and translations
 
 Copyright (c) Microsoft Corporation. All rights reserved.
 Licensed under the MIT License.
