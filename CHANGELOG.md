@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.254](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.253...v0.1.254) (2026-12-26)
+
+
+### Features
+
+* German report texts ([4843d8a](https://github.com/hansjlachmann/goeasyerp/commit/4843d8a718044ebe8b53b3b6c6803303f72130ad))
+* German table, field and option captions ([b6755c2](https://github.com/hansjlachmann/goeasyerp/commit/b6755c201efa6796345c604289ef29c846f79224))
+* Swedish error messages ([cc9066b](https://github.com/hansjlachmann/goeasyerp/commit/cc9066b6a42c179e8b3a76384762d8cbd5fda044))
+* Swedish messages and check amounts in words ([7c62ab6](https://github.com/hansjlachmann/goeasyerp/commit/7c62ab68fd58919e6e03d81b69a702aa3ce72b22))
+* Swedish names of the routines ([af2a0b3](https://github.com/hansjlachmann/goeasyerp/commit/af2a0b3cd785b767ab46a9abaad8b9db47655739))
+* Swedish page texts ([2e5e08a](https://github.com/hansjlachmann/goeasyerp/commit/2e5e08ad9b48cc17878d367e08bfd299879a3f52))
+* Swedish table, field and option captions ([dfc401b](https://github.com/hansjlachmann/goeasyerp/commit/dfc401bb6734c6d92263cba6dee8b8e70f67bdb8))
+* Swedish texts for menus, actions, sections and common terms ([6a82b77](https://github.com/hansjlachmann/goeasyerp/commit/6a82b770fd85bf86416cf64d679e5269313e6707))
+
 ## [0.1.253](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.252...v0.1.253) (2026-12-26)
 
 
