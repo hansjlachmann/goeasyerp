@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.256](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.255...v0.1.256) (2026-12-27)
+
+
+### Features
+
+* Language records for the application's languages; German and Swedish texts optional for apps ([a514c3c](https://github.com/hansjlachmann/goeasyerp/commit/a514c3c20c7fe09f9d5c4ad3a6b008adcd431d9a))
+
+
+### Documentation
+
+* German and Swedish in beta in the README and contributing guide ([bc5dd0e](https://github.com/hansjlachmann/goeasyerp/commit/bc5dd0eef9fa9c5ab6282ebafd55753cd4809651))
+
 ## [0.1.255](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.254...v0.1.255) (2026-12-26)
 
 
