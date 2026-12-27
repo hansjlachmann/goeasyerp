@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.257](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.256...v0.1.257) (2026-12-27)
+
+
+### Features
+
+* a field left out of a routine's input answer takes its default ([37ab3e3](https://github.com/hansjlachmann/goeasyerp/commit/37ab3e32694391763189f0e92c5ca098b52e1c66))
+
 ## [0.1.256](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.255...v0.1.256) (2026-12-27)
 
 
