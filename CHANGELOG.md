@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.258](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.257...v0.1.258) (2026-12-28)
+
+
+### Features
+
+* routine 913 Create Demo Role for the visitors of a demo installation ([29d3272](https://github.com/hansjlachmann/goeasyerp/commit/29d3272ab4e59c3b47511813b63bb87408eeb146))
+
 ## [0.1.257](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.256...v0.1.257) (2026-12-27)
 
 
