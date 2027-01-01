@@ -376,8 +376,9 @@ func IncrementNoText(no types.Code, incrementBy int) (types.Code, error) {
 
 // UpdateNoSeriesLine gives the number fields of a line (Starting No., Ending No., Last No.
 // Used, Warning No.) the format of newNo, entered in field (its OnValidate): the same text
-// around the number and the number part's length. newNo must contain a number, and Last No.
-// Used must keep its number (else the formats differ).
+// around the number and the number part's length. Numbers of digits only are padded when one of
+// them has leading zeros (0000001); 1 and 1000 stay as they are. newNo must contain a number,
+// and Last No. Used must keep its number (else the formats differ).
 func UpdateNoSeriesLine(line *gtables.NoSeriesLine, newNo types.Code, field string) error {
 	if newNo != "" {
 		n := newNo.String()
@@ -386,7 +387,7 @@ func UpdateNoSeriesLine(line *gtables.NoSeriesLine, newNo types.Code, field stri
 		}
 		noSeriesLine2 := *line // the line before (its Last No. Used)
 		length := 0
-		if n != getNoText(n) {
+		if n != getNoText(n) || hasLeadingZero(newNo, line.Starting_no, line.Ending_no, line.Last_no_used, line.Warning_no) {
 			length = len(getNoText(n))
 			for _, no := range []types.Code{line.Starting_no, line.Ending_no, line.Last_no_used, line.Warning_no} {
 				updateLength(no.String(), &length)
@@ -403,6 +404,16 @@ func UpdateNoSeriesLine(line *gtables.NoSeriesLine, newNo types.Code, field stri
 		}
 	}
 	return nil
+}
+
+// hasLeadingZero tells whether the number part of one of the numbers starts with a zero
+func hasLeadingZero(numbers ...types.Code) bool {
+	for _, no := range numbers {
+		if strings.HasPrefix(getNoText(no.String()), "0") {
+			return true
+		}
+	}
+	return false
 }
 
 // updateLength raises maxLength to the length of no's number part without leading zeros

@@ -2,6 +2,7 @@ package noseries_test
 
 import (
 	"database/sql"
+	"fmt"
 	"testing"
 	"time"
 
@@ -302,5 +303,46 @@ func TestNoSeriesLineNumberFormat(t *testing.T) {
 		t.Errorf("other format: %v", err)
 	} else if msg := err.(*apperrors.AppError).Message("en-US"); msg != "The number format in Ending No. must be the same as the number format in Last No. Used." {
 		t.Errorf("message = %q", msg)
+	}
+}
+
+// A series of digits only keeps its leading zeros; one without them is not padded
+func TestNoSeriesLineDigitsOnly(t *testing.T) {
+	db := newDB(t)
+	for i, c := range []struct {
+		starting, last, ending             string
+		wantStarting, wantLast, wantEnding types.Code
+		next                               string
+	}{
+		{"0000001", "0000123", "", "0000001", "0000123", "", "0000124"},
+		{"0000001", "0000123", "9999999", "0000001", "0000123", "9999999", "0000124"},
+		{"0001", "", "", "0001", "", "", "0001"},
+		{"1000", "1250", "", "1000", "1250", "", "1251"},
+		{"1", "", "9999", "1", "", "9999", "1"},
+	} {
+		series := fmt.Sprintf("DIGITS%d", i+1)
+		addSeries(t, db, series, true, false, false)
+		var l gtables.NoSeriesLine
+		l.InitWithDBType(db, company, database.DBTypeSQLite)
+		l.InitRecord()
+		l.Series_code, l.Line_no = types.Code(series), 10000
+		for _, f := range [][2]string{{"starting_no", c.starting}, {"ending_no", c.ending}, {"last_no_used", c.last}} {
+			if f[1] == "" {
+				continue
+			}
+			if err := l.Validate(f[0], types.Code(f[1])); err != nil {
+				t.Fatalf("%s: %s %s: %v", series, f[0], f[1], err)
+			}
+		}
+		if l.Starting_no != c.wantStarting || l.Last_no_used != c.wantLast || l.Ending_no != c.wantEnding {
+			t.Errorf("%s: starting %q, last %q, ending %q", series, l.Starting_no, l.Last_no_used, l.Ending_no)
+		}
+		if !l.Insert(true) {
+			t.Fatalf("%s: insert: %v", series, l.TriggerError())
+		}
+		next, err := noseries.New(ftables.DBSource(db, company, database.DBTypeSQLite)).GetNextNo(types.Code(series), day(1), true)
+		if err != nil || next != types.Code(c.next) {
+			t.Errorf("%s: next no = %q, want %q, %v", series, next, c.next, err)
+		}
 	}
 }
