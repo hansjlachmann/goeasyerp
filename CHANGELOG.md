@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.259](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.258...v0.1.259) (2027-01-01)
+
+
+### Bug Fixes
+
+* **noseries:** keep the leading zeros of number series with digits only ([1aac0b0](https://github.com/hansjlachmann/goeasyerp/commit/1aac0b0d9b696d55f3817a362fb6066642a16765))
+
 ## [0.1.258](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.257...v0.1.258) (2026-12-28)
 
 
