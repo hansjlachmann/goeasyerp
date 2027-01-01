@@ -212,6 +212,7 @@ errors:
   ERR_REMINDER_AMOUNT_NEGATIVE: "%1 måste vara positivt eller 0."
   ERR_REPORT_SELECTION_NONE: "Det finns ingen %2 inom filtret.\n\nFilter: %1: %3"
   ERR_DATE_COMPR_NO_PERIOD: "Det finns ingen %1 för datumet %2: datumkomprimering arbetar med redovisningsperiodernas räkenskapsår."
+  ERR_DATE_COMPR_ITEM_LEDGER: "Artikeltransaktioner kan inte datumkomprimeras: kostnadsjusteringen och lagervärdet vid tidigare datum behöver alla transaktioner."
   ERR_DATE_COMPR_ENDING_DATE: "%1 måste anges."
   ERR_JNL_ALLOC_GEN_POSTING_TYPE: "%1 kan inte användas i fördelningar när det är ifyllt på redovisningsjournalraden."
   ERR_JNL_ALLOC_RECURRING_ONLY: "Fördelningar kan endast användas med periodiska journaler."

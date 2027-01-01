@@ -1,10 +1,12 @@
 package reports_test
 
 import (
+	"errors"
 	"testing"
 
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/glcheck"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/reports"
+	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
 	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
@@ -118,6 +120,26 @@ func countIn(rec interface {
 	return rec.Count()
 }
 
+// The item ledger entries are not compressed: Adjust Cost and the inventory value of earlier dates
+// need them
+func TestDateCompressItemLedgerBlocked(t *testing.T) {
+	src := postingCompany(t)
+	runCompression(t, src, reports.AdjustCostItemEntriesID, nil)
+	before := countIn(gtables.NewItemLedgerEntry(src), "posting_date")
+	_, err := reports.Execute(reports.DateCompressItemLedgerID, src.GetDB(), src.GetCompany(), src.GetDBType(), reports.RunOptions{
+		Options: map[string]string{"starting_date": "2025-01-01", "ending_date": "2025-12-31", "period_length": "4"}})
+	var appErr *apperrors.AppError
+	if !errors.As(err, &appErr) || appErr.Code != apperrors.ErrDateComprItemLedger {
+		t.Fatalf("Date Compress Item Ledger: %v", err)
+	}
+	if want := "Item ledger entries cannot be date compressed: the cost adjustment and the inventory value of earlier dates need all of them."; appErr.Message("en-US") != want {
+		t.Errorf("error %q, want %q", appErr.Message("en-US"), want)
+	}
+	if after := countIn(gtables.NewItemLedgerEntry(src), "posting_date"); before == 0 || after != before {
+		t.Errorf("%d item ledger entries after, %d before", after, before)
+	}
+}
+
 // Every ledger's date compression of the closed year: fewer entries afterwards, the totals the
 // same, a Date Compr. Register row with the counts, the register of the new entries
 func TestDateCompressLedgers(t *testing.T) {
@@ -153,12 +175,6 @@ func TestDateCompressLedgers(t *testing.T) {
 				e := gtables.NewTaxEntry(src)
 				_ = e.CalcSums("amount", "base")
 				return system.Round(e.Amount, types.MustDecimal("0.01")).String() + "/" + system.Round(e.Base, types.MustDecimal("0.01")).String()
-			}, true},
-		{reports.DateCompressItemLedgerID, 32, func() int { return countIn(gtables.NewItemLedgerEntry(src), "posting_date") },
-			func() string {
-				e := gtables.NewItemLedgerEntry(src)
-				_ = e.CalcSums("quantity", "amount")
-				return system.Round(e.Quantity, types.MustDecimal("0.01")).String() + "/" + system.Round(e.Amount, types.MustDecimal("0.01")).String()
 			}, true},
 		{reports.DateCompressResourceLedgerID, 203, func() int { return countIn(gtables.NewResLedgerEntry(src), "posting_date") },
 			func() string {
@@ -201,12 +217,8 @@ func TestDateCompressLedgers(t *testing.T) {
 		for k, v := range options {
 			runOptions[k] = v
 		}
-		if c.id == reports.DateCompressFALedgerID || c.id == reports.DateCompressItemLedgerID {
+		if c.id == reports.DateCompressFALedgerID {
 			runOptions["period_length"] = "4" // monthly entries: by year
-		}
-		if c.id == reports.DateCompressItemLedgerID {
-			runCompression(t, src, reports.AdjustCostItemEntriesID, nil)
-			before, totalBefore = c.count(), c.total()
 		}
 		runCompression(t, src, c.id, runOptions)
 		after, totalAfter := c.count(), c.total()

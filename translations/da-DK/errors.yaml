@@ -212,6 +212,7 @@ errors:
   ERR_REMINDER_AMOUNT_NEGATIVE: "%1 skal være positivt eller 0."
   ERR_REPORT_SELECTION_NONE: "Der findes ingen %2 inden for filteret.\n\nFiltre: %1: %3"
   ERR_DATE_COMPR_NO_PERIOD: "Der findes ingen %1 for datoen %2: datokomprimering arbejder på regnskabsårene i regnskabsperioderne."
+  ERR_DATE_COMPR_ITEM_LEDGER: "Vareposter kan ikke datokomprimeres: kostjusteringen og lagerværdien på tidligere datoer kræver dem alle."
   ERR_DATE_COMPR_ENDING_DATE: "%1 skal angives."
   ERR_JNL_ALLOC_GEN_POSTING_TYPE: "%1 kan ikke bruges i fordelinger, når det er udfyldt på finanskladdelinjen."
   ERR_JNL_ALLOC_RECURRING_ONLY: "Fordelinger kan kun bruges i gentagelseskladder."
