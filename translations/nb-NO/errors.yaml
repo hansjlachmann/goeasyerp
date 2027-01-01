@@ -393,6 +393,7 @@ errors:
   ERR_ITEM_OPEN_ENTRIES_CHANGE: "Du kan ikke endre %1 for vare %2 fordi det finnes åpne poster."
   ERR_ITEM_HAS_ENTRIES_CHANGE: "Du kan ikke endre %1 fordi det finnes poster for denne varen."
   ERR_ITEM_ADJUST_AVERAGE_COST: "Du kan ikke endre %1 på vare %3 med %2 %4, fordi det finnes én eller flere poster for denne varen."
+  ERR_ITEM_COSTING_METHOD_BLOCKED: "%1 %2 kan ikke lenger velges for en vare. Velg en annen, for eksempel FIFO."
   ERR_ITEM_CANNOT_CHANGE_WHEN: "Du kan ikke endre %1 når %2 er %3."
   ERR_RES_CODE_WHEN_TYPE_ALL: "%1 kan ikke angis når %2 er %3."
   ERR_BOM_COSTING_METHOD: "%1 for stykklisten %2 kan ikke være %3."

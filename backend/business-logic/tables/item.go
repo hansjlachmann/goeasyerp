@@ -28,9 +28,13 @@ func init() {
 // OnInsert: an item without No. gets the next number of the Item Nos. series of the Inventory
 // Setup
 func (itemLogic) OnInsert(rec *gtables.Item) error {
+	err := checkCostingMethod(rec)
+	if err != nil {
+		return err
+	}
 	if rec.No == "" {
 		invtSetup := gtables.GetInventorySetup(rec)
-		err := invtSetup.TestField("item_nos")
+		err = invtSetup.TestField("item_nos")
 		if err != nil {
 			return err
 		}
@@ -228,11 +232,25 @@ func (itemLogic) OnValidate_Profit_percent(rec *gtables.Item) error {
 	return validateItemPriceProfit(rec)
 }
 
-// OnValidate_Costing_method: the unit cost follows the costing method
+// checkCostingMethod: LIFO and Average can no longer be chosen. Items that already have one of them
+// keep it, and posting still supports it
+func checkCostingMethod(rec *gtables.Item) error {
+	switch rec.Costing_method {
+	case gtables.Item_Costing_method.LIFO, gtables.Item_Costing_method.Average:
+		return apperrors.ItemCostingMethodBlocked(gtables.ItemTableName, "costing_method", rec.Costing_method)
+	}
+	return nil
+}
+
+// OnValidate_Costing_method: LIFO and Average are refused; the unit cost follows the costing method
 func (itemLogic) OnValidate_Costing_method(rec *gtables.Item) error {
 	xRec := rec.XRec()
 	if rec.Costing_method == xRec.Costing_method {
 		return nil
+	}
+	err := checkCostingMethod(rec)
+	if err != nil {
+		return err
 	}
 	return updateItemUnitCost(rec)
 }

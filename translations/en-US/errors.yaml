@@ -393,6 +393,7 @@ errors:
   ERR_ITEM_OPEN_ENTRIES_CHANGE: "You cannot change %1 for item %2 because there are open ledger entries."
   ERR_ITEM_HAS_ENTRIES_CHANGE: "You cannot change %1 because there are one or more ledger entries for this item."
   ERR_ITEM_ADJUST_AVERAGE_COST: "You cannot change %1 on item %3 using %2 %4, because there are one or more ledger entries for this item."
+  ERR_ITEM_COSTING_METHOD_BLOCKED: "%1 %2 can no longer be chosen for an item. Choose another one, such as FIFO."
   ERR_ITEM_CANNOT_CHANGE_WHEN: "You cannot change %1 when %2 is %3."
   ERR_RES_CODE_WHEN_TYPE_ALL: "%1 cannot be specified when %2 is %3."
   ERR_BOM_COSTING_METHOD: "The %1 for BOM %2 cannot be %3."

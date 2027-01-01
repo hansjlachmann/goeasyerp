@@ -393,6 +393,7 @@ errors:
   ERR_ITEM_OPEN_ENTRIES_CHANGE: "Du kan inte ändra %1 för artikeln %2 eftersom det finns öppna transaktioner."
   ERR_ITEM_HAS_ENTRIES_CHANGE: "Du kan inte ändra %1 eftersom det finns en eller flera transaktioner för denna artikel."
   ERR_ITEM_ADJUST_AVERAGE_COST: "Du kan inte ändra %1 på artikeln %3 med %2 %4 eftersom det finns en eller flera transaktioner för denna artikel."
+  ERR_ITEM_COSTING_METHOD_BLOCKED: "%1 %2 kan inte längre väljas för en artikel. Välj en annan, till exempel FIFO."
   ERR_ITEM_CANNOT_CHANGE_WHEN: "Du kan inte ändra %1 när %2 är %3."
   ERR_RES_CODE_WHEN_TYPE_ALL: "%1 kan inte anges när %2 är %3."
   ERR_BOM_COSTING_METHOD: "%1 för strukturen %2 kan inte vara %3."
