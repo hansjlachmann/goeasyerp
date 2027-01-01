@@ -7,17 +7,30 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/accsched"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/reports"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
+	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
+
+// testPeriod: the work date's fiscal year up to the work date, as the account schedules show
+// by default; on the first day of a fiscal year, which has no entries yet, the fiscal year
+// before it up to its last day
+func testPeriod(src ftables.Source) string {
+	endDate := system.WorkDate()
+	startDate := accsched.FindFiscalYear(src, endDate)
+	if !startDate.Before(endDate) {
+		endDate = endDate.AddDays(-1)
+		startDate = accsched.FindFiscalYear(src, endDate)
+	}
+	return startDate.String() + ".." + endDate.String()
+}
 
 // The demo account schedules on the demo ledger: the income statement's Net Income is the
 // income statement accounts' net change (reversed), the balance sheet balances, the overview and
 // the printout show them
 func TestAccountSchedules(t *testing.T) {
 	src := listCompany(t)
-	workDate := system.WorkDate()
-	period := accsched.FindFiscalYear(src, workDate).String() + ".." + workDate.String()
+	period := testPeriod(src)
 
 	// the expected net income: -(net change of 3000..6999)
 	glAcc := gtables.NewGLAccount(src)
@@ -79,7 +92,8 @@ func TestAccountSchedules(t *testing.T) {
 
 	// the printout from the schedule: its lines and the net income
 	result, err := reports.Execute(reports.AccountScheduleID, src.GetDB(), src.GetCompany(), src.GetDBType(),
-		reports.RunOptions{Output: reports.OutputPDF, Context: name})
+		reports.RunOptions{Output: reports.OutputPDF, Context: name,
+			Filters: map[string][]ftables.FieldFilter{"AccScheduleLine": {{Field: "date_filter", Expression: period}}}})
 	mustOK(t, err)
 	texts := printedTexts(result, 0)
 	for _, want := range []string{"Income Statement", "Actual against Budget", "Gross Profit", "Net Income", "% of Budget", amountText(netIncome)} {
@@ -130,8 +144,7 @@ func itoa(i int) string { return types.NewDecimalFromInt(int64(i)).String() }
 // column the budget entries; a formula line nothing
 func TestAccSchedCellDrilldown(t *testing.T) {
 	src := listCompany(t)
-	workDate := system.WorkDate()
-	period := accsched.FindFiscalYear(src, workDate).String() + ".." + workDate.String()
+	period := testPeriod(src)
 	name := gtables.NewAccScheduleName(src)
 	mustOK(t, name.GetOrError(types.Code("INCOME")))
 	line := gtables.NewAccScheduleLine(src)
