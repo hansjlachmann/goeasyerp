@@ -1,9 +1,11 @@
 package i18n
 
 import (
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -26,6 +28,35 @@ func TestTranslationFilesAreValidYAML(t *testing.T) {
 		var v map[string]interface{}
 		if err := yaml.Unmarshal(raw, &v); err != nil {
 			t.Errorf("%s: %v", f, err)
+		}
+	}
+}
+
+// Load each file separately so a key in another file cannot hide a missing text.
+func TestCompleteLanguagesHaveAllEnglishTexts(t *testing.T) {
+	load := func(lang, file string) map[string]string {
+		t.Helper()
+		texts := make(map[string]string)
+		ts := TranslationService{translations: map[string]map[string]string{lang: texts}}
+		path := filepath.Join("..", "..", "..", "translations", lang, file)
+		if err := ts.loadFile(lang, path); err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		return texts
+	}
+
+	for _, file := range []string{"messages.yaml", "errors.yaml", "common.yaml"} {
+		keys := slices.Sorted(maps.Keys(load("en-US", file)))
+		for _, lang := range CompleteLanguages() {
+			if lang == "en-US" {
+				continue
+			}
+			texts := load(lang, file)
+			for _, key := range keys {
+				if _, ok := texts[key]; !ok {
+					t.Errorf("%s/%s: missing %s", lang, file, key)
+				}
+			}
 		}
 	}
 }
