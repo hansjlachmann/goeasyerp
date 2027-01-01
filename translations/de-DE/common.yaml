@@ -213,6 +213,8 @@ common:
     phys_inventory_ledger_entries: "Inventurposten"
     item_ledger: "Artikelposten"
     application_entries: "Ausgleichsposten"
+    value_entries: "Wertposten"
+    general_ledger_entries: "Sachposten"
     item: "Artikel"
     prices: "Preise"
     quantity_discounts: "Mengenrabatte"

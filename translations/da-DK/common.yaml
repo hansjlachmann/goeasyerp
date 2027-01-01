@@ -213,6 +213,8 @@ common:
     phys_inventory_ledger_entries: "Lageropgørelsesposter"
     item_ledger: "Vareposter"
     application_entries: "Udligningsposter"
+    value_entries: "Værdiposter"
+    general_ledger_entries: "Finansposter"
     item: "Vare"
     prices: "Priser"
     quantity_discounts: "Antalsrabatter"

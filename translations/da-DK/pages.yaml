@@ -576,6 +576,10 @@ pages:
     caption: "Vareposter"
   item_application_entries:
     caption: "Vareudligningsposter"
+  value_entries:
+    caption: "Værdiposter"
+  value_entry_gl_links:
+    caption: "Værdiposters finanslinks"
 
   # Item transfer and phys. inventory journals
   item_transfer_journal:

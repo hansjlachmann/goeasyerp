@@ -1,0 +1,389 @@
+table:
+  id: 910
+  name: "Value_Entry"
+  posted: true               # written by posting only: the table API does not insert, delete or rename
+  description: "Value entries (table 910): every cost of an item ledger entry, as an entry of its own"
+  lookup_page_id: 931
+  # A posted cost is never changed or deleted: a correction is a new entry. Only cost_posted_to_gl,
+  # its additional currency amount and gl_pending change, when the cost is posted to the G/L. The
+  # value of the inventory on a date is the sum of expected_cost and actual_cost up to that date.
+  fields:
+    - name: entry_no
+      no: 1
+      type: int
+      db_name: entry_no
+      primary_key: true
+      required: true
+
+    # the movement this cost belongs to
+    - name: item_ledger_entry_no
+      no: 2
+      type: int
+      db_name: item_ledger_entry_no
+
+    - name: item_no
+      no: 3
+      type: types.Code
+      db_name: item_no
+      length: 20
+      table_relation:
+        table: Item
+        field: no
+        lookup_columns:
+          - source: no
+            width: 100
+          - source: description
+            width: 250
+
+    - name: variant_code
+      no: 4
+      type: types.Code
+      db_name: variant_code
+      length: 10
+      table_relation:
+        table: Item_Variant
+        field: code
+        filters:
+          item_no: {field: item_no}
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: description
+            width: 250
+
+    - name: location_code
+      no: 5
+      type: types.Code
+      db_name: location_code
+      length: 10
+      table_relation:
+        table: Location
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: name
+            width: 250
+
+    - name: entry_type
+      no: 6
+      type: Option
+      db_name: entry_type
+      options: ["Direct Cost", "Rounding", "Revaluation", "Item Charge", "Indirect Cost", "Variance"]
+
+    # made by Adjust Cost; caused_by_entry_no is the value entry whose change it follows
+    - name: adjustment
+      no: 7
+      type: bool
+      db_name: adjustment
+
+    - name: caused_by_entry_no
+      no: 8
+      type: int
+      db_name: caused_by_entry_no
+
+    # returns and corrections: the value entry whose cost they take over
+    - name: applies_from_entry_no
+      no: 9
+      type: int
+      db_name: applies_from_entry_no
+
+    # posting_date is the period the cost belongs to, valuation_date the date of the movement it is about
+    - name: posting_date
+      no: 10
+      type: types.Date
+      db_name: posting_date
+
+    - name: valuation_date
+      no: 11
+      type: types.Date
+      db_name: valuation_date
+
+    - name: document_no
+      no: 12
+      type: types.Code
+      db_name: document_no
+      length: 20
+
+    - name: invoiced_quantity
+      no: 13
+      type: types.Decimal
+      db_name: invoiced_quantity
+      decimal_places: "0:5"
+      precision: 18
+      scale: 5
+
+    # expected: received or shipped, not invoiced yet (the invoice takes it back); actual: invoiced
+    - name: expected_cost
+      no: 14
+      type: types.Decimal
+      db_name: expected_cost
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    - name: actual_cost
+      no: 15
+      type: types.Decimal
+      db_name: actual_cost
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    - name: cost_posted_to_gl
+      no: 16
+      type: types.Decimal
+      db_name: cost_posted_to_gl
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    # its actual cost is not, or not completely, posted to the G/L
+    - name: gl_pending
+      no: 17
+      type: bool
+      db_name: gl_pending
+
+    # the additional reporting currency's costs
+    - name: add_curr_expected_cost
+      no: 18
+      type: types.Decimal
+      db_name: add_curr_expected_cost
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    - name: add_curr_actual_cost
+      no: 19
+      type: types.Decimal
+      db_name: add_curr_actual_cost
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    - name: add_curr_cost_posted_to_gl
+      no: 20
+      type: types.Decimal
+      db_name: add_curr_cost_posted_to_gl
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    # copied from the item ledger entry, for totals and filters
+    - name: item_entry_type
+      no: 21
+      type: Option
+      db_name: item_entry_type
+      options: ["Purchase", "Sale", "Positive Adjmt.", "Negative Adjmt.", "Transfer"]
+
+    - name: drop_shipment
+      no: 22
+      type: bool
+      db_name: drop_shipment
+
+    # the sales or purchase amount of an invoice
+    - name: amount
+      no: 23
+      type: types.Decimal
+      db_name: amount
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    - name: discount_amount
+      no: 24
+      type: types.Decimal
+      db_name: discount_amount
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+    - name: source_type
+      no: 25
+      type: Option
+      db_name: source_type
+      options: [" ", "Customer", "Vendor", "Item"]
+
+    - name: source_no
+      no: 26
+      type: types.Code
+      db_name: source_no
+      length: 20
+      table_relation:
+        conditions:
+          - when: {field: source_type, equal: 1}
+            table: Customer
+            field: no
+            lookup_columns:
+              - source: no
+                width: 100
+              - source: name
+                width: 250
+          - when: {field: source_type, equal: 2}
+            table: Vendor
+            field: no
+            lookup_columns:
+              - source: no
+                width: 100
+              - source: name
+                width: 250
+          - when: {field: source_type, equal: 3}
+            table: Item
+            field: no
+            lookup_columns:
+              - source: no
+                width: 100
+              - source: description
+                width: 250
+
+    - name: salespers_purch_code
+      no: 27
+      type: types.Code
+      db_name: salespers_purch_code
+      length: 10
+      table_relation:
+        table: Salesperson_Purchaser
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: name
+            width: 250
+
+    - name: inventory_posting_group
+      no: 28
+      type: types.Code
+      db_name: inventory_posting_group
+      length: 10
+      table_relation:
+        table: Inventory_Posting_Group
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: description
+            width: 250
+
+    - name: gen_bus_posting_group
+      no: 29
+      type: types.Code
+      db_name: gen_bus_posting_group
+      length: 10
+      table_relation:
+        table: Gen_Business_Posting_Group
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: description
+            width: 250
+
+    - name: gen_prod_posting_group
+      no: 30
+      type: types.Code
+      db_name: gen_prod_posting_group
+      length: 10
+      table_relation:
+        table: Gen_Product_Posting_Group
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: description
+            width: 250
+
+    - name: dimension_1_code
+      caption_class: "1,1,1"
+      no: 31
+      type: types.Code
+      db_name: dimension_1_code
+      length: 10
+      table_relation:
+        table: Dimension_1
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: name
+            width: 250
+
+    - name: dimension_2_code
+      caption_class: "1,1,2"
+      no: 32
+      type: types.Code
+      db_name: dimension_2_code
+      length: 10
+      table_relation:
+        table: Dimension_2
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: name
+            width: 250
+
+    - name: reason_code
+      no: 33
+      type: types.Code
+      db_name: reason_code
+      length: 10
+      table_relation:
+        table: Reason_Code
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: description
+            width: 250
+
+    - name: source_code
+      no: 34
+      type: types.Code
+      db_name: source_code
+      length: 10
+      table_relation:
+        table: Source_Code
+        field: code
+        lookup_columns:
+          - source: code
+            width: 100
+          - source: description
+            width: 250
+
+    - name: user_id
+      no: 35
+      type: types.Code
+      db_name: user_id
+      length: 50
+      table_relation:
+        table: User
+        field: user_id
+        validate: false
+        lookup_columns:
+          - source: user_id
+            width: 120
+          - source: user_name
+            width: 200
+
+    - name: created_at
+      no: 36
+      type: types.DateTime
+      db_name: created_at
+
+  keys:
+    - name: Primary
+      fields: [entry_no]
+      clustered: true
+    - name: item_date            # the value of an item on a date
+      fields: [item_no, variant_code, location_code, posting_date]
+      sum_index_fields: [invoiced_quantity, expected_cost, actual_cost, cost_posted_to_gl, add_curr_expected_cost, add_curr_actual_cost, add_curr_cost_posted_to_gl]
+    - name: posting_group_date   # the value on a date against the G/L inventory accounts
+      fields: [inventory_posting_group, posting_date]
+      sum_index_fields: [invoiced_quantity, expected_cost, actual_cost, cost_posted_to_gl, add_curr_expected_cost, add_curr_actual_cost, add_curr_cost_posted_to_gl]
+    - name: item_ledger_entry    # the cost of a movement
+      fields: [item_ledger_entry_no, entry_type]
+      sum_index_fields: [invoiced_quantity, expected_cost, actual_cost, cost_posted_to_gl, add_curr_expected_cost, add_curr_actual_cost, add_curr_cost_posted_to_gl]
+    - name: gl_pending
+      fields: [gl_pending, item_no, posting_date]
+    - name: document
+      fields: [document_no, posting_date]

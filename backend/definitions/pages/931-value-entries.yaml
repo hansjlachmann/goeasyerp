@@ -1,0 +1,125 @@
+page:
+  id: 931
+  type: List
+  name: Value Entries
+  source_table: Value_Entry
+  caption: Value Entries
+  editable: false
+
+  layout:
+    repeater:
+      fields:
+        - source: posting_date
+          width: 100
+        - source: valuation_date
+          width: 110
+          visible: false
+        - source: entry_type
+          width: 120
+        - source: adjustment
+          width: 100
+        - source: item_entry_type
+          width: 130
+        - source: document_no
+          width: 110
+        - source: item_no
+          width: 110
+        - source: variant_code
+          width: 100
+          visible: false
+        - source: location_code
+          width: 100
+        - source: invoiced_quantity
+          width: 110
+        - source: expected_cost
+          width: 120
+        - source: actual_cost
+          width: 120
+        - source: cost_posted_to_gl
+          width: 130
+        - source: gl_pending
+          width: 100
+          visible: false
+        - source: add_curr_expected_cost
+          width: 140
+          visible: false
+        - source: add_curr_actual_cost
+          width: 140
+          visible: false
+        - source: add_curr_cost_posted_to_gl
+          width: 140
+          visible: false
+        - source: amount
+          width: 120
+          visible: false
+        - source: discount_amount
+          width: 120
+          visible: false
+        - source: drop_shipment
+          width: 100
+          visible: false
+        - source: source_type
+          width: 100
+          visible: false
+        - source: source_no
+          width: 110
+          visible: false
+        - source: salespers_purch_code
+          width: 110
+          visible: false
+        - source: inventory_posting_group
+          width: 130
+          visible: false
+        - source: gen_bus_posting_group
+          width: 130
+          visible: false
+        - source: gen_prod_posting_group
+          width: 130
+          visible: false
+        - source: dimension_1_code
+          width: 110
+          visible: false
+        - source: dimension_2_code
+          width: 110
+          visible: false
+        - source: reason_code
+          width: 100
+          visible: false
+        - source: source_code
+          width: 100
+          visible: false
+        - source: user_id
+          width: 110
+          visible: false
+        - source: created_at
+          width: 150
+          visible: false
+        - source: applies_from_entry_no
+          width: 120
+          visible: false
+        - source: caused_by_entry_no
+          width: 120
+          visible: false
+        - source: item_ledger_entry_no
+          width: 120
+        - source: entry_no
+          width: 90
+
+  actions:
+    - name: General Ledger Entries
+      caption: General Ledger Entries
+      image: Entries
+      shortcut: Alt+G
+      promoted: true
+      run_page: 932
+      run_page_filter_field: value_entry_no
+      run_page_filter_value: entry_no
+    - name: Navigate
+      caption: Navigate
+      image: Navigate
+      shortcut: Ctrl+Alt+Q
+      promoted: true
+      run_page: 344
+      run_page_params:
+        document_no: document_no
+        posting_date: posting_date

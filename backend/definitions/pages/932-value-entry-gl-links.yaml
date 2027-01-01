@@ -1,0 +1,17 @@
+page:
+  id: 932
+  type: List
+  name: Value Entry GL Links
+  source_table: Value_Entry_GL_Link
+  caption: Value Entry G/L Links
+  editable: false
+
+  layout:
+    repeater:
+      fields:
+        - source: value_entry_no
+          width: 120
+        - source: gl_entry_no
+          width: 120
+        - source: amount
+          width: 130

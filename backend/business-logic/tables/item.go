@@ -125,6 +125,9 @@ func moveItemEntries(rec *gtables.Item) error {
 	}
 	itemLedgEntry.SetRange("open")
 	itemLedgEntry.ModifyAll("item_no", types.Code(""))
+	valueEntry := gtables.NewValueEntry(rec)
+	valueEntry.SetRange("item_no", rec.No)
+	valueEntry.ModifyAll("item_no", types.Code(""))
 	return nil
 }
 
