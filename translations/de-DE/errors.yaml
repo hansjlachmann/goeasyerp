@@ -393,6 +393,7 @@ errors:
   ERR_ITEM_OPEN_ENTRIES_CHANGE: "%1 kann für Artikel %2 nicht geändert werden, weil es offene Posten gibt."
   ERR_ITEM_HAS_ENTRIES_CHANGE: "%1 kann nicht geändert werden, weil es für diesen Artikel einen oder mehrere Posten gibt."
   ERR_ITEM_ADJUST_AVERAGE_COST: "%1 kann für Artikel %3 mit %2 %4 nicht geändert werden, weil es für diesen Artikel einen oder mehrere Posten gibt."
+  ERR_ITEM_COSTING_METHOD_BLOCKED: "%1 %2 kann für einen Artikel nicht mehr gewählt werden. Wählen Sie eine andere, z. B. FIFO."
   ERR_ITEM_CANNOT_CHANGE_WHEN: "%1 kann nicht geändert werden, wenn %2 %3 ist."
   ERR_RES_CODE_WHEN_TYPE_ALL: "%1 kann nicht angegeben werden, wenn %2 %3 ist."
   ERR_BOM_COSTING_METHOD: "%1 für Stückliste %2 darf nicht %3 sein."

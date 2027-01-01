@@ -141,6 +141,60 @@ func TestItemTriggers(t *testing.T) {
 	}
 }
 
+// LIFO and Average can no longer be chosen: not on a new item, not by a change and not by an
+// insert without validation. An item that already has one keeps it and can change to FIFO
+func TestItemCostingMethodBlocked(t *testing.T) {
+	db := newTestDB(t)
+	createTables(t, db, &gtables.Item{}, &gtables.ItemUnitOfMeasure{}, &gtables.InventorySetup{}, &gtables.TaxPostingSetup{})
+	src := ftables.DBSource(db, "c1", database.DBTypeSQLite)
+	method := gtables.Item_Costing_method
+	for _, blocked := range []gtables.ItemCosting_method{method.LIFO, method.Average} {
+		name := blocked.String()
+		item := gtables.NewItem(src)
+		item.InitRecord()
+		item.No = types.Code("NEW" + name)
+		if err := item.Validate("costing_method", blocked); errCode(t, err) != apperrors.ErrItemCostingMethodBlocked {
+			t.Errorf("%s on a new item: %v", name, err)
+		}
+		item.Costing_method = blocked
+		if err := item.InsertOrError(true); errCode(t, err) != apperrors.ErrItemCostingMethodBlocked {
+			t.Errorf("insert with %s: %v", name, err)
+		}
+
+		// An item from before
+		item = gtables.NewItem(src)
+		item.InitRecord()
+		item.No, item.Costing_method = types.Code("OLD"+name), blocked
+		must(t, item.InsertOrError(false))
+		item = gtables.NewItem(src)
+		must(t, item.GetOrError(types.Code("OLD"+name)))
+		must(t, item.Validate("description", types.Text("Changed")))
+		must(t, item.Validate("costing_method", blocked))
+		must(t, item.ModifyOrError(true))
+		must(t, item.Validate("costing_method", method.FIFO))
+		must(t, item.ModifyOrError(true))
+		if err := item.Validate("costing_method", blocked); errCode(t, err) != apperrors.ErrItemCostingMethodBlocked {
+			t.Errorf("back to %s: %v", name, err)
+		}
+	}
+	for _, allowed := range []gtables.ItemCosting_method{method.FIFO, method.Specific, method.Standard} {
+		item := gtables.NewItem(src)
+		item.InitRecord()
+		item.No = types.Code("NEW" + allowed.String())
+		must(t, item.Validate("costing_method", allowed))
+		must(t, item.InsertOrError(true))
+	}
+	err := apperrors.ItemCostingMethodBlocked(gtables.ItemTableName, "costing_method", method.Average)
+	for language, want := range map[string]string{
+		"en-US": "Costing Method Average can no longer be chosen for an item. Choose another one, such as FIFO.",
+		"nb-NO": "Kostmetode Gjennomsnitt kan ikke lenger velges for en vare. Velg en annen, for eksempel FIFO.",
+	} {
+		if got := err.Message(language); got != want {
+			t.Errorf("%s: %q, want %q", language, got, want)
+		}
+	}
+}
+
 // An Item Vendor takes the vendor's currency
 func TestItemVendorCurrency(t *testing.T) {
 	db := newTestDB(t)

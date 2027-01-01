@@ -24,7 +24,12 @@ func testItem(t *testing.T, src ftables.Source, no string, costing gtables.ItemC
 		must(t, uom.InsertOrError(false))
 	}
 	must(t, item.Validate("base_unit_of_measure", types.Code("PCS")))
-	must(t, item.Validate("costing_method", costing))
+	switch costing {
+	case gtables.Item_Costing_method.LIFO, gtables.Item_Costing_method.Average:
+		item.Costing_method = costing // no longer chosen for an item, but existing items keep it
+	default:
+		must(t, item.Validate("costing_method", costing))
+	}
 	if standardCost != "" {
 		must(t, item.Validate("standard_cost", dec(standardCost)))
 	}

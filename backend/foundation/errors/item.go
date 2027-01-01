@@ -7,7 +7,13 @@ const (
 	ErrItemOpenEntriesChange    ErrorCode = "ERR_ITEM_OPEN_ENTRIES_CHANGE"
 	ErrItemHasEntriesChange     ErrorCode = "ERR_ITEM_HAS_ENTRIES_CHANGE"
 	ErrItemAdjustAverageCost    ErrorCode = "ERR_ITEM_ADJUST_AVERAGE_COST"
+	ErrItemCostingMethodBlocked ErrorCode = "ERR_ITEM_COSTING_METHOD_BLOCKED"
 )
+
+// ItemCostingMethodBlocked: a Costing Method (value) that can no longer be chosen for an item
+func ItemCostingMethodBlocked(table, field string, value any) *AppError {
+	return raised(&AppError{Code: ErrItemCostingMethodBlocked, Table: table, Field: field, Value: value})
+}
 
 // ItemAdjustAverageCost: Adjust Item Costs/Prices cannot change the Average Cost (or the
 // Add.-Curr. Average Cost: field) of an item (no.) with the Costing Method (value) Average once
