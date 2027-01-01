@@ -212,6 +212,7 @@ errors:
   ERR_REMINDER_AMOUNT_NEGATIVE: "%1 muss positiv oder 0 sein."
   ERR_REPORT_SELECTION_NONE: "Es gibt kein(e) %2 innerhalb des Filters.\n\nFilter: %1: %3"
   ERR_DATE_COMPR_NO_PERIOD: "Es gibt kein(e) %1 für das Datum %2: Die Datumskomprimierung arbeitet mit den Geschäftsjahren der Buchungsperioden."
+  ERR_DATE_COMPR_ITEM_LEDGER: "Artikelposten können nicht datumskomprimiert werden: Die Kostenregulierung und der Lagerwert früherer Tage benötigen alle Posten."
   ERR_DATE_COMPR_ENDING_DATE: "%1 muss angegeben werden."
   ERR_JNL_ALLOC_GEN_POSTING_TYPE: "%1 kann in Verteilungen nicht verwendet werden, wenn es in der Fibu Buch.-Blattzeile ausgefüllt ist."
   ERR_JNL_ALLOC_RECURRING_ONLY: "Verteilungen können nur mit wiederkehrenden Buch.-Blättern verwendet werden."

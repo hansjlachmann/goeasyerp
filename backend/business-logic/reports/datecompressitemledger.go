@@ -4,6 +4,7 @@ import (
 	"strconv"
 
 	fcodeunits "github.com/hansjlachmann/goeasyerp/backend/foundation/codeunits"
+	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
 	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
@@ -15,6 +16,9 @@ import (
 // and general posting groups, entry type, period and sign of the quantity — and per the
 // retained fields; their item application entries are deleted, each new entry gets one of its
 // own; an item register of the run.
+//
+// It is blocked: it can delete an entry that Adjust Cost still needs for a transfer, and with the
+// entries the inventory value of earlier dates is lost (#440).
 const DateCompressItemLedgerID = 798
 
 func init() {
@@ -43,11 +47,7 @@ func (r *dateCompressItemLedger) Definition() *Definition {
 		Transaction:    true,
 		DeletesEntries: true,
 		OnInitReport:   r.onInitReport,
-		OnPreReport: func(run *Run) error {
-			r.read(run)
-			r.filter = requestFilter(run, "Item_Ledger_Entry")
-			return nil
-		},
+		OnPreReport:    func(run *Run) error { return apperrors.DateComprItemLedger() },
 		DataItems: []*DataItem{{
 			Name: "Item_Ledger_Entry", Table: gtables.ItemLedgerEntryTableName, Key: []string{"cost_is_adjusted", "item_no", "adjust_invoice_cost"},
 			TableView:           []ftables.FieldFilter{{Field: "cost_is_adjusted", Expression: "true"}, {Field: "open", Expression: "false"}},
