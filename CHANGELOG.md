@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.260](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.259...v0.1.260) (2027-01-01)
+
+
+### Features
+
+* LIFO and Average can no longer be chosen as an item's costing method ([#442](https://github.com/hansjlachmann/goeasyerp/issues/442)) ([efb8e13](https://github.com/hansjlachmann/goeasyerp/commit/efb8e139fe23372214fec2a588b497791e89f15c))
+
 ## [0.1.259](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.258...v0.1.259) (2027-01-01)
 
 
