@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.261](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.260...v0.1.261) (2027-01-01)
+
+
+### Bug Fixes
+
+* **reports:** costing tests, and item ledger entries can no longer be date compressed ([#444](https://github.com/hansjlachmann/goeasyerp/issues/444)) ([4dda26c](https://github.com/hansjlachmann/goeasyerp/commit/4dda26cdd0aba9f5bd5bcdafd2bb3e2765d7a565))
+
 ## [0.1.260](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.259...v0.1.260) (2027-01-01)
 
 
