@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.267](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.266...v0.1.267) (2027-01-02)
+
+
+### Features
+
+* **reports:** Inventory Valuation shows the value on any date ([#460](https://github.com/hansjlachmann/goeasyerp/issues/460)) ([e4a661c](https://github.com/hansjlachmann/goeasyerp/commit/e4a661c013ccb4f18d73a17d98029c9956e03e81))
+
+
+### Bug Fixes
+
+* attachments on posted documents ([#433](https://github.com/hansjlachmann/goeasyerp/issues/433)) and fixes for [#434](https://github.com/hansjlachmann/goeasyerp/issues/434) to [#438](https://github.com/hansjlachmann/goeasyerp/issues/438) ([#457](https://github.com/hansjlachmann/goeasyerp/issues/457)) ([b4d69c8](https://github.com/hansjlachmann/goeasyerp/commit/b4d69c8ba514a664d4d2d63b6e85fdfcb95f0b64))
+
 ## [0.1.266](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.265...v0.1.266) (2027-01-02)
 
 
