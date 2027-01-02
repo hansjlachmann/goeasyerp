@@ -2012,17 +2012,21 @@ reports:
       VENDOR_NO: "Leverandørnr."
   "1001":
     caption: "Lagerverdi"
+    options:
+      as_of_date: "Per dato"
     texts:
       TITLE: "Lagerverdi"
-      DOCUMENT_NO: "Bilagsnr."
-      ENTRY_TYPE: "Posttype"
       INVENTORY_VALUE: "Lagerverdi"
       LOCATION_CODE: "Lokasjon"
       PAGE: "Side"
-      POSTING_DATE: "Bokføringsdato"
-      REMAINING_QUANTITY: "Restantall"
       TOTAL: "Totalt"
       UNIT_COST: "Enhetskost"
+      OPTIONS: "Alternativer"
+      AS_OF: "Per"
+      VARIANT_CODE: "Variant"
+      QUANTITY: "Antall"
+      ACTUAL_COST: "Fakturert verdi"
+      EXPECTED_COST: "Forventet kost"
   "1101":
     caption: "Ressurs - liste"
     texts:

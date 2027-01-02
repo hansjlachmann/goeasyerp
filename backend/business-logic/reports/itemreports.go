@@ -927,11 +927,10 @@ func (r *itemAgeComposition) Definition() *Definition {
 				if rec.Location_filter != "" {
 					entries.SetFilter("location_code", rec.Location_filter)
 				}
-				valuation := inventoryValuation{item: rec}
 				for found := entries.FindSetBuffered(); found; found = entries.Next() {
 					amount := entries.Remaining_quantity
 					if r.showValue {
-						_, amount = valuation.entryValue(entries)
+						amount = openEntryValue(rec, entries)
 					}
 					column := r.column(entries.Posting_date)
 					columns[column] = columns[column].Add(amount)

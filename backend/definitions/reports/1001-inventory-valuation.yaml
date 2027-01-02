@@ -22,6 +22,11 @@ report:
             - {page_no: true, x: 263, y: 4, width: 10, align: right}
             - {value: user_id, x: 213, y: 8, width: 60, align: right}
         - type: header
+          height: 5
+          elements:
+            - {text: AS_OF, x: 0, y: 0, width: 25}
+            - {value: as_of_date, x: 25, y: 0, width: 30}
+        - type: header
           print_if: filter_text
           height: 5
           elements:
@@ -30,39 +35,43 @@ report:
           print_on_every_page: true
           height: 9
           elements:
-            - {text: POSTING_DATE, x: 8, y: 1, width: 20, bold: true, wrap: true}
-            - {text: ENTRY_TYPE, x: 29, y: 1, width: 30, bold: true, wrap: true}
-            - {text: DOCUMENT_NO, x: 60, y: 1, width: 30, bold: true, wrap: true}
-            - {text: LOCATION_CODE, x: 91, y: 1, width: 20, bold: true, wrap: true}
-            - {text: REMAINING_QUANTITY, x: 150, y: 1, width: 30, align: right, bold: true, wrap: true}
-            - {text: UNIT_COST, x: 181, y: 1, width: 30, align: right, bold: true, wrap: true}
-            - {text: INVENTORY_VALUE, x: 212, y: 1, width: 32, align: right, bold: true, wrap: true}
+            - {text: LOCATION_CODE, x: 83, y: 1, width: 22, bold: true, wrap: true}
+            - {text: VARIANT_CODE, x: 106, y: 1, width: 21, bold: true, wrap: true}
+            - {text: QUANTITY, x: 128, y: 1, width: 24, align: right, bold: true, wrap: true}
+            - {text: UNIT_COST, x: 153, y: 1, width: 27, align: right, bold: true, wrap: true}
+            - {text: ACTUAL_COST, x: 181, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {text: EXPECTED_COST, x: 212, y: 1, width: 30, align: right, bold: true, wrap: true}
+            - {text: INVENTORY_VALUE, x: 243, y: 1, width: 30, align: right, bold: true, wrap: true}
             - {line: true, x: 0, y: 7.5}
         - type: body
           height: 6.5
           elements:
             - {field: "no", x: 0, y: 1.5, width: 20, bold: true}
-            - {field: description, x: 21, y: 1.5, width: 90, bold: true}
-            - {field: base_unit_of_measure, x: 112, y: 1.5, width: 16}
-            - {field: costing_method, x: 129, y: 1.5, width: 20}
-            - {value: item_quantity, x: 150, y: 1.5, width: 30, align: right, bold: true}
-            - {value: item_value, x: 212, y: 1.5, width: 32, align: right, bold: true}
+            - {field: description, x: 21, y: 1.5, width: 61, bold: true}
+            - {value: item_location_code, x: 83, y: 1.5, width: 22}
+            - {value: item_quantity, x: 128, y: 1.5, width: 24, align: right, bold: true}
+            - {value: item_unit_cost, x: 153, y: 1.5, width: 27, align: right, bold: true}
+            - {value: item_actual, x: 181, y: 1.5, width: 30, align: right, bold: true}
+            - {value: item_expected, x: 212, y: 1.5, width: 30, align: right, bold: true}
+            - {value: item_value, x: 243, y: 1.5, width: 30, align: right, bold: true}
         - type: footer
           height: 8
           elements:
-            - {line: true, x: 212, y: 1}
-            - {text: TOTAL, x: 150, y: 2, width: 60, bold: true}
-            - {value: total_value, x: 212, y: 2, width: 32, align: right, bold: true}
+            - {line: true, x: 181, y: 1}
+            - {text: TOTAL, x: 128, y: 2, width: 50, bold: true}
+            - {value: total_actual, x: 181, y: 2, width: 30, align: right, bold: true}
+            - {value: total_expected, x: 212, y: 2, width: 30, align: right, bold: true}
+            - {value: total_value, x: 243, y: 2, width: 30, align: right, bold: true}
 
-    - name: ItemLedgerEntry
+    - name: Place
       sections:
         - type: body
           height: 4.2
           elements:
-            - {field: posting_date, x: 8, y: 0, width: 20}
-            - {field: entry_type, x: 29, y: 0, width: 30}
-            - {field: document_no, x: 60, y: 0, width: 30}
-            - {field: location_code, x: 91, y: 0, width: 20}
-            - {field: remaining_quantity, x: 150, y: 0, width: 30, align: right}
-            - {value: cost, x: 181, y: 0, width: 30, align: right}
-            - {value: inventory_value, x: 212, y: 0, width: 32, align: right}
+            - {value: location_code, x: 83, y: 0, width: 22}
+            - {value: variant_code, x: 106, y: 0, width: 21}
+            - {value: place_quantity, x: 128, y: 0, width: 24, align: right}
+            - {value: place_unit_cost, x: 153, y: 0, width: 27, align: right}
+            - {value: place_actual, x: 181, y: 0, width: 30, align: right}
+            - {value: place_expected, x: 212, y: 0, width: 30, align: right}
+            - {value: place_value, x: 243, y: 0, width: 30, align: right}

@@ -61,6 +61,14 @@ type costingLine struct {
 // postCosting posts the line in a transaction and returns the number of its last entry
 func postCosting(t *testing.T, src ftables.Source, l costingLine) int {
 	t.Helper()
+	no := postCostingEntry(t, src, l)
+	checkValueEntries(t, src, l.item, false)
+	return no
+}
+
+// postCostingEntry is postCosting without the check of the item's value entries
+func postCostingEntry(t *testing.T, src ftables.Source, l costingLine) int {
+	t.Helper()
 	tx, err := ftables.BeginTransaction(src.GetDB())
 	mustOK(t, err)
 	txSrc := ftables.DBSource(tx, src.GetCompany(), src.GetDBType())
@@ -108,7 +116,6 @@ func postCosting(t *testing.T, src ftables.Source, l costingLine) int {
 	entry.FindLast()
 	no := entry.Entry_no
 	mustOK(t, ftables.Commit(tx))
-	checkValueEntries(t, src, l.item, false)
 	return no
 }
 
@@ -722,6 +729,19 @@ func TestRandomItemCosting(t *testing.T) {
 	}
 	postCostToGL(t, src, true)
 	checkPostedCost(t, src)
+	// the value of each is that of its entries, also without value entries
+	for _, h := range items {
+		want := totalsOf(src, h.no)
+		check := func(how string) {
+			got := itemValueOn(src, h.no, types.Date{})
+			if !got.Quantity.Equal(want.quantity) || !got.Actual.Equal(want.invoiced) || !got.Expected.IsZero() {
+				t.Errorf("%s %s: value %+v, want %+v", h.no, how, got, want)
+			}
+		}
+		check("with value entries")
+		deleteValueEntries(t, src, h.no)
+		check("without value entries")
+	}
 
 	for _, h := range items {
 		entries := costingEntries(src, h.no)
