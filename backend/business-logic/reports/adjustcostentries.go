@@ -27,8 +27,11 @@ func (r *adjustCostItemEntries) skip(itemLedgEntry *gtables.ItemLedgerEntry, err
 	if !errors.As(err, &reason) {
 		return err
 	}
-	r.skipped++
-	if r.skipped <= maxSkippedShown {
+	if r.skipped[itemLedgEntry.Entry_no] {
+		return nil // named in a pass before
+	}
+	r.skipped[itemLedgEntry.Entry_no] = true
+	if len(r.skipped) <= maxSkippedShown {
 		r.skippedTexts = append(r.skippedTexts, r.run.Text("SKIPPED_ENTRY", itemLedgEntry.Entry_no, itemLedgEntry.Item_no, reason.reason))
 	}
 	return nil
@@ -36,8 +39,8 @@ func (r *adjustCostItemEntries) skip(itemLedgEntry *gtables.ItemLedgerEntry, err
 
 // reportSkipped names the entries that were not adjusted
 func (r *adjustCostItemEntries) reportSkipped() {
-	if r.skipped > 0 {
-		r.run.Message("%1", r.run.Text("SKIPPED", r.skipped, strings.Join(r.skippedTexts, "\n")))
+	if len(r.skipped) > 0 {
+		r.run.Message("%1", r.run.Text("SKIPPED", len(r.skipped), strings.Join(r.skippedTexts, "\n")))
 	}
 }
 
@@ -110,6 +113,65 @@ func (r *adjustCostItemEntries) transferApplication(received *gtables.ItemApplic
 	shipped.Copy(received) // no such application: the share alone
 	shipped.Quantity = received.Quantity.Neg()
 	return shipped
+}
+
+// returnedCost is the cost a return takes back from the sale it applies from: its share by quantity,
+// and the return that takes the last of the sale also what the rounding of the others left. final
+// when the cost of the sale is.
+//
+// A sale below zero can take its cost from its own return. What it took from other entries then
+// decides; when there is nothing else the return keeps the cost it was posted with
+func (r *adjustCostItemEntries) returnedCost(returned *gtables.ItemLedgerEntry) (total cost, final bool, err error) {
+	sale, err := r.inboundEntry(returned.Applies_from_entry_no)
+	if err != nil {
+		return cost{}, false, err
+	}
+	var others cost
+	var othersQty types.Decimal
+	fromReturn, othersFinal := false, true
+	application := gtables.NewItemApplicationEntry(r.run)
+	application.SetCurrentKey("item_ledger_entry_no", "applied_to_entry_no", "applied_from_entry_no")
+	application.SetRange("item_ledger_entry_no", sale.Entry_no)
+	application.SetRange("applied_from_entry_no", sale.Entry_no)
+	for found := application.FindSetBuffered(); found; found = application.Next() {
+		if application.Applied_to_entry_no == returned.Entry_no {
+			fromReturn = true
+			continue
+		}
+		inbound, err := r.inboundEntry(application.Applied_to_entry_no)
+		if err != nil {
+			return cost{}, false, err
+		}
+		share, rounding := r.appliedCost(application, inbound)
+		others = others.add(share).add(rounding)
+		othersQty = othersQty.Add(application.Quantity)
+		othersFinal = othersFinal && inbound.Cost_is_adjusted
+	}
+	if fromReturn {
+		if othersQty.IsZero() {
+			return invoicedCost(returned), !sale.Open, nil
+		}
+		return r.share(others, returned.Quantity, othersQty), othersFinal && !sale.Open, nil
+	}
+
+	saleCost := cost{sale.Adjusted_cost_qty, sale.Add_currency_adj_cost_qty}
+	rest := cost{}.sub(saleCost)
+	quantity := types.Decimal{}
+	last := 0
+	other := gtables.NewItemLedgerEntry(r.run)
+	other.SetCurrentKey("applies_from_entry_no")
+	other.SetRange("applies_from_entry_no", sale.Entry_no)
+	for found := other.FindSetBuffered(); found; found = other.Next() {
+		quantity = quantity.Add(other.Quantity)
+		last = max(last, other.Entry_no)
+		if other.Entry_no != returned.Entry_no {
+			rest = rest.sub(r.share(saleCost, other.Quantity, sale.Quantity))
+		}
+	}
+	if last == returned.Entry_no && quantity.Equal(sale.Quantity.Neg()) {
+		return rest, sale.Cost_is_adjusted, nil
+	}
+	return r.share(saleCost, returned.Quantity, sale.Quantity), sale.Cost_is_adjusted, nil
 }
 
 // costChange is an item ledger entry before and after it is adjusted

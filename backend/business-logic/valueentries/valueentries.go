@@ -78,3 +78,13 @@ func (w *Writer) Insert(valueEntry *gtables.ValueEntry) error {
 	valueEntry.Created_at = types.Now()
 	return valueEntry.InsertOrError(false)
 }
+
+// LastOf is the number of the last value entry of an item ledger entry (0 without one)
+func (w *Writer) LastOf(itemLedgEntryNo int) int {
+	valueEntry := gtables.NewValueEntry(w.src)
+	valueEntry.SetRange("item_ledger_entry_no", itemLedgEntryNo)
+	if !valueEntry.FindLast() {
+		return 0
+	}
+	return valueEntry.Entry_no
+}

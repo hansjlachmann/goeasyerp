@@ -215,6 +215,11 @@ func (p *ItemJnlPostLine) code() error {
 		return err
 	}
 
+	followsSale, err := p.takeBackSaleCost(itemLedgEntry)
+	if err != nil {
+		return err
+	}
+
 	itemLedgEntry.Remaining_quantity = itemLedgEntry.Quantity
 	itemLedgEntry.Open = !itemLedgEntry.Remaining_quantity.IsZero()
 	itemLedgEntry.Positive = itemLedgEntry.Remaining_quantity.IsPositive()
@@ -262,7 +267,7 @@ func (p *ItemJnlPostLine) code() error {
 		itemLedgEntry.Cost_is_adjusted = false
 	} else {
 		if itemLedgEntry.Invoiced_quantity.IsPositive() { // Purchase invoice
-			itemLedgEntry.Cost_is_adjusted = true
+			itemLedgEntry.Cost_is_adjusted = !followsSale // Adjust Cost: final when the sale's cost is
 			if p.item.Costing_method == gtables.Item_Costing_method.Average && !itemJnlLine.Drop_shipment {
 				netInvoicedQty := p.itemNetInvoicedQty(itemLedgEntry.Drop_shipment)
 				if netInvoicedQty.IsNegative() {
@@ -335,6 +340,33 @@ func (p *ItemJnlPostLine) code() error {
 		itemJnlLine.Item_shpt_entry_no = itemLedgEntry.Entry_no // Entry no. is returned to shipment/receipt
 	}
 	return nil
+}
+
+// takeBackSaleCost: a return with an Applies-from Entry No. has the unit cost of the sale it takes
+// back; it follows the sale's later changes (Adjust Cost). A Standard item keeps its standard cost
+func (p *ItemJnlPostLine) takeBackSaleCost(itemLedgEntry *gtables.ItemLedgerEntry) (bool, error) {
+	itemJnlLine := p.itemJnlLine
+	if itemJnlLine.Applies_from_entry_no == 0 {
+		return false, nil
+	}
+	err := itemJnlLine.TestField("entry_type", gtables.ItemJournalLine_Entry_type.Sale)
+	if err != nil {
+		return false, err
+	}
+	if !itemLedgEntry.Quantity.IsPositive() || !itemLedgEntry.Quantity.Equal(itemLedgEntry.Invoiced_quantity) {
+		return false, itemJnlLine.TestField("applies_from_entry_no", 0) // a return, invoiced at once
+	}
+	sale, err := tables.GetReturnedSale(p.src, itemJnlLine.Applies_from_entry_no, itemLedgEntry.Item_no, itemLedgEntry.Variant_code, itemLedgEntry.Quantity)
+	if err != nil {
+		return false, err
+	}
+	itemLedgEntry.Applies_from_entry_no = sale.Entry_no
+	if p.item.Costing_method == gtables.Item_Costing_method.Standard {
+		return false, nil
+	}
+	itemLedgEntry.Unit_cost = tables.SaleUnitCost(sale)
+	itemLedgEntry.Additional_currency_unit_cost = system.Round(sale.Add_currency_adj_cost_qty.Div(sale.Quantity), unitPrecision)
+	return true, nil
 }
 
 // itemNetInvoicedQty is the item's Net Invoiced Qty. for drop shipments or not

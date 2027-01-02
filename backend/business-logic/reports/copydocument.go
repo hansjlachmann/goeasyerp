@@ -103,6 +103,7 @@ type copySalesDocument struct {
 	nextLineNo      int
 	linesNotCopied  int
 	oldExtTextLines transferOldExtTextLines
+	returnedSales   map[int]bool // the sales entries its credit memo lines take back
 }
 
 func (r *copySalesDocument) Definition() *Definition {
@@ -180,6 +181,7 @@ func (r *copySalesDocument) fromDocument(run *Run) error {
 }
 
 func (r *copySalesDocument) onPreReport(run *Run) error {
+	r.returnedSales = map[int]bool{}
 	contextHeader, ok := run.Context().(*gtables.SalesHeader)
 	if !ok {
 		return system.Error(run.Text("NO_DOCUMENT"))
@@ -417,6 +419,17 @@ func (r *copySalesDocument) copySalesLine(run *Run, fromSalesLine *gtables.Sales
 		// a line of an invoice made from shipments does not invoice them again
 		salesLine.Shipment_no = ""
 		salesLine.Shipment_line_no = 0
+	}
+	// the credit memo of a posted invoice takes back the cost of its sales
+	salesLine.Applies_from_entry_no = 0
+	if r.req.docType == copyDocPostedInvoice && r.salesHeader.Document_type == gtables.SalesHeader_Document_type.CreditMemo && copyThisLine {
+		sale := tables.FindReturnedSale(run, r.req.docNo, salesLine, r.returnedSales)
+		if sale != 0 {
+			err = salesLine.Validate("applies_from_entry_no", sale)
+			if err != nil {
+				return err
+			}
+		}
 	}
 	salesLine.Attached_to_line_no = r.oldExtTextLines.transferExtendedText(fromSalesLine.Line_no, r.nextLineNo, fromSalesLine.Attached_to_line_no)
 	if !copyThisLine {

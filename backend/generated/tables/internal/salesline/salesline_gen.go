@@ -106,6 +106,7 @@
 //	OnValidate_Purchase_order_no(rec *gtables.SalesLine) error
 //	OnValidate_Purch_order_line_no(rec *gtables.SalesLine) error
 //	OnValidate_Drop_shipment(rec *gtables.SalesLine) error
+//	OnValidate_Applies_from_entry_no(rec *gtables.SalesLine) error
 package salesline
 
 import (
@@ -295,6 +296,7 @@ type SalesLine struct {
 	Purchase_order_no         types.Code                    `db:"purchase_order_no"`
 	Purch_order_line_no       int                           `db:"purch_order_line_no"`
 	Drop_shipment             bool                          `db:"drop_shipment"`
+	Applies_from_entry_no     int                           `db:"applies_from_entry_no"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -487,6 +489,7 @@ var SalesLine_FieldNo = struct {
 	Purchase_order_no         int
 	Purch_order_line_no       int
 	Drop_shipment             int
+	Applies_from_entry_no     int
 }{
 	Document_type:             1,
 	Sell_to_customer_no:       2,
@@ -582,6 +585,7 @@ var SalesLine_FieldNo = struct {
 	Purchase_order_no:         71,
 	Purch_order_line_no:       72,
 	Drop_shipment:             73,
+	Applies_from_entry_no:     901,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -1102,6 +1106,7 @@ func GetSalesLineTableSchema() string {
 		purchase_order_no TEXT(20),
 		purch_order_line_no INTEGER,
 		drop_shipment INTEGER,
+		applies_from_entry_no INTEGER,
 		PRIMARY KEY (document_type, document_no, line_no)
 	`
 }
@@ -1203,6 +1208,7 @@ func GetSalesLinePostgresTableSchema() string {
 		purchase_order_no VARCHAR(20),
 		purch_order_line_no INTEGER,
 		drop_shipment BOOLEAN,
+		applies_from_entry_no INTEGER,
 		PRIMARY KEY (document_type, document_no, line_no)
 	`
 }
@@ -2284,6 +2290,7 @@ func (t *SalesLine) Init() {
 	t.Purchase_order_no = *new(types.Code)
 	t.Purch_order_line_no = *new(int)
 	t.Drop_shipment = *new(bool)
+	t.Applies_from_entry_no = *new(int)
 	t.applyDefaults()
 }
 
@@ -2534,6 +2541,8 @@ func (t *SalesLine) fieldRef(i int) any {
 		return &t.Purch_order_line_no
 	case 93:
 		return &t.Drop_shipment
+	case 94:
+		return &t.Applies_from_entry_no
 	}
 	return nil
 }
@@ -3971,6 +3980,21 @@ var salesLineFields = &tables.TableFields{
 			Kind:    tables.KindBool,
 			Trigger: "OnValidate_Drop_shipment",
 		},
+		{
+			Info: tables.FieldInfo{
+				No:         901,
+				Name:       "applies_from_entry_no",
+				Type:       tables.FieldTypeInteger,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:     tables.KindInt,
+			Trigger:  "OnValidate_Applies_from_entry_no",
+			Relation: true,
+		},
 	},
 }
 
@@ -4374,6 +4398,24 @@ func (t *SalesLine) GetTableRelationFields() map[string]tables.TableRelationInfo
 			NoValidate:    true,
 			Filters: []tables.RelationFilterInfo{
 				{Column: "document_type", Field: "", Const: "1"},
+			},
+		},
+		"applies_from_entry_no": {
+			Table:        "Item_Ledger_Entry",
+			Field:        "entry_no",
+			DisplayField: "",
+			LookupColumns: []tables.LookupColumnInfo{
+				{Source: "entry_no", Width: 90},
+				{Source: "posting_date", Width: 100},
+				{Source: "document_no", Width: 110},
+				{Source: "quantity", Width: 90},
+				{Source: "source_no", Width: 110},
+			},
+			SearchTimeout: 0,
+			Filters: []tables.RelationFilterInfo{
+				{Column: "entry_type", Field: "", Const: "1"},
+				{Column: "item_no", Field: "no", Const: ""},
+				{Column: "positive", Field: "", Const: "false"},
 			},
 		},
 	}

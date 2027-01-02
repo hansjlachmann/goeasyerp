@@ -73,6 +73,7 @@
 //	OnValidate_Serial_no(rec *gtables.ItemLedgerEntry) error
 //	OnValidate_Lot_no(rec *gtables.ItemLedgerEntry) error
 //	OnValidate_Bin_code(rec *gtables.ItemLedgerEntry) error
+//	OnValidate_Applies_from_entry_no(rec *gtables.ItemLedgerEntry) error
 package itemledgerentry
 
 import (
@@ -195,6 +196,7 @@ type ItemLedgerEntry struct {
 	Serial_no                     types.Code                 `db:"serial_no"`
 	Lot_no                        types.Code                 `db:"lot_no"`
 	Bin_code                      types.Code                 `db:"bin_code"`
+	Applies_from_entry_no         int                        `db:"applies_from_entry_no"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -330,6 +332,7 @@ var ItemLedgerEntry_FieldNo = struct {
 	Serial_no                     int
 	Lot_no                        int
 	Bin_code                      int
+	Applies_from_entry_no         int
 }{
 	Entry_no:                      1,
 	Item_no:                       2,
@@ -392,6 +395,7 @@ var ItemLedgerEntry_FieldNo = struct {
 	Serial_no:                     40,
 	Lot_no:                        5400,
 	Bin_code:                      5403,
+	Applies_from_entry_no:         901,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -875,7 +879,8 @@ func GetItemLedgerEntryTableSchema() string {
 		unit_of_measure_code TEXT(10),
 		serial_no TEXT(20),
 		lot_no TEXT(20),
-		bin_code TEXT(10)
+		bin_code TEXT(10),
+		applies_from_entry_no INTEGER
 	`
 }
 
@@ -942,7 +947,8 @@ func GetItemLedgerEntryPostgresTableSchema() string {
 		unit_of_measure_code VARCHAR(10),
 		serial_no VARCHAR(20),
 		lot_no VARCHAR(20),
-		bin_code VARCHAR(10)
+		bin_code VARCHAR(10),
+		applies_from_entry_no INTEGER
 	`
 }
 
@@ -1054,6 +1060,12 @@ func (t *ItemLedgerEntry) SyncKeys(db database.Executor, company string, dbType 
 	if _, err := db.Exec(fmt.Sprintf(`CREATE INDEX IF NOT EXISTS "%s" ON "%s" (document_no, posting_date)`,
 		tables.CompanyTable(company, "Item_Ledger_Entry")+"$document", tableName)); err != nil {
 		return fmt.Errorf("failed to create index document: %w", err)
+	}
+	// Index "company$Table$key"; a global table's indexes are shared by all companies:
+	// "Table$key" (a company prefix created a copy of every index per company)
+	if _, err := db.Exec(fmt.Sprintf(`CREATE INDEX IF NOT EXISTS "%s" ON "%s" (applies_from_entry_no)`,
+		tables.CompanyTable(company, "Item_Ledger_Entry")+"$applies_from", tableName)); err != nil {
+		return fmt.Errorf("failed to create index applies_from: %w", err)
 	}
 	// Index "company$Table$key"; a global table's indexes are shared by all companies:
 	// "Table$key" (a company prefix created a copy of every index per company)
@@ -2124,6 +2136,7 @@ func (t *ItemLedgerEntry) Init() {
 	t.Serial_no = *new(types.Code)
 	t.Lot_no = *new(types.Code)
 	t.Bin_code = *new(types.Code)
+	t.Applies_from_entry_no = *new(int)
 	t.applyDefaults()
 }
 
@@ -2308,6 +2321,8 @@ func (t *ItemLedgerEntry) fieldRef(i int) any {
 		return &t.Lot_no
 	case 60:
 		return &t.Bin_code
+	case 61:
+		return &t.Applies_from_entry_no
 	}
 	return nil
 }
@@ -3216,6 +3231,20 @@ var itemLedgerEntryFields = &tables.TableFields{
 			Kind:     tables.KindCode,
 			Trigger:  "OnValidate_Bin_code",
 			Relation: true,
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         901,
+				Name:       "applies_from_entry_no",
+				Type:       tables.FieldTypeInteger,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindInt,
+			Trigger: "OnValidate_Applies_from_entry_no",
 		},
 	},
 }

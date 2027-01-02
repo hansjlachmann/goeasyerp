@@ -75,6 +75,9 @@ page:
         - source: unit_cost_lcy
           width: 120
           visible: false
+        # the sale's item ledger entry whose cost the return takes back (Copy Document fills it in)
+        - source: applies_from_entry_no
+          width: 120
         - source: work_type_code
           width: 110
           visible: false

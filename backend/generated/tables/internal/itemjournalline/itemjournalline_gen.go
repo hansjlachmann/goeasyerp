@@ -79,6 +79,7 @@
 //	OnValidate_New_lot_no(rec *gtables.ItemJournalLine) error
 //	OnValidate_Bin_code(rec *gtables.ItemJournalLine) error
 //	OnValidate_New_bin_code(rec *gtables.ItemJournalLine) error
+//	OnValidate_Applies_from_entry_no(rec *gtables.ItemJournalLine) error
 package itemjournalline
 
 import (
@@ -241,6 +242,7 @@ type ItemJournalLine struct {
 	New_lot_no                 types.Code                      `db:"new_lot_no"`
 	Bin_code                   types.Code                      `db:"bin_code"`
 	New_bin_code               types.Code                      `db:"new_bin_code"`
+	Applies_from_entry_no      int                             `db:"applies_from_entry_no"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -404,6 +406,7 @@ var ItemJournalLine_FieldNo = struct {
 	New_lot_no                 int
 	Bin_code                   int
 	New_bin_code               int
+	Applies_from_entry_no      int
 }{
 	Journal_template_name:      1,
 	Journal_batch_name:         41,
@@ -472,6 +475,7 @@ var ItemJournalLine_FieldNo = struct {
 	New_lot_no:                 5405,
 	Bin_code:                   5403,
 	New_bin_code:               5406,
+	Applies_from_entry_no:      901,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -976,6 +980,7 @@ func GetItemJournalLineTableSchema() string {
 		new_lot_no TEXT(20),
 		bin_code TEXT(10),
 		new_bin_code TEXT(10),
+		applies_from_entry_no INTEGER,
 		PRIMARY KEY (journal_template_name, journal_batch_name, line_no)
 	`
 }
@@ -1050,6 +1055,7 @@ func GetItemJournalLinePostgresTableSchema() string {
 		new_lot_no VARCHAR(20),
 		bin_code VARCHAR(10),
 		new_bin_code VARCHAR(10),
+		applies_from_entry_no INTEGER,
 		PRIMARY KEY (journal_template_name, journal_batch_name, line_no)
 	`
 }
@@ -2098,6 +2104,7 @@ func (t *ItemJournalLine) Init() {
 	t.New_lot_no = *new(types.Code)
 	t.Bin_code = *new(types.Code)
 	t.New_bin_code = *new(types.Code)
+	t.Applies_from_entry_no = *new(int)
 	t.applyDefaults()
 }
 
@@ -2294,6 +2301,8 @@ func (t *ItemJournalLine) fieldRef(i int) any {
 		return &t.Bin_code
 	case 66:
 		return &t.New_bin_code
+	case 67:
+		return &t.Applies_from_entry_no
 	}
 	return nil
 }
@@ -3313,6 +3322,21 @@ var itemJournalLineFields = &tables.TableFields{
 			Trigger:  "OnValidate_New_bin_code",
 			Relation: true,
 		},
+		{
+			Info: tables.FieldInfo{
+				No:         901,
+				Name:       "applies_from_entry_no",
+				Type:       tables.FieldTypeInteger,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:     tables.KindInt,
+			Trigger:  "OnValidate_Applies_from_entry_no",
+			Relation: true,
+		},
 	},
 }
 
@@ -3693,6 +3717,24 @@ func (t *ItemJournalLine) GetTableRelationFields() map[string]tables.TableRelati
 			SearchTimeout: 0,
 			Filters: []tables.RelationFilterInfo{
 				{Column: "location_code", Field: "new_location_code", Const: ""},
+			},
+		},
+		"applies_from_entry_no": {
+			Table:        "Item_Ledger_Entry",
+			Field:        "entry_no",
+			DisplayField: "",
+			LookupColumns: []tables.LookupColumnInfo{
+				{Source: "entry_no", Width: 90},
+				{Source: "posting_date", Width: 100},
+				{Source: "document_no", Width: 110},
+				{Source: "quantity", Width: 90},
+				{Source: "source_no", Width: 110},
+			},
+			SearchTimeout: 0,
+			Filters: []tables.RelationFilterInfo{
+				{Column: "entry_type", Field: "", Const: "1"},
+				{Column: "item_no", Field: "item_no", Const: ""},
+				{Column: "positive", Field: "", Const: "false"},
 			},
 		},
 	}

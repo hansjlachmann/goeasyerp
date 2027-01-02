@@ -404,6 +404,8 @@ errors:
   ERR_BOM_NO_SPACE_TO_EXPLODE: "Es ist nicht genug Platz, um die Stückliste aufzulösen."
   ERR_BOM_TOO_MANY_LEVELS: "Die Stückliste hat mehr als %1 Ebenen."
   ERR_ITEM_NOT_ON_INVENTORY: "Artikel %1 ist nicht auf Lager."
+  ERR_RETURN_ENTRY_NOT_SALE: "Posten %1 ist kein Verkauf von Artikel %2, der zurückgegeben werden kann."
+  ERR_RETURN_QTY_TOO_HIGH: "Von Posten %2 können nur noch %1 zurückgegeben werden."
   ERR_ITEM_MUST_BE_RESERVED: "Wenn das Feld %1 für Artikel %2 %3 enthält, muss der Artikel reserviert werden."
   ERR_FIELD_TOO_LOW: "%1 ist zu niedrig."
   ERR_JNL_CLOSING_DATE: "%1 kann kein Abschlussdatum sein."

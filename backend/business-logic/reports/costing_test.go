@@ -53,6 +53,7 @@ type costingLine struct {
 	invoiced    int
 	unitCost    string // "" = the item's unit cost, as a sales line gets it
 	of          int
+	returnOf    int    // the sale a return takes back
 	location    string // "" = MAIN
 	newLocation string
 	date        types.Date // zero = 2026-10-05
@@ -90,7 +91,7 @@ func postCosting(t *testing.T, src ftables.Source, l costingLine) int {
 	line.Unit_of_measure_code, line.Qty_per_unit_of_measure = item.Base_unit_of_measure, pieces(1)
 	line.Quantity, line.Quantity_base = pieces(l.quantity), pieces(l.quantity)
 	line.Invoiced_quantity, line.Invoiced_qty_base = pieces(l.invoiced), pieces(l.invoiced)
-	line.Item_shpt_entry_no = l.of
+	line.Item_shpt_entry_no, line.Applies_from_entry_no = l.of, l.returnOf
 	if l.entryType != entryTypes.Transfer {
 		line.Unit_cost = item.Unit_cost
 		if l.unitCost != "" {
@@ -393,14 +394,50 @@ func TestItemCosting(t *testing.T) {
 			adjustCost(t, src)
 		}, want: costingWant{value: "0", sales: "1300"}},
 
-		{name: "sales return", known: "#440 finding 2", post: func(t *testing.T, item string) {
+		{name: "sales return", post: func(t *testing.T, item string) {
 			receipt := postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, unitCost: "100"})
-			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 1, invoiced: 1})
-			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: -1, invoiced: -1})
+			sold := postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 1, invoiced: 1})
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: -1, invoiced: -1, returnOf: sold})
 			postCosting(t, src, costingLine{item: item, entryType: purchase, invoiced: 1, unitCost: "150", of: receipt})
 			adjustCost(t, src)
-			adjustCost(t, src)
 		}, want: costingWant{value: "150", sales: "0"}},
+		{name: "returned one by one, and sold again", post: func(t *testing.T, item string) {
+			receipt := postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 3, unitCost: "50"})
+			sold := postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 3, invoiced: 3})
+			for i := 0; i < 3; i++ {
+				postCosting(t, src, costingLine{item: item, entryType: sale, quantity: -1, invoiced: -1, returnOf: sold})
+			}
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 2, invoiced: 2})
+			postCosting(t, src, costingLine{item: item, entryType: purchase, invoiced: 3, unitCost: "33.33333", of: receipt})
+			adjustCost(t, src)
+		}, want: costingWant{value: "33.34", sales: "66.66"}},
+		{name: "sold below zero and returned before the purchase", post: func(t *testing.T, item string) {
+			sold := postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 2, invoiced: 2, unitCost: "100"})
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: -1, invoiced: -1, returnOf: sold})
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 3, invoiced: 3, unitCost: "150"})
+			adjustCost(t, src)
+		}, want: costingWant{value: "300", sales: "150"}},
+		{name: "sold below zero from its own return, by way of a transfer", post: func(t *testing.T, item string) {
+			sold := postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 3, invoiced: 3, unitCost: "100"})
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: -2, invoiced: -2, returnOf: sold, location: location2})
+			postCosting(t, src, costingLine{item: item, entryType: entryTypes.Transfer, quantity: 2, invoiced: 2, location: location2, newLocation: "MAIN"})
+			receipt := postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, unitCost: "100"})
+			adjustCost(t, src)
+			if sum := totalsOf(src, item); sum.notAdjusted == 0 {
+				t.Error("final before the purchase is invoiced")
+			}
+			postCosting(t, src, costingLine{item: item, entryType: purchase, invoiced: 1, unitCost: "150", of: receipt})
+			adjustCost(t, src)
+			if sum := totalsOf(src, item); sum.notAdjusted != 0 {
+				t.Errorf("%d entries not adjusted", sum.notAdjusted)
+			}
+		}, want: costingWant{value: "0", sales: "150"}},
+		{name: "a return without its sale has the item's unit cost", post: func(t *testing.T, item string) {
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "150"})
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 1, invoiced: 1})
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: -1, invoiced: -1, unitCost: "120"})
+			adjustCost(t, src)
+		}, want: costingWant{value: "120", sales: "30"}},
 		{name: "3 pieces for 100.00 sold one by one", post: func(t *testing.T, item string) {
 			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 3, invoiced: 3, unitCost: "33.33333"})
 			for i := 0; i < 3; i++ {
@@ -416,7 +453,7 @@ func TestItemCosting(t *testing.T) {
 			}
 			adjustCost(t, src)
 		}, want: costingWant{value: "0", sales: "74"}},
-		{name: "a starting date between two sales invoices", known: "#440 finding 5", post: func(t *testing.T, item string) {
+		{name: "a starting date between two sales invoices", post: func(t *testing.T, item string) {
 			day := func(n int) types.Date { return types.NewDate(2026, 10, n) }
 			receipt := postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 4, unitCost: "100", date: day(1)})
 			shipment := postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 4, date: day(2)})
@@ -441,14 +478,30 @@ func TestItemCosting(t *testing.T) {
 		})
 	}
 
-	// what a starting date left out is adjusted by a run without dates
-	t.Run("a run without dates completes a run with a starting date", func(t *testing.T) {
-		adjustCost(t, src)
-		for i, s := range scenarios {
-			if s.known == "#440 finding 5" {
-				s.want.item = fmt.Sprintf("COST%d", i+1)
-				checkCosting(t, "", s.want.differences(src))
+	// before the starting date a transfer is left alone at both locations, and a run without dates
+	// adjusts it
+	t.Run("transferred before the starting date", func(t *testing.T) {
+		costingItem(t, src, "COSTDATE", costingMethod.FIFO)
+		day := func(n int) types.Date { return types.NewDate(2026, 10, n) }
+		receipt := postCosting(t, src, costingLine{item: "COSTDATE", entryType: purchase, quantity: 2, unitCost: "100", date: day(1)})
+		postCosting(t, src, costingLine{item: "COSTDATE", entryType: entryTypes.Transfer, quantity: 2, invoiced: 2, newLocation: location2, date: day(2)})
+		postCosting(t, src, costingLine{item: "COSTDATE", entryType: purchase, invoiced: 2, unitCost: "150", of: receipt, date: day(6)})
+		runReport(t, src, reports.AdjustCostItemEntriesID, map[string]string{"starting_date": "2026-10-04"})
+		transferred := func() string {
+			var costs []string
+			for _, entry := range costingEntries(src, "COSTDATE") {
+				if entry.Entry_type == gtables.ItemLedgerEntry_Entry_type.Transfer {
+					costs = append(costs, entry.Adjusted_cost_qty.String())
+				}
 			}
+			return strings.Join(costs, " ")
+		}
+		if got := transferred(); got != "-200 200" && got != "200 -200" {
+			t.Errorf("transferred before the starting date: %s", got)
+		}
+		adjustCost(t, src)
+		if got := transferred(); got != "-300 300" && got != "300 -300" {
+			t.Errorf("transferred, after a run without dates: %s", got)
 		}
 	})
 
@@ -475,7 +528,7 @@ func TestAssemblyCosting(t *testing.T) {
 	for _, c := range []struct {
 		prefix, known string
 		method        gtables.ItemCosting_method
-	}{{"ASMF", "", costingMethod.FIFO}, {"ASMA", "#440 finding 1", costingMethod.Average}} {
+	}{{"ASMF", "", costingMethod.FIFO}, {"ASMA", "", costingMethod.Average}} {
 		t.Run(c.method.String(), func(t *testing.T) {
 			component, assembled, top := c.prefix+"1", c.prefix+"2", c.prefix+"3"
 			costingItem(t, src, component, c.method)
@@ -487,8 +540,11 @@ func TestAssemblyCosting(t *testing.T) {
 			postCosting(t, src, costingLine{item: assembled, entryType: entryTypes.Sale, quantity: 1, invoiced: 1})
 			postCosting(t, src, costingLine{item: top, entryType: entryTypes.Sale, quantity: 1, invoiced: 1})
 			postCosting(t, src, costingLine{item: component, entryType: entryTypes.Purchase, invoiced: 2, unitCost: "150", of: receipt})
-			for i := 0; i < 4; i++ { // one level a run, and a run that must change nothing
-				adjustCost(t, src)
+			adjustCost(t, src) // all levels in one run
+			valueEntries := gtables.NewValueEntry(src).Count()
+			adjustCost(t, src)
+			if n := gtables.NewValueEntry(src).Count() - valueEntries; n != 0 {
+				t.Errorf("a second run posted %d value entries", n)
 			}
 			var differences []string
 			for _, want := range []costingWant{{item: component, value: "0", sales: "0"}, {item: assembled, value: "0", sales: "150"}, {item: top, value: "0", sales: "150"}} {
@@ -500,14 +556,14 @@ func TestAssemblyCosting(t *testing.T) {
 }
 
 // Random histories of FIFO and LIFO items: receipts and shipments (also below zero) at two
-// locations, transfers, invoices later, in parts and at other prices. In the end all is sold
+// locations, returns of earlier sales, transfers, invoices later, in parts and at other prices. In the end all is sold
 // and invoiced: every outbound entry costs what it was applied to, its invoices add up to it,
 // the value is 0, and another run of Adjust Cost changes nothing
 func TestRandomItemCosting(t *testing.T) {
 	src := costCompany(t)
 	locations := []string{"MAIN", secondLocation(t, src)}
 	rng := rand.New(rand.NewSource(42))
-	type pending struct{ entry, left int }
+	type pending struct{ entry, left, returnable int }
 	type history struct {
 		no                  string
 		receipts, shipments []*pending
@@ -516,13 +572,27 @@ func TestRandomItemCosting(t *testing.T) {
 	price := func() string { return fmt.Sprintf("%d.%02d", 50+rng.Intn(100), rng.Intn(100)) }
 	receive := func(h *history, location string, n int) {
 		entry := postCosting(t, src, costingLine{item: h.no, entryType: entryTypes.Purchase, quantity: n, unitCost: price(), location: location})
-		h.receipts = append(h.receipts, &pending{entry, n})
+		h.receipts = append(h.receipts, &pending{entry: entry, left: n})
 		h.quantity[location] += n
 	}
 	ship := func(h *history, location string, n int) {
 		entry := postCosting(t, src, costingLine{item: h.no, entryType: entryTypes.Sale, quantity: n, location: location})
-		h.shipments = append(h.shipments, &pending{entry, n})
+		h.shipments = append(h.shipments, &pending{entry, n, n})
 		h.quantity[location] -= n
+	}
+	// a return of pieces of an earlier sale
+	returnSale := func(h *history, location string) {
+		if len(h.shipments) == 0 {
+			return
+		}
+		sold := h.shipments[rng.Intn(len(h.shipments))]
+		if sold.returnable == 0 {
+			return
+		}
+		n := 1 + rng.Intn(sold.returnable)
+		postCosting(t, src, costingLine{item: h.no, entryType: entryTypes.Sale, quantity: -n, invoiced: -n, returnOf: sold.entry, location: location})
+		sold.returnable -= n
+		h.quantity[location] += n
 	}
 	transfer := func(h *history, from, to string, n int) {
 		postCosting(t, src, costingLine{item: h.no, entryType: entryTypes.Transfer, quantity: n, invoiced: n, location: from, newLocation: to})
@@ -560,7 +630,9 @@ func TestRandomItemCosting(t *testing.T) {
 		for _, h := range items {
 			for i := 0; i < 3; i++ {
 				from := rng.Intn(2)
-				switch kind := rng.Intn(5); {
+				switch kind := rng.Intn(6); {
+				case kind == 5:
+					returnSale(h, locations[from])
 				case kind < 2:
 					receive(h, locations[from], 1+rng.Intn(7))
 				case kind < 4:

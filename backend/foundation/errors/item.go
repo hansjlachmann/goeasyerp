@@ -139,3 +139,19 @@ const (
 func SalesResetCustomerLines(table, field string) *AppError {
 	return raised(&AppError{Code: ErrSalesResetCustomerLines, Table: table, Field: field})
 }
+
+// Returns of sales
+const (
+	ErrReturnEntryNotSale ErrorCode = "ERR_RETURN_ENTRY_NOT_SALE"
+	ErrReturnQtyTooHigh   ErrorCode = "ERR_RETURN_QTY_TOO_HIGH"
+)
+
+// ReturnEntryNotSale: a return names an item ledger entry that is not a sale of its item
+func ReturnEntryNotSale(entryNo, itemNo string) *AppError {
+	return raised(&AppError{Code: ErrReturnEntryNotSale, Params: []string{entryNo, itemNo}})
+}
+
+// ReturnQtyTooHigh: a return takes back more than is left (quantity) of the sale's entry
+func ReturnQtyTooHigh(quantity, entryNo string) *AppError {
+	return raised(&AppError{Code: ErrReturnQtyTooHigh, Params: []string{quantity, entryNo}})
+}

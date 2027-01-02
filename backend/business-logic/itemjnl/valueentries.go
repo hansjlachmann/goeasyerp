@@ -47,6 +47,9 @@ func (p *ItemJnlPostLine) InsertValueEntry(itemLedgEntry *gtables.ItemLedgerEntr
 			return err
 		}
 	}
+	if itemLedgEntry.Applies_from_entry_no != 0 {
+		valueEntry.Applies_from_entry_no = p.valueEntries.LastOf(itemLedgEntry.Applies_from_entry_no)
+	}
 	return p.valueEntries.Insert(valueEntry)
 }
 
