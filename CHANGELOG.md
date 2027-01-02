@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.263](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.262...v0.1.263) (2027-01-02)
+
+
+### Features
+
+* **bomjnl:** the assembled item's value entry has the cost of its components ([214ee46](https://github.com/hansjlachmann/goeasyerp/commit/214ee4697028841695b178d4dbbd70c2a7b392a1))
+* **itemjnl:** item posting writes value entries ([6ba79c9](https://github.com/hansjlachmann/goeasyerp/commit/6ba79c93bc7fc505ad11488c5417c6b0b24ce2ad))
+
 ## [0.1.262](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.261...v0.1.262) (2027-01-02)
 
 
