@@ -8,9 +8,13 @@ import (
 // bin needs a location (the item journal: only when one is given; a transfer's New Bin Code
 // is a bin of its new location)
 
-// OnValidate_Location_code: the line's bin belonged to the old location
+// OnValidate_Location_code: the line's bin belonged to the old location; the unit cost is that of the
+// next unit at the new one
 func (salesLineLogic) OnValidate_Location_code(rec *gtables.SalesLine) error {
 	err0 := testSalesLineNotAssociated(rec, "location_code")
+	if err0 == nil {
+		err0 = updateSalesLineUnitCost(rec)
+	}
 	if err0 != nil {
 		return err0
 	}

@@ -1,6 +1,9 @@
 package reports
 
 import (
+	"maps"
+	"slices"
+
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/valueentries"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
@@ -39,6 +42,7 @@ type adjustCostItemEntries struct {
 	valueEntries  *valueentries.Writer
 	firstOpenDate types.Date // no adjustment is posted before it
 	changed       bool       // the pass changed a cost
+	changedItems  map[types.Code]bool
 	skipped       map[int]bool
 	skippedTexts  []string
 }
@@ -65,6 +69,7 @@ func (r *adjustCostItemEntries) onPreReport(run *Run) error {
 	r.valueEntries = valueentries.NewWriter(run)
 	r.firstOpenDate = tables.FirstOpenPostingDate(run)
 	r.skipped = map[int]bool{}
+	r.changedItems = map[types.Code]bool{}
 
 	itemLedgEntry := gtables.NewItemLedgerEntry(run)
 	itemLedgEntry.LockTable()
@@ -118,6 +123,15 @@ func (r *adjustCostItemEntries) onPreReport(run *Run) error {
 		}
 		if !settled {
 			break
+		}
+	}
+	// the next unit to be sold can cost something else now
+	for _, itemNo := range slices.Sorted(maps.Keys(r.changedItems)) {
+		if r.getItem(itemNo) {
+			err := tables.UpdateItemUnitCost(r.item)
+			if err != nil {
+				return err
+			}
 		}
 	}
 	r.reportSkipped()
@@ -301,6 +315,7 @@ func (r *adjustCostItemEntries) save(change costChange) error {
 		return nil
 	}
 	r.changed = true
+	r.changedItems[after.Item_no] = true
 	return after.ModifyOrError(false)
 }
 

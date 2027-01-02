@@ -130,8 +130,8 @@ func glDocument(src ftables.Source, account, documentNo string) types.Decimal {
 
 // Two purchases (10 at 100, 10 at 120) and then a sale of 15 by costing method: FIFO takes the
 // sale's quantity from the first purchase on, LIFO from the last; the sale costs the item's unit
-// cost when it is entered (the average cost 110; Standard: the standard cost) — the actual
-// FIFO/LIFO cost comes with Adjust Cost - Item Entries. The item's last direct and average
+// cost when it is entered (FIFO the first purchase's 100, LIFO the last one's 120, Average 110;
+// Standard: the standard cost) — the actual cost of what it took from both comes with Adjust Cost - Item Entries. The item's last direct and average
 // cost, the inventory value and COGS in the G/L follow.
 func TestCostingMethods(t *testing.T) {
 	cases := []struct {
@@ -141,8 +141,8 @@ func TestCostingMethods(t *testing.T) {
 		cogs             string
 		remain1, remain2 string
 	}{
-		{"FIFO", 0, "", "1650", "0", "5"},
-		{"LIFO", 1, "", "1650", "5", "0"},
+		{"FIFO", 0, "", "1500", "0", "5"},
+		{"LIFO", 1, "", "1800", "5", "0"},
 		{"Average", 3, "", "1650", "0", "5"},
 		{"Standard", 4, "105", "1575", "0", "5"},
 	}
@@ -196,7 +196,8 @@ func TestCostingMethods(t *testing.T) {
 	}
 }
 
-// Applies-to Entry: the sale takes its cost from the chosen purchase; a unit of measure posts
+// Applies-to Entry: the sale takes its quantity from the chosen purchase, at the item's unit cost until
+// Adjust Cost gives it the purchase's; a unit of measure posts
 // in the base unit
 func TestAppliesToAndUnitOfMeasure(t *testing.T) {
 	src := demoCompany(t)
@@ -213,7 +214,7 @@ func TestAppliesToAndUnitOfMeasure(t *testing.T) {
 		itemLine{entryType: gtables.ItemJournalLine_Entry_type.Sale, itemNo: "T2", qty: "4", appliesTo: list[1].Entry_no, documentNo: "T00002"})
 	must(t, err)
 	list = entries(src, "T2")
-	if !list[2].Adjusted_cost_invoiced_qty.Equal(dec("-500")) || !list[1].Remaining_quantity.Equal(dec("6")) || !list[0].Remaining_quantity.Equal(dec("10")) {
+	if !list[2].Adjusted_cost_invoiced_qty.Equal(dec("-400")) || !list[1].Remaining_quantity.Equal(dec("6")) || !list[0].Remaining_quantity.Equal(dec("10")) {
 		t.Errorf("applied sale cost %s, remaining %s / %s", list[2].Adjusted_cost_invoiced_qty, list[0].Remaining_quantity, list[1].Remaining_quantity)
 	}
 }

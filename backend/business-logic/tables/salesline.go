@@ -221,7 +221,7 @@ func (salesLineLogic) OnValidate_No(rec *gtables.SalesLine) error {
 		rec.Quantity_disc_code = types.Code(item.Sales_qty_disc_code)
 		rec.Description = item.Description
 		rec.Description_2 = item.Description_2
-		err = rec.Validate("unit_cost_lcy", item.Unit_cost)
+		err = rec.Validate("unit_cost_lcy", ItemUnitCostAt(item, rec.Variant_code, rec.Location_code))
 		if err != nil {
 			return err
 		}
@@ -781,9 +781,26 @@ func (salesLineLogic) OnValidate_Tax_prod_posting_group(rec *gtables.SalesLine) 
 	return UpdateSalesLineAmounts(rec)
 }
 
+// updateSalesLineUnitCost: an item line whose variant or location changed costs the next unit there; a
+// drop shipment costs what its purchase does, a return what the sale it takes back did
+func updateSalesLineUnitCost(rec *gtables.SalesLine) error {
+	if rec.Type != gtables.SalesLine_Type.Item || rec.No == "" || rec.Drop_shipment || rec.Applies_from_entry_no != 0 {
+		return nil
+	}
+	item := gtables.NewItem(rec)
+	err := item.GetOrError(rec.No)
+	if err != nil || !costsNextUnit(item) {
+		return err
+	}
+	return rec.Validate("unit_cost_lcy", ItemUnitCostAt(item, rec.Variant_code, rec.Location_code).Mul(rec.Qty_per_unit_of_measure))
+}
+
 // OnValidate_Variant_code: the variant's description (translated by the document's language)
 func (salesLineLogic) OnValidate_Variant_code(rec *gtables.SalesLine) error {
 	err0 := testSalesLineNotAssociated(rec, "variant_code")
+	if err0 == nil {
+		err0 = updateSalesLineUnitCost(rec)
+	}
 	if err0 != nil {
 		return err0
 	}
@@ -861,7 +878,7 @@ func (salesLineLogic) OnValidate_Unit_of_measure_code(rec *gtables.SalesLine) er
 		rec.Gross_weight = item.Gross_weight.Mul(rec.Qty_per_unit_of_measure)
 		rec.Net_weight = item.Net_weight.Mul(rec.Qty_per_unit_of_measure)
 		rec.Unit_volume = item.Unit_volume.Mul(rec.Qty_per_unit_of_measure)
-		err = rec.Validate("unit_cost_lcy", item.Unit_cost.Mul(rec.Qty_per_unit_of_measure))
+		err = rec.Validate("unit_cost_lcy", ItemUnitCostAt(item, rec.Variant_code, rec.Location_code).Mul(rec.Qty_per_unit_of_measure))
 		if err != nil {
 			return err
 		}

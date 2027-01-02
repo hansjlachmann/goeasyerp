@@ -514,3 +514,31 @@ func TestInvoiceChecksShipmentLine(t *testing.T) {
 		t.Errorf("invoiced from a shipment of another bin: %v", err)
 	}
 }
+
+// A sales line costs the next unit to be sold at its own location, and again when the location changes
+func TestSalesLineUnitCostAtLocation(t *testing.T) {
+	src := demoCompany(t)
+	entry := gtables.NewItemLedgerEntry(src)
+	entry.SetRange("item_no", types.Code("1000"))
+	entry.SetRange("open", true)
+	entry.SetRange("positive", true)
+	if !entry.FindLast() {
+		t.Fatal("item 1000 is not in stock")
+	}
+	entry.Entry_no += 100000
+	entry.Location_code = "OSLO"
+	entry.Posting_date = types.NewDate(1990, 1, 1)
+	entry.Cost_is_adjusted = true
+	entry.Adjusted_cost_qty = entry.Quantity.Mul(dec("12.34"))
+	must(t, entry.InsertOrError(false))
+
+	order := newDocument(t, src, gtables.SalesHeader_Document_type.Order, "C00020")
+	addLine(t, order, 10000, gtables.SalesLine_Type.Item, "1000", "2")
+	line := getLine(t, order, 10000)
+	before := line.Unit_cost_lcy
+	home := line.Location_code
+	must(t, line.Validate("location_code", types.Code("OSLO")))
+	wantDec(t, "unit cost at OSLO", line.Unit_cost_lcy, dec("12.34").Mul(line.Qty_per_unit_of_measure))
+	must(t, line.Validate("location_code", home))
+	wantDec(t, "unit cost back at the first location", line.Unit_cost_lcy, before)
+}
