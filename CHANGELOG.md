@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.264](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.263...v0.1.264) (2027-01-02)
+
+
+### Features
+
+* **items:** the unit cost of a FIFO item is its next unit to be sold ([#454](https://github.com/hansjlachmann/goeasyerp/issues/454)) ([fa5554e](https://github.com/hansjlachmann/goeasyerp/commit/fa5554e9393e2508d06a94f465059a64c111bb28))
+* **reports:** Adjust Cost forwards costs to assemblies and sales returns ([#452](https://github.com/hansjlachmann/goeasyerp/issues/452)) ([f1246c6](https://github.com/hansjlachmann/goeasyerp/commit/f1246c64768373352117da2ea0ca37b88b373c86))
+* **reports:** Adjust Cost posts every change as a value entry ([#450](https://github.com/hansjlachmann/goeasyerp/issues/450)) ([bda2279](https://github.com/hansjlachmann/goeasyerp/commit/bda2279866c648ef74ffa30e76f7f3ae11455cda))
+
+
+### Bug Fixes
+
+* lists stay empty when the browser sends many cookies ([#453](https://github.com/hansjlachmann/goeasyerp/issues/453)) ([d435cfc](https://github.com/hansjlachmann/goeasyerp/commit/d435cfc098c6f6d762a7062ffbcada4d86e6b37a))
+
 ## [0.1.263](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.262...v0.1.263) (2027-01-02)
 
 
