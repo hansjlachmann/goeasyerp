@@ -91,14 +91,20 @@ func appConfig(trusted string) fiber.Config {
 		// arrive within ReadTimeout and an idle keep-alive connection closes after IdleTimeout.
 		// No WriteTimeout: a job's progress stream (/api/jobs/:id/events) stays open while the
 		// job runs.
-		BodyLimit:   maxRequestBody,
-		ReadTimeout: 2 * time.Minute,
-		IdleTimeout: 2 * time.Minute,
+		BodyLimit:      maxRequestBody,
+		ReadBufferSize: maxRequestHeader,
+		ReadTimeout:    2 * time.Minute,
+		IdleTimeout:    2 * time.Minute,
 	}
 }
 
 // maxRequestBody: the largest request body the API takes
 const maxRequestBody = 8 << 20
+
+// maxRequestHeader: the longest request line and headers together (else 431). A list's request has
+// a long address (its fields and filters), and a browser also sends the cookies other sites set
+// for the whole domain: the default of 4 KB refused lists while shorter requests still worked
+const maxRequestHeader = 16 << 10
 
 // NewServerFull creates a new API server with company initializer support
 func NewServerFull(db *sql.DB, dbType database.DBType, companyInit handlers.CompanyInitializer) *Server {

@@ -54,6 +54,7 @@ messages:
   ERR_INVALID_CODEUNIT_ID: "Ungültige Routinen-ID"
   ERR_FAILED_SAVE_RECORD: "Datensatz konnte nicht gespeichert werden"
   ERR_FAILED_LOAD_CARD_PAGE: "Kartenseite konnte nicht geladen werden"
+  ERR_FAILED_LOAD_LIST: "Die Liste konnte nicht geladen werden: %1"
   ERR_FAILED_START_JOB: "Aufgabe konnte nicht gestartet werden"
   ERR_NO_ROOM_FOR_LINE: "Hier ist kein Platz, um eine Zeile einzufügen: Die Zeilennummern liegen zu dicht beieinander. Fügen Sie die Zeile stattdessen am Ende hinzu."
   ERR_CODEUNIT_FAILED: "Vorgang fehlgeschlagen"
