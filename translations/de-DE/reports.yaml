@@ -2012,17 +2012,21 @@ reports:
       VENDOR_NO: "Kreditorennr."
   "1001":
     caption: "Lagerbewertung"
+    options:
+      as_of_date: "Stichtag"
     texts:
       TITLE: "Lagerbewertung"
-      DOCUMENT_NO: "Belegnr."
-      ENTRY_TYPE: "Postenart"
       INVENTORY_VALUE: "Lagerwert"
       LOCATION_CODE: "Lagerort"
       PAGE: "Seite"
-      POSTING_DATE: "Buchungsdatum"
-      REMAINING_QUANTITY: "Restmenge"
       TOTAL: "Summe"
       UNIT_COST: "Einstandspreis"
+      OPTIONS: "Optionen"
+      AS_OF: "Stand"
+      VARIANT_CODE: "Variante"
+      QUANTITY: "Menge"
+      ACTUAL_COST: "Fakturierter Wert"
+      EXPECTED_COST: "Erwartete Kosten"
   "1101":
     caption: "Ressource – Liste"
     texts:

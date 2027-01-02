@@ -1,7 +1,10 @@
 package reports
 
 import (
-	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/valueentries"
+	fcodeunits "github.com/hansjlachmann/goeasyerp/backend/foundation/codeunits"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/format"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
@@ -10,9 +13,8 @@ import (
 // Reports):
 //   - 701 Inventory - List: the items with their unit, inventory (in the FlowFilters, e.g. a
 //     location), costs and prices;
-//   - 1001 Inventory Valuation: per item its open inbound entries — the remaining quantity at
-//     the entry's cost (the adjusted cost of its quantity; Average items at the average cost) —
-//     the item's inventory value and the total;
+//   - 1001 Inventory Valuation: per item its quantity and value on a date, what is invoiced and
+//     what is not apart, and the totals;
 //   - 1101 Resource - List: the resources with their group, unit, cost and price.
 const (
 	InventoryListID      = 701
@@ -46,16 +48,33 @@ func (r *inventoryList) Definition() *Definition {
 	}
 }
 
-// Report 1001 Inventory Valuation
+// Report 1001 Inventory Valuation: the quantity of each item on a date and its value, by variant and
+// location when it is in more than one place. Items below zero count with their negative value, and
+// an item without quantity is printed when it still has a value
 type inventoryValuation struct {
-	item       *gtables.Item
-	itemValue  types.Decimal
-	totalValue types.Decimal
+	date   types.Date
+	places []valueentries.PlaceValue // of the item, when there is more than one
+	total  valueentries.Value
 }
 
 func (r *inventoryValuation) Definition() *Definition {
 	return &Definition{
-		OnPreReport: reportHead,
+		OptionsCaption: "OPTIONS",
+		Options:        []Option{{Name: "as_of_date", Type: "date", Required: true}},
+		OnInitReport: func(run *Run) error {
+			run.SetOption("as_of_date", system.WorkDate().String())
+			return nil
+		},
+		OnPreReport: func(run *Run) error {
+			setReportHeadValues(run)
+			r.date = run.OptionDate("as_of_date")
+			if r.date.IsZero() {
+				r.date = system.WorkDate()
+			}
+			run.SetValue("as_of_date", r.date)
+			r.setValues(run, "total", r.total)
+			return nil
+		},
 		DataItems: []*DataItem{{
 			Name:                "Item",
 			Table:               gtables.ItemTableName,
@@ -64,21 +83,17 @@ func (r *inventoryValuation) Definition() *Definition {
 			OnPreDataItem:       headWithFilters[*gtables.Item](nil),
 			OnAfterGetRecord:    Trigger(r.itemOnAfterGetRecord),
 			DataItems: []*DataItem{{
-				Name:      "ItemLedgerEntry",
-				Table:     gtables.ItemLedgerEntryTableName,
-				Key:       []string{"item_no", "posting_date"},
-				Link:      map[string]string{"item_no": "no"},
-				TableView: []ftables.FieldFilter{{Field: "open", Expression: "true"}, {Field: "positive", Expression: "true"}},
-				OnPreDataItem: Trigger(func(rec *gtables.ItemLedgerEntry, run *Run) error {
-					if r.item.Location_filter != "" {
-						rec.SetFilter("location_code", r.item.Location_filter)
-					}
+				Name:  "Place",
+				Table: IntegerTable,
+				OnPreDataItem: Trigger(func(rec *Integer, run *Run) error {
+					rec.SetRange("number", 1, len(r.places))
 					return nil
 				}),
-				OnAfterGetRecord: Trigger(func(rec *gtables.ItemLedgerEntry, run *Run) error {
-					cost, value := r.entryValue(rec)
-					run.SetValue("cost", cost)
-					run.SetValue("inventory_value", value)
+				OnAfterGetRecord: Trigger(func(rec *Integer, run *Run) error {
+					place := r.places[rec.Number-1]
+					run.SetValue("location_code", place.Location.String())
+					run.SetValue("variant_code", place.Variant.String())
+					r.setValues(run, "place", place.Value)
 					return nil
 				}),
 			}},
@@ -86,43 +101,51 @@ func (r *inventoryValuation) Definition() *Definition {
 	}
 }
 
-// entryValue: an open entry's unit cost and the value of its remaining quantity
-func (r *inventoryValuation) entryValue(rec *gtables.ItemLedgerEntry) (cost, value types.Decimal) {
+// itemOnAfterGetRecord: the item's quantity and value on the date
+func (r *inventoryValuation) itemOnAfterGetRecord(rec *gtables.Item, run *Run) error {
+	r.places = valueentries.ValueOnDate(run, rec.No, rec.Location_filter, r.date)
+	if len(r.places) == 0 {
+		return Skip()
+	}
+	var value valueentries.Value
+	for _, place := range r.places {
+		value = value.Add(place.Value)
+	}
+	if len(r.places) == 1 && r.places[0].Variant == "" {
+		run.SetValue("item_location_code", r.places[0].Location.String())
+		r.places = nil
+	} else {
+		run.SetValue("item_location_code", "")
+	}
+	r.total = r.total.Add(value)
+	r.setValues(run, "item", value)
+	r.setValues(run, "total", r.total)
+	return nil
+}
+
+// setValues puts a value in the columns of a line; the unit cost is that of its quantity
+func (r *inventoryValuation) setValues(run *Run, line string, value valueentries.Value) {
+	unitCost := ""
+	if !value.Quantity.IsZero() {
+		unitCost = format.Decimal(value.Total().Div(value.Quantity), "2:5", fcodeunits.CurrentLanguage())
+	}
+	run.SetValue(line+"_quantity", value.Quantity)
+	run.SetValue(line+"_unit_cost", unitCost)
+	run.SetValue(line+"_actual", value.Actual)
+	run.SetValue(line+"_expected", value.Expected)
+	run.SetValue(line+"_value", value.Total())
+}
+
+// openEntryValue is the value of the remaining quantity of an open entry, today
+func openEntryValue(item *gtables.Item, rec *gtables.ItemLedgerEntry) types.Decimal {
+	var cost types.Decimal
 	switch {
-	case r.item.Costing_method == gtables.Item_Costing_method.Average:
-		cost = r.item.Average_cost
+	case item.Costing_method == gtables.Item_Costing_method.Average:
+		cost = item.Average_cost
 	case !rec.Quantity.IsZero():
 		cost = rec.Adjusted_cost_qty.Div(rec.Quantity)
 	}
-	return cost, rec.Remaining_quantity.Mul(cost).Round(2)
-}
-
-// itemOnAfterGetRecord: the item's inventory value (its open entries); items without inventory
-// are left out
-func (r *inventoryValuation) itemOnAfterGetRecord(rec *gtables.Item, run *Run) error {
-	r.item = rec
-	entries := gtables.NewItemLedgerEntry(run)
-	entries.SetRange("item_no", rec.No)
-	entries.SetRange("open", true)
-	entries.SetRange("positive", true)
-	if rec.Location_filter != "" {
-		entries.SetFilter("location_code", rec.Location_filter)
-	}
-	r.itemValue = types.Decimal{}
-	var quantity types.Decimal
-	for found := entries.FindSetBuffered(); found; found = entries.Next() {
-		_, value := r.entryValue(entries)
-		r.itemValue = r.itemValue.Add(value)
-		quantity = quantity.Add(entries.Remaining_quantity)
-	}
-	if quantity.IsZero() {
-		return Skip()
-	}
-	r.totalValue = r.totalValue.Add(r.itemValue)
-	run.SetValue("item_quantity", quantity)
-	run.SetValue("item_value", r.itemValue)
-	run.SetValue("total_value", r.totalValue)
-	return nil
+	return rec.Remaining_quantity.Mul(cost).Round(2)
 }
 
 // Report 1101 Resource - List

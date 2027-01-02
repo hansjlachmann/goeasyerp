@@ -2012,17 +2012,21 @@ reports:
       VENDOR_NO: "Kreditornr."
   "1001":
     caption: "Lagerværdi"
+    options:
+      as_of_date: "Pr. dato"
     texts:
       TITLE: "Lagerværdi"
-      DOCUMENT_NO: "Bilagsnr."
-      ENTRY_TYPE: "Posttype"
       INVENTORY_VALUE: "Lagerværdi"
       LOCATION_CODE: "Lokation"
       PAGE: "Side"
-      POSTING_DATE: "Bogføringsdato"
-      REMAINING_QUANTITY: "Restantal"
       TOTAL: "I alt"
       UNIT_COST: "Kostpris"
+      OPTIONS: "Indstillinger"
+      AS_OF: "Pr."
+      VARIANT_CODE: "Variant"
+      QUANTITY: "Antal"
+      ACTUAL_COST: "Faktureret værdi"
+      EXPECTED_COST: "Forventet kostpris"
   "1101":
     caption: "Ressource - liste"
     texts:

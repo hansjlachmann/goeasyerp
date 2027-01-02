@@ -2012,17 +2012,21 @@ reports:
       VENDOR_NO: "Vendor No."
   "1001":
     caption: "Inventory Valuation"
+    options:
+      as_of_date: "As-of Date"
     texts:
       TITLE: "Inventory Valuation"
-      DOCUMENT_NO: "Document No."
-      ENTRY_TYPE: "Entry Type"
       INVENTORY_VALUE: "Inventory Value"
       LOCATION_CODE: "Location"
       PAGE: "Page"
-      POSTING_DATE: "Posting Date"
-      REMAINING_QUANTITY: "Remaining Quantity"
       TOTAL: "Total"
       UNIT_COST: "Unit Cost"
+      OPTIONS: "Options"
+      AS_OF: "As of"
+      VARIANT_CODE: "Variant"
+      QUANTITY: "Quantity"
+      ACTUAL_COST: "Invoiced Value"
+      EXPECTED_COST: "Expected Cost"
   "1101":
     caption: "Resource - List"
     texts:

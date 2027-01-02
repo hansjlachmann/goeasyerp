@@ -2012,17 +2012,21 @@ reports:
       VENDOR_NO: "Leverantörsnr"
   "1001":
     caption: "Lagervärdering"
+    options:
+      as_of_date: "Per datum"
     texts:
       TITLE: "Lagervärdering"
-      DOCUMENT_NO: "Verifikationsnr"
-      ENTRY_TYPE: "Transaktionstyp"
       INVENTORY_VALUE: "Lagervärde"
       LOCATION_CODE: "Lagerställe"
       PAGE: "Sida"
-      POSTING_DATE: "Bokföringsdatum"
-      REMAINING_QUANTITY: "Återstående antal"
       TOTAL: "Totalt"
       UNIT_COST: "Kostpris"
+      OPTIONS: "Alternativ"
+      AS_OF: "Per"
+      VARIANT_CODE: "Variant"
+      QUANTITY: "Antal"
+      ACTUAL_COST: "Fakturerat värde"
+      EXPECTED_COST: "Förväntad kostnad"
   "1101":
     caption: "Resurs – lista"
     texts:
