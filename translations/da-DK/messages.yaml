@@ -54,6 +54,7 @@ messages:
   ERR_INVALID_CODEUNIT_ID: "Ugyldig rutine-ID"
   ERR_FAILED_SAVE_RECORD: "Kunne ikke gemme post"
   ERR_FAILED_LOAD_CARD_PAGE: "Kunne ikke indlæse kortside"
+  ERR_FAILED_LOAD_LIST: "Listen kunne ikke indlæses: %1"
   ERR_FAILED_START_JOB: "Kunne ikke starte job"
   ERR_NO_ROOM_FOR_LINE: "Der er ikke plads til at indsætte en linje her: linjenumrene ligger for tæt. Tilføj linjen til sidst i stedet."
   ERR_CODEUNIT_FAILED: "Handling fejlede"

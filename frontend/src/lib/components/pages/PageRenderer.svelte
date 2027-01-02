@@ -609,6 +609,8 @@
 		return query;
 	}
 
+	let listLoadFailed = false;
+
 	// Load a window of the list (offset/limit, filters, search, sort). windowOffset and
 	// records change together when the response arrives, so they always match.
 	async function loadListData(offset: number = windowOffset) {
@@ -642,6 +644,7 @@
 			if (rows.length === 0 && total > 0 && offset > 0) {
 				return loadListData(Math.max(0, total - windowLimit));
 			}
+			listLoadFailed = false;
 			records = rows;
 			listTotal = total;
 			windowOffset = offset;
@@ -652,6 +655,9 @@
 			console.error('Error loading list data:', err);
 			records = [];
 			listTotal = 0;
+			// Say so: an empty list means "no records". Once, until the list loads again
+			if (!listLoadFailed) toast.error(t(ERR.FAILED_LOAD_LIST, err instanceof Error ? err.message : String(err)));
+			listLoadFailed = true;
 		}
 	}
 

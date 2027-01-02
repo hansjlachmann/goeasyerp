@@ -54,6 +54,7 @@ messages:
   ERR_INVALID_CODEUNIT_ID: "Ogiltigt rutin-ID"
   ERR_FAILED_SAVE_RECORD: "Det gick inte att spara posten"
   ERR_FAILED_LOAD_CARD_PAGE: "Det gick inte att läsa in kortsidan"
+  ERR_FAILED_LOAD_LIST: "Listan kunde inte läsas in: %1"
   ERR_FAILED_START_JOB: "Det gick inte att starta jobbet"
   ERR_NO_ROOM_FOR_LINE: "Det finns inte plats att infoga en rad här: radnumren ligger för tätt. Lägg till raden i slutet i stället."
   ERR_CODEUNIT_FAILED: "Åtgärden misslyckades"

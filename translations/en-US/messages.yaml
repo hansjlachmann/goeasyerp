@@ -54,6 +54,7 @@ messages:
   ERR_INVALID_CODEUNIT_ID: "Invalid routine ID"
   ERR_FAILED_SAVE_RECORD: "Failed to save record"
   ERR_FAILED_LOAD_CARD_PAGE: "Failed to load card page"
+  ERR_FAILED_LOAD_LIST: "The list could not be loaded: %1"
   ERR_FAILED_START_JOB: "Failed to start job"
   ERR_NO_ROOM_FOR_LINE: "There is no room to insert a line here: the line numbers are too close. Add the line at the end instead."
   ERR_CODEUNIT_FAILED: "Operation failed"
