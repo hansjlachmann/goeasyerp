@@ -639,6 +639,8 @@ table:
       fields: [source_type, source_no, entry_type, item_no, variant_code, posting_date]
     - name: item_open
       fields: [item_no, variant_code, open, positive, location_code, posting_date]
+    - name: item_next            # the next entry to be sold
+      fields: [item_no, open, positive, posting_date]
     - name: closed_by
       fields: [closed_by_entry_no]
     - name: document

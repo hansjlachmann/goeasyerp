@@ -47,8 +47,8 @@ func costCompany(t *testing.T) ftables.Source {
 	return src
 }
 
-// postItem posts an item journal line in a transaction
-func postItem(t *testing.T, src ftables.Source, entryType gtables.ItemJournalLineEntry_type, qty string, unitAmount string) {
+// postItem posts an item journal line in a transaction, with the unit cost when one is given
+func postItem(t *testing.T, src ftables.Source, entryType gtables.ItemJournalLineEntry_type, qty string, unitAmount string, unitCost ...string) {
 	t.Helper()
 	tx, err := ftables.BeginTransaction(src.GetDB())
 	mustOK(t, err)
@@ -71,6 +71,9 @@ func postItem(t *testing.T, src ftables.Source, entryType gtables.ItemJournalLin
 	}
 	if unitAmount != "" {
 		mustOK(t, line.Validate("unit_amount", types.MustDecimal(unitAmount)))
+	}
+	for _, cost := range unitCost {
+		mustOK(t, line.Validate("unit_cost", types.MustDecimal(cost)))
 	}
 	err = itemjnl.NewItemJnlPostLine(txSrc).Run(line)
 	if err != nil {
@@ -97,7 +100,7 @@ func glBalance(src ftables.Source, account string) types.Decimal {
 	return glEntry.Amount.Round(2)
 }
 
-// A FIFO sale posted at the item's unit cost (the average 110 of purchases at 100 and 120) gets
+// A FIFO sale of an item bought at 100 and 120, posted at a unit cost of 110 entered by hand, gets
 // the cost of the first purchase it was applied to (100) from Adjust Cost; Post Inventory Cost
 // to G/L (for T1's entries) moves the 40 difference from COGS back to inventory, and running it
 // again posts nothing
@@ -105,10 +108,10 @@ func TestAdjustCostAndPostInventoryCost(t *testing.T) {
 	src := costCompany(t)
 	postItem(t, src, gtables.ItemJournalLine_Entry_type.Purchase, "10", "100")
 	postItem(t, src, gtables.ItemJournalLine_Entry_type.Purchase, "10", "120")
-	postItem(t, src, gtables.ItemJournalLine_Entry_type.Sale, "4", "")
+	postItem(t, src, gtables.ItemJournalLine_Entry_type.Sale, "4", "", "110")
 	sale := lastEntry(t, src)
 	if !sale.Adjusted_cost_qty.Equal(types.MustDecimal("-440")) {
-		t.Fatalf("sale posted at %s, want -440 (the item's unit cost, the average 110)", sale.Adjusted_cost_qty)
+		t.Fatalf("sale posted at %s, want -440 (4 at 110)", sale.Adjusted_cost_qty)
 	}
 	invtPostingGr := gtables.NewInventoryPostingGroup(src)
 	mustOK(t, invtPostingGr.GetOrError(sale.Inventory_posting_group))

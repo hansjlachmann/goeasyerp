@@ -462,12 +462,64 @@ func TestItemCosting(t *testing.T) {
 			postCosting(t, src, costingLine{item: item, entryType: purchase, invoiced: 4, unitCost: "150", of: receipt, date: day(6)})
 			runReport(t, src, reports.AdjustCostItemEntriesID, map[string]string{"starting_date": "2026-10-04", "ending_date": "2026-10-31"})
 		}, want: costingWant{value: "0", sales: "600"}},
-		{name: "unit cost of the next piece to be sold", known: "#440 finding 6", post: func(t *testing.T, item string) {
+		{name: "unit cost of the next piece to be sold", post: func(t *testing.T, item string) {
 			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 10, invoiced: 10, unitCost: "100"})
 			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 10, invoiced: 10, unitCost: "200"})
 			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 10, invoiced: 10})
 			adjustCost(t, src)
 		}, want: costingWant{value: "2000", sales: "1000", unitCost: "200"}},
+		{name: "unit cost after a sale, before Adjust Cost", post: func(t *testing.T, item string) {
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "100"})
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "200"})
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 1, invoiced: 1, unitCost: "100"})
+			if got := itemOf(t, src, item).Unit_cost; !got.Equal(amount("200")) {
+				t.Errorf("unit cost %s, want 200", got)
+			}
+			adjustCost(t, src)
+		}, want: costingWant{value: "200", sales: "100", unitCost: "200"}},
+		{name: "unit cost of a receipt invoiced at another price, before Adjust Cost", post: func(t *testing.T, item string) {
+			receipt := postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 3, unitCost: "100"})
+			postCosting(t, src, costingLine{item: item, entryType: purchase, invoiced: 1, unitCost: "160", of: receipt})
+			if got := itemOf(t, src, item).Unit_cost; !got.Equal(amount("120")) {
+				t.Errorf("unit cost %s, want 120: one of three invoiced at 160", got)
+			}
+			postCosting(t, src, costingLine{item: item, entryType: purchase, invoiced: 2, unitCost: "190", of: receipt})
+			if got := itemOf(t, src, item).Unit_cost; !got.Equal(amount("180")) {
+				t.Errorf("unit cost %s, want 180", got)
+			}
+			adjustCost(t, src)
+		}, want: costingWant{value: "540", sales: "0", unitCost: "180"}},
+		{name: "unit cost with nothing in stock: the last direct cost", post: func(t *testing.T, item string) {
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "150"})
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "170"})
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 2, invoiced: 2})
+			adjustCost(t, src)
+		}, want: costingWant{value: "0", sales: "320", unitCost: "170"}},
+		{name: "sold below zero, never bought: the unit cost stays", post: func(t *testing.T, item string) {
+			never := itemOf(t, src, item)
+			never.Unit_cost, never.Average_cost, never.Last_direct_cost = amount("60"), types.Decimal{}, types.Decimal{}
+			mustOK(t, never.ModifyOrError(false))
+			postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 1, invoiced: 1, unitCost: "60"})
+			if got := itemOf(t, src, item).Unit_cost; !got.Equal(amount("60")) {
+				t.Errorf("unit cost %s, want 60", got)
+			}
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 2, invoiced: 2, unitCost: "70"})
+			adjustCost(t, src)
+		}, want: costingWant{value: "70", sales: "70", unitCost: "70"}},
+		{name: "LIFO, unit cost of the newest piece", method: costingMethod.LIFO, post: func(t *testing.T, item string) {
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "150"})
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "170"})
+			adjustCost(t, src)
+		}, want: costingWant{value: "320", sales: "0", unitCost: "170"}},
+		{name: "unit cost at each location", post: func(t *testing.T, item string) {
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "150"})
+			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 1, invoiced: 1, unitCost: "170", location: location2})
+			for location, want := range map[string]string{"MAIN": "150", location2: "170", "": "170"} { // nothing in stock at the blank one
+				if got := tables.ItemUnitCostAt(itemOf(t, src, item), "", types.Code(location)); !got.Equal(amount(want)) {
+					t.Errorf("unit cost at %q %s, want %s", location, got, want)
+				}
+			}
+		}, want: costingWant{value: "320", sales: "0", unitCost: "150"}},
 	}
 	for i, s := range scenarios {
 		t.Run(s.name, func(t *testing.T) {
@@ -706,4 +758,11 @@ func TestRandomItemCosting(t *testing.T) {
 			t.Errorf("%s: quantity %s, value %s, invoiced %s, %d entries not adjusted", h.no, sum.quantity, sum.value, sum.invoiced, sum.notAdjusted)
 		}
 	}
+}
+
+func itemOf(t *testing.T, src ftables.Source, no string) *gtables.Item {
+	t.Helper()
+	item := gtables.NewItem(src)
+	mustOK(t, item.GetOrError(types.Code(no)))
+	return item
 }

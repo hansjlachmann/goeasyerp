@@ -324,6 +324,9 @@ func (p *ItemJnlPostLine) code() error {
 			}
 		}
 		err = p.updateUnitCost()
+		if err == nil {
+			err = tables.UpdateItemUnitCost(p.item) // another unit may be the next to be sold
+		}
 		if err != nil {
 			return err
 		}

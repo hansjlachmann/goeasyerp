@@ -334,6 +334,9 @@ func (p *BOMJnlPostLine) code() error {
 		return err
 	}
 	err = p.itemJnlPostLine.InsertValueEntry(itemLedgEntry)
+	if err == nil {
+		err = tables.UpdateItemUnitCost(item) // the entry has the components' cost now
+	}
 	if err != nil {
 		return err
 	}

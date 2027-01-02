@@ -359,14 +359,12 @@ func (itemLogic) OnValidate_Tax_prod_posting_group(rec *gtables.Item) error {
 }
 
 // updateItemUnitCost (UpdateUnitCost): a standard cost item costs its standard cost (no indirect
-// cost), the others their average cost
+// cost), a FIFO item its next unit to be sold, an Average item its average cost
 func updateItemUnitCost(rec *gtables.Item) error {
 	if rec.Costing_method == gtables.Item_Costing_method.Standard {
-		rec.Unit_cost = rec.Standard_cost
 		rec.Indirect_cost_percent = types.Decimal{}
-	} else {
-		rec.Unit_cost = rec.Average_cost
 	}
+	rec.Unit_cost = ItemUnitCost(rec)
 	return validateItemPriceProfit(rec)
 }
 

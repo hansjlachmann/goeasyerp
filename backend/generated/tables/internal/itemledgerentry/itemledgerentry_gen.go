@@ -1051,6 +1051,12 @@ func (t *ItemLedgerEntry) SyncKeys(db database.Executor, company string, dbType 
 	}
 	// Index "company$Table$key"; a global table's indexes are shared by all companies:
 	// "Table$key" (a company prefix created a copy of every index per company)
+	if _, err := db.Exec(fmt.Sprintf(`CREATE INDEX IF NOT EXISTS "%s" ON "%s" (item_no, open, positive, posting_date)`,
+		tables.CompanyTable(company, "Item_Ledger_Entry")+"$item_next", tableName)); err != nil {
+		return fmt.Errorf("failed to create index item_next: %w", err)
+	}
+	// Index "company$Table$key"; a global table's indexes are shared by all companies:
+	// "Table$key" (a company prefix created a copy of every index per company)
 	if _, err := db.Exec(fmt.Sprintf(`CREATE INDEX IF NOT EXISTS "%s" ON "%s" (closed_by_entry_no)`,
 		tables.CompanyTable(company, "Item_Ledger_Entry")+"$closed_by", tableName)); err != nil {
 		return fmt.Errorf("failed to create index closed_by: %w", err)
