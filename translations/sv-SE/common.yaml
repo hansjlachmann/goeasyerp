@@ -213,6 +213,8 @@ common:
     phys_inventory_ledger_entries: "Inventeringstransaktioner"
     item_ledger: "Artikeltransaktioner"
     application_entries: "Utjämningstransaktioner"
+    value_entries: "Värdetransaktioner"
+    general_ledger_entries: "Redovisningstransaktioner"
     item: "Artikel"
     prices: "Priser"
     quantity_discounts: "Mängdrabatter"

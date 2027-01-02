@@ -213,6 +213,8 @@ common:
     phys_inventory_ledger_entries: "Phys. Inventory Ledger Entries"
     item_ledger: "Item Ledger"
     application_entries: "Application Entries"
+    value_entries: "Value Entries"
+    general_ledger_entries: "General Ledger Entries"
     item: "Item"
     prices: "Prices"
     quantity_discounts: "Quantity Discounts"

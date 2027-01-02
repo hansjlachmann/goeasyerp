@@ -576,6 +576,10 @@ pages:
     caption: "Artikelposten"
   item_application_entries:
     caption: "Artikelausgleichsposten"
+  value_entries:
+    caption: "Wertposten"
+  value_entry_gl_links:
+    caption: "Wertposten-Sachpostenverknüpfungen"
 
   # Item transfer and phys. inventory journals
   item_transfer_journal:

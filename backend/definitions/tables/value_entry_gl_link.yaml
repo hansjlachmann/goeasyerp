@@ -1,0 +1,38 @@
+table:
+  id: 911
+  name: "Value_Entry_GL_Link"
+  posted: true               # written by posting only: the table API does not insert, delete or rename
+  description: "Value entry G/L links (table 911): which G/L entries a value entry's cost was posted to"
+  lookup_page_id: 932
+  # Posting per posting group puts many value entries in one G/L entry; amount is the part of this
+  # value entry in it
+  fields:
+    - name: value_entry_no
+      no: 1
+      type: int
+      db_name: value_entry_no
+      primary_key: true
+      required: true
+
+    - name: gl_entry_no
+      no: 2
+      type: int
+      db_name: gl_entry_no
+      primary_key: true
+      required: true
+
+    - name: amount
+      no: 3
+      type: types.Decimal
+      db_name: amount
+      decimal_places: "2:2"
+      precision: 18
+      scale: 2
+
+  keys:
+    - name: Primary
+      fields: [value_entry_no, gl_entry_no]
+      clustered: true
+    - name: gl_entry
+      fields: [gl_entry_no]
+      sum_index_fields: [amount]

@@ -761,7 +761,7 @@ func (t *InventoryPostingGroup) renameReferences(field string, oldValue, newValu
 		condValue  int
 	}
 	references := map[string][]reference{
-		"code": {{"BOM_Journal_Line", false, "inventory_posting_group", "", 0}, {"Item", false, "inventory_posting_group", "", 0}, {"Item_Journal_Line", false, "inventory_posting_group", "", 0}, {"Item_Journal_Line", false, "source_posting_group", "source_type", 3}, {"Item_Ledger_Entry", false, "inventory_posting_group", "", 0}, {"Item_Ledger_Entry", false, "source_posting_group", "source_type", 3}, {"Phys_Inventory_Ledger_Entry", false, "inventory_posting_group", "", 0}, {"Project_Journal_Line", false, "posting_group", "type", 1}, {"Project_Ledger_Entry", false, "project_posting_group", "type", 1}, {"Purch_Cr_Memo_Line", false, "posting_group", "type", 2}, {"Purch_Inv_Line", false, "posting_group", "type", 2}, {"Purch_Rcpt_Line", false, "posting_group", "type", 2}, {"Purchase_Line", false, "posting_group", "type", 2}, {"Sales_Cr_Memo_Line", false, "posting_group", "type", 2}, {"Sales_Invoice_Line", false, "posting_group", "type", 2}, {"Sales_Line", false, "posting_group", "type", 2}, {"Sales_Shipment_Line", false, "posting_group", "type", 2}},
+		"code": {{"BOM_Journal_Line", false, "inventory_posting_group", "", 0}, {"Item", false, "inventory_posting_group", "", 0}, {"Item_Journal_Line", false, "inventory_posting_group", "", 0}, {"Item_Journal_Line", false, "source_posting_group", "source_type", 3}, {"Item_Ledger_Entry", false, "inventory_posting_group", "", 0}, {"Item_Ledger_Entry", false, "source_posting_group", "source_type", 3}, {"Phys_Inventory_Ledger_Entry", false, "inventory_posting_group", "", 0}, {"Project_Journal_Line", false, "posting_group", "type", 1}, {"Project_Ledger_Entry", false, "project_posting_group", "type", 1}, {"Purch_Cr_Memo_Line", false, "posting_group", "type", 2}, {"Purch_Inv_Line", false, "posting_group", "type", 2}, {"Purch_Rcpt_Line", false, "posting_group", "type", 2}, {"Purchase_Line", false, "posting_group", "type", 2}, {"Sales_Cr_Memo_Line", false, "posting_group", "type", 2}, {"Sales_Invoice_Line", false, "posting_group", "type", 2}, {"Sales_Line", false, "posting_group", "type", 2}, {"Sales_Shipment_Line", false, "posting_group", "type", 2}, {"Value_Entry", false, "inventory_posting_group", "", 0}},
 	}
 	companies := []string{t.company}
 	for _, ref := range references[field] {
@@ -811,6 +811,7 @@ func (t *InventoryPostingGroup) refuseDeleteWhenUsed() error {
 		{Table: "Sales_Invoice_Line", Column: "posting_group", CondColumn: "type", CondValue: 2},
 		{Table: "Sales_Line", Column: "posting_group", CondColumn: "type", CondValue: 2},
 		{Table: "Sales_Shipment_Line", Column: "posting_group", CondColumn: "type", CondValue: 2},
+		{Table: "Value_Entry", Column: "inventory_posting_group"},
 	})
 }
 

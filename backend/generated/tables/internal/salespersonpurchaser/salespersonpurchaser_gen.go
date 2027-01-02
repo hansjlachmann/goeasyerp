@@ -758,7 +758,7 @@ func (t *SalespersonPurchaser) renameReferences(field string, oldValue, newValue
 		condValue  int
 	}
 	references := map[string][]reference{
-		"code": {{"Bank_Account", false, "our_contact_code", "", 0}, {"Bank_Account_Ledger_Entry", false, "our_contact_code", "", 0}, {"Customer Ledger Entry", false, "salesperson_code", "", 0}, {"Customer", false, "salesperson_code", "", 0}, {"Gen_Journal_Line", false, "salespers_purch_code", "", 0}, {"Item_Journal_Line", false, "salespers_purch_code", "", 0}, {"Item_Ledger_Entry", false, "salespers_purch_code", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "salespers_purch_code", "", 0}, {"Purch_Cr_Memo_Hdr", false, "purchaser_code", "", 0}, {"Purch_Inv_Header", false, "purchaser_code", "", 0}, {"Purch_Rcpt_Header", false, "purchaser_code", "", 0}, {"Purchase_Header", false, "purchaser_code", "", 0}, {"Sales_Cr_Memo_Header", false, "salesperson_code", "", 0}, {"Sales_Header", false, "salesperson_code", "", 0}, {"Sales_Invoice_Header", false, "salesperson_code", "", 0}, {"Sales_Shipment_Header", false, "salesperson_code", "", 0}, {"Vendor", false, "purchaser_code", "", 0}, {"Vendor Ledger Entry", false, "purchaser_code", "", 0}},
+		"code": {{"Bank_Account", false, "our_contact_code", "", 0}, {"Bank_Account_Ledger_Entry", false, "our_contact_code", "", 0}, {"Customer Ledger Entry", false, "salesperson_code", "", 0}, {"Customer", false, "salesperson_code", "", 0}, {"Gen_Journal_Line", false, "salespers_purch_code", "", 0}, {"Item_Journal_Line", false, "salespers_purch_code", "", 0}, {"Item_Ledger_Entry", false, "salespers_purch_code", "", 0}, {"Phys_Inventory_Ledger_Entry", false, "salespers_purch_code", "", 0}, {"Purch_Cr_Memo_Hdr", false, "purchaser_code", "", 0}, {"Purch_Inv_Header", false, "purchaser_code", "", 0}, {"Purch_Rcpt_Header", false, "purchaser_code", "", 0}, {"Purchase_Header", false, "purchaser_code", "", 0}, {"Sales_Cr_Memo_Header", false, "salesperson_code", "", 0}, {"Sales_Header", false, "salesperson_code", "", 0}, {"Sales_Invoice_Header", false, "salesperson_code", "", 0}, {"Sales_Shipment_Header", false, "salesperson_code", "", 0}, {"Value_Entry", false, "salespers_purch_code", "", 0}, {"Vendor", false, "purchaser_code", "", 0}, {"Vendor Ledger Entry", false, "purchaser_code", "", 0}},
 	}
 	companies := []string{t.company}
 	for _, ref := range references[field] {
@@ -807,6 +807,7 @@ func (t *SalespersonPurchaser) refuseDeleteWhenUsed() error {
 		{Table: "Sales_Header", Column: "salesperson_code"},
 		{Table: "Sales_Invoice_Header", Column: "salesperson_code"},
 		{Table: "Sales_Shipment_Header", Column: "salesperson_code"},
+		{Table: "Value_Entry", Column: "salespers_purch_code"},
 		{Table: "Vendor", Column: "purchaser_code"},
 		{Table: "Vendor Ledger Entry", Column: "purchaser_code"},
 	})

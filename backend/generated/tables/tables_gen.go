@@ -274,6 +274,8 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/usersetup"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/usertheme"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/usertimeregister"
+	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/valueentry"
+	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/valueentrygllink"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/vendor"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/vendorbankaccount"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/vendorinvoicedisc"
@@ -561,6 +563,8 @@ var tableRegistry = map[string]tables.TableFactory{
 	"User_Time_Register":            func() tables.Table { return &UserTimeRegister{} },
 	"User_Member":                   func() tables.Table { return &UserMember{} },
 	"User_Role":                     func() tables.Table { return &UserRole{} },
+	"Value_Entry":                   func() tables.Table { return &ValueEntry{} },
+	"Value_Entry_GL_Link":           func() tables.Table { return &ValueEntryGLLink{} },
 	"Vendor":                        func() tables.Table { return &Vendor{} },
 	"Vendor_Bank_Account":           func() tables.Table { return &VendorBankAccount{} },
 	"Vendor_Invoice_Disc":           func() tables.Table { return &VendorInvoiceDisc{} },
@@ -842,6 +846,8 @@ func NewRecords() map[int]tables.Table {
 		UserTimeRegisterTableID:          &UserTimeRegister{},
 		UserMemberTableID:                &UserMember{},
 		UserRoleTableID:                  &UserRole{},
+		ValueEntryTableID:                &ValueEntry{},
+		ValueEntryGLLinkTableID:          &ValueEntryGLLink{},
 		VendorTableID:                    &Vendor{},
 		VendorBankAccountTableID:         &VendorBankAccount{},
 		VendorInvoiceDiscTableID:         &VendorInvoiceDisc{},
@@ -1394,6 +1400,10 @@ func NewRecordByID(tableID int) (tables.Table, bool) {
 		return &UserMember{}, true
 	case UserRoleTableID:
 		return &UserRole{}, true
+	case ValueEntryTableID:
+		return &ValueEntry{}, true
+	case ValueEntryGLLinkTableID:
+		return &ValueEntryGLLink{}, true
 	case VendorTableID:
 		return &Vendor{}, true
 	case VendorBankAccountTableID:
@@ -1685,6 +1695,8 @@ var tableIDs = map[string]int{
 	"User_Time_Register":            UserTimeRegisterTableID,
 	"User_Member":                   UserMemberTableID,
 	"User_Role":                     UserRoleTableID,
+	"Value_Entry":                   ValueEntryTableID,
+	"Value_Entry_GL_Link":           ValueEntryGLLinkTableID,
 	"Vendor":                        VendorTableID,
 	"Vendor_Bank_Account":           VendorBankAccountTableID,
 	"Vendor_Invoice_Disc":           VendorInvoiceDiscTableID,
@@ -1972,6 +1984,8 @@ var registryNames = map[int]string{
 	UserTimeRegisterTableID:          "User_Time_Register",
 	UserMemberTableID:                "User_Member",
 	UserRoleTableID:                  "User_Role",
+	ValueEntryTableID:                "Value_Entry",
+	ValueEntryGLLinkTableID:          "Value_Entry_GL_Link",
 	VendorTableID:                    "Vendor",
 	VendorBankAccountTableID:         "Vendor_Bank_Account",
 	VendorInvoiceDiscTableID:         "Vendor_Invoice_Disc",
@@ -17977,6 +17991,126 @@ func GetUserRolePostgresTableSchema() string {
 // record (from) — a classic Record variable: glAcc := gtables.NewGLAccount(rec)
 func NewUserRole(p0 tables.Source) *UserRole {
 	return userrole.NewUserRole(p0)
+}
+
+// Table 910 Value_Entry
+
+// ValueEntryEntry_type represents the entry_type option field
+type ValueEntryEntry_type = valueentry.ValueEntryEntry_type
+
+// ValueEntryItem_entry_type represents the item_entry_type option field
+type ValueEntryItem_entry_type = valueentry.ValueEntryItem_entry_type
+
+// ValueEntrySource_type represents the source_type option field
+type ValueEntrySource_type = valueentry.ValueEntrySource_type
+
+// ValueEntry represents Table 910: Value_Entry
+// (generated from the table definition). Its business logic — the table and field
+// triggers — is in business-logic/tables, registered with RegisterValueEntryLogic.
+type ValueEntry = valueentry.ValueEntry
+
+const ValueEntryTableID = valueentry.ValueEntryTableID
+const ValueEntryTableName = valueentry.ValueEntryTableName
+
+var ValueEntry_Entry_type = valueentry.ValueEntry_Entry_type
+var ValueEntry_Item_entry_type = valueentry.ValueEntry_Item_entry_type
+var ValueEntry_Source_type = valueentry.ValueEntry_Source_type
+var ValueEntry_FieldNo = valueentry.ValueEntry_FieldNo
+
+type ValueEntryOnInsert = valueentry.ValueEntryOnInsert
+
+type ValueEntryOnModify = valueentry.ValueEntryOnModify
+
+type ValueEntryOnDelete = valueentry.ValueEntryOnDelete
+
+type ValueEntryOnRename = valueentry.ValueEntryOnRename
+
+type ValueEntryOnBeforeInsert = valueentry.ValueEntryOnBeforeInsert
+
+type ValueEntryOnBeforeModify = valueentry.ValueEntryOnBeforeModify
+
+type ValueEntryOnBeforeDelete = valueentry.ValueEntryOnBeforeDelete
+
+type ValueEntryOnBeforeRename = valueentry.ValueEntryOnBeforeRename
+
+// RegisterValueEntryLogic adds business logic to Value_Entry: a value whose methods are
+// triggers (OnInsert, OnModify, OnDelete, OnRename, OnBefore…, OnValidate_<Field>). Every
+// registered logic of an enabled app runs, in registration order; the first error stops the
+// operation. Call it from an init function (an extension app: from its Register). It panics on a method named like a trigger that the table does not have (a
+// misspelled trigger, or a field renamed or removed in the definition), so the program
+// does not start with a trigger that would never run.
+func RegisterValueEntryLogic(p0 any) {
+	valueentry.RegisterValueEntryLogic(p0)
+}
+
+// GetValueEntryTableSchema returns the SQLite schema
+func GetValueEntryTableSchema() string {
+	return valueentry.GetValueEntryTableSchema()
+}
+
+// GetValueEntryPostgresTableSchema returns the PostgreSQL schema
+func GetValueEntryPostgresTableSchema() string {
+	return valueentry.GetValueEntryPostgresTableSchema()
+}
+
+// NewValueEntry returns a Value_Entry record in the database and company of another
+// record (from) — a classic Record variable: glAcc := gtables.NewGLAccount(rec)
+func NewValueEntry(p0 tables.Source) *ValueEntry {
+	return valueentry.NewValueEntry(p0)
+}
+
+// Table 911 Value_Entry_GL_Link
+
+// ValueEntryGLLink represents Table 911: Value_Entry_GL_Link
+// (generated from the table definition). Its business logic — the table and field
+// triggers — is in business-logic/tables, registered with RegisterValueEntryGLLinkLogic.
+type ValueEntryGLLink = valueentrygllink.ValueEntryGLLink
+
+const ValueEntryGLLinkTableID = valueentrygllink.ValueEntryGLLinkTableID
+const ValueEntryGLLinkTableName = valueentrygllink.ValueEntryGLLinkTableName
+
+var ValueEntryGLLink_FieldNo = valueentrygllink.ValueEntryGLLink_FieldNo
+
+type ValueEntryGLLinkOnInsert = valueentrygllink.ValueEntryGLLinkOnInsert
+
+type ValueEntryGLLinkOnModify = valueentrygllink.ValueEntryGLLinkOnModify
+
+type ValueEntryGLLinkOnDelete = valueentrygllink.ValueEntryGLLinkOnDelete
+
+type ValueEntryGLLinkOnRename = valueentrygllink.ValueEntryGLLinkOnRename
+
+type ValueEntryGLLinkOnBeforeInsert = valueentrygllink.ValueEntryGLLinkOnBeforeInsert
+
+type ValueEntryGLLinkOnBeforeModify = valueentrygllink.ValueEntryGLLinkOnBeforeModify
+
+type ValueEntryGLLinkOnBeforeDelete = valueentrygllink.ValueEntryGLLinkOnBeforeDelete
+
+type ValueEntryGLLinkOnBeforeRename = valueentrygllink.ValueEntryGLLinkOnBeforeRename
+
+// RegisterValueEntryGLLinkLogic adds business logic to Value_Entry_GL_Link: a value whose methods are
+// triggers (OnInsert, OnModify, OnDelete, OnRename, OnBefore…, OnValidate_<Field>). Every
+// registered logic of an enabled app runs, in registration order; the first error stops the
+// operation. Call it from an init function (an extension app: from its Register). It panics on a method named like a trigger that the table does not have (a
+// misspelled trigger, or a field renamed or removed in the definition), so the program
+// does not start with a trigger that would never run.
+func RegisterValueEntryGLLinkLogic(p0 any) {
+	valueentrygllink.RegisterValueEntryGLLinkLogic(p0)
+}
+
+// GetValueEntryGLLinkTableSchema returns the SQLite schema
+func GetValueEntryGLLinkTableSchema() string {
+	return valueentrygllink.GetValueEntryGLLinkTableSchema()
+}
+
+// GetValueEntryGLLinkPostgresTableSchema returns the PostgreSQL schema
+func GetValueEntryGLLinkPostgresTableSchema() string {
+	return valueentrygllink.GetValueEntryGLLinkPostgresTableSchema()
+}
+
+// NewValueEntryGLLink returns a Value_Entry_GL_Link record in the database and company of another
+// record (from) — a classic Record variable: glAcc := gtables.NewGLAccount(rec)
+func NewValueEntryGLLink(p0 tables.Source) *ValueEntryGLLink {
+	return valueentrygllink.NewValueEntryGLLink(p0)
 }
 
 // Table 23 Vendor

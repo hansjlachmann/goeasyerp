@@ -13,13 +13,16 @@ import (
 )
 
 // testPeriod: the work date's fiscal year up to the work date, as the account schedules show
-// by default; on the first day of a fiscal year, which has no entries yet, the fiscal year
-// before it up to its last day
+// by default; in the first days of a fiscal year, until it has sales, the fiscal year before it
+// up to its last day
 func testPeriod(src ftables.Source) string {
 	endDate := system.WorkDate()
 	startDate := accsched.FindFiscalYear(src, endDate)
-	if !startDate.Before(endDate) {
-		endDate = endDate.AddDays(-1)
+	sales := gtables.NewGLEntry(src)
+	sales.SetFilter("gl_account_no", "3100..3199")
+	sales.SetRange("posting_date", startDate, endDate)
+	if sales.IsEmpty() {
+		endDate = startDate.AddDays(-1)
 		startDate = accsched.FindFiscalYear(src, endDate)
 	}
 	return startDate.String() + ".." + endDate.String()

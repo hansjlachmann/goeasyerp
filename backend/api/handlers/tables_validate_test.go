@@ -343,7 +343,7 @@ func TestRenameToExistingKey(t *testing.T) {
 		CreateTableWithDBType(database.Executor, string, database.DBType) error
 	}{&gtables.CommentLine{}, &gtables.ShipToAddress{}, &gtables.CustomerBankAccount{}, &gtables.VendorLedgerEntry{},
 		&gtables.BankAccountLedgerEntry{}, &gtables.CheckLedgerEntry{}, &gtables.FALedgerEntry{}, &gtables.MaintenanceLedgerEntry{},
-		&gtables.GenJournalTemplate{}, &gtables.GenJournalBatch{}, &gtables.GenJournalLine{}, &gtables.ItemJournalLine{}, &gtables.ItemLedgerEntry{},
+		&gtables.GenJournalTemplate{}, &gtables.GenJournalBatch{}, &gtables.GenJournalLine{}, &gtables.ItemJournalLine{}, &gtables.ItemLedgerEntry{}, &gtables.ValueEntry{},
 		&gtables.SalesHeader{}, &gtables.SalesLine{}, &gtables.SalesShipmentHeader{}, &gtables.SalesShipmentLine{}, &gtables.SalesInvoiceHeader{},
 		&gtables.SalesInvoiceLine{}, &gtables.SalesCrMemoHeader{}, &gtables.SalesCrMemoLine{}, &gtables.ReminderHeader{}, &gtables.ReminderLine{},
 		&gtables.IssuedReminderHeader{}, &gtables.FinanceChargeMemoHeader{}, &gtables.FinanceChargeMemoLine{}, &gtables.IssuedFinChargeMemoHeader{}, &gtables.ReminderFinChargeEntry{}, &gtables.Project{},

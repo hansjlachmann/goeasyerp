@@ -576,6 +576,10 @@ pages:
     caption: "Item Ledger Entries"
   item_application_entries:
     caption: "Item Application Entries"
+  value_entries:
+    caption: "Value Entries"
+  value_entry_gl_links:
+    caption: "Value Entry G/L Links"
 
   # Item transfer and phys. inventory journals
   item_transfer_journal:

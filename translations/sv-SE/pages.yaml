@@ -576,6 +576,10 @@ pages:
     caption: "Artikeltransaktioner"
   item_application_entries:
     caption: "Artikelutjämningstransaktioner"
+  value_entries:
+    caption: "Värdetransaktioner"
+  value_entry_gl_links:
+    caption: "Värdetransaktioners redovisningslänkar"
 
   # Item transfer and phys. inventory journals
   item_transfer_journal:

@@ -213,6 +213,8 @@ common:
     phys_inventory_ledger_entries: "Opptellingsposter"
     item_ledger: "Vareposter"
     application_entries: "Utligningsposter"
+    value_entries: "Verdiposter"
+    general_ledger_entries: "Finansposter"
     item: "Vare"
     prices: "Priser"
     quantity_discounts: "Antallsrabatter"
