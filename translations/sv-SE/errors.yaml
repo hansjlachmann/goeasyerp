@@ -404,6 +404,8 @@ errors:
   ERR_BOM_NO_SPACE_TO_EXPLODE: "Det finns inte tillräckligt med utrymme för att expandera strukturen."
   ERR_BOM_TOO_MANY_LEVELS: "Strukturen har fler än %1 nivåer."
   ERR_ITEM_NOT_ON_INVENTORY: "Artikeln %1 finns inte i lager."
+  ERR_RETURN_ENTRY_NOT_SALE: "Transaktion %1 är inte en försäljning av artikel %2 som kan returneras."
+  ERR_RETURN_QTY_TOO_HIGH: "Endast %1 av transaktion %2 kan fortfarande returneras."
   ERR_ITEM_MUST_BE_RESERVED: "När fältet %1 för artikeln %2 innehåller %3 måste artikeln reserveras."
   ERR_FIELD_TOO_LOW: "%1 är för lågt."
   ERR_JNL_CLOSING_DATE: "%1 kan inte vara ett bokslutsdatum."

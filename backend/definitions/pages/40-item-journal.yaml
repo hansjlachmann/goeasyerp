@@ -83,6 +83,9 @@ page:
           width: 120
         - source: applies_to_entry
           width: 110
+        - source: applies_from_entry_no
+          width: 120
+          visible: false
         - source: external_document_no
           width: 130
           visible: false

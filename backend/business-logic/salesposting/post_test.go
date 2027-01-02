@@ -323,6 +323,54 @@ func TestPostInvoiceAndCreditMemo(t *testing.T) {
 	}
 }
 
+// A credit memo line that names the sale it returns takes back what the sale cost, and not more than
+// was sold; a line without it costs the item's unit cost
+func TestPostCreditMemoAppliesFrom(t *testing.T) {
+	src := demoCompany(t)
+	invoice := newDocument(t, src, gtables.SalesHeader_Document_type.Invoice, "C00020")
+	addLine(t, invoice, 10000, gtables.SalesLine_Type.Item, "1000", "2")
+	postedInvoice := post(t, invoice, false, false).InvoiceNo
+	sale := gtables.NewItemLedgerEntry(src)
+	sale.SetRange("document_no", postedInvoice)
+	if !sale.FindFirst() {
+		t.Fatal("no sale")
+	}
+	sale.Adjusted_cost_qty, sale.Adjusted_cost_invoiced_qty = dec("-246.90"), dec("-246.90")
+	must(t, sale.ModifyOrError(false))
+
+	memo := newDocument(t, src, gtables.SalesHeader_Document_type.CreditMemo, "C00020")
+	addLine(t, memo, 10000, gtables.SalesLine_Type.Item, "1000", "3")
+	line := getLine(t, memo, 10000)
+	err := line.Validate("applies_from_entry_no", sale.Entry_no)
+	if err == nil || !strings.Contains(err.Error(), "Only 2 of entry") {
+		t.Errorf("3 returned of 2 sold: %v", err)
+	}
+	line = getLine(t, memo, 10000)
+	must(t, line.Validate("quantity", dec("2")))
+	must(t, line.Validate("applies_from_entry_no", sale.Entry_no))
+	wantDec(t, "the line's unit cost", line.Unit_cost_lcy, dec("123.45"))
+	must(t, line.ModifyOrError(true))
+	memoNo := post(t, memo, false, false).CrMemoNo
+	returned := gtables.NewItemLedgerEntry(src)
+	returned.SetRange("document_no", memoNo)
+	if !returned.FindFirst() || returned.Applies_from_entry_no != sale.Entry_no {
+		t.Fatalf("return applies from %d, want %d", returned.Applies_from_entry_no, sale.Entry_no)
+	}
+	wantDec(t, "cost taken back", returned.Adjusted_cost_invoiced_qty, dec("246.90"))
+
+	// nothing is left of the sale; another item's entry is refused
+	memo = newDocument(t, src, gtables.SalesHeader_Document_type.CreditMemo, "C00020")
+	addLine(t, memo, 10000, gtables.SalesLine_Type.Item, "1000", "1")
+	err = getLine(t, memo, 10000).Validate("applies_from_entry_no", sale.Entry_no)
+	if err == nil || !strings.Contains(err.Error(), "Only 0 of entry") {
+		t.Errorf("returned twice: %v", err)
+	}
+	err = getLine(t, memo, 10000).Validate("applies_from_entry_no", returned.Entry_no)
+	if err == nil || !strings.Contains(err.Error(), "does not exist") {
+		t.Errorf("a return as the sale: %v", err)
+	}
+}
+
 // Invoice rounding: the total is rounded to the precision, the difference goes to the
 // customer posting group's rounding account and is a line of the posted invoice
 func TestPostInvoiceRounding(t *testing.T) {

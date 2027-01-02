@@ -404,6 +404,8 @@ errors:
   ERR_BOM_NO_SPACE_TO_EXPLODE: "Det er ikke nok plass til å utvide stykklisten."
   ERR_BOM_TOO_MANY_LEVELS: "Det er mer enn %1 nivåer i stykklisten."
   ERR_ITEM_NOT_ON_INVENTORY: "Vare %1 finnes ikke på lager."
+  ERR_RETURN_ENTRY_NOT_SALE: "Post %1 er ikke et salg av vare %2 som kan returneres."
+  ERR_RETURN_QTY_TOO_HIGH: "Bare %1 av post %2 kan fortsatt returneres."
   ERR_ITEM_MUST_BE_RESERVED: "Når feltet %1 for vare %2 inneholder %3, må varen reserveres."
   ERR_FIELD_TOO_LOW: "%1 er for lav."
   ERR_JNL_CLOSING_DATE: "%1 kan ikke være en avslutningsdato."

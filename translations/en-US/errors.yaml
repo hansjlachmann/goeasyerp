@@ -404,6 +404,8 @@ errors:
   ERR_BOM_NO_SPACE_TO_EXPLODE: "There is not enough space to explode the BOM."
   ERR_BOM_TOO_MANY_LEVELS: "There are more than %1 levels in the BOM."
   ERR_ITEM_NOT_ON_INVENTORY: "Item %1 is not on inventory."
+  ERR_RETURN_ENTRY_NOT_SALE: "Entry %1 is not a sale of item %2 that can be returned."
+  ERR_RETURN_QTY_TOO_HIGH: "Only %1 of entry %2 can still be returned."
   ERR_ITEM_MUST_BE_RESERVED: "When the %1 field for the item %2 contains %3, the item must be reserved."
   ERR_FIELD_TOO_LOW: "%1 is too low."
   ERR_JNL_CLOSING_DATE: "%1 cannot be a closing date."

@@ -75,6 +75,7 @@
 //	OnValidate_Attached_to_line_no(rec *gtables.SalesCrMemoLine) error
 //	OnValidate_Blanket_order_no(rec *gtables.SalesCrMemoLine) error
 //	OnValidate_Blanket_order_line_no(rec *gtables.SalesCrMemoLine) error
+//	OnValidate_Applies_from_entry_no(rec *gtables.SalesCrMemoLine) error
 package salescrmemoline
 
 import (
@@ -199,6 +200,7 @@ type SalesCrMemoLine struct {
 	Attached_to_line_no     int                                 `db:"attached_to_line_no"`
 	Blanket_order_no        types.Code                          `db:"blanket_order_no"`
 	Blanket_order_line_no   int                                 `db:"blanket_order_line_no"`
+	Applies_from_entry_no   int                                 `db:"applies_from_entry_no"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -334,6 +336,7 @@ var SalesCrMemoLine_FieldNo = struct {
 	Attached_to_line_no     int
 	Blanket_order_no        int
 	Blanket_order_line_no   int
+	Applies_from_entry_no   int
 }{
 	Sell_to_customer_no:     2,
 	Document_no:             3,
@@ -398,6 +401,7 @@ var SalesCrMemoLine_FieldNo = struct {
 	Attached_to_line_no:     80,
 	Blanket_order_no:        97,
 	Blanket_order_line_no:   98,
+	Applies_from_entry_no:   901,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -874,6 +878,7 @@ func GetSalesCrMemoLineTableSchema() string {
 		attached_to_line_no INTEGER,
 		blanket_order_no TEXT(20),
 		blanket_order_line_no INTEGER,
+		applies_from_entry_no INTEGER,
 		PRIMARY KEY (document_no, line_no)
 	`
 }
@@ -944,6 +949,7 @@ func GetSalesCrMemoLinePostgresTableSchema() string {
 		attached_to_line_no INTEGER,
 		blanket_order_no VARCHAR(20),
 		blanket_order_line_no INTEGER,
+		applies_from_entry_no INTEGER,
 		PRIMARY KEY (document_no, line_no)
 	`
 }
@@ -1983,6 +1989,7 @@ func (t *SalesCrMemoLine) Init() {
 	t.Attached_to_line_no = *new(int)
 	t.Blanket_order_no = *new(types.Code)
 	t.Blanket_order_line_no = *new(int)
+	t.Applies_from_entry_no = *new(int)
 	t.applyDefaults()
 }
 
@@ -2171,6 +2178,8 @@ func (t *SalesCrMemoLine) fieldRef(i int) any {
 		return &t.Blanket_order_no
 	case 62:
 		return &t.Blanket_order_line_no
+	case 63:
+		return &t.Applies_from_entry_no
 	}
 	return nil
 }
@@ -3125,6 +3134,20 @@ var salesCrMemoLineFields = &tables.TableFields{
 			},
 			Kind:    tables.KindInt,
 			Trigger: "OnValidate_Blanket_order_line_no",
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         901,
+				Name:       "applies_from_entry_no",
+				Type:       tables.FieldTypeInteger,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindInt,
+			Trigger: "OnValidate_Applies_from_entry_no",
 		},
 	},
 }

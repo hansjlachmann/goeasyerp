@@ -617,6 +617,12 @@ table:
           - source: description
             width: 250
 
+    # a return: the item ledger entry of the sale whose cost it takes back
+    - name: applies_from_entry_no
+      no: 901
+      type: int
+      db_name: applies_from_entry_no
+
   keys:
     - name: Primary
       fields: [entry_no]
@@ -637,6 +643,8 @@ table:
       fields: [closed_by_entry_no]
     - name: document
       fields: [document_no, posting_date]
+    - name: applies_from         # the returns of a sale
+      fields: [applies_from_entry_no]
     - name: lot_serial
       fields: [item_no, lot_no, serial_no]
     - name: cost_adjust

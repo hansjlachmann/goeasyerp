@@ -679,6 +679,7 @@ func (p *SalesPost) postItemJnlLine(salesLine *gtables.SalesLine, qtyToShip, qty
 	itemJnlLine.Drop_shipment = salesLine.Drop_shipment
 	if !qtyToShip.IsZero() {
 		itemJnlLine.Applies_to_entry = p.applToItemEntry
+		itemJnlLine.Applies_from_entry_no = salesLine.Applies_from_entry_no // a credit memo's return
 	}
 
 	// the line's reservations go with the quantity shipped to the item journal line (codeunit 22

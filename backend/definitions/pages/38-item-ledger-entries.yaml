@@ -76,6 +76,9 @@ page:
         - source: applies_to_entry
           width: 100
           visible: false
+        - source: applies_from_entry_no
+          width: 120
+          visible: false
         - source: open
           width: 70
         - source: positive

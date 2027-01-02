@@ -50,6 +50,13 @@ func TestCopySalesDocument(t *testing.T) {
 		if !memoLine.Quantity_invoiced.IsZero() || !memoLine.Qty_to_invoice.Equal(memoLine.Quantity) {
 			t.Errorf("credit memo line %d: invoiced %s, to invoice %s of %s", memoLine.Line_no, memoLine.Quantity_invoiced, memoLine.Qty_to_invoice, memoLine.Quantity)
 		}
+		// it takes back the cost of the sale
+		if memoLine.Type == gtables.SalesLine_Type.Item {
+			sale := gtables.NewItemLedgerEntry(src)
+			if !sale.Get(memoLine.Applies_from_entry_no) || sale.Item_no != memoLine.No || !sale.Quantity.IsNegative() {
+				t.Errorf("credit memo line %d applies from entry %d", memoLine.Line_no, memoLine.Applies_from_entry_no)
+			}
+		}
 	}
 
 	// an open order recalculated onto a new invoice of its customer

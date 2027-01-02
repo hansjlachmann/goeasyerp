@@ -1006,6 +1006,30 @@ table:
       type: bool
       db_name: drop_shipment
 
+    # a return: the item ledger entry of the sale whose cost it takes back
+    - name: applies_from_entry_no
+      no: 901
+      type: int
+      db_name: applies_from_entry_no
+      table_relation:
+        table: Item_Ledger_Entry
+        field: entry_no
+        filters:
+          item_no: {field: "no"}
+          entry_type: {const: 1}
+          positive: {const: false}
+        lookup_columns:
+          - source: entry_no
+            width: 90
+          - source: posting_date
+            width: 100
+          - source: document_no
+            width: 110
+          - source: quantity
+            width: 90
+          - source: source_no
+            width: 110
+
   keys:
     - name: Primary
       fields: [document_type, document_no, line_no]
