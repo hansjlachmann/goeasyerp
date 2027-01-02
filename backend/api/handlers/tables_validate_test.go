@@ -157,7 +157,7 @@ func TestValidateChangedFieldsKeepsTriggerFilledSibling(t *testing.T) {
 	table.FromMap(map[string]interface{}{"no": "C1", "name": "Old"})
 
 	data := map[string]interface{}{"no": "C2", "name": "Old", "city": "Oslo"}
-	if err := validateChangedFields(table, "Test_AutoFill", data); err != nil {
+	if err := validateChangedFields(table, "Test_AutoFill", data, false); err != nil {
 		t.Fatalf("validateChangedFields: %v", err)
 	}
 
@@ -174,8 +174,45 @@ func TestValidateChangedFieldsReportsUnknownField(t *testing.T) {
 	table := &autoFillCustomer{}
 	table.InitWithDBType(nil, "TEST", database.DBTypeSQLite)
 
-	if err := validateChangedFields(table, "Test_AutoFill", map[string]interface{}{"bogus": "x"}); err == nil {
+	if err := validateChangedFields(table, "Test_AutoFill", map[string]interface{}{"bogus": "x"}, false); err == nil {
 		t.Error("validateChangedFields with unknown field = nil, want error")
+	}
+}
+
+// On insert the key fields come first, so the triggers of the other fields can read the record's
+// key; a key field that another key field's relation depends on comes before that field. On
+// modify the condition fields of the relations come first.
+func TestValidationOrder(t *testing.T) {
+	for _, tc := range []struct {
+		table          string
+		fields         []string
+		insert, modify string
+	}{
+		// No. depends on Type, which is not in the key
+		{"Reminder_Line", []string{"bogus", "description", "no", "type", "line_no", "reminder_no"},
+			"reminder_no,line_no,type,description,no,bogus", "type,reminder_no,line_no,description,no,bogus"},
+		// Code depends on Type, both in the key
+		{"Resource_Price", []string{"unit_price", "code", "type", "project_no"},
+			"project_no,type,code,unit_price", "type,project_no,code,unit_price"},
+		// a key field that is not in the payload is left out
+		{"Reminder_Line", []string{"type", "line_no"}, "line_no,type", "type,line_no"},
+	} {
+		factory, ok := gtables.GetTableFactory(tc.table)
+		if !ok {
+			t.Fatalf("no table %s", tc.table)
+		}
+		table := factory()
+		table.InitWithDBType(nil, "TEST", database.DBTypeSQLite)
+		data := map[string]interface{}{}
+		for _, field := range tc.fields {
+			data[field] = "x"
+		}
+		if got := strings.Join(validationOrder(table, tc.table, data, true), ","); got != tc.insert {
+			t.Errorf("%s insert: %s, want %s", tc.table, got, tc.insert)
+		}
+		if got := strings.Join(validationOrder(table, tc.table, data, false), ","); got != tc.modify {
+			t.Errorf("%s modify: %s, want %s", tc.table, got, tc.modify)
+		}
 	}
 }
 

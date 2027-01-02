@@ -4551,6 +4551,7 @@ tables:
       posting_date_filter: "Posting Date Filter"
       no_filter: "No. Filter"
       preview_id: "Preview ID"
+      attachment_filter: "Attachment Filter"
   res_capacity_entry:
     caption: "Res. Capacity Entry"
     fields:
@@ -7315,6 +7316,7 @@ tables:
         ai_agent_limit: "AI Agent Limit"
         data_exported: "Data Exported"
         demo_user_created: "Demo User Created"
+        posted_attachment_deleted: "Posted Attachment Deleted"
   api_endpoint:
     caption: "API Endpoint"
     fields:
@@ -7365,6 +7367,17 @@ tables:
       description: "Description"
       attached_by: "Attached By"
       attached_at: "Attached At"
+  posted_document:
+    caption: "Posted Document"
+    fields:
+      document_no: "Document No."
+      posting_date: "Posting Date"
+      description: "Description"
+      source_code: "Source Code"
+      created_by: "Created By"
+      created_at: "Created At"
+      no_of_attachments: "No. of Attachments"
+      record_id: "Record ID"
   ai_provider:
     caption: "AI Provider"
     fields:

@@ -4,6 +4,7 @@ table:
   description: "Finance charge memos (table 302): the interest and fee charged to a customer for late payment, issued into an issued finance charge memo"
   lookup_page_id: 448
   data_caption_fields: [no, name]
+  auto_key: true   # OnInsert gives a finance charge memo without No. the next number of Fin. Chrg. Memo Nos.
   fields:
     - name: no
       no: 1

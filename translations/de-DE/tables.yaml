@@ -4551,6 +4551,7 @@ tables:
       posting_date_filter: "Buchungsdatumsfilter"
       no_filter: "Nr.-Filter"
       preview_id: "Vorschau-ID"
+      attachment_filter: "Anhangsfilter"
   res_capacity_entry:
     caption: "Ressourcenkapazitätsposten"
     fields:
@@ -7315,6 +7316,7 @@ tables:
         ai_agent_limit: "KI-Agent-Limit"
         data_exported: "Daten exportiert"
         demo_user_created: "Demobenutzer erstellt"
+        posted_attachment_deleted: "Anhang eines gebuchten Belegs gelöscht"
   api_endpoint:
     caption: "API-Endpunkt"
     fields:
@@ -7365,6 +7367,17 @@ tables:
       description: "Beschreibung"
       attached_by: "Angehängt von"
       attached_at: "Angehängt am"
+  posted_document:
+    caption: "Gebuchter Beleg"
+    fields:
+      document_no: "Belegnr."
+      posting_date: "Buchungsdatum"
+      description: "Beschreibung"
+      source_code: "Herkunftscode"
+      created_by: "Erstellt von"
+      created_at: "Erstellt am"
+      no_of_attachments: "Anzahl Anhänge"
+      record_id: "Datensatz-ID"
   ai_provider:
     caption: "KI-Anbieter"
     fields:

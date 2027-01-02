@@ -4,6 +4,7 @@ table:
   description: "Reminders (table 295): the overdue entries of a customer with interest and additional fee, issued into an issued reminder"
   lookup_page_id: 436
   data_caption_fields: [no, name]
+  auto_key: true   # OnInsert gives a reminder without No. the next number of Reminder Nos.
   fields:
     - name: no
       no: 1

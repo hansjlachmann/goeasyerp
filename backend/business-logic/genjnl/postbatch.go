@@ -36,6 +36,7 @@ type GenJnlPostBatch struct {
 
 	noSeriesMgt        *noseries.Manager
 	postingNoSeriesMgt map[types.Code]*noseries.Manager
+	postedLines        []postedLine // the lines posted (moveAttachments)
 
 	lastDate               types.Date
 	currentBalanceReverse  types.Decimal
@@ -143,6 +144,7 @@ func (b *GenJnlPostBatch) Run(rec *gtables.GenJournalLine) (PostBatchResult, err
 	lineCount = 0
 	b.lastDocNo = ""
 	b.lastPostedDocNo = ""
+	b.postedLines = nil
 	var genJnlLine4 []*gtables.GenJournalLine // the reversing lines (a temporary table)
 	for found := genJnlLine.FindSet(); found; found = genJnlLine.Next() {
 		genJnlLine3 := gtables.NewGenJournalLine(b.src)
@@ -152,6 +154,10 @@ func (b *GenJnlPostBatch) Run(rec *gtables.GenJournalLine) (PostBatchResult, err
 		b.window.Update(6, system.Round(types.NewDecimalFromInt(int64(lineCount*10000/noOfRecords)), 1))
 		b.makeRecurringText(genJnlLine3)
 		err = b.checkDocumentNo(genJnlLine3)
+		if err != nil {
+			return result, err
+		}
+		err = b.notePostedLine(genJnlLine, genJnlLine3)
 		if err != nil {
 			return result, err
 		}
@@ -213,12 +219,16 @@ func (b *GenJnlPostBatch) Run(rec *gtables.GenJournalLine) (PostBatchResult, err
 			return result, err
 		}
 	}
-	// Delete the posted lines; a numbered batch that is now empty moves to the next name
+	// Move the lines' attachments to their posted documents and delete the posted lines; a numbered batch that is now empty moves to the next name
 	if result.RegisterNo != 0 && !b.genJnlTemplate.Recurring {
 		genJnlLine2 := gtables.NewGenJournalLine(b.src)
 		genJnlLine2.CopyFilters(genJnlLine)
 		genJnlLine2.SetFilter("account_no", "<>''")
 		_ = genJnlLine2.FindLast() // the last line: a new line below it takes its values
+		err = b.moveAttachments()
+		if err != nil {
+			return result, err
+		}
 		genJnlLine.DeleteAll()
 		genJnlLine3 := gtables.NewGenJournalLine(b.src)
 		genJnlLine3.SetRange("journal_template_name", rec.Journal_template_name)

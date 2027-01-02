@@ -77,8 +77,13 @@ func (documentAttachmentLogic) OnModify(rec *gtables.DocumentAttachment) error {
 	return nil
 }
 
-// OnDelete runs before a record is deleted
+// OnDelete: only SUPER deletes an attachment of a posted document (the endpoint notes it as a
+// security event)
 func (documentAttachmentLogic) OnDelete(rec *gtables.DocumentAttachment) error {
+	id, err := recordid.Parse(string(rec.Record_id))
+	if err == nil && IsPostedAttachmentOwner(id.TableID()) && !fcodeunits.IsSuper() {
+		return apperrors.AttachmentPosted(rec.File_name.String(), id.Display(fcodeunits.CurrentLanguage()))
+	}
 	return nil
 }
 

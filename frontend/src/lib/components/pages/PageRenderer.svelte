@@ -9,6 +9,7 @@
 	import { api } from '#lib/services/api.js';
 	import { currentUser } from '#lib/stores/user.js';
 	import { toast } from '#lib/stores/toast.js';
+	import { attachToPostedDocument, pickFiles, postedDocumentRefusal } from '#lib/utils/postedAttachments.js';
 	import { confirm } from '#lib/stores/confirm.js';
 	import { breadcrumb } from '#lib/stores/breadcrumb.js';
 	import { cardTitle, formatDate, isDateType } from '#lib/utils/fieldHelpers.js';
@@ -266,15 +267,8 @@
 	// An action with apply_header_fields (Navigate's Find): every header field as typed becomes
 	// the page's parameter; unchanged values search again
 	function applyHeaderFields() {
-		if (!page) return;
-		const params = { ...pageParams };
-		for (const header of page.page.header_fields ?? []) {
-			const input = document.querySelector<HTMLInputElement>(`[data-header-param="${header.param}"]`);
-			if (!input) continue;
-			const next = headerParam(header, input.value);
-			if (next === null) return;
-			params[header.param] = next;
-		}
+		const params = typedHeaderParams();
+		if (!page || !params) return;
 		const changed = Object.keys(params).some((name) => (params[name] ?? '') !== (pageParams[name] ?? ''));
 		if (changed && !embedded && !subpage) {
 			pageNav.move(pageUrlWith(params), { replaceState: true });
@@ -282,6 +276,54 @@
 			void loadListData(0);
 		}
 	}
+
+	// The page's parameters with every header field as typed (null: one cannot be read — the user
+	// is told)
+	function typedHeaderParams(): Record<string, string> | null {
+		if (!page) return null;
+		const params = { ...pageParams };
+		for (const header of page.page.header_fields ?? []) {
+			const input = document.querySelector<HTMLInputElement>(`[data-header-param="${header.param}"]`);
+			if (!input) continue;
+			const next = headerParam(header, input.value);
+			if (next === null) return null;
+			params[header.param] = next;
+		}
+		return params;
+	}
+
+	// An action with add_attachments (Navigate's Add Attachment): the server says whether the
+	// header fields name one posted document, then the user picks the files for it
+	async function addAttachments() {
+		const params = typedHeaderParams();
+		if (!params) return;
+		const postedDoc = { documentNo: params.document_no ?? '', postingDate: params.posting_date ?? '' };
+		const refusal = await postedDocumentRefusal(postedDoc);
+		if (refusal !== null) {
+			toast.error(refusal);
+			return;
+		}
+		const files = await pickFiles();
+		if (files.length === 0) return;
+		await attachToPostedDocument(postedDoc, files, toast.error);
+		if (onScreen) applyHeaderFields();
+		else window.dispatchEvent(new Event(FILES_ATTACHED));
+	}
+
+	// Leaving a header field opens the page again with its value, in a new PageRenderer: then the
+	// files were asked for by the one before, which tells this one to read its lines again
+	const FILES_ATTACHED = 'goeasyerp:files-attached';
+	let onScreen = true;
+	$effect(() => {
+		const reload = () => {
+			if (page?.page.actions?.some((a) => a.add_attachments)) void loadListData(0);
+		};
+		window.addEventListener(FILES_ATTACHED, reload);
+		return () => {
+			onScreen = false;
+			window.removeEventListener(FILES_ATTACHED, reload);
+		};
+	});
 
 	// A header field's value as the user reads it (a date filter's dates in the user's format)
 	function headerValue(header: HeaderField): string {
@@ -826,6 +868,10 @@
 		if (!page) return;
 		if (page.page.actions?.find((a) => a.name === actionName)?.apply_header_fields) {
 			applyHeaderFields();
+			return;
+		}
+		if (page.page.actions?.find((a) => a.name === actionName)?.add_attachments) {
+			await addAttachments();
 			return;
 		}
 

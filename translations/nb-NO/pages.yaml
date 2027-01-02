@@ -1389,6 +1389,10 @@ pages:
     caption: "Sendte e-poster"
   sent_e_mail:
     caption: "Sendt e-post"
+  posted_documents:
+    caption: "Bokførte bilag"
+    fields:
+      attachment_filter: "Vedleggsfilter"
   api_endpoints:
     caption: "API-endepunkter"
   api_tokens:

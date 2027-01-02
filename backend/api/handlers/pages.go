@@ -610,8 +610,8 @@ func runObjectAllowed(sess *session.Session, runObject string) bool {
 }
 
 // markDeniedActions marks the page actions (and menu items) the user may not run as denied and
-// disabled: run_object by runObjectAllowed, run_page by pageAllowed, New and Delete by the
-// source table's Insert and Delete permission. A menu button whose items are all denied is
+// disabled: run_object by runObjectAllowed, run_page by pageAllowed, add_attachments by what the
+// attachment endpoint asks for, New and Delete by the source table's Insert and Delete permission. A menu button whose items are all denied is
 // denied too.
 func markDeniedActions(sess *session.Session, actions []pages.Action, sourceTable string) {
 	if sess == nil {
@@ -633,6 +633,9 @@ func markDeniedActions(sess *session.Session, actions []pages.Action, sourceTabl
 			a.Denied = !runObjectAllowed(sess, a.RunObject)
 		case a.RunPage > 0:
 			a.Denied = !pageAllowed(sess, a.RunPage)
+		case a.AddAttachments:
+			a.Denied = !sess.HasPermission(gtables.DocumentAttachmentTableName, session.PermInsert) ||
+				!sess.HasPermission(gtables.PostedDocumentTableName, session.PermModify)
 		case a.Name == "New" && sourceTable != "":
 			a.Denied = !sess.HasPermission(sourceTable, session.PermInsert)
 		case a.Name == "Delete" && sourceTable != "":

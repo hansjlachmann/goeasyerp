@@ -1153,7 +1153,7 @@ func (h *TablesHandler) ModifyRecord(c *fiber.Ctx) error {
 	}()
 
 	// Validate and set each changed field (runs OnValidate triggers for table relations, etc.)
-	if err := validateChangedFields(table, tableName, data); err != nil {
+	if err := validateChangedFields(table, tableName, data, false); err != nil {
 		return c.Status(refusalStatus(err)).JSON(apitypes.NewErrorResponse(errorMessage(err, language)))
 	}
 
@@ -1330,7 +1330,7 @@ func (h *TablesHandler) insertOne(exec database.Executor, tableName, company, la
 	}
 
 	// Validate and set each changed field (runs OnValidate triggers for table relations, etc.)
-	if err := validateChangedFields(table, tableName, data); err != nil {
+	if err := validateChangedFields(table, tableName, data, true); err != nil {
 		return nil, refusalStatus(err), errorMessage(err, language)
 	}
 
@@ -1607,7 +1607,7 @@ func (h *TablesHandler) replaceOne(table ftables.Table, tableName, language stri
 	if err := rejectSensitiveFields(table, data); err != nil {
 		return nil, 400, err.Error()
 	}
-	if err := validateChangedFields(table, tableName, data); err != nil {
+	if err := validateChangedFields(table, tableName, data, false); err != nil {
 		return nil, refusalStatus(err), errorMessage(err, language)
 	}
 	if tableName == "User" {
@@ -1785,12 +1785,13 @@ func rejectSensitiveFields(table ftables.Table, data map[string]interface{}) err
 }
 
 // validateChangedFields runs ValidateField (VALIDATE) for each field in data whose
-// value differs from the table's current value, in table field order. Unchanged fields are
+// value differs from the table's current value, in the order of validationOrder (insert: the
+// record is a new one, whose key comes first). Unchanged fields are
 // skipped so a stale payload value cannot overwrite a sibling that another field's
 // OnValidate trigger filled in, and so are values an earlier field's trigger already set (a
 // new line's unit cost from its No.): only the user's changes are validated, as on a page.
 // Unknown fields are still validated so they are reported.
-func validateChangedFields(table ftables.Table, tableName string, data map[string]interface{}) error {
+func validateChangedFields(table ftables.Table, tableName string, data map[string]interface{}, insert bool) error {
 	current := table.ToMap()
 
 	skip := make(map[string]bool)
@@ -1806,34 +1807,7 @@ func validateChangedFields(table ftables.Table, tableName string, data map[strin
 		skip["password"] = true // virtual field, handled separately by the caller
 	}
 
-	// The type field of a conditional relation goes first (Bal. Account Type before Bal.
-	// Account No.): Validate checks a relation against the table of the record's type
-	ordered := make([]string, 0, len(data))
-	seen := make(map[string]bool, len(data))
-	for _, rel := range table.GetTableRelationFields() {
-		for _, cond := range rel.Conditions {
-			if _, ok := data[cond.Field]; ok && !seen[cond.Field] {
-				ordered = append(ordered, cond.Field)
-				seen[cond.Field] = true
-			}
-		}
-	}
-	for _, f := range table.GetFields() {
-		if _, ok := data[f.Name]; ok && !seen[f.Name] {
-			ordered = append(ordered, f.Name)
-			seen[f.Name] = true
-		}
-	}
-	extra := make([]string, 0)
-	for name := range data {
-		if !seen[name] {
-			extra = append(extra, name)
-		}
-	}
-	sort.Strings(extra)
-	ordered = append(ordered, extra...)
-
-	for _, fieldName := range ordered {
+	for _, fieldName := range validationOrder(table, tableName, data, insert) {
 		value := data[fieldName]
 		// Skip nil values - frontend may send null for unchanged fields
 		if value == nil || skip[fieldName] {
@@ -1852,6 +1826,53 @@ func validateChangedFields(table ftables.Table, tableName string, data map[strin
 		}
 	}
 	return nil
+}
+
+// validationOrder: the order the fields in data are validated in — the condition fields of
+// conditional relations, then the table's field order, then unknown fields by name. On insert
+// the key fields come before them all: the triggers of the other fields may read the record's
+// key, as on a page, where a new line has its key before the user's fields are validated. On
+// modify the record has its key already.
+func validationOrder(table ftables.Table, tableName string, data map[string]interface{}, insert bool) []string {
+	ordered := make([]string, 0, len(data))
+	seen := make(map[string]bool, len(data))
+	add := func(field string) {
+		if _, ok := data[field]; ok && !seen[field] {
+			ordered = append(ordered, field)
+			seen[field] = true
+		}
+	}
+	relations := table.GetTableRelationFields()
+	if insert {
+		keyFields := pages.GetTableMetadata().GetPrimaryKeyFields(tableName)
+		for _, keyField := range keyFields {
+			// a key field this one's relation depends on goes before it
+			for _, cond := range relations[keyField].Conditions {
+				if slices.Contains(keyFields, cond.Field) {
+					add(cond.Field)
+				}
+			}
+			add(keyField)
+		}
+	}
+	// The type field of a conditional relation goes first (Bal. Account Type before Bal.
+	// Account No.): Validate checks a relation against the table of the record's type
+	for _, rel := range relations {
+		for _, cond := range rel.Conditions {
+			add(cond.Field)
+		}
+	}
+	for _, f := range table.GetFields() {
+		add(f.Name)
+	}
+	extra := make([]string, 0)
+	for name := range data {
+		if !seen[name] {
+			extra = append(extra, name)
+		}
+	}
+	sort.Strings(extra)
+	return append(ordered, extra...)
 }
 
 // validateByUser runs ValidateField for a value the user entered: its triggers see the field as

@@ -91,9 +91,8 @@ func (r *calculateProjectAmounts) entryOnAfterGetRecord(projectLedgEntry *gtable
 		}
 		return nil
 	}
-	// the classic report compares with what is posted to the G/L
-	tempAmtPostedToGL := projectLedgEntry.Amt_posted_to_g_l
-	tempAmtPostedToGLAddCurr := projectLedgEntry.Add_curr_amt_posted_to_g_l
+	tempAmtToPostToGL := projectLedgEntry.Amt_to_post_to_g_l
+	tempAmtToPostToGLAddCurr := projectLedgEntry.Add_curr_amt_to_post_to_g_l
 	if r.project.Project_usage_posting == gtables.Project_Project_usage_posting.None {
 		projectLedgEntry.Amt_to_post_to_g_l = types.Decimal{}
 		projectLedgEntry.Add_curr_amt_to_post_to_g_l = types.Decimal{}
@@ -111,7 +110,7 @@ func (r *calculateProjectAmounts) entryOnAfterGetRecord(projectLedgEntry *gtable
 		projectLedgEntry.Amt_to_post_to_g_l = types.Decimal{}
 		projectLedgEntry.Add_curr_amt_to_post_to_g_l = types.Decimal{}
 	}
-	if !projectLedgEntry.Amt_to_post_to_g_l.Equal(tempAmtPostedToGL) || !projectLedgEntry.Add_curr_amt_to_post_to_g_l.Equal(tempAmtPostedToGLAddCurr) {
+	if !projectLedgEntry.Amt_to_post_to_g_l.Equal(tempAmtToPostToGL) || !projectLedgEntry.Add_curr_amt_to_post_to_g_l.Equal(tempAmtToPostToGLAddCurr) {
 		return projectLedgEntry.ModifyOrError(false)
 	}
 	return nil

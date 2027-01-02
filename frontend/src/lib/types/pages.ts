@@ -217,6 +217,7 @@ export interface Action {
 	run_object?: string; // "codeunit:455", "report:93", a function "table:Job_Queue_Entry.ShowLineNo"
 	file_url?: string; // a file of the selected row from the server: a path under /api/ with {field} placeholders
 	file_preview?: boolean; // with file_url: shown over the page (PDF, pictures) instead of saved
+	add_attachments?: boolean; // asks for files and attaches them to the Posted Document of the header fields document_no and posting_date (Navigate's Add Attachment)
 	enabled?: boolean;
 	denied?: boolean; // the user may not run it (sent with enabled false)
 	items?: Action[]; // a menu button: its menu items (each an action of its own)

@@ -1389,6 +1389,10 @@ pages:
     caption: "Skickade e-postmeddelanden"
   sent_e_mail:
     caption: "Skickat e-postmeddelande"
+  posted_documents:
+    caption: "Bokförda verifikationer"
+    fields:
+      attachment_filter: "Bilagefilter"
   api_endpoints:
     caption: "API-slutpunkter"
   api_tokens:

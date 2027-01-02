@@ -396,6 +396,10 @@ type Action struct {
 	// over the page instead (PDF, pictures)
 	FileURL     string `yaml:"file_url,omitempty" json:"file_url,omitempty"`
 	FilePreview bool   `yaml:"file_preview,omitempty" json:"file_preview,omitempty"`
+	// AddAttachments (optional): the action asks for files and attaches them to the Posted Document
+	// of the page's header fields document_no and posting_date as typed, then the list loads again
+	// (Navigate's Add Attachment); the server refuses it unless they name one posted document
+	AddAttachments bool `yaml:"add_attachments,omitempty" json:"add_attachments,omitempty"`
 	// Enabled: actions are enabled unless the YAML says enabled: false (a missing value is
 	// omitted from the JSON; a plain bool sent false and disabled such actions and their shortcuts)
 	Enabled *bool `yaml:"enabled,omitempty" json:"enabled,omitempty"`

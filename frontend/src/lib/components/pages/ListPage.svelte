@@ -954,6 +954,9 @@
 		// Searching again with the header fields needs no row (Navigate's Find)
 		if (action.apply_header_fields) return false;
 
+		// Files for the document in the header fields need no row either (Navigate's Add Attachment)
+		if (action.add_attachments) return false;
+
 		// Other buttons require selection
 		return !selectedRecord;
 	}

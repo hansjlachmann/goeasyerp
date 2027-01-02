@@ -38,6 +38,10 @@ func newRecordNoSeries(rec ftables.Source) (types.Code, bool) {
 		return getSalesNoSeriesCode(r, gtables.GetSalesReceivablesSetup(r)), true
 	case *gtables.PurchaseHeader:
 		return getPurchNoSeriesCode(r, gtables.GetPurchasesPayablesSetup(r)), true
+	case *gtables.ReminderHeader:
+		return gtables.GetSalesReceivablesSetup(r).Reminder_nos, true
+	case *gtables.FinanceChargeMemoHeader:
+		return gtables.GetSalesReceivablesSetup(r).Fin_chrg_memo_nos, true
 	}
 	return "", false
 }
