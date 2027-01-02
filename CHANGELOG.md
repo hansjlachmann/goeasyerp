@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.262](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.261...v0.1.262) (2027-01-02)
+
+
+### Features
+
+* value entries, the table for every cost of an item ledger entry ([#446](https://github.com/hansjlachmann/goeasyerp/issues/446)) ([c859c95](https://github.com/hansjlachmann/goeasyerp/commit/c859c953c12b8eef25c7004bcef4ee882924f634))
+
 ## [0.1.261](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.260...v0.1.261) (2027-01-01)
 
 
