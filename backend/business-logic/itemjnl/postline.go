@@ -55,6 +55,9 @@ type ItemJnlPostLine struct {
 	entryNo            int
 	physInvtEntryNo    int
 	applicationEntryNo int
+	valueEntryNo       int
+	costChanges        []costChange // of entries posted before, written after the line's value entry
+	costLater          bool         // the caller writes the value entry (RunCostLater)
 	invtSetupRead      bool
 	glSetupRead        bool
 	glSetup            *gtables.GeneralLedgerSetup
@@ -300,6 +303,10 @@ func (p *ItemJnlPostLine) code() error {
 
 	if !itemJnlLine.Phys_inventory || !itemJnlLine.Quantity.IsZero() {
 		err = p.insertItemLedgEntry(itemLedgEntry)
+		if err != nil {
+			return err
+		}
+		err = p.insertCostChanges()
 		if err != nil {
 			return err
 		}
@@ -669,6 +676,8 @@ func (p *ItemJnlPostLine) adjustSalesInv() error {
 	salesInvItemEntry.SetRange("item_no", itemLedgEntry.Item_no)
 	salesInvItemEntry.SetRange("adjust_invoice_cost", true)
 	for salesInvItemEntry.FindFirst() && !qtyAvailableForCostAdj.IsZero() {
+		old := gtables.NewItemLedgerEntry(p.src)
+		old.Copy(salesInvItemEntry)
 		if qtyAvailableForCostAdj.GreaterThan(salesInvItemEntry.Invt_qty_not_adjusted.Abs()) {
 			salesInvItemEntry.Adjusted_cost_invoiced_qty = system.Round(
 				salesInvItemEntry.Adjusted_cost_invoiced_qty.Sub(salesInvItemEntry.Invt_qty_not_adjusted.Mul(salesInvItemEntry.Unit_cost)).Add(
@@ -709,6 +718,13 @@ func (p *ItemJnlPostLine) adjustSalesInv() error {
 		if err != nil {
 			return err
 		}
+		p.costChanges = append(p.costChanges, costChange{
+			itemLedgEntry: old,
+			actual:        salesInvItemEntry.Adjusted_cost_invoiced_qty.Sub(old.Adjusted_cost_invoiced_qty),
+			posted:        salesInvItemEntry.Cost_posted_to_gl.Sub(old.Cost_posted_to_gl),
+			addCurrActual: salesInvItemEntry.Add_curr_adj_cost_inv_qty.Sub(old.Add_curr_adj_cost_inv_qty),
+			addCurrPosted: salesInvItemEntry.Add_curr_cost_posted_to_gl.Sub(old.Add_curr_cost_posted_to_gl),
+		})
 	}
 	return nil
 }
@@ -860,7 +876,7 @@ func (p *ItemJnlPostLine) initItemLedgEntry(itemLedgEntry2 *gtables.ItemLedgerEn
 
 // insertItemLedgEntry writes an item ledger entry — refused when a negative adjustment of an item
 // source or a transfer takes more than is on inventory, or a Reserve Always item goes negative —
-// its inventory value to the G/L (Automatic Cost Posting) and the Item Register
+// its inventory value to the G/L (Automatic Cost Posting), its value entry and the Item Register
 func (p *ItemJnlPostLine) insertItemLedgEntry(itemLedgEntry3 *gtables.ItemLedgerEntry) error {
 	if itemLedgEntry3.Open {
 		if itemLedgEntry3.Entry_type == gtables.ItemLedgerEntry_Entry_type.NegativeAdjmt &&
@@ -911,6 +927,13 @@ func (p *ItemJnlPostLine) insertItemLedgEntry(itemLedgEntry3 *gtables.ItemLedger
 	err := itemLedgEntry3.InsertOrError(false)
 	if err != nil {
 		return err
+	}
+
+	if !p.costLater {
+		err = p.InsertValueEntry(itemLedgEntry3)
+		if err != nil {
+			return err
+		}
 	}
 
 	return p.insertItemReg(itemLedgEntry3.Entry_no, 0)
@@ -1209,7 +1232,11 @@ func (p *ItemJnlPostLine) AdjustSalesInv(itemLedgEntry *gtables.ItemLedgerEntry)
 		return err
 	}
 	p.itemLedgEntry = itemLedgEntry
-	return p.adjustSalesInv()
+	err = p.adjustSalesInv()
+	if err != nil {
+		return err
+	}
+	return p.insertCostChanges()
 }
 
 // AddCurrencyUnitCost: an LCY unit cost in the additional reporting currency at the date's rate
