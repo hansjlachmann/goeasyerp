@@ -127,12 +127,8 @@ page:
           run_page: 506
           run_page_filter_field: item_ledger_entry_no
           run_page_filter_value: entry_no
-        - name: Value Entries
-          caption: Value Entries
-          image: Entries
-          run_page: 931
-          run_page_filter_field: item_ledger_entry_no
-          run_page_filter_value: entry_no
+        # Value Entries (page 931) comes back here when entries posted before the value entries have
+        # theirs and Adjust Cost writes them (#440); until then they do not show every cost
         - name: Invoicing Entries
           caption: Invoicing Entries
           image: Entries
