@@ -61,7 +61,7 @@ func TestNewRecordNoSeriesKnowsEveryAutoKeyTable(t *testing.T) {
 
 // A new customer gets a number when Customer Nos. names a series with Default Nos.; without the
 // series, or with a series for typed numbers only, it does not. A sales document takes its
-// document type's series.
+// document type's series, a reminder and a finance charge memo theirs of the sales setup.
 func TestNewRecordGetsNumber(t *testing.T) {
 	db := newTestDB(t)
 	if err := CreateCompanyTables(db, "c1", database.DBTypeSQLite); err != nil {
@@ -76,6 +76,8 @@ func TestNewRecordGetsNumber(t *testing.T) {
 	salesSetup := gtables.GetSalesReceivablesSetup(src)
 	salesSetup.Customer_nos = "CUST"
 	salesSetup.Order_nos = "S-ORD"
+	salesSetup.Reminder_nos = "S-REM"
+	salesSetup.Fin_chrg_memo_nos = "S-FIN"
 	if !salesSetup.Insert(false) {
 		t.Fatal("insert the setup")
 	}
@@ -109,5 +111,11 @@ func TestNewRecordGetsNumber(t *testing.T) {
 	invoice.Document_type = gtables.SalesHeader_Document_type.Invoice
 	if got := NewRecordNoSeries(invoice); got != "" {
 		t.Errorf("a sales invoice's series = %q, want none (Invoice Nos. blank)", got)
+	}
+	if got := NewRecordNoSeries(gtables.NewReminderHeader(src)); got != types.Code("S-REM") {
+		t.Errorf("a reminder's series = %q, want S-REM", got)
+	}
+	if got := NewRecordNoSeries(gtables.NewFinanceChargeMemoHeader(src)); got != types.Code("S-FIN") {
+		t.Errorf("a finance charge memo's series = %q, want S-FIN", got)
 	}
 }
