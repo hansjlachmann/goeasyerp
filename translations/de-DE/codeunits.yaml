@@ -278,6 +278,8 @@ codeunits:
     caption: "Demorolle erstellen"
   "914":
     caption: "Abgelaufene Benutzer löschen"
+  "915":
+    caption: "Wertposten - Einfügen"
   "906":
     caption: "Buchungsvorschau"
   "907":

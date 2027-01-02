@@ -162,5 +162,7 @@ table:
       fields: [item_no, posting_date]
     - name: item_ledger_entry
       fields: [item_ledger_entry_no, applied_to_entry_no, applied_from_entry_no]
+    - name: applied_to_entry     # what was taken from an inbound entry
+      fields: [applied_to_entry_no, entry_no]
     - name: document
       fields: [document_no, posting_date]

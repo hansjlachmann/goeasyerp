@@ -1520,6 +1520,11 @@ reports:
     texts:
       WINDOW_INCREASE: "Behandler varetilgange...\n\nLøbenr.          #1######\nSidste løbenr.   #2######"
       WINDOW_DECREASE: "Behandler varefraførsler...\n\nLøbenr.          #1######\nSidste løbenr.   #2######"
+      SKIPPED: "%1 vareposter blev ikke reguleret:\n%2"
+      SKIPPED_ENTRY: "Post %1, vare %2: %3"
+      ENTRY_MISSING: "post %1, som den er udlignet med, findes ikke"
+      ENTRY_WITHOUT_QUANTITY: "post %1, som den er udlignet med, har intet antal"
+      NO_APPLICATION: "posten, den blev overført fra, er ukendt"
   "1002":
     caption: "Bogfør lagerværdi i Finans"
     options:

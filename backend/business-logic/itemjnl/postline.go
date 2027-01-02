@@ -4,6 +4,7 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/genjnl"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/reservmgt"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/valueentries"
 	fcodeunits "github.com/hansjlachmann/goeasyerp/backend/foundation/codeunits"
 	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
@@ -55,7 +56,7 @@ type ItemJnlPostLine struct {
 	entryNo            int
 	physInvtEntryNo    int
 	applicationEntryNo int
-	valueEntryNo       int
+	valueEntries       *valueentries.Writer
 	costChanges        []costChange // of entries posted before, written after the line's value entry
 	costLater          bool         // the caller writes the value entry (RunCostLater)
 	invtSetupRead      bool
@@ -66,7 +67,7 @@ type ItemJnlPostLine struct {
 
 // NewItemJnlPostLine opens the posting codeunit in the posting's database (its transaction)
 func NewItemJnlPostLine(src ftables.Source) *ItemJnlPostLine {
-	return &ItemJnlPostLine{src: src}
+	return &ItemJnlPostLine{src: src, valueEntries: valueentries.NewWriter(src)}
 }
 
 // Run checks and posts a journal line (OnRun); the line gets the posting's changes (Item Shpt.
