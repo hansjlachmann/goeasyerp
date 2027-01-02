@@ -426,6 +426,7 @@ errors:
   ERR_ATTACHMENT_NO_PREVIEW: "Nur PDF-Dateien und PNG-, JPEG- und WebP-Bilder können angezeigt werden. Laden Sie die Datei herunter, um sie zu öffnen."
   ERR_ATTACHMENT_NO_FILE: "Wählen Sie eine Datei zum Anhängen."
   ERR_ATTACHMENT_NO_PERMISSION: "Sie haben keine Berechtigung für die Anhänge von %1."
+  ERR_ATTACHMENT_POSTED: "%1 ist an den gebuchten Beleg %2 angehängt. Nur ein Benutzer mit der Rolle SUPER kann den Anhang löschen."
   ERR_RESERV_QTY_NOT_POSITIVE: "Die reservierte Menge muss größer als 0 sein."
   ERR_RESERV_VALID_TO_DATE_MISSING: "Sie müssen ein Gültig-bis-Datum eingeben."
   ERR_RESERV_QTY_GREATER_ZERO: "%1 muss größer als 0 sein."

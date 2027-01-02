@@ -53,7 +53,7 @@ type SecurityEventEvent int
 
 // String returns the text representation of SecurityEventEvent
 func (o SecurityEventEvent) String() string {
-	options := []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit", "Data Exported", "Demo User Created"}
+	options := []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit", "Data Exported", "Demo User Created", "Posted Attachment Deleted"}
 	if o >= 0 && int(o) < len(options) {
 		return options[o]
 	}
@@ -62,7 +62,7 @@ func (o SecurityEventEvent) String() string {
 
 // IsValid checks if the SecurityEventEvent value is within valid range
 func (o SecurityEventEvent) IsValid() bool {
-	return o >= 0 && o < 20
+	return o >= 0 && o < 21
 }
 
 // SecurityEvent represents Table 2000000158: Security_Event
@@ -119,47 +119,49 @@ const SecurityEventTableName = "Security_Event"
 
 // SecurityEvent_Event provides named constants for the event option field (FieldName.OptionValue syntax)
 var SecurityEvent_Event = struct {
-	Login                SecurityEventEvent
-	LoginFailed          SecurityEventEvent
-	LoginLocked          SecurityEventEvent
-	LoginRefused         SecurityEventEvent
-	Logout               SecurityEventEvent
-	CompanyRefused       SecurityEventEvent
-	AccessRefused        SecurityEventEvent
-	CrossSiteRefused     SecurityEventEvent
-	PasswordChanged      SecurityEventEvent
-	PasswordChangeFailed SecurityEventEvent
-	FirstUser            SecurityEventEvent
-	SetupTokenRefused    SecurityEventEvent
-	Administration       SecurityEventEvent
-	TokenCreated         SecurityEventEvent
-	TokenRevoked         SecurityEventEvent
-	TokenRefused         SecurityEventEvent
-	AIAgentRefused       SecurityEventEvent
-	AIAgentLimit         SecurityEventEvent
-	DataExported         SecurityEventEvent
-	DemoUserCreated      SecurityEventEvent
+	Login                   SecurityEventEvent
+	LoginFailed             SecurityEventEvent
+	LoginLocked             SecurityEventEvent
+	LoginRefused            SecurityEventEvent
+	Logout                  SecurityEventEvent
+	CompanyRefused          SecurityEventEvent
+	AccessRefused           SecurityEventEvent
+	CrossSiteRefused        SecurityEventEvent
+	PasswordChanged         SecurityEventEvent
+	PasswordChangeFailed    SecurityEventEvent
+	FirstUser               SecurityEventEvent
+	SetupTokenRefused       SecurityEventEvent
+	Administration          SecurityEventEvent
+	TokenCreated            SecurityEventEvent
+	TokenRevoked            SecurityEventEvent
+	TokenRefused            SecurityEventEvent
+	AIAgentRefused          SecurityEventEvent
+	AIAgentLimit            SecurityEventEvent
+	DataExported            SecurityEventEvent
+	DemoUserCreated         SecurityEventEvent
+	PostedAttachmentDeleted SecurityEventEvent
 }{
-	Login:                0,
-	LoginFailed:          1,
-	LoginLocked:          2,
-	LoginRefused:         3,
-	Logout:               4,
-	CompanyRefused:       5,
-	AccessRefused:        6,
-	CrossSiteRefused:     7,
-	PasswordChanged:      8,
-	PasswordChangeFailed: 9,
-	FirstUser:            10,
-	SetupTokenRefused:    11,
-	Administration:       12,
-	TokenCreated:         13,
-	TokenRevoked:         14,
-	TokenRefused:         15,
-	AIAgentRefused:       16,
-	AIAgentLimit:         17,
-	DataExported:         18,
-	DemoUserCreated:      19,
+	Login:                   0,
+	LoginFailed:             1,
+	LoginLocked:             2,
+	LoginRefused:            3,
+	Logout:                  4,
+	CompanyRefused:          5,
+	AccessRefused:           6,
+	CrossSiteRefused:        7,
+	PasswordChanged:         8,
+	PasswordChangeFailed:    9,
+	FirstUser:               10,
+	SetupTokenRefused:       11,
+	Administration:          12,
+	TokenCreated:            13,
+	TokenRevoked:            14,
+	TokenRefused:            15,
+	AIAgentRefused:          16,
+	AIAgentLimit:            17,
+	DataExported:            18,
+	DemoUserCreated:         19,
+	PostedAttachmentDeleted: 20,
 }
 
 // ========================================
@@ -559,7 +561,7 @@ func GetSecurityEventTableSchema() string {
 	return `
 		entry_no INTEGER PRIMARY KEY,
 		occurred_at TEXT,
-		event INTEGER CHECK (event >= 0 AND event <= 19),
+		event INTEGER CHECK (event >= 0 AND event <= 20),
 		user_id TEXT(50),
 		address TEXT(64),
 		company TEXT(100),
@@ -574,7 +576,7 @@ func GetSecurityEventPostgresTableSchema() string {
 	return `
 		entry_no INTEGER PRIMARY KEY,
 		occurred_at TIMESTAMP,
-		event INTEGER CHECK (event >= 0 AND event <= 19),
+		event INTEGER CHECK (event >= 0 AND event <= 20),
 		user_id VARCHAR(50),
 		address VARCHAR(64),
 		company VARCHAR(100),
@@ -1764,7 +1766,7 @@ var securityEventFields = &tables.TableFields{
 			},
 			Kind:    tables.KindOption,
 			Trigger: "OnValidate_Event",
-			Options: []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit", "Data Exported", "Demo User Created"},
+			Options: []string{"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit", "Data Exported", "Demo User Created", "Posted Attachment Deleted"},
 		},
 		{
 			Info: tables.FieldInfo{
@@ -1882,7 +1884,7 @@ func (t *SecurityEvent) GetFlowFields() []string {
 // GetOptionFields returns Option field names mapped to their option values
 func (t *SecurityEvent) GetOptionFields() map[string][]string {
 	return map[string][]string{
-		"event": {"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit", "Data Exported", "Demo User Created"},
+		"event": {"Login", "Login Failed", "Login Locked", "Login Refused", "Logout", "Company Refused", "Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed", "First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked", "Token Refused", "AI Agent Refused", "AI Agent Limit", "Data Exported", "Demo User Created", "Posted Attachment Deleted"},
 	}
 }
 

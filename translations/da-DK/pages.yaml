@@ -1389,6 +1389,10 @@ pages:
     caption: "Sendte e-mails"
   sent_e_mail:
     caption: "Sendt e-mail"
+  posted_documents:
+    caption: "Bogførte bilag"
+    fields:
+      attachment_filter: "Filter for vedhæftede filer"
   api_endpoints:
     caption: "API-slutpunkter"
   api_tokens:

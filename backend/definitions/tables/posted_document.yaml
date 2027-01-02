@@ -1,0 +1,77 @@
+table:
+  id: 912
+  name: Posted_Document
+  caption: Posted Document
+  posted: true               # written by posting only: the table API does not insert, modify, delete or rename
+  description: "Posted Document: a posted document (Document No. and Posting Date, as Navigate finds its entries) that has, or had, attachments. The general journal posting makes it and moves the lines' attachments (Document Attachment) to it. A posted sales or purchase document keeps its attachments on its own posted header instead."
+  lookup_page_id: 933
+  fields:
+    - name: document_no
+      no: 1
+      type: types.Code
+      db_name: document_no
+      length: 20
+      primary_key: true
+
+    - name: posting_date
+      no: 2
+      type: types.Date
+      db_name: posting_date
+      primary_key: true
+
+    # the description of the document's first journal line
+    - name: description
+      no: 3
+      type: types.Text
+      db_name: description
+      length: 100
+
+    - name: source_code
+      no: 4
+      type: types.Code
+      db_name: source_code
+      length: 10
+      table_relation:
+        table: Source_Code
+        field: code
+        validate: false
+
+    - name: created_by
+      no: 5
+      type: types.Code
+      db_name: created_by
+      length: 50
+      table_relation:
+        table: User
+        field: user_id
+        validate: false
+
+    - name: created_at
+      no: 6
+      type: types.DateTime
+      db_name: created_at
+
+    - name: no_of_attachments
+      no: 7
+      type: int
+      flow_field: true
+      calc_formula: Count
+      source_table: Document_Attachment
+      source_field: entry_no
+      flow_filters:
+        - field: record_id
+          type: field
+          value: record_id
+
+    # the record's own RecordID (filled on insert): what No. of Attachments counts by
+    - name: record_id
+      no: 8
+      type: RecordID
+      db_name: record_id
+
+  keys:
+    - name: Primary
+      fields: [document_no, posting_date]
+      clustered: true
+    - name: PostingDate
+      fields: [posting_date]

@@ -13,6 +13,7 @@ const (
 	ErrAttachmentNoPreview       ErrorCode = "ERR_ATTACHMENT_NO_PREVIEW"
 	ErrAttachmentNoFile          ErrorCode = "ERR_ATTACHMENT_NO_FILE"
 	ErrAttachmentNoPermission    ErrorCode = "ERR_ATTACHMENT_NO_PERMISSION"
+	ErrAttachmentPosted          ErrorCode = "ERR_ATTACHMENT_POSTED"
 )
 
 // FileEmpty: an uploaded file has no bytes
@@ -54,4 +55,10 @@ func AttachmentNoFile() *AppError { return raised(&AppError{Code: ErrAttachmentN
 // is attached to (its caption)
 func AttachmentNoPermission(table string) *AppError {
 	return raised(&AppError{Code: ErrAttachmentNoPermission, Params: []string{table}})
+}
+
+// AttachmentPosted: a file attached to a posted document (as people read it) is deleted only by
+// SUPER
+func AttachmentPosted(fileName, document string) *AppError {
+	return raised(&AppError{Code: ErrAttachmentPosted, Params: []string{fileName, document}})
 }

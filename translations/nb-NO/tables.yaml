@@ -4551,6 +4551,7 @@ tables:
       posting_date_filter: "Bokføringsdatofilter"
       no_filter: "Nr.-filter"
       preview_id: "Forhåndsvisnings-ID"
+      attachment_filter: "Vedleggsfilter"
   res_capacity_entry:
     caption: "Ressurskapasitetspost"
     fields:
@@ -7315,6 +7316,7 @@ tables:
         ai_agent_limit: "KI-agent nådde grense"
         data_exported: "Data eksportert"
         demo_user_created: "Demobruker opprettet"
+        posted_attachment_deleted: "Bokført vedlegg slettet"
   api_endpoint:
     caption: "API-endepunkt"
     fields:
@@ -7365,6 +7367,17 @@ tables:
       description: "Beskrivelse"
       attached_by: "Lagt ved av"
       attached_at: "Lagt ved"
+  posted_document:
+    caption: "Bokført bilag"
+    fields:
+      document_no: "Bilagsnr."
+      posting_date: "Bokføringsdato"
+      description: "Beskrivelse"
+      source_code: "Kildekode"
+      created_by: "Opprettet av"
+      created_at: "Opprettet"
+      no_of_attachments: "Antall vedlegg"
+      record_id: "Post-ID"
   ai_provider:
     caption: "KI-leverandør"
     fields:

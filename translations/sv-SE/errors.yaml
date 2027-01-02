@@ -426,6 +426,7 @@ errors:
   ERR_ATTACHMENT_NO_PREVIEW: "Endast PDF-filer och PNG-, JPEG- och WebP-bilder kan visas. Hämta filen för att öppna den."
   ERR_ATTACHMENT_NO_FILE: "Välj en fil att bifoga."
   ERR_ATTACHMENT_NO_PERMISSION: "Du har inte behörighet till bilagorna för %1."
+  ERR_ATTACHMENT_POSTED: "%1 är bifogad till den bokförda verifikationen %2. Bara en användare med rollen SUPER kan ta bort den."
   ERR_RESERV_QTY_NOT_POSITIVE: "Det reserverade antalet måste vara större än 0."
   ERR_RESERV_VALID_TO_DATE_MISSING: "Du måste ange ett giltigt till-datum."
   ERR_RESERV_QTY_GREATER_ZERO: "%1 måste vara större än 0."

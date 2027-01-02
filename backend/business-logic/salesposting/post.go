@@ -1245,6 +1245,18 @@ func (p *SalesPost) updateOrderLine(salesLine *gtables.SalesLine, qtyToShip, qty
 	return salesLine.ModifyOrError(false)
 }
 
+// moveAttachments moves the document's attachments to the posted invoice or credit memo before
+// the document is deleted
+func (p *SalesPost) moveAttachments() error {
+	if p.salesCrMemoHeader != nil {
+		return tables.MoveDocAttachments(p.salesHeader, p.salesHeader, p.salesCrMemoHeader)
+	}
+	if p.salesInvHeader != nil {
+		return tables.MoveDocAttachments(p.salesHeader, p.salesHeader, p.salesInvHeader)
+	}
+	return nil
+}
+
 // finalize: an order with everything invoiced, an invoice and a credit memo are deleted with
 // their lines and comments; an order that goes on keeps the numbers last posted
 func (p *SalesPost) finalize() error {
@@ -1269,6 +1281,10 @@ func (p *SalesPost) finalize() error {
 		salesCommentLine.SetRange("document_type", gtables.SalesCommentLineDocument_type(salesHeader.Document_type))
 		salesCommentLine.SetRange("no", salesHeader.No)
 		salesCommentLine.DeleteAll()
+		err := p.moveAttachments()
+		if err != nil {
+			return err
+		}
 		p.Deleted = true
 		return salesHeader.DeleteOrError(false)
 	}

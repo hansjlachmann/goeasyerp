@@ -48,6 +48,9 @@ page:
             - field: posting_date
               value: posting_date_filter
               optional: true
+            - field: entry_no
+              value: attachment_filter
+              optional: true
 
   actions:
     - name: Find
@@ -71,6 +74,9 @@ page:
           optional: true
         - field: posting_date
           value: posting_date_filter
+          optional: true
+        - field: entry_no
+          value: attachment_filter
           optional: true
 
     # the tables found and their entries (report 35 Document Entries)

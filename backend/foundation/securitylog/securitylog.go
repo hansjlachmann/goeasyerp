@@ -44,6 +44,7 @@ const (
 	AIAgentLimit                     // an AI agent's run stopped at one of its limits
 	DataExported                     // a list exported to Excel or CSV (table, page, rows, filters)
 	DemoUserCreated                  // a visitor of a demo installation made a temporary user (DEMO_SIGNUP)
+	PostedFileDeleted                // a SUPER user deleted an attachment of a posted document
 )
 
 // kindNames are the option values of the table (and the log lines)
@@ -52,6 +53,7 @@ var kindNames = []string{
 	"Access Refused", "Cross-Site Refused", "Password Changed", "Password Change Failed",
 	"First User", "Setup Token Refused", "Administration", "Token Created", "Token Revoked",
 	"Token Refused", "AI Agent Refused", "AI Agent Limit", "Data Exported", "Demo User Created",
+	"Posted Attachment Deleted",
 }
 
 // Names are the kinds' names in option order (a test checks them against the table)

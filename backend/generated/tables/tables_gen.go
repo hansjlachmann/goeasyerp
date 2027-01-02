@@ -169,6 +169,7 @@ import (
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/phase"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/physinventoryledgerentry"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/postcode"
+	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/posteddocument"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/pricegroup"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/printerselection"
 	"github.com/hansjlachmann/goeasyerp/backend/generated/tables/internal/project"
@@ -458,6 +459,7 @@ var tableRegistry = map[string]tables.TableFactory{
 	"Phase":                         func() tables.Table { return &Phase{} },
 	"Phys_Inventory_Ledger_Entry":   func() tables.Table { return &PhysInventoryLedgerEntry{} },
 	"Post_Code":                     func() tables.Table { return &PostCode{} },
+	"Posted_Document":               func() tables.Table { return &PostedDocument{} },
 	"Price_Group":                   func() tables.Table { return &PriceGroup{} },
 	"Printer_Selection":             func() tables.Table { return &PrinterSelection{} },
 	"Project":                       func() tables.Table { return &Project{} },
@@ -741,6 +743,7 @@ func NewRecords() map[int]tables.Table {
 		PhaseTableID:                     &Phase{},
 		PhysInventoryLedgerEntryTableID:  &PhysInventoryLedgerEntry{},
 		PostCodeTableID:                  &PostCode{},
+		PostedDocumentTableID:            &PostedDocument{},
 		PriceGroupTableID:                &PriceGroup{},
 		PrinterSelectionTableID:          &PrinterSelection{},
 		ProjectTableID:                   &Project{},
@@ -1190,6 +1193,8 @@ func NewRecordByID(tableID int) (tables.Table, bool) {
 		return &PhysInventoryLedgerEntry{}, true
 	case PostCodeTableID:
 		return &PostCode{}, true
+	case PostedDocumentTableID:
+		return &PostedDocument{}, true
 	case PriceGroupTableID:
 		return &PriceGroup{}, true
 	case PrinterSelectionTableID:
@@ -1589,6 +1594,7 @@ var tableIDs = map[string]int{
 	"Phase":                         PhaseTableID,
 	"Phys_Inventory_Ledger_Entry":   PhysInventoryLedgerEntryTableID,
 	"Post_Code":                     PostCodeTableID,
+	"Posted_Document":               PostedDocumentTableID,
 	"Price_Group":                   PriceGroupTableID,
 	"Printer_Selection":             PrinterSelectionTableID,
 	"Project":                       ProjectTableID,
@@ -1879,6 +1885,7 @@ var registryNames = map[int]string{
 	PhaseTableID:                     "Phase",
 	PhysInventoryLedgerEntryTableID:  "Phys_Inventory_Ledger_Entry",
 	PostCodeTableID:                  "Post_Code",
+	PostedDocumentTableID:            "Posted_Document",
 	PriceGroupTableID:                "Price_Group",
 	PrinterSelectionTableID:          "Printer_Selection",
 	ProjectTableID:                   "Project",
@@ -2052,6 +2059,7 @@ func init() {
 	recref.RegisterTables(NewRecordByID, TableIDByName)
 	recordid.RegisterField(recordid.Field{Table: AIAgentRunTableName, Column: "first_record", Global: false})
 	recordid.RegisterField(recordid.Field{Table: DocumentAttachmentTableName, Column: "record_id", Global: false, DeleteWithOwner: true})
+	recordid.RegisterField(recordid.Field{Table: PostedDocumentTableName, Column: "record_id", Global: false})
 	recordid.RegisterField(recordid.Field{Table: SentEmailEntryTableName, Column: "record_id", Global: false})
 }
 
@@ -11762,6 +11770,60 @@ func GetPostCodePostgresTableSchema() string {
 // record (from) — a classic Record variable: glAcc := gtables.NewGLAccount(rec)
 func NewPostCode(p0 tables.Source) *PostCode {
 	return postcode.NewPostCode(p0)
+}
+
+// Table 912 Posted_Document
+
+// PostedDocument represents Table 912: Posted_Document
+// (generated from the table definition). Its business logic — the table and field
+// triggers — is in business-logic/tables, registered with RegisterPostedDocumentLogic.
+type PostedDocument = posteddocument.PostedDocument
+
+const PostedDocumentTableID = posteddocument.PostedDocumentTableID
+const PostedDocumentTableName = posteddocument.PostedDocumentTableName
+
+var PostedDocument_FieldNo = posteddocument.PostedDocument_FieldNo
+
+type PostedDocumentOnInsert = posteddocument.PostedDocumentOnInsert
+
+type PostedDocumentOnModify = posteddocument.PostedDocumentOnModify
+
+type PostedDocumentOnDelete = posteddocument.PostedDocumentOnDelete
+
+type PostedDocumentOnRename = posteddocument.PostedDocumentOnRename
+
+type PostedDocumentOnBeforeInsert = posteddocument.PostedDocumentOnBeforeInsert
+
+type PostedDocumentOnBeforeModify = posteddocument.PostedDocumentOnBeforeModify
+
+type PostedDocumentOnBeforeDelete = posteddocument.PostedDocumentOnBeforeDelete
+
+type PostedDocumentOnBeforeRename = posteddocument.PostedDocumentOnBeforeRename
+
+// RegisterPostedDocumentLogic adds business logic to Posted_Document: a value whose methods are
+// triggers (OnInsert, OnModify, OnDelete, OnRename, OnBefore…, OnValidate_<Field>). Every
+// registered logic of an enabled app runs, in registration order; the first error stops the
+// operation. Call it from an init function (an extension app: from its Register). It panics on a method named like a trigger that the table does not have (a
+// misspelled trigger, or a field renamed or removed in the definition), so the program
+// does not start with a trigger that would never run.
+func RegisterPostedDocumentLogic(p0 any) {
+	posteddocument.RegisterPostedDocumentLogic(p0)
+}
+
+// GetPostedDocumentTableSchema returns the SQLite schema
+func GetPostedDocumentTableSchema() string {
+	return posteddocument.GetPostedDocumentTableSchema()
+}
+
+// GetPostedDocumentPostgresTableSchema returns the PostgreSQL schema
+func GetPostedDocumentPostgresTableSchema() string {
+	return posteddocument.GetPostedDocumentPostgresTableSchema()
+}
+
+// NewPostedDocument returns a Posted_Document record in the database and company of another
+// record (from) — a classic Record variable: glAcc := gtables.NewGLAccount(rec)
+func NewPostedDocument(p0 tables.Source) *PostedDocument {
+	return posteddocument.NewPostedDocument(p0)
 }
 
 // Table 6 Price_Group

@@ -1389,6 +1389,10 @@ pages:
     caption: "Sent E-mails"
   sent_e_mail:
     caption: "Sent E-mail"
+  posted_documents:
+    caption: "Posted Documents"
+    fields:
+      attachment_filter: "Attachment Filter"
   api_endpoints:
     caption: "API Endpoints"
   api_tokens:

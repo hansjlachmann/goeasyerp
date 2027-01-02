@@ -186,6 +186,12 @@ func FindRecords(docEntry *gtables.DocumentEntry, docNoFilter, postingDateFilter
 			return err
 		}
 	}
+	if fcodeunits.CanRead("Document_Attachment") {
+		err := findAttachments(docEntry, docNoFilter, postingDateFilter)
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 

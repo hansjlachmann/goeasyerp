@@ -1278,6 +1278,18 @@ func (p *PurchPost) updateOrderLine(purchLine *gtables.PurchaseLine, qtyToReceiv
 	return purchLine.ModifyOrError(false)
 }
 
+// moveAttachments moves the document's attachments to the posted invoice or credit memo before
+// the document is deleted
+func (p *PurchPost) moveAttachments() error {
+	if p.purchCrMemoHeader != nil {
+		return tables.MoveDocAttachments(p.purchHeader, p.purchHeader, p.purchCrMemoHeader)
+	}
+	if p.purchInvHeader != nil {
+		return tables.MoveDocAttachments(p.purchHeader, p.purchHeader, p.purchInvHeader)
+	}
+	return nil
+}
+
 // finalize: an order with everything invoiced, an invoice and a credit memo are deleted with
 // their lines and comments; an order that goes on keeps the numbers last posted
 func (p *PurchPost) finalize() error {
@@ -1302,6 +1314,10 @@ func (p *PurchPost) finalize() error {
 		purchCommentLine.SetRange("document_type", gtables.PurchCommentLineDocument_type(purchHeader.Document_type))
 		purchCommentLine.SetRange("no", purchHeader.No)
 		purchCommentLine.DeleteAll()
+		err := p.moveAttachments()
+		if err != nil {
+			return err
+		}
 		p.Deleted = true
 		return purchHeader.DeleteOrError(false)
 	}

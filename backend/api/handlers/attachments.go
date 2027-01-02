@@ -2,17 +2,20 @@ package handlers
 
 import (
 	"database/sql"
+	"fmt"
 	"io"
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"
 
 	apitypes "github.com/hansjlachmann/goeasyerp/backend/api/types"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/blobfile"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/database"
 	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/recordid"
+	"github.com/hansjlachmann/goeasyerp/backend/foundation/securitylog"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/session"
 	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
@@ -27,7 +30,7 @@ import (
 //	                                           record's key as the table API writes it (a card)
 //	GET    /api/attachments/:entry_no/download the file (attachment, nosniff, safe type)
 //	GET    /api/attachments/:entry_no/preview  a PDF or picture inline in a sandbox
-//	DELETE /api/attachments/:entry_no
+//	DELETE /api/attachments/:entry_no          (of a posted document: SUPER only, a security event)
 //	POST   /api/attachments/:entry_no/link     record_id → the same file on another record
 //
 // Besides the permissions on Document Attachment itself, the record's table decides: listing
@@ -268,7 +271,7 @@ func (h *AttachmentsHandler) send(c *fiber.Ctx, preview bool) error {
 	return SendFile(c, headers, attachment.Content)
 }
 
-// Delete removes an attachment
+// Delete removes an attachment; one of a posted document only for SUPER, as a security event
 func (h *AttachmentsHandler) Delete(c *fiber.Ctx) error {
 	r, err := h.begin(c)
 	if r == nil {
@@ -294,6 +297,10 @@ func (h *AttachmentsHandler) Delete(c *fiber.Ctx) error {
 	err = ftables.Commit(tx)
 	if err != nil {
 		return c.Status(500).JSON(apitypes.NewErrorResponse(err.Error()))
+	}
+	if tables.IsPostedAttachmentOwner(id.TableID()) {
+		recordSecurity(c, securitylog.PostedFileDeleted, r.sess.UserID, r.sess.GetCompany(),
+			fmt.Sprintf("%s, attachment %d of %s", attachment.File_name, attachment.Entry_no, id))
 	}
 	return c.JSON(apitypes.NewSuccessResponse(nil))
 }

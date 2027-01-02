@@ -4551,6 +4551,7 @@ tables:
       posting_date_filter: "Bokföringsdatumfilter"
       no_filter: "Nrfilter"
       preview_id: "Förhandsgransknings-ID"
+      attachment_filter: "Bilagefilter"
   res_capacity_entry:
     caption: "Resurskapacitetstransaktion"
     fields:
@@ -7315,6 +7316,7 @@ tables:
         ai_agent_limit: "AI-agentgräns"
         data_exported: "Data exporterade"
         demo_user_created: "Demoanvändare skapad"
+        posted_attachment_deleted: "Bilaga till bokförd verifikation borttagen"
   api_endpoint:
     caption: "API-slutpunkt"
     fields:
@@ -7365,6 +7367,17 @@ tables:
       description: "Beskrivning"
       attached_by: "Bifogad av"
       attached_at: "Bifogad"
+  posted_document:
+    caption: "Bokförd verifikation"
+    fields:
+      document_no: "Verifikationsnr"
+      posting_date: "Bokföringsdatum"
+      description: "Beskrivning"
+      source_code: "Källkod"
+      created_by: "Skapad av"
+      created_at: "Skapad"
+      no_of_attachments: "Antal bilagor"
+      record_id: "Post-ID"
   ai_provider:
     caption: "AI-leverantör"
     fields:

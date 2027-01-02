@@ -69,6 +69,14 @@ table:
       db_name: preview_id
       length: 50
 
+    # the Document Attachment line: the entry numbers of the attachments counted ("12..14|18") —
+    # the attachments have no Document No., and a RecordID holds "|", which a filter reads as "or"
+    - name: attachment_filter
+      no: 905
+      type: types.Text
+      db_name: attachment_filter
+      length: 2048
+
   keys:
     - name: Primary
       fields: [entry_no]

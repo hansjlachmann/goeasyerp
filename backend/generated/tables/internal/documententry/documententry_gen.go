@@ -23,6 +23,7 @@
 //	OnValidate_Posting_date_filter(rec *gtables.DocumentEntry) error
 //	OnValidate_No_filter(rec *gtables.DocumentEntry) error
 //	OnValidate_Preview_id(rec *gtables.DocumentEntry) error
+//	OnValidate_Attachment_filter(rec *gtables.DocumentEntry) error
 package documententry
 
 import (
@@ -57,6 +58,7 @@ type DocumentEntry struct {
 	Posting_date_filter types.Text `db:"posting_date_filter"`
 	No_filter           types.Text `db:"no_filter"`
 	Preview_id          types.Text `db:"preview_id"`
+	Attachment_filter   types.Text `db:"attachment_filter"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -110,6 +112,7 @@ var DocumentEntry_FieldNo = struct {
 	Posting_date_filter int
 	No_filter           int
 	Preview_id          int
+	Attachment_filter   int
 }{
 	Table_id:            1,
 	No_of_records:       2,
@@ -122,6 +125,7 @@ var DocumentEntry_FieldNo = struct {
 	Posting_date_filter: 902,
 	No_filter:           903,
 	Preview_id:          904,
+	Attachment_filter:   905,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -427,6 +431,9 @@ func (t *DocumentEntry) CheckFields() error {
 	if err := tables.CheckMaxLength(DocumentEntryTableName, "preview_id", string(t.Preview_id), 50); err != nil {
 		return err
 	}
+	if err := tables.CheckMaxLength(DocumentEntryTableName, "attachment_filter", string(t.Attachment_filter), 2048); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -464,7 +471,8 @@ func GetDocumentEntryTableSchema() string {
 		document_no_filter TEXT(250),
 		posting_date_filter TEXT(250),
 		no_filter TEXT(250),
-		preview_id TEXT(50)
+		preview_id TEXT(50),
+		attachment_filter TEXT(2048)
 	`
 }
 
@@ -481,7 +489,8 @@ func GetDocumentEntryPostgresTableSchema() string {
 		document_no_filter VARCHAR(250),
 		posting_date_filter VARCHAR(250),
 		no_filter VARCHAR(250),
-		preview_id VARCHAR(50)
+		preview_id VARCHAR(50),
+		attachment_filter VARCHAR(2048)
 	`
 }
 
@@ -1446,6 +1455,7 @@ func (t *DocumentEntry) Init() {
 	t.Posting_date_filter = *new(types.Text)
 	t.No_filter = *new(types.Text)
 	t.Preview_id = *new(types.Text)
+	t.Attachment_filter = *new(types.Text)
 	t.applyDefaults()
 }
 
@@ -1530,6 +1540,8 @@ func (t *DocumentEntry) fieldRef(i int) any {
 		return &t.No_filter
 	case 10:
 		return &t.Preview_id
+	case 11:
+		return &t.Attachment_filter
 	}
 	return nil
 }
@@ -1692,6 +1704,20 @@ var documentEntryFields = &tables.TableFields{
 			},
 			Kind:    tables.KindText,
 			Trigger: "OnValidate_Preview_id",
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         905,
+				Name:       "attachment_filter",
+				Type:       tables.FieldTypeText,
+				Length:     2048,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindText,
+			Trigger: "OnValidate_Attachment_filter",
 		},
 	},
 }

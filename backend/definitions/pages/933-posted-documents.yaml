@@ -1,0 +1,42 @@
+page:
+  id: 933
+  type: List
+  name: Posted Documents
+  source_table: Posted_Document
+  caption: Posted Documents
+  editable: false   # written by posting; no menu entry — the documents are found with Navigate
+
+  layout:
+    repeater:
+      fields:
+        - source: document_no
+          width: 120
+        - source: posting_date
+          width: 110
+        - source: description
+          width: 300
+        - source: source_code
+          width: 110
+        - source: no_of_attachments
+          width: 130
+        - source: created_by
+          width: 120
+        - source: created_at
+          width: 160
+        # the entry numbers of the record's attachments (page trigger): what Attachments opens
+        - source: attachment_filter
+          width: 160
+          calculated: true
+          type: types.Text
+          visible: false
+
+  actions:
+    - name: Attachments
+      caption: Attachments
+      image: Document
+      shortcut: Alt+O
+      promoted: true
+      run_page: 1173
+      run_page_filters:
+        - field: entry_no
+          value: attachment_filter

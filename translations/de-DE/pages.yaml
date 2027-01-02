@@ -1389,6 +1389,10 @@ pages:
     caption: "Gesendete E-Mails"
   sent_e_mail:
     caption: "Gesendete E-Mail"
+  posted_documents:
+    caption: "Gebuchte Belege"
+    fields:
+      attachment_filter: "Anhangsfilter"
   api_endpoints:
     caption: "API-Endpunkte"
   api_tokens:

@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    attachments: "Vedlegg"
     reset_to_default: "Tilbakestill til standard"
     try_on_text_or_file: "Prøv på tekst eller fil"
     run_now: "Kjør nå"

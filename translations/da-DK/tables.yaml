@@ -4551,6 +4551,7 @@ tables:
       posting_date_filter: "Bogføringsdatofilter"
       no_filter: "Nr.-filter"
       preview_id: "Eksempel-id"
+      attachment_filter: "Filter for vedhæftede filer"
   res_capacity_entry:
     caption: "Ressourcekapacitetspost"
     fields:
@@ -7315,6 +7316,7 @@ tables:
         ai_agent_limit: "AI-agent nåede grænse"
         data_exported: "Data eksporteret"
         demo_user_created: "Demobruger oprettet"
+        posted_attachment_deleted: "Vedhæftet fil på bogført bilag slettet"
   api_endpoint:
     caption: "API-slutpunkt"
     fields:
@@ -7365,6 +7367,17 @@ tables:
       description: "Beskrivelse"
       attached_by: "Vedhæftet af"
       attached_at: "Vedhæftet"
+  posted_document:
+    caption: "Bogført bilag"
+    fields:
+      document_no: "Bilagsnr."
+      posting_date: "Bogføringsdato"
+      description: "Beskrivelse"
+      source_code: "Kildespor"
+      created_by: "Oprettet af"
+      created_at: "Oprettet"
+      no_of_attachments: "Antal vedhæftede filer"
+      record_id: "Post-id"
   ai_provider:
     caption: "AI-udbyder"
     fields:
