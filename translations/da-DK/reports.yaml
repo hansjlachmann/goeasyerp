@@ -1529,7 +1529,6 @@ reports:
     caption: "Bogfør lagerværdi i Finans"
     options:
       post_level: "Bogfør"
-      posting_date: "Bogføringsdato"
       document_no: "Bilagsnr."
     texts:
       OPTIONS: "Indstillinger"
@@ -1562,6 +1561,7 @@ reports:
       DIMENSION_1_CODE: "Dimension 1-kode"
       DIMENSION_2_CODE: "Dimension 2-kode"
       GENERAL_POSTING_SETUP: "Bogføringsopsætning"
+      FIRST_OPEN_DATE: "Rettelser af lukkede perioder bogføres"
   "188":
     caption: "Opret rykkere"
     options:

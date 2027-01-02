@@ -15,3 +15,21 @@ page:
           width: 120
         - source: amount
           width: 130
+
+  actions:
+    - name: Value Entries
+      caption: Value Entries
+      image: Entries
+      shortcut: Alt+Shift+V
+      promoted: true
+      run_page: 931
+      run_page_filter_field: entry_no
+      run_page_filter_value: value_entry_no
+    - name: General Ledger Entries
+      caption: General Ledger Entries
+      image: Entries
+      shortcut: Alt+G
+      promoted: true
+      run_page: 20
+      run_page_filter_field: entry_no
+      run_page_filter_value: gl_entry_no

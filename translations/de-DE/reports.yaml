@@ -1529,7 +1529,6 @@ reports:
     caption: "Lagerregulierung buchen"
     options:
       post_level: "Buchen"
-      posting_date: "Buchungsdatum"
       document_no: "Belegnr."
     texts:
       OPTIONS: "Optionen"
@@ -1562,6 +1561,7 @@ reports:
       DIMENSION_1_CODE: "Dimension 1 Code"
       DIMENSION_2_CODE: "Dimension 2 Code"
       GENERAL_POSTING_SETUP: "Buchungsmatrix Einrichtung"
+      FIRST_OPEN_DATE: "Korrekturen geschlossener Perioden werden gebucht am"
   "188":
     caption: "Mahnungen erstellen"
     options:

@@ -74,6 +74,14 @@ page:
           width: 100
 
   actions:
+    # the value entries whose cost is in the G/L entry
+    - name: Value Entries
+      caption: Value Entries
+      image: Entries
+      shortcut: Alt+Shift+V
+      run_page: 932
+      run_page_filter_field: gl_entry_no
+      run_page_filter_value: entry_no
     - name: Navigate
       caption: Navigate
       image: Navigate

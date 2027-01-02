@@ -2,6 +2,8 @@ package reports_test
 
 import (
 	"errors"
+	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/glcheck"
@@ -70,11 +72,46 @@ func TestDateCompressGeneralLedger(t *testing.T) {
 		t.Fatalf("%d entries in the closed year", countBefore)
 	}
 
+	link := func(valueEntryNo, glEntryNo int, amount string) {
+		l := gtables.NewValueEntryGLLink(src)
+		l.Value_entry_no, l.Gl_entry_no, l.Amount = valueEntryNo, glEntryNo, types.MustDecimal(amount)
+		mustOK(t, l.InsertOrError(false))
+	}
+	// a value entry in two G/L entries that become one, another one in the first of them
+	firstNo, sameNo := 0, 0
+	seen := map[string]int{}
+	for found := glEntry.FindSet(); found && sameNo == 0; found = glEntry.Next() {
+		key := fmt.Sprint(glEntry.Gl_account_no, glEntry.Posting_date.Month(), glEntry.Dimension_1_code, glEntry.Gen_posting_type,
+			glEntry.Gen_bus_posting_group, glEntry.Gen_prod_posting_group, glEntry.Amount.Sign())
+		if seen[key] != 0 {
+			firstNo, sameNo = seen[key], glEntry.Entry_no
+		}
+		seen[key] = glEntry.Entry_no
+	}
+	if sameNo == 0 {
+		t.Fatal("no two G/L entries that become one")
+	}
+	link(900001, firstNo, "10")
+	link(900001, sameNo, "5")
+	link(900002, firstNo, "7")
+
 	runCompression(t, src, reports.DateCompressGeneralLedgerID, map[string]string{"starting_date": start.String(), "ending_date": end.String(),
 		"period_length": "2", "description": "Compressed", "retain_dimension_1_code": "true"})
 
 	dateComprReg := lastComprRegister(t, src)
 	countAfter := glEntry.Count()
+	moved := gtables.NewValueEntryGLLink(src)
+	moved.SetRange("value_entry_no", 900001, 900002)
+	var amounts []string
+	for found := moved.FindSetBuffered(); found; found = moved.Next() {
+		amounts = append(amounts, moved.Amount.String())
+		if !gtables.NewGLEntry(src).Get(moved.Gl_entry_no) {
+			t.Errorf("value entry %d is linked to G/L entry %d, which is gone", moved.Value_entry_no, moved.Gl_entry_no)
+		}
+	}
+	if sum := strings.Join(amounts, " "); sum != "15 7" {
+		t.Errorf("links after the compression: %s", sum)
+	}
 	if dateComprReg.Table_id != 17 || dateComprReg.No_records_deleted != countBefore || dateComprReg.No_of_new_records != countAfter ||
 		countAfter >= countBefore || dateComprReg.Retain_field_contents == "" {
 		t.Errorf("register: table %d, %d deleted (%d before), %d new (%d after), retained %q", dateComprReg.Table_id,

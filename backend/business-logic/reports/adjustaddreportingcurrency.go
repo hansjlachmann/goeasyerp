@@ -89,6 +89,12 @@ func (r *adjustAddReportingCurrency) Definition() *Definition {
 				OnAfterGetRecord: Trigger(r.itemLedgEntryOnAfterGetRecord),
 			},
 			{
+				Name:             "Value_Entry",
+				Table:            gtables.ValueEntryTableName,
+				Key:              []string{"entry_no"},
+				OnAfterGetRecord: Trigger(r.valueEntryOnAfterGetRecord),
+			},
+			{
 				Name:             "Item",
 				Table:            gtables.ItemTableName,
 				Key:              []string{"no"},
@@ -312,6 +318,25 @@ func (r *adjustAddReportingCurrency) glEntryOnPostDataItem(glEntry *gtables.GLEn
 		return r.glReg.InsertOrError(false)
 	}
 	return nil
+}
+
+// valueEntryOnAfterGetRecord: the value entry's costs in the new currency
+func (r *adjustAddReportingCurrency) valueEntryOnAfterGetRecord(valueEntry *gtables.ValueEntry, run *Run) error {
+	r.window.Update(1, valueEntry.Item_no)
+	var err error
+	for _, pair := range [][2]*types.Decimal{
+		{&valueEntry.Add_curr_expected_cost, &valueEntry.Expected_cost},
+		{&valueEntry.Add_curr_actual_cost, &valueEntry.Actual_cost},
+		{&valueEntry.Add_curr_cost_posted_to_gl, &valueEntry.Cost_posted_to_gl},
+	} {
+		*pair[0], err = r.exchangeAmtLCYToFCY(run, *pair[1])
+		if err != nil {
+			return err
+		}
+	}
+	valueEntry.Gl_pending = !valueEntry.Actual_cost.Equal(valueEntry.Cost_posted_to_gl) ||
+		!valueEntry.Add_curr_actual_cost.Equal(valueEntry.Add_curr_cost_posted_to_gl)
+	return valueEntry.ModifyOrError(false)
 }
 
 // itemLedgEntryOnAfterGetRecord: the entry's costs in the new currency

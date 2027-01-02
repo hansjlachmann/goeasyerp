@@ -1529,7 +1529,6 @@ reports:
     caption: "Bokfør lagerkost i finans"
     options:
       post_level: "Bokfør"
-      posting_date: "Bokføringsdato"
       document_no: "Bilagsnr."
     texts:
       OPTIONS: "Alternativer"
@@ -1562,6 +1561,7 @@ reports:
       DIMENSION_1_CODE: "Dimensjon 1-kode"
       DIMENSION_2_CODE: "Dimensjon 2-kode"
       GENERAL_POSTING_SETUP: "Bokføringsoppsett"
+      FIRST_OPEN_DATE: "Korreksjoner av lukkede perioder bokføres"
   "188":
     caption: "Opprett purringer"
     options:

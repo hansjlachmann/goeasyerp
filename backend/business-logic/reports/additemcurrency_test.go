@@ -51,12 +51,14 @@ func TestItemCostsAddCurrency(t *testing.T) {
 		t.Errorf("adjusted sale: %s, in euro %s / %s; want -460, -40", sale.Adjusted_cost_qty, sale.Add_currency_adj_cost_qty, sale.Add_curr_adj_cost_inv_qty)
 	}
 	_, err = reports.Execute(reports.PostInventoryCostToGLID, src.GetDB(), src.GetCompany(), src.GetDBType(), reports.RunOptions{
-		Options: map[string]string{"post_level": "2", "posting_date": "2026-10-06"}})
+		Options: map[string]string{"post_level": "2"}})
 	mustOK(t, err)
 	sale = lastEntry(t, src)
 	if !sale.Add_curr_cost_posted_to_gl.Equal(types.MustDecimal("-40")) || !sale.Cost_posted_to_gl.Equal(types.MustDecimal("-460")) {
 		t.Errorf("sale posted to G/L %s, in euro %s; want -460, -40", sale.Cost_posted_to_gl, sale.Add_curr_cost_posted_to_gl)
 	}
+	checkPostedCost(t, src)
+	checkValueEntries(t, src, "T1", true)
 	lcy, acy := acyTotals(t, src)
 	if !lcy.IsZero() || !acy.IsZero() {
 		t.Errorf("G/L totals: LCY %s, euro %s", lcy, acy)
