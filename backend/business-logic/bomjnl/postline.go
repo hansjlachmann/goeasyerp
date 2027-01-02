@@ -126,7 +126,7 @@ func (p *BOMJnlPostLine) code() error {
 			return err
 		}
 	}
-	err = p.itemJnlPostLine.Run(itemJnlLine)
+	err = p.itemJnlPostLine.RunCostLater(itemJnlLine) // its value entry follows with the components' cost
 	if err != nil {
 		return err
 	}
@@ -330,6 +330,10 @@ func (p *BOMJnlPostLine) code() error {
 		}
 	}
 	err = itemLedgEntry.ModifyOrError(false)
+	if err != nil {
+		return err
+	}
+	err = p.itemJnlPostLine.InsertValueEntry(itemLedgEntry)
 	if err != nil {
 		return err
 	}
