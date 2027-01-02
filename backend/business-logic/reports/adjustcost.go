@@ -16,8 +16,8 @@ import (
 // the entry it came from); outbound entries take the cost of the inbound entries they were
 // applied to (FIFO, LIFO, Standard) or, for an Average item, the cost of their invoices; an
 // assembled item (BOM) takes the cost of its components, a return the cost of the sale it takes back
-// (Applies-from Entry No.). The G/L follows with report
-// 1002 Post Inventory Cost to G/L. The additional-currency costs (Add.-Currency Adj. Cost (Qty.),
+// (Applies-from Entry No.). The G/L follows at once with
+// Automatic Cost Posting, else with report 1002 Post Inventory Cost to G/L. The additional-currency costs (Add.-Currency Adj. Cost (Qty.),
 // Add.-Curr. Adj. Cost (Inv Qty), the item's Add.-Curr. Average Cost) follow the same way.
 //
 // Every change is also posted as a value entry (adjustcostentries.go). An entry that cannot be
@@ -43,6 +43,7 @@ type adjustCostItemEntries struct {
 	firstOpenDate types.Date // no adjustment is posted before it
 	changed       bool       // the pass changed a cost
 	changedItems  map[types.Code]bool
+	toPost        []*gtables.ValueEntry // the value entries of this run the G/L does not have
 	skipped       map[int]bool
 	skippedTexts  []string
 }
@@ -132,6 +133,12 @@ func (r *adjustCostItemEntries) onPreReport(run *Run) error {
 			if err != nil {
 				return err
 			}
+		}
+	}
+	if gtables.GetInventorySetup(run).Automatic_cost_posting {
+		err := postValueEntriesToGL(run, r.toPost)
+		if err != nil {
+			return err
 		}
 	}
 	r.reportSkipped()

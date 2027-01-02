@@ -263,3 +263,84 @@ func TestPostEarlierCostToGL(t *testing.T) {
 		t.Error("the G/L does not balance")
 	}
 }
+
+// With Automatic Cost Posting report 795 posts its corrections to the G/L itself: on the first open
+// date when theirs is closed, and only its own. Without it they wait for report 1002
+func TestAdjustCostPostsToGL(t *testing.T) {
+	src := costCompany(t)
+	day := func(n int) types.Date { return types.NewDate(2026, 10, n) }
+	pending := func() int {
+		valueEntry := gtables.NewValueEntry(src)
+		valueEntry.SetRange("gl_pending", true)
+		return valueEntry.Count()
+	}
+	// sells 1 of 2 at 100, then the purchase is invoiced at 150: 50 more for the sale
+	prepare := func(item string, invoiced types.Date) {
+		costingItem(t, src, item, costingMethod.FIFO)
+		receipt := postCosting(t, src, costingLine{item: item, entryType: entryTypes.Purchase, quantity: 2, unitCost: "100", date: day(1)})
+		postCosting(t, src, costingLine{item: item, entryType: entryTypes.Sale, quantity: 1, invoiced: 1, date: day(2)})
+		postCosting(t, src, costingLine{item: item, entryType: entryTypes.Purchase, invoiced: 2, unitCost: "150", of: receipt, date: invoiced})
+	}
+	lastPosted := func(item string) string { // the adjustment of the sale in the G/L
+		t.Helper()
+		valueEntry := gtables.NewValueEntry(src)
+		valueEntry.SetRange("item_no", types.Code(item))
+		valueEntry.SetRange("adjustment", true)
+		if !valueEntry.FindLast() {
+			t.Fatal("no adjustment")
+		}
+		var lines []string
+		link := gtables.NewValueEntryGLLink(src)
+		link.SetRange("value_entry_no", valueEntry.Entry_no)
+		for found := link.FindSetBuffered(); found; found = link.Next() {
+			glEntry := gtables.NewGLEntry(src)
+			mustOK(t, glEntry.GetOrError(link.Gl_entry_no))
+			lines = append(lines, fmt.Sprintf("%d: %s", glEntry.Posting_date.Day(), glEntry.Amount))
+		}
+		return strings.Join(lines, ", ")
+	}
+	automaticCostPosting(t, src, true)
+	adjustCost(t, src)
+	postCostToGL(t, src, false)
+	checkPostedCost(t, src)
+
+	prepare("AUTO1", day(10))
+	adjustCost(t, src)
+	if got := lastPosted("AUTO1"); got != "10: -50, 10: 50" {
+		t.Errorf("correction in the G/L: %s", got)
+	}
+	checkPostedCost(t, src) // nothing is pending
+	checkValueEntries(t, src, "AUTO1", true)
+	n := gtables.NewGLEntry(src).Count()
+	adjustCost(t, src)
+	postCostToGL(t, src, false)
+	if got := gtables.NewGLEntry(src).Count(); got != n {
+		t.Errorf("another run of both reports posted %d G/L entries", got-n)
+	}
+
+	prepare("AUTO2", day(12))
+	setup := gtables.GetGeneralLedgerSetup(src)
+	setup.Allow_posting_from = day(20)
+	mustOK(t, setup.ModifyOrError(false))
+	adjustCost(t, src)
+	if got := lastPosted("AUTO2"); got != "20: -50, 20: 50" {
+		t.Errorf("correction of a closed period in the G/L: %s", got)
+	}
+	setup.Allow_posting_from = types.Date{}
+	mustOK(t, setup.ModifyOrError(false))
+
+	automaticCostPosting(t, src, false)
+	prepare("MANUAL", day(14))
+	before := pending()
+	adjustCost(t, src)
+	if got := pending(); got != before+1 {
+		t.Errorf("without automatic cost posting: %d pending, want %d", got, before+1)
+	}
+	automaticCostPosting(t, src, true)
+	adjustCost(t, src)
+	if got := pending(); got != before+1 {
+		t.Errorf("costs that were pending before the run: %d, want %d", got, before+1)
+	}
+	postCostToGL(t, src, false)
+	checkPostedCost(t, src)
+}

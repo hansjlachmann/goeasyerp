@@ -1525,6 +1525,7 @@ reports:
       ENTRY_MISSING: "transaktion %1, som den är kopplad till, finns inte"
       ENTRY_WITHOUT_QUANTITY: "transaktion %1, som den är kopplad till, saknar antal"
       NO_APPLICATION: "transaktionen den överfördes från är okänd"
+      ENTRY_DESCRIPTION: "%1 %2 den %3"
   "1002":
     caption: "Bokför lagerkostnad i redovisning"
     options:

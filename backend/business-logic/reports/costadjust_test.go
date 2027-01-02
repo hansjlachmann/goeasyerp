@@ -120,7 +120,9 @@ func TestAdjustCostAndPostInventoryCost(t *testing.T) {
 	inventoryBefore := glBalance(src, invtPostingGr.Inventory_account.String())
 	cogsBefore := glBalance(src, genPostingSetup.Cogs_account.String())
 
+	automaticCostPosting(t, src, false) // the correction waits for report 1002
 	runReport(t, src, reports.AdjustCostItemEntriesID, nil)
+	automaticCostPosting(t, src, true)
 	sale = lastEntry(t, src)
 	if !sale.Adjusted_cost_qty.Equal(types.MustDecimal("-400")) || !sale.Adjusted_cost_invoiced_qty.Equal(types.MustDecimal("-400")) || !sale.Cost_is_adjusted {
 		t.Errorf("adjusted sale: %s / %s, adjusted %v; want -400, adjusted", sale.Adjusted_cost_qty, sale.Adjusted_cost_invoiced_qty, sale.Cost_is_adjusted)

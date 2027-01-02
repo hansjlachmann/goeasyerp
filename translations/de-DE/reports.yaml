@@ -1525,6 +1525,7 @@ reports:
       ENTRY_MISSING: "Posten %1, mit dem er ausgeglichen ist, ist nicht vorhanden"
       ENTRY_WITHOUT_QUANTITY: "Posten %1, mit dem er ausgeglichen ist, hat keine Menge"
       NO_APPLICATION: "der Posten, von dem er umgelagert wurde, ist unbekannt"
+      ENTRY_DESCRIPTION: "%1 %2 am %3"
   "1002":
     caption: "Lagerregulierung buchen"
     options:
