@@ -80,7 +80,8 @@ func (r *reminderBatch) Definition() *Definition {
 	}
 	def := &Definition{OptionsCaption: "OPTIONS", Options: options, OnInitReport: r.onInitReport, OnPreReport: r.onPreReport, OnPostReport: r.onPostReport}
 	entryFilters := &DataItem{
-		Name: "CustLedgerEntry", Table: gtables.CustomerLedgerEntryTableName, Key: []string{"customer_no"},
+		Name: "CustLedgerEntry", Table: "Customer_ledger_entry", // (the API name)
+		Key:                 []string{"customer_no"},
 		RequestFilterFields: []string{"document_type"},
 		OnPreDataItem:       Trigger(r.entryFiltersOnPreDataItem),
 	}

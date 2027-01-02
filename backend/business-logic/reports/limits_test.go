@@ -39,6 +39,34 @@ func TestLoopOptionsHaveALimit(t *testing.T) {
 	}
 }
 
+// Every report's tables are found: a data item or a report started from a record names its table
+// by the registry name (the API name), which is not the YAML name of every table
+func TestReportTablesExist(t *testing.T) {
+	for id, factory := range registry {
+		def := factory().Definition()
+		if def.ContextTable != "" {
+			_, ok := gtables.GetTableFactory(def.ContextTable)
+			if !ok {
+				t.Errorf("report %d: context table %q does not exist", id, def.ContextTable)
+			}
+		}
+		checkDataItemTables(t, id, def.DataItems)
+	}
+}
+
+func checkDataItemTables(t *testing.T, id int, items []*DataItem) {
+	t.Helper()
+	for _, item := range items {
+		if item.Table != IntegerTable {
+			_, ok := gtables.GetTableFactory(item.Table)
+			if !ok {
+				t.Errorf("report %d: data item %s: table %q does not exist", id, item.Name, item.Table)
+			}
+		}
+		checkDataItemTables(t, id, item.DataItems)
+	}
+}
+
 // Cancel ends a running report with an error, so nothing of it is committed
 func TestCancelEndsTheReport(t *testing.T) {
 	dialog := fcodeunits.OpenDialog("test")
