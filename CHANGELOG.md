@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.266](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.265...v0.1.266) (2027-01-02)
+
+
+### Features
+
+* **reports:** Adjust Cost posts its corrections to the G/L with Automatic Cost Posting ([#458](https://github.com/hansjlachmann/goeasyerp/issues/458)) ([50b73cf](https://github.com/hansjlachmann/goeasyerp/commit/50b73cf73ca4f2ab54c325f9561c1563122c946f))
+
 ## [0.1.265](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.264...v0.1.265) (2027-01-02)
 
 
