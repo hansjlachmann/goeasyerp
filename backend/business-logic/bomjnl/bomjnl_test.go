@@ -129,6 +129,13 @@ func TestPostBOMJournal(t *testing.T) {
 	if !itemLedgEntry.Adjusted_cost_qty.Equal(components.Adjusted_cost_qty.Neg()) || itemLedgEntry.Adjusted_cost_qty.IsZero() {
 		t.Errorf("assembled cost %s, components %s", itemLedgEntry.Adjusted_cost_qty, components.Adjusted_cost_qty)
 	}
+	// one value entry, with the final cost
+	valueEntry := gtables.NewValueEntry(src)
+	valueEntry.SetRange("item_ledger_entry_no", itemLedgEntry.Entry_no)
+	if valueEntry.Count() != 1 || !valueEntry.FindFirst() || !valueEntry.Actual_cost.Equal(itemLedgEntry.Adjusted_cost_qty) ||
+		!valueEntry.Cost_posted_to_gl.Equal(itemLedgEntry.Cost_posted_to_gl) || !valueEntry.Expected_cost.IsZero() || !valueEntry.Invoiced_quantity.Equal(dec("4")) {
+		t.Errorf("%d value entries of the assembled item: actual cost %s, posted to G/L %s", valueEntry.Count(), valueEntry.Actual_cost, valueEntry.Cost_posted_to_gl)
+	}
 	if !itemLedgEntry.Cost_posted_to_gl.Equal(itemLedgEntry.Adjusted_cost_qty) {
 		t.Errorf("cost posted to G/L %s, adjusted cost %s (Automatic Cost Posting)", itemLedgEntry.Cost_posted_to_gl, itemLedgEntry.Adjusted_cost_qty)
 	}

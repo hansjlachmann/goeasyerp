@@ -61,6 +61,7 @@ type costingLine struct {
 // postCosting posts the line in a transaction and returns the number of its last entry
 func postCosting(t *testing.T, src ftables.Source, l costingLine) int {
 	t.Helper()
+	defer checkValueEntries(t, src, l.item)()
 	tx, err := ftables.BeginTransaction(src.GetDB())
 	mustOK(t, err)
 	txSrc := ftables.DBSource(tx, src.GetCompany(), src.GetDBType())
@@ -122,6 +123,8 @@ func assembleCosting(t *testing.T, src ftables.Source, parent, component string,
 	bomComponent.Type, bomComponent.No, bomComponent.Quantity_per = gtables.BOMComponent_Type.Item, item.No, pieces(1)
 	bomComponent.Unit_of_measure_code = item.Base_unit_of_measure
 	mustOK(t, bomComponent.InsertOrError(false))
+	defer checkValueEntries(t, src, parent)()
+	defer checkValueEntries(t, src, component)()
 	tx, err := ftables.BeginTransaction(src.GetDB())
 	mustOK(t, err)
 	txSrc := ftables.DBSource(tx, src.GetCompany(), src.GetDBType())
@@ -140,6 +143,91 @@ func assembleCosting(t *testing.T, src ftables.Source, parent, component string,
 		t.Fatal(err)
 	}
 	mustOK(t, ftables.Commit(tx))
+}
+
+// movementCost is the cost of an entry with a quantity and its invoices: by its value entries
+// less by the cost fields of the item ledger entries
+type movementCost struct{ actual, posted, addCurrActual, addCurrPosted types.Decimal }
+
+func (c movementCost) equal(other movementCost) bool {
+	return c.actual.Equal(other.actual) && c.posted.Equal(other.posted) &&
+		c.addCurrActual.Equal(other.addCurrActual) && c.addCurrPosted.Equal(other.addCurrPosted)
+}
+
+func valueEntriesLessCosts(src ftables.Source, item string) map[int]movementCost {
+	costs := map[int]movementCost{}
+	valueEntry := gtables.NewValueEntry(src)
+	valueEntry.SetRange("item_no", types.Code(item))
+	for found := valueEntry.FindSet(); found; found = valueEntry.Next() {
+		c := costs[valueEntry.Item_ledger_entry_no]
+		c.actual = c.actual.Add(valueEntry.Actual_cost)
+		c.posted = c.posted.Add(valueEntry.Cost_posted_to_gl)
+		c.addCurrActual = c.addCurrActual.Add(valueEntry.Add_curr_actual_cost)
+		c.addCurrPosted = c.addCurrPosted.Add(valueEntry.Add_curr_cost_posted_to_gl)
+		costs[valueEntry.Item_ledger_entry_no] = c
+	}
+	for _, entry := range costingEntries(src, item) {
+		no := entry.Entry_no
+		if entry.Quantity.IsZero() {
+			no = entry.Closed_by_entry_no
+		}
+		c := costs[no]
+		c.actual = c.actual.Sub(entry.Adjusted_cost_invoiced_qty)
+		c.posted = c.posted.Sub(entry.Cost_posted_to_gl)
+		c.addCurrActual = c.addCurrActual.Sub(entry.Add_curr_adj_cost_inv_qty)
+		c.addCurrPosted = c.addCurrPosted.Sub(entry.Add_curr_cost_posted_to_gl)
+		costs[no] = c
+	}
+	return costs
+}
+
+// checkValueEntries: call it before a posting and what it returns after it. The posting must change
+// the actual cost of each movement in the value entries as it does in the cost fields (which Adjust
+// Cost still changes alone), and the expected cost must be that of the quantity not invoiced
+func checkValueEntries(t *testing.T, src ftables.Source, item string) func() {
+	t.Helper()
+	before := valueEntriesLessCosts(src, item)
+	return func() {
+		t.Helper()
+		if t.Failed() {
+			return
+		}
+		for no, after := range valueEntriesLessCosts(src, item) {
+			if !after.equal(before[no]) {
+				t.Errorf("%s entry %d: value entries less costs %+v, before the posting %+v", item, no, after, before[no])
+			}
+		}
+		checkExpectedCost(t, src, item)
+	}
+}
+
+func checkExpectedCost(t *testing.T, src ftables.Source, item string) {
+	t.Helper()
+	type sum struct {
+		expected, invoiced types.Decimal
+		count              int
+	}
+	sums := map[int]sum{}
+	valueEntry := gtables.NewValueEntry(src)
+	valueEntry.SetRange("item_no", types.Code(item))
+	for found := valueEntry.FindSet(); found; found = valueEntry.Next() {
+		s := sums[valueEntry.Item_ledger_entry_no]
+		s.expected = s.expected.Add(valueEntry.Expected_cost)
+		s.invoiced = s.invoiced.Add(valueEntry.Invoiced_quantity)
+		s.count++
+		sums[valueEntry.Item_ledger_entry_no] = s
+	}
+	for _, entry := range costingEntries(src, item) {
+		if entry.Quantity.IsZero() {
+			continue
+		}
+		s := sums[entry.Entry_no]
+		notInvoiced := entry.Quantity.Sub(s.invoiced)
+		difference := s.expected.Sub(entry.Unit_cost.Mul(notInvoiced)).Abs()
+		if s.count == 0 || notInvoiced.IsZero() && !s.expected.IsZero() || difference.GreaterThan(amount("0.01").Mul(pieces(s.count))) {
+			t.Errorf("%s entry %d: %d value entries, expected cost %s for %s not invoiced at %s", item, entry.Entry_no, s.count, s.expected, notInvoiced, entry.Unit_cost)
+		}
+	}
 }
 
 func costingEntries(src ftables.Source, item string) []*gtables.ItemLedgerEntry {
@@ -232,6 +320,30 @@ func secondLocation(t *testing.T, src ftables.Source) string {
 		t.Fatal("no second location")
 	}
 	return location.Code.String()
+}
+
+// The demo company's postings — journals, and its sales and purchase documents — have value entries
+// that add up to the cost of every item ledger entry
+func TestDemoValueEntries(t *testing.T) {
+	src := costCompany(t)
+	var items []string // read first: the company has one database connection
+	item := gtables.NewItem(src)
+	for found := item.FindSet(); found; found = item.Next() {
+		items = append(items, item.No.String())
+	}
+	movements := 0
+	for _, no := range items {
+		for entryNo, difference := range valueEntriesLessCosts(src, no) {
+			movements++
+			if !difference.equal(movementCost{}) {
+				t.Errorf("item %s entry %d: value entries less costs %+v", no, entryNo, difference)
+			}
+		}
+		checkExpectedCost(t, src, no)
+	}
+	if movements == 0 {
+		t.Error("no movements")
+	}
 }
 
 func TestItemCosting(t *testing.T) {
