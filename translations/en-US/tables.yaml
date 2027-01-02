@@ -4325,6 +4325,7 @@ tables:
       source_code: "Source Code"
       user_id: "User ID"
       created_at: "Created At"
+      invoice_entry_no: "Invoice Entry No."
     options:
       entry_type:
         direct_cost: "Direct Cost"

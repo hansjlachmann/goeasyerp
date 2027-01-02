@@ -370,6 +370,12 @@ table:
       type: types.DateTime
       db_name: created_at
 
+    # the item ledger entry of the invoice, when it was posted after the receipt or shipment
+    - name: invoice_entry_no
+      no: 37
+      type: int
+      db_name: invoice_entry_no
+
   keys:
     - name: Primary
       fields: [entry_no]

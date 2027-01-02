@@ -14,13 +14,11 @@ report:
       sections:
         - type: header
           print_on_every_page: true
-          height: 19
+          height: 14
           elements:
             - {text: TITLE, x: 0, y: 0, width: 140, bold: true, size: 10}
             - {value: posted_text, x: 0, y: 5, width: 140}
             - {value: company_name, x: 0, y: 9, width: 140}
-            - {text: POSTING_DATE, x: 0, y: 14, width: 35}
-            - {value: posting_date, x: 36, y: 14, width: 30}
             - {value: today, x: 213, y: 0, width: 60, align: right}
             - {text: PAGE, x: 213, y: 4, width: 50, align: right}
             - {page_no: true, x: 263, y: 4, width: 10, align: right}
@@ -32,6 +30,12 @@ report:
           elements:
             - {text: DOCUMENT_NO, x: 0, y: 0, width: 35}
             - {value: posting_doc_no, x: 36, y: 0, width: 40}
+        - type: header
+          print_if: first_open_date
+          height: 5
+          elements:
+            - {text: FIRST_OPEN_DATE, x: 0, y: 0, width: 85}
+            - {value: first_open_date, x: 86, y: 0, width: 30}
         - type: header
           print_if: filter_text
           height: 5

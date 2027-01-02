@@ -48,6 +48,7 @@
 //	OnValidate_Source_code(rec *gtables.ValueEntry) error
 //	OnValidate_User_id(rec *gtables.ValueEntry) error
 //	OnValidate_Created_at(rec *gtables.ValueEntry) error
+//	OnValidate_Invoice_entry_no(rec *gtables.ValueEntry) error
 package valueentry
 
 import (
@@ -162,6 +163,7 @@ type ValueEntry struct {
 	Source_code                types.Code                `db:"source_code"`
 	User_id                    types.Code                `db:"user_id"`
 	Created_at                 types.DateTime            `db:"created_at"`
+	Invoice_entry_no           int                       `db:"invoice_entry_no"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -289,6 +291,7 @@ var ValueEntry_FieldNo = struct {
 	Source_code                int
 	User_id                    int
 	Created_at                 int
+	Invoice_entry_no           int
 }{
 	Entry_no:                   1,
 	Item_ledger_entry_no:       2,
@@ -326,6 +329,7 @@ var ValueEntry_FieldNo = struct {
 	Source_code:                34,
 	User_id:                    35,
 	Created_at:                 36,
+	Invoice_entry_no:           37,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -731,7 +735,8 @@ func GetValueEntryTableSchema() string {
 		reason_code TEXT(10),
 		source_code TEXT(10),
 		user_id TEXT(50),
-		created_at TEXT
+		created_at TEXT,
+		invoice_entry_no INTEGER
 	`
 }
 
@@ -773,7 +778,8 @@ func GetValueEntryPostgresTableSchema() string {
 		reason_code VARCHAR(10),
 		source_code VARCHAR(10),
 		user_id VARCHAR(50),
-		created_at TIMESTAMP
+		created_at TIMESTAMP,
+		invoice_entry_no INTEGER
 	`
 }
 
@@ -1849,6 +1855,7 @@ func (t *ValueEntry) Init() {
 	t.Source_code = *new(types.Code)
 	t.User_id = *new(types.Code)
 	t.Created_at = *new(types.DateTime)
+	t.Invoice_entry_no = *new(int)
 	t.applyDefaults()
 }
 
@@ -1983,6 +1990,8 @@ func (t *ValueEntry) fieldRef(i int) any {
 		return &t.User_id
 	case 35:
 		return &t.Created_at
+	case 36:
+		return &t.Invoice_entry_no
 	}
 	return nil
 }
@@ -2520,6 +2529,20 @@ var valueEntryFields = &tables.TableFields{
 			},
 			Kind:    tables.KindDateTime,
 			Trigger: "OnValidate_Created_at",
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         37,
+				Name:       "invoice_entry_no",
+				Type:       tables.FieldTypeInteger,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindInt,
+			Trigger: "OnValidate_Invoice_entry_no",
 		},
 	},
 }

@@ -193,7 +193,10 @@ func (r *dateCompressGL) onAfterGetRecord(glEntry *gtables.GLEntry, run *Run) er
 			if r.retainNo("quantity") {
 				newGLEntry.Quantity = newGLEntry.Quantity.Add(glEntry2.Quantity)
 			}
-			err = glEntry2.DeleteOrError(false)
+			err = moveValueEntryGLLinks(run, glEntry2.Entry_no, newGLEntry.Entry_no)
+			if err == nil {
+				err = glEntry2.DeleteOrError(false)
+			}
 			if err != nil {
 				return err
 			}
@@ -270,6 +273,34 @@ func (r *dateCompressGL) insertRegisters(run *Run) error {
 		r.lastEntryNo = glEntry2.Entry_no
 		r.nextTransactionNo = glEntry2.Transaction_no + 1
 		r.initRegisters(run)
+	}
+	return nil
+}
+
+// moveValueEntryGLLinks: the value entries posted to a G/L entry are in the compressed one now
+func moveValueEntryGLLinks(run *Run, fromEntryNo, toEntryNo int) error {
+	link := gtables.NewValueEntryGLLink(run)
+	link.SetCurrentKey("gl_entry_no")
+	link.SetRange("gl_entry_no", fromEntryNo)
+	for found := link.FindSetBuffered(); found; found = link.Next() {
+		old := gtables.NewValueEntryGLLink(run)
+		old.Copy(link)
+		moved := gtables.NewValueEntryGLLink(run)
+		exists := moved.Get(map[string]interface{}{"value_entry_no": link.Value_entry_no, "gl_entry_no": toEntryNo})
+		moved.Value_entry_no, moved.Gl_entry_no = link.Value_entry_no, toEntryNo
+		moved.Amount = moved.Amount.Add(link.Amount)
+		err := old.DeleteOrError(false)
+		if err != nil {
+			return err
+		}
+		if exists {
+			err = moved.ModifyOrError(false)
+		} else {
+			err = moved.InsertOrError(false)
+		}
+		if err != nil {
+			return err
+		}
 	}
 	return nil
 }

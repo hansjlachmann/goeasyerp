@@ -4325,6 +4325,7 @@ tables:
       source_code: "Källkod"
       user_id: "Användar-ID"
       created_at: "Skapad"
+      invoice_entry_no: "Fakturalöpnr"
     options:
       entry_type:
         direct_cost: "Direkt kostnad"

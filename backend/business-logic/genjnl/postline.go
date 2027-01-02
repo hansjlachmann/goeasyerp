@@ -114,6 +114,14 @@ func (p *GenJnlPostLine) GetGLReg() *gtables.GLRegister {
 	return p.glReg
 }
 
+// GLEntryNo is the number of the G/L entry on the account of the line posted last (0: it has none)
+func (p *GenJnlPostLine) GLEntryNo() int {
+	if len(p.glEntryTmp) == 0 {
+		return 0
+	}
+	return p.glEntryTmp[0].Entry_no
+}
+
 // requireTransaction: codeunit 12 posts in a database transaction only — the balance check
 // refuses a posting that does not balance when the transaction is committed (ftables.Commit),
 // which undoes all of it; on the database itself every entry would be saved at once

@@ -4,6 +4,8 @@ import (
 	"sort"
 
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/genjnl"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/valueentries"
 	fcodeunits "github.com/hansjlachmann/goeasyerp/backend/foundation/codeunits"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/i18n"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
@@ -16,6 +18,11 @@ import (
 // against the COGS account (sales) or the inventory adjustment account of the General Posting
 // Setup — per inventory posting group with one document no., or per item ledger entry with the
 // entry's document no. The entries' Cost Posted to G/L follows.
+//
+// What is posted are the value entries of the item ledger entries that are pending: each on its own
+// posting date, or on the first open date when that period is closed, so that the G/L has the value
+// of the inventory on every date. Value Entry G/L Links keep the G/L entries of a value entry. Cost
+// from before there were value entries is posted on the date of its item ledger entry, without links.
 //
 // The additional-currency costs go with them (Add.-Curr. Cost Posted to G/L; a line of the
 // additional-currency amount only where the LCY amount is 0).
@@ -38,17 +45,31 @@ const (
 // invtPostBufAmounts are a buffer line's Amount and Additional-Currency Amount
 type invtPostBufAmounts struct {
 	amount, addCurrAmount types.Decimal
+	parts                 []valueEntryPart
 }
 
-// add (UpdateInvtPostingBuffer) adds to a buffer line
-func (a invtPostBufAmounts) add(adjAmount, adjAmountAddCurr types.Decimal) invtPostBufAmounts {
-	return invtPostBufAmounts{amount: a.amount.Add(adjAmount), addCurrAmount: a.addCurrAmount.Add(adjAmountAddCurr)}
+// valueEntryPart is the amount of a value entry in a buffer line
+type valueEntryPart struct {
+	valueEntryNo int
+	amount       types.Decimal
+}
+
+// add (UpdateInvtPostingBuffer) adds the cost of a value entry (0: from before there were) to a
+// buffer line
+func (a invtPostBufAmounts) add(adjAmount, adjAmountAddCurr types.Decimal, valueEntryNo int) invtPostBufAmounts {
+	a.amount = a.amount.Add(adjAmount)
+	a.addCurrAmount = a.addCurrAmount.Add(adjAmountAddCurr)
+	if valueEntryNo != 0 {
+		a.parts = append(a.parts, valueEntryPart{valueEntryNo, adjAmount})
+	}
+	return a
 }
 
 // invtPostBufKey is a line of the inventory posting buffer (classic temporary table 48 Invt.
 // Posting Buffer): the item side (an inventory posting group) or the matrix side (a general
 // posting setup) of the amounts
 type invtPostBufKey struct {
+	postingDate         types.Date
 	postingGroupType    int // 0 Item (inventory account), 1 Matrix (COGS or adjustment account)
 	entryType           int // item side: 0 Purchase/Pos. Adjmt./Neg. Adjmt., 1 Sale; matrix side: 2 Adjustment, 3 COGS
 	postingGroup        types.Code
@@ -72,15 +93,19 @@ const (
 
 type postInventoryCostToGL struct {
 	postLevel       int
-	postingDate     types.Date
+	firstOpenDate   types.Date
+	pending         map[int][]*gtables.ValueEntry // by item ledger entry
+	valueEntries    *valueentries.Writer
 	postingDocNo    types.Code
 	sourceCodeSetup *gtables.SourceCodeSetup
 	genJnlPostLine  *genjnl.GenJnlPostLine
 	invtPostBuf     map[invtPostBufKey]invtPostBufAmounts
 	totalUsage      types.Decimal
 	totalAdjAmount  types.Decimal
-	window          *system.Window
-	bufLines        []invtPostBufKey // the printed buffer lines (InvtPostingBufferLoop)
+	// the cost of the item ledger entry posted now
+	entryAmount, entryAmountAddCurr types.Decimal
+	window                          *system.Window
+	bufLines                        []invtPostBufKey // the printed buffer lines (InvtPostingBufferLoop)
 }
 
 func (r *postInventoryCostToGL) Definition() *Definition {
@@ -88,10 +113,8 @@ func (r *postInventoryCostToGL) Definition() *Definition {
 		OptionsCaption: "OPTIONS",
 		Options: []Option{
 			{Name: "post_level", Type: "option", Default: "1", Options: []string{"PER_POSTING_GROUP", "PER_ENTRY"}},
-			{Name: "posting_date", Type: "date", Required: true},
 			{Name: "document_no", Type: "text"},
 		},
-		OnInitReport: r.onInitReport,
 		OnPreReport:  r.onPreReport,
 		OnPostReport: r.onPostReport,
 		Transaction:  true,
@@ -111,16 +134,11 @@ func (r *postInventoryCostToGL) Definition() *Definition {
 	}
 }
 
-// onInitReport: the posting date is the work date
-func (r *postInventoryCostToGL) onInitReport(run *Run) error {
-	run.SetOption("posting_date", system.WorkDate().String())
-	return nil
-}
-
 // onPreReport: per posting group needs a document no., per entry takes the entries' own
 func (r *postInventoryCostToGL) onPreReport(run *Run) error {
 	r.postLevel = run.OptionInt("post_level")
-	r.postingDate = run.OptionDate("posting_date")
+	r.firstOpenDate = tables.FirstOpenPostingDate(run)
+	r.valueEntries = valueentries.NewWriter(run)
 	r.postingDocNo = types.Code(system.UpperCase(run.Option("document_no")))
 	r.sourceCodeSetup = gtables.GetSourceCodeSetup(run)
 	r.invtPostBuf = map[invtPostBufKey]invtPostBufAmounts{}
@@ -129,7 +147,9 @@ func (r *postInventoryCostToGL) onPreReport(run *Run) error {
 	language := fcodeunits.CurrentLanguage()
 	documentNoCaption := i18n.GetInstance().FieldCaption(gtables.GenJournalLineTableName, "document_no", language)
 	setReportHeadValues(run)
-	run.SetValue("posting_date", r.postingDate)
+	if !r.firstOpenDate.IsZero() {
+		run.SetValue("first_open_date", r.firstOpenDate)
+	}
 	run.SetValue("posting_doc_no", r.postingDocNo.String())
 	if r.postLevel == postLevelPerEntry {
 		run.SetValue("posted_text", run.Text("POSTED_PER", run.Text("PER_ENTRY")))
@@ -155,42 +175,58 @@ func (r *postInventoryCostToGL) onPreReport(run *Run) error {
 func (r *postInventoryCostToGL) itemLedgEntryOnPreDataItem(itemLedgEntry *gtables.ItemLedgerEntry, run *Run) error {
 	itemLedgEntry.LockTable()
 	r.window = system.OpenWindow(run.Text("WINDOW"))
+	r.pending = map[int][]*gtables.ValueEntry{}
+	valueEntry := gtables.NewValueEntry(run)
+	valueEntry.LockTable()
+	valueEntry.SetCurrentKey("gl_pending", "item_no", "posting_date")
+	valueEntry.SetRange("gl_pending", true)
+	for found := valueEntry.FindSetBuffered(); found; found = valueEntry.Next() {
+		pending := gtables.NewValueEntry(run)
+		pending.Copy(valueEntry)
+		itemLedgEntryNo := r.valueEntries.InvoiceOf(pending)
+		r.pending[itemLedgEntryNo] = append(r.pending[itemLedgEntryNo], pending)
+	}
 	setFilterText(run, itemLedgEntry)
 	return nil
 }
 
 func (r *postInventoryCostToGL) itemLedgEntryOnAfterGetRecord(itemLedgEntry *gtables.ItemLedgerEntry, run *Run) error {
 	r.window.Update(1, itemLedgEntry.Item_no)
-	adjAmount := itemLedgEntry.Adjusted_cost_invoiced_qty.Sub(itemLedgEntry.Cost_posted_to_gl)
-	adjAmountAddCurr := itemLedgEntry.Add_curr_adj_cost_inv_qty.Sub(itemLedgEntry.Add_curr_cost_posted_to_gl)
-	if adjAmount.IsZero() && adjAmountAddCurr.IsZero() {
+	pending := r.pending[itemLedgEntry.Entry_no]
+	earlier, addCurrEarlier, err := r.costWithoutValueEntry(run, itemLedgEntry, pending)
+	if err != nil {
+		return err
+	}
+	if len(pending) == 0 && earlier.IsZero() && addCurrEarlier.IsZero() {
 		return Skip()
 	}
-	invtPostBuf1 := invtPostBufKey{postingGroupType: bufTypeItem, postingGroup: itemLedgEntry.Inventory_posting_group}
-	invtPostBuf2 := invtPostBufKey{postingGroupType: bufTypeMatrix,
-		genBusPostingGroup: itemLedgEntry.Gen_bus_posting_group, genProdPostingGroup: itemLedgEntry.Gen_prod_posting_group,
-		dimension1Code: itemLedgEntry.Dimension_1_code, dimension2Code: itemLedgEntry.Dimension_2_code}
-	if itemLedgEntry.Entry_type != gtables.ItemLedgerEntry_Entry_type.Sale {
-		invtPostBuf1.entryType = bufEntryPurchAdjmt
-		invtPostBuf2.entryType = bufEntryAdjustment
-	} else {
-		invtPostBuf1.entryType = bufEntrySale
-		invtPostBuf2.entryType = bufEntryCOGS
+	r.entryAmount, r.entryAmountAddCurr = types.Decimal{}, types.Decimal{}
+	for _, valueEntry := range pending {
+		r.addToBuffer(itemLedgEntry, valueEntry.Posting_date, valueEntry.Actual_cost.Sub(valueEntry.Cost_posted_to_gl),
+			valueEntry.Add_curr_actual_cost.Sub(valueEntry.Add_curr_cost_posted_to_gl), valueEntry.Entry_no)
+		valueEntry.Cost_posted_to_gl = valueEntry.Actual_cost
+		valueEntry.Add_curr_cost_posted_to_gl = valueEntry.Add_curr_actual_cost
+		valueEntry.Gl_pending = false
+		err = valueEntry.ModifyOrError(false)
+		if err != nil {
+			return err
+		}
+	}
+	if !earlier.IsZero() || !addCurrEarlier.IsZero() {
+		r.addToBuffer(itemLedgEntry, itemLedgEntry.Posting_date, earlier, addCurrEarlier, 0)
 	}
 	var cogsAmount, adjustmentAmount types.Decimal
-	if invtPostBuf2.entryType == bufEntryCOGS {
-		cogsAmount = adjAmount
-		r.totalUsage = r.totalUsage.Add(adjAmount)
+	if itemLedgEntry.Entry_type == gtables.ItemLedgerEntry_Entry_type.Sale {
+		cogsAmount = r.entryAmount
+		r.totalUsage = r.totalUsage.Add(r.entryAmount)
 	} else {
-		adjustmentAmount = adjAmount
-		r.totalAdjAmount = r.totalAdjAmount.Add(adjAmount)
+		adjustmentAmount = r.entryAmount
+		r.totalAdjAmount = r.totalAdjAmount.Add(r.entryAmount)
 	}
 	r.setItemValues(run, itemLedgEntry, cogsAmount, adjustmentAmount)
-	r.invtPostBuf[invtPostBuf1] = r.invtPostBuf[invtPostBuf1].add(adjAmount, adjAmountAddCurr)
-	r.invtPostBuf[invtPostBuf2] = r.invtPostBuf[invtPostBuf2].add(adjAmount.Neg(), adjAmountAddCurr.Neg())
-	itemLedgEntry.Cost_posted_to_gl = itemLedgEntry.Adjusted_cost_invoiced_qty
-	itemLedgEntry.Add_curr_cost_posted_to_gl = itemLedgEntry.Add_curr_adj_cost_inv_qty
-	err := itemLedgEntry.ModifyOrError(false)
+	itemLedgEntry.Cost_posted_to_gl = itemLedgEntry.Cost_posted_to_gl.Add(r.entryAmount)
+	itemLedgEntry.Add_curr_cost_posted_to_gl = itemLedgEntry.Add_curr_cost_posted_to_gl.Add(r.entryAmountAddCurr)
+	err = itemLedgEntry.ModifyOrError(false)
 	if err != nil {
 		return err
 	}
@@ -201,6 +237,71 @@ func (r *postInventoryCostToGL) itemLedgEntryOnAfterGetRecord(itemLedgEntry *gta
 		return r.postInvtPostingBuffer(run, itemLedgEntry.Document_no, description)
 	}
 	return nil
+}
+
+// costWithoutValueEntry is the cost of an item ledger entry not in the G/L that no pending value entry
+// has: of entries posted before there were value entries. Nothing when the value entries of the
+// receipt or shipment have all of it, with its invoices together: a value entry without an Invoice
+// Entry No. may be counted with another one of them. An additional-currency amount alone is then the
+// rounding of a changed reporting currency
+func (r *postInventoryCostToGL) costWithoutValueEntry(run *Run, itemLedgEntry *gtables.ItemLedgerEntry, pending []*gtables.ValueEntry) (amount, addCurrAmount types.Decimal, err error) {
+	notPosted := func(entry *gtables.ItemLedgerEntry) (types.Decimal, types.Decimal) {
+		return entry.Adjusted_cost_invoiced_qty.Sub(entry.Cost_posted_to_gl), entry.Add_curr_adj_cost_inv_qty.Sub(entry.Add_curr_cost_posted_to_gl)
+	}
+	amount, addCurrAmount = notPosted(itemLedgEntry)
+	for _, valueEntry := range pending {
+		amount = amount.Sub(valueEntry.Actual_cost.Sub(valueEntry.Cost_posted_to_gl))
+		addCurrAmount = addCurrAmount.Sub(valueEntry.Add_curr_actual_cost.Sub(valueEntry.Add_curr_cost_posted_to_gl))
+	}
+	if amount.IsZero() && addCurrAmount.IsZero() {
+		return amount, addCurrAmount, nil
+	}
+	movement := r.valueEntries.MovementOf(itemLedgEntry)
+	valueEntry := gtables.NewValueEntry(run)
+	valueEntry.SetCurrentKey("item_ledger_entry_no", "entry_type")
+	valueEntry.SetRange("item_ledger_entry_no", movement.Entry_no)
+	if !valueEntry.FindFirst() {
+		return amount, addCurrAmount, nil
+	}
+	err = valueEntry.CalcSums("actual_cost", "cost_posted_to_gl")
+	if err != nil {
+		return amount, addCurrAmount, err
+	}
+	total, _ := notPosted(movement)
+	total = total.Sub(valueEntry.Actual_cost).Add(valueEntry.Cost_posted_to_gl)
+	invoice := gtables.NewItemLedgerEntry(run)
+	invoice.SetCurrentKey("closed_by_entry_no")
+	invoice.SetRange("closed_by_entry_no", movement.Entry_no)
+	for found := invoice.FindSetBuffered(); found; found = invoice.Next() {
+		if invoice.Quantity.IsZero() {
+			cost, _ := notPosted(invoice)
+			total = total.Add(cost)
+		}
+	}
+	if total.Round(2).IsZero() {
+		return types.Decimal{}, types.Decimal{}, nil
+	}
+	return amount, addCurrAmount, nil
+}
+
+// addToBuffer adds a cost of the item ledger entry to the lines of its date: the inventory account
+// and the COGS or adjustment account
+func (r *postInventoryCostToGL) addToBuffer(itemLedgEntry *gtables.ItemLedgerEntry, postingDate types.Date, amount, addCurrAmount types.Decimal, valueEntryNo int) {
+	if postingDate.Before(r.firstOpenDate) {
+		postingDate = r.firstOpenDate
+	}
+	invtPostBuf1 := invtPostBufKey{postingDate: postingDate, postingGroupType: bufTypeItem, entryType: bufEntryPurchAdjmt, postingGroup: itemLedgEntry.Inventory_posting_group}
+	invtPostBuf2 := invtPostBufKey{postingDate: postingDate, postingGroupType: bufTypeMatrix, entryType: bufEntryAdjustment,
+		genBusPostingGroup: itemLedgEntry.Gen_bus_posting_group, genProdPostingGroup: itemLedgEntry.Gen_prod_posting_group,
+		dimension1Code: itemLedgEntry.Dimension_1_code, dimension2Code: itemLedgEntry.Dimension_2_code}
+	if itemLedgEntry.Entry_type == gtables.ItemLedgerEntry_Entry_type.Sale {
+		invtPostBuf1.entryType = bufEntrySale
+		invtPostBuf2.entryType = bufEntryCOGS
+	}
+	r.invtPostBuf[invtPostBuf1] = r.invtPostBuf[invtPostBuf1].add(amount, addCurrAmount, valueEntryNo)
+	r.invtPostBuf[invtPostBuf2] = r.invtPostBuf[invtPostBuf2].add(amount.Neg(), addCurrAmount.Neg(), valueEntryNo)
+	r.entryAmount = r.entryAmount.Add(amount)
+	r.entryAmountAddCurr = r.entryAmountAddCurr.Add(addCurrAmount)
 }
 
 // setItemValues: the entry's printed amounts (the cost posted with the opposite sign of the
@@ -291,7 +392,7 @@ func (r *postInventoryCostToGL) postInvtPostingBuffer(run *Run, documentNo types
 		}
 		genJnlLine := gtables.NewGenJournalLine(run)
 		genJnlLine.Init()
-		err := genJnlLine.Validate("posting_date", r.postingDate)
+		err := genJnlLine.Validate("posting_date", key.postingDate)
 		if err != nil {
 			return err
 		}
@@ -369,14 +470,27 @@ func (r *postInventoryCostToGL) postInvtPostingBuffer(run *Run, documentNo types
 		if err != nil {
 			return err
 		}
+		glEntryNo := r.genJnlPostLine.GLEntryNo()
+		for _, part := range buf.parts {
+			if glEntryNo == 0 {
+				break
+			}
+			err = r.valueEntries.Link(part.valueEntryNo, valueentries.GLPart{GLEntryNo: glEntryNo, Amount: part.amount})
+			if err != nil {
+				return err
+			}
+		}
 	}
 	r.invtPostBuf = map[invtPostBufKey]invtPostBufAmounts{}
 	return nil
 }
 
-// invtPostBufLess is the buffer's key order (posting group type, entry type, posting groups,
+// invtPostBufLess is the buffer's key order (posting date, posting group type, entry type, posting groups,
 // dimension 1, dimension 2)
 func invtPostBufLess(a, b invtPostBufKey) bool {
+	if !a.postingDate.Equal(b.postingDate) {
+		return a.postingDate.Before(b.postingDate)
+	}
 	if a.postingGroupType != b.postingGroupType {
 		return a.postingGroupType < b.postingGroupType
 	}

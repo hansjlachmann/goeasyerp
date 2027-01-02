@@ -4325,6 +4325,7 @@ tables:
       source_code: "Kildespor"
       user_id: "Bruger-id"
       created_at: "Oprettet den"
+      invoice_entry_no: "Fakturapostnr."
     options:
       entry_type:
         direct_cost: "Direkte kostpris"

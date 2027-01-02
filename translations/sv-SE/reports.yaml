@@ -1529,7 +1529,6 @@ reports:
     caption: "Bokför lagerkostnad i redovisning"
     options:
       post_level: "Bokför"
-      posting_date: "Bokföringsdatum"
       document_no: "Verifikationsnr"
     texts:
       OPTIONS: "Alternativ"
@@ -1562,6 +1561,7 @@ reports:
       DIMENSION_1_CODE: "Dimension 1-kod"
       DIMENSION_2_CODE: "Dimension 2-kod"
       GENERAL_POSTING_SETUP: "Bokföringsinställningar"
+      FIRST_OPEN_DATE: "Korrigeringar av stängda perioder bokförs"
   "188":
     caption: "Skapa betalningspåminnelser"
     options:

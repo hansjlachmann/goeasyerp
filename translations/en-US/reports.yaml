@@ -1529,7 +1529,6 @@ reports:
     caption: "Post Inventory Cost to G/L"
     options:
       post_level: "Post"
-      posting_date: "Posting Date"
       document_no: "Document No."
     texts:
       OPTIONS: "Options"
@@ -1562,6 +1561,7 @@ reports:
       DIMENSION_1_CODE: "Dimension 1 Code"
       DIMENSION_2_CODE: "Dimension 2 Code"
       GENERAL_POSTING_SETUP: "General Posting Setup"
+      FIRST_OPEN_DATE: "Corrections of closed periods are posted on"
   "188":
     caption: "Create Reminders"
     options:

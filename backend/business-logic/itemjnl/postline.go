@@ -57,8 +57,9 @@ type ItemJnlPostLine struct {
 	physInvtEntryNo    int
 	applicationEntryNo int
 	valueEntries       *valueentries.Writer
-	costChanges        []costChange // of entries posted before, written after the line's value entry
-	costLater          bool         // the caller writes the value entry (RunCostLater)
+	costChanges        []costChange                  // of entries posted before, written after the line's value entry
+	glParts            map[int][]valueentries.GLPart // by item ledger entry, until its value entry is written
+	costLater          bool                          // the caller writes the value entry (RunCostLater)
 	invtSetupRead      bool
 	glSetupRead        bool
 	glSetup            *gtables.GeneralLedgerSetup
@@ -1074,6 +1075,8 @@ func (p *ItemJnlPostLine) postInventoryToGL(itemLedgEntry *gtables.ItemLedgerEnt
 	if err != nil {
 		return err
 	}
+	cost := itemLedgEntry.Adjusted_cost_invoiced_qty.Sub(itemLedgEntry.Cost_posted_to_gl)
+	p.addGLPart(itemLedgEntry.Entry_no, cost)
 
 	if itemLedgEntry.Entry_type == gtables.ItemLedgerEntry_Entry_type.Sale {
 		err = genPostingSetup2.TestField("cogs_account")
@@ -1097,10 +1100,22 @@ func (p *ItemJnlPostLine) postInventoryToGL(itemLedgEntry *gtables.ItemLedgerEnt
 	if err != nil {
 		return err
 	}
+	p.addGLPart(itemLedgEntry.Entry_no, cost.Neg())
 
 	itemLedgEntry.Cost_posted_to_gl = itemLedgEntry.Adjusted_cost_invoiced_qty
 	itemLedgEntry.Add_curr_cost_posted_to_gl = itemLedgEntry.Add_curr_adj_cost_inv_qty
 	return nil
+}
+
+// addGLPart keeps the G/L entry posted last for the value entry that is written after it
+func (p *ItemJnlPostLine) addGLPart(itemLedgEntryNo int, amount types.Decimal) {
+	if p.glParts == nil {
+		p.glParts = map[int][]valueentries.GLPart{}
+	}
+	glEntryNo := p.genJnlPostLine.GLEntryNo()
+	if glEntryNo != 0 {
+		p.glParts[itemLedgEntryNo] = append(p.glParts[itemLedgEntryNo], valueentries.GLPart{GLEntryNo: glEntryNo, Amount: amount})
+	}
 }
 
 // getGLSetup reads the General Ledger Setup and the additional reporting currency once (its

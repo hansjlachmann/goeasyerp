@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/bomjnl"
-	"github.com/hansjlachmann/goeasyerp/backend/business-logic/glcheck"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/itemjnl"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/reports"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
@@ -559,17 +558,15 @@ func TestItemCosting(t *testing.T) {
 
 	// Post Inventory Cost to G/L posts every difference, and the G/L stays balanced
 	t.Run("posted to G/L", func(t *testing.T) {
-		runReport(t, src, reports.PostInventoryCostToGLID, map[string]string{"post_level": "2", "posting_date": "2026-10-06"})
+		postCostToGL(t, src, false)
 		for i := range scenarios {
 			for _, entry := range costingEntries(src, fmt.Sprintf("COST%d", i+1)) {
-				if entry.Entry_type != gtables.ItemLedgerEntry_Entry_type.Transfer && !entry.Cost_posted_to_gl.Equal(entry.Adjusted_cost_invoiced_qty) {
+				if !entry.Cost_posted_to_gl.Equal(entry.Adjusted_cost_invoiced_qty) {
 					t.Errorf("%s entry %d: %s posted to G/L, cost %s", entry.Item_no, entry.Entry_no, entry.Cost_posted_to_gl, entry.Adjusted_cost_invoiced_qty)
 				}
 			}
 		}
-		if result := glcheck.Check(src, nil); !result.Balanced() {
-			t.Errorf("G/L Balance Check: %d dates, %d transactions", len(result.Dates), len(result.Transactions))
-		}
+		checkPostedCost(t, src)
 	})
 }
 
@@ -723,6 +720,8 @@ func TestRandomItemCosting(t *testing.T) {
 	if costs() != adjusted || gtables.NewValueEntry(src).Count() != valueEntries {
 		t.Error("a second run of Adjust Cost changed costs")
 	}
+	postCostToGL(t, src, true)
+	checkPostedCost(t, src)
 
 	for _, h := range items {
 		entries := costingEntries(src, h.no)

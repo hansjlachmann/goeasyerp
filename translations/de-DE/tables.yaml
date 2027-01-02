@@ -4325,6 +4325,7 @@ tables:
       source_code: "Herkunftscode"
       user_id: "Benutzer-ID"
       created_at: "Angelegt am"
+      invoice_entry_no: "Rechnungspostennr."
     options:
       entry_type:
         direct_cost: "Direkte Kosten"

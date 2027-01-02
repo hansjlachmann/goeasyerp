@@ -39,6 +39,9 @@ func (w *Writer) New(itemLedgEntry, movement *gtables.ItemLedgerEntry) *gtables.
 	valueEntry := gtables.NewValueEntry(w.src)
 	valueEntry.InitRecord()
 	valueEntry.Item_ledger_entry_no = movement.Entry_no
+	if itemLedgEntry.Entry_no != movement.Entry_no {
+		valueEntry.Invoice_entry_no = itemLedgEntry.Entry_no
+	}
 	valueEntry.Item_no = movement.Item_no
 	valueEntry.Variant_code = movement.Variant_code
 	valueEntry.Location_code = movement.Location_code
@@ -87,4 +90,46 @@ func (w *Writer) LastOf(itemLedgEntryNo int) int {
 		return 0
 	}
 	return valueEntry.Entry_no
+}
+
+// GLPart is the part of a value entry's cost in a G/L entry
+type GLPart struct {
+	GLEntryNo int
+	Amount    types.Decimal
+}
+
+// Link keeps the G/L entries the cost of a value entry was posted to
+func (w *Writer) Link(valueEntryNo int, parts ...GLPart) error {
+	for _, part := range parts {
+		link := gtables.NewValueEntryGLLink(w.src)
+		link.Value_entry_no = valueEntryNo
+		link.Gl_entry_no = part.GLEntryNo
+		link.Amount = part.Amount
+		err := link.InsertOrError(false)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// InvoiceOf is the number of the item ledger entry whose cost fields a value entry belongs to: the
+// invoice posted after the receipt or shipment, else the receipt or shipment itself. Value entries
+// written before they had an Invoice Entry No. are found by their document
+func (w *Writer) InvoiceOf(valueEntry *gtables.ValueEntry) int {
+	if valueEntry.Invoice_entry_no != 0 {
+		return valueEntry.Invoice_entry_no
+	}
+	movement := gtables.NewItemLedgerEntry(w.src)
+	if !movement.Get(valueEntry.Item_ledger_entry_no) || movement.Invoiced_quantity.Equal(movement.Quantity) {
+		return valueEntry.Item_ledger_entry_no
+	}
+	invoice := gtables.NewItemLedgerEntry(w.src)
+	invoice.SetCurrentKey("closed_by_entry_no")
+	invoice.SetRange("closed_by_entry_no", movement.Entry_no)
+	invoice.SetRange("document_no", valueEntry.Document_no)
+	if invoice.FindFirst() {
+		return invoice.Entry_no
+	}
+	return valueEntry.Item_ledger_entry_no
 }

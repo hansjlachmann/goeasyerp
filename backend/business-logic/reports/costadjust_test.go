@@ -131,7 +131,7 @@ func TestAdjustCostAndPostInventoryCost(t *testing.T) {
 		t1Entries := gtables.NewItemLedgerEntry(src)
 		t1Entries.SetRange("item_no", types.Code("T1"))
 		result, err := reports.Execute(reports.PostInventoryCostToGLID, src.GetDB(), src.GetCompany(), src.GetDBType(), reports.RunOptions{
-			Record: t1Entries, Output: reports.OutputPDF, Options: map[string]string{"post_level": "2", "posting_date": "2026-10-06"}})
+			Record: t1Entries, Output: reports.OutputPDF, Options: map[string]string{"post_level": "2"}})
 		mustOK(t, err)
 		return result
 	}
@@ -181,12 +181,12 @@ func TestAdjustCostAndPostInventoryCost(t *testing.T) {
 func TestPostInventoryCostDocumentNo(t *testing.T) {
 	src := resPriceCompany(t)
 	_, err := reports.Execute(reports.PostInventoryCostToGLID, src.GetDB(), src.GetCompany(), src.GetDBType(), reports.RunOptions{
-		Options: map[string]string{"post_level": "1", "posting_date": "2026-10-06"}})
+		Options: map[string]string{"post_level": "1"}})
 	if err == nil || !strings.Contains(err.Error(), "Document No.") || !strings.Contains(err.Error(), "per Inventory Posting Group") {
 		t.Errorf("per posting group without document no.: %v", err)
 	}
 	_, err = reports.Execute(reports.PostInventoryCostToGLID, src.GetDB(), src.GetCompany(), src.GetDBType(), reports.RunOptions{
-		Options: map[string]string{"post_level": "2", "posting_date": "2026-10-06", "document_no": "X"}})
+		Options: map[string]string{"post_level": "2", "document_no": "X"}})
 	if err == nil || !strings.Contains(err.Error(), "Document No.") || !strings.Contains(err.Error(), "per Item Ledger Entry") {
 		t.Errorf("per entry with document no.: %v", err)
 	}

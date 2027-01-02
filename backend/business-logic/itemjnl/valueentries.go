@@ -50,7 +50,17 @@ func (p *ItemJnlPostLine) InsertValueEntry(itemLedgEntry *gtables.ItemLedgerEntr
 	if itemLedgEntry.Applies_from_entry_no != 0 {
 		valueEntry.Applies_from_entry_no = p.valueEntries.LastOf(itemLedgEntry.Applies_from_entry_no)
 	}
-	return p.valueEntries.Insert(valueEntry)
+	return p.insertLinked(valueEntry, itemLedgEntry.Entry_no)
+}
+
+// insertLinked writes a value entry of an item ledger entry with the G/L entries posted for it
+func (p *ItemJnlPostLine) insertLinked(valueEntry *gtables.ValueEntry, itemLedgEntryNo int) error {
+	err := p.valueEntries.Insert(valueEntry)
+	if err == nil {
+		err = p.valueEntries.Link(valueEntry.Entry_no, p.glParts[itemLedgEntryNo]...)
+	}
+	delete(p.glParts, itemLedgEntryNo)
+	return err
 }
 
 // takeBackExpectedCost: an invoice takes back its share of the expected cost that the value
@@ -91,7 +101,7 @@ func (p *ItemJnlPostLine) insertCostChanges() error {
 		valueEntry.Add_curr_actual_cost = change.addCurrActual
 		valueEntry.Cost_posted_to_gl = change.posted
 		valueEntry.Add_curr_cost_posted_to_gl = change.addCurrPosted
-		err := p.valueEntries.Insert(valueEntry)
+		err := p.insertLinked(valueEntry, change.itemLedgEntry.Entry_no)
 		if err != nil {
 			return err
 		}

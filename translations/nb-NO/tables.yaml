@@ -4325,6 +4325,7 @@ tables:
       source_code: "Kildekode"
       user_id: "Bruker-ID"
       created_at: "Opprettet den"
+      invoice_entry_no: "Fakturapostnr."
     options:
       entry_type:
         direct_cost: "Direkte kost"
