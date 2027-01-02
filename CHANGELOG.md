@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.265](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.264...v0.1.265) (2027-01-02)
+
+
+### Features
+
+* **items:** post the inventory cost to the G/L from the value entries ([#455](https://github.com/hansjlachmann/goeasyerp/issues/455)) ([3e4e2ef](https://github.com/hansjlachmann/goeasyerp/commit/3e4e2efcadf39703cf9d9f7eea424bbe292a7ebc))
+
 ## [0.1.264](https://github.com/hansjlachmann/goeasyerp/compare/v0.1.263...v0.1.264) (2027-01-02)
 
 
