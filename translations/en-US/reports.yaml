@@ -1525,6 +1525,7 @@ reports:
       ENTRY_MISSING: "entry %1, which it was applied to, does not exist"
       ENTRY_WITHOUT_QUANTITY: "entry %1, which it was applied to, has no quantity"
       NO_APPLICATION: "the entry it was transferred from is unknown"
+      ENTRY_DESCRIPTION: "%1 %2 on %3"
   "1002":
     caption: "Post Inventory Cost to G/L"
     options:

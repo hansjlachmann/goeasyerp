@@ -1,6 +1,8 @@
 package reports
 
 import (
+	"maps"
+	"slices"
 	"sort"
 
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/genjnl"
@@ -201,16 +203,9 @@ func (r *postInventoryCostToGL) itemLedgEntryOnAfterGetRecord(itemLedgEntry *gta
 		return Skip()
 	}
 	r.entryAmount, r.entryAmountAddCurr = types.Decimal{}, types.Decimal{}
-	for _, valueEntry := range pending {
-		r.addToBuffer(itemLedgEntry, valueEntry.Posting_date, valueEntry.Actual_cost.Sub(valueEntry.Cost_posted_to_gl),
-			valueEntry.Add_curr_actual_cost.Sub(valueEntry.Add_curr_cost_posted_to_gl), valueEntry.Entry_no)
-		valueEntry.Cost_posted_to_gl = valueEntry.Actual_cost
-		valueEntry.Add_curr_cost_posted_to_gl = valueEntry.Add_curr_actual_cost
-		valueEntry.Gl_pending = false
-		err = valueEntry.ModifyOrError(false)
-		if err != nil {
-			return err
-		}
+	err = r.addValueEntries(itemLedgEntry, pending)
+	if err != nil {
+		return err
 	}
 	if !earlier.IsZero() || !addCurrEarlier.IsZero() {
 		r.addToBuffer(itemLedgEntry, itemLedgEntry.Posting_date, earlier, addCurrEarlier, 0)
@@ -224,9 +219,30 @@ func (r *postInventoryCostToGL) itemLedgEntryOnAfterGetRecord(itemLedgEntry *gta
 		r.totalAdjAmount = r.totalAdjAmount.Add(r.entryAmount)
 	}
 	r.setItemValues(run, itemLedgEntry, cogsAmount, adjustmentAmount)
+	return r.postEntry(run, itemLedgEntry)
+}
+
+// addValueEntries adds value entries of the item ledger entry to the buffer; they are posted then
+func (r *postInventoryCostToGL) addValueEntries(itemLedgEntry *gtables.ItemLedgerEntry, valueEntries []*gtables.ValueEntry) error {
+	for _, valueEntry := range valueEntries {
+		r.addToBuffer(itemLedgEntry, valueEntry.Posting_date, valueEntry.Actual_cost.Sub(valueEntry.Cost_posted_to_gl),
+			valueEntry.Add_curr_actual_cost.Sub(valueEntry.Add_curr_cost_posted_to_gl), valueEntry.Entry_no)
+		valueEntry.Cost_posted_to_gl = valueEntry.Actual_cost
+		valueEntry.Add_curr_cost_posted_to_gl = valueEntry.Add_curr_actual_cost
+		valueEntry.Gl_pending = false
+		err := valueEntry.ModifyOrError(false)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// postEntry keeps what is posted on the item ledger entry, and per entry posts it
+func (r *postInventoryCostToGL) postEntry(run *Run, itemLedgEntry *gtables.ItemLedgerEntry) error {
 	itemLedgEntry.Cost_posted_to_gl = itemLedgEntry.Cost_posted_to_gl.Add(r.entryAmount)
 	itemLedgEntry.Add_curr_cost_posted_to_gl = itemLedgEntry.Add_curr_cost_posted_to_gl.Add(r.entryAmountAddCurr)
-	err = itemLedgEntry.ModifyOrError(false)
+	err := itemLedgEntry.ModifyOrError(false)
 	if err != nil {
 		return err
 	}
@@ -235,6 +251,43 @@ func (r *postInventoryCostToGL) itemLedgEntryOnAfterGetRecord(itemLedgEntry *gta
 		entryType := i18n.GetInstance().OptionCaption(gtables.ItemLedgerEntryTableName, "entry_type", i18n.Key(itemLedgEntry.Entry_type.String()), language)
 		description := run.Text("ENTRY_DESCRIPTION", entryType, itemLedgEntry.Source_no, itemLedgEntry.Posting_date)
 		return r.postInvtPostingBuffer(run, itemLedgEntry.Document_no, description)
+	}
+	return nil
+}
+
+// postValueEntriesToGL posts value entries just written, per item ledger entry (report 795 with
+// Automatic Cost Posting). Other pending costs are left to report 1002
+func postValueEntriesToGL(run *Run, valueEntries []*gtables.ValueEntry) error {
+	r := &postInventoryCostToGL{
+		postLevel:       postLevelPerEntry,
+		firstOpenDate:   tables.FirstOpenPostingDate(run),
+		valueEntries:    valueentries.NewWriter(run),
+		sourceCodeSetup: gtables.GetSourceCodeSetup(run),
+		genJnlPostLine:  genjnl.NewGenJnlPostLine(run),
+		invtPostBuf:     map[invtPostBufKey]invtPostBufAmounts{},
+	}
+	byEntry := map[int][]*gtables.ValueEntry{}
+	for _, valueEntry := range valueEntries {
+		entryNo := valueEntry.Invoice_entry_no
+		if entryNo == 0 {
+			entryNo = valueEntry.Item_ledger_entry_no
+		}
+		byEntry[entryNo] = append(byEntry[entryNo], valueEntry)
+	}
+	for _, entryNo := range slices.Sorted(maps.Keys(byEntry)) {
+		itemLedgEntry := gtables.NewItemLedgerEntry(run)
+		err := itemLedgEntry.GetOrError(entryNo)
+		if err != nil {
+			return err
+		}
+		r.entryAmount, r.entryAmountAddCurr = types.Decimal{}, types.Decimal{}
+		err = r.addValueEntries(itemLedgEntry, byEntry[entryNo])
+		if err == nil {
+			err = r.postEntry(run, itemLedgEntry)
+		}
+		if err != nil {
+			return err
+		}
 	}
 	return nil
 }

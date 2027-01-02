@@ -293,5 +293,9 @@ func (r *adjustCostItemEntries) postAdjustment(itemLedgEntry, movement *gtables.
 	valueEntry.Actual_cost, valueEntry.Add_curr_actual_cost = actual.amount, actual.addCurr
 	valueEntry.Expected_cost, valueEntry.Add_curr_expected_cost = expected.amount, expected.addCurr
 	valueEntry.User_id = types.Code(system.UserId())
-	return r.valueEntries.Insert(valueEntry)
+	err := r.valueEntries.Insert(valueEntry)
+	if err == nil && valueEntry.Gl_pending {
+		r.toPost = append(r.toPost, valueEntry)
+	}
+	return err
 }

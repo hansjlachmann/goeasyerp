@@ -1525,6 +1525,7 @@ reports:
       ENTRY_MISSING: "post %1, som den er utlignet mot, finnes ikke"
       ENTRY_WITHOUT_QUANTITY: "post %1, som den er utlignet mot, har ikke noe antall"
       NO_APPLICATION: "posten den ble overført fra, er ukjent"
+      ENTRY_DESCRIPTION: "%1 %2 den %3"
   "1002":
     caption: "Bokfør lagerkost i finans"
     options:
