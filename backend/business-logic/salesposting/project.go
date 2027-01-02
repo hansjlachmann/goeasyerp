@@ -2,10 +2,40 @@ package salesposting
 
 import (
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/projectjnl"
+	apperrors "github.com/hansjlachmann/goeasyerp/backend/foundation/errors"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
+
+// checkProjectUsage: each invoice or credit memo line that invoices project usage (Project
+// Applies-to ID) finds open usage marked with its ID. Usage another document — or another line
+// of this one — invoices already would be invoiced twice: the posting is refused
+func (p *SalesPost) checkProjectUsage() error {
+	salesHeader := p.salesHeader
+	if salesHeader.Document_type == gtables.SalesHeader_Document_type.Order {
+		return nil // an order takes no project (postProjectJnlLine)
+	}
+	salesLine := gtables.NewSalesLine(salesHeader)
+	salesLine.SetRange("document_type", gtables.SalesLineDocument_type(salesHeader.Document_type))
+	salesLine.SetRange("document_no", salesHeader.No)
+	invoiced := map[types.Code]bool{}
+	for found := salesLine.FindSetBuffered(); found; found = salesLine.Next() {
+		appliesToID := salesLine.Project_applies_to_id
+		if (salesLine.Project_no == "") || (appliesToID == "") || salesLine.Quantity.IsZero() {
+			continue
+		}
+		projectLedgEntry := gtables.NewProjectLedgerEntry(p.src)
+		projectLedgEntry.SetCurrentKey("applies_to_id")
+		projectLedgEntry.SetRange("applies_to_id", appliesToID)
+		projectLedgEntry.SetRange("open", true)
+		if invoiced[appliesToID] || projectLedgEntry.IsEmpty() {
+			return apperrors.SalesProjectUsageNotOpen(gtables.SalesLineTableName, salesLine.Document_type, salesLine.Document_no.String(), salesLine.Line_no, appliesToID.String())
+		}
+		invoiced[appliesToID] = true
+	}
+	return nil
+}
 
 // postProjectJnlLine posts the invoiced share of a line for a project as a project sale
 // (codeunit 80's "Post job entry"): the project entry only, through codeunit 202 — the line's

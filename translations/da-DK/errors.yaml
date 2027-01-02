@@ -381,6 +381,7 @@ errors:
   ERR_SALES_SHIP_OR_INVOICE: "Angiv Ja i %1 og/eller %2."
   ERR_SALES_NOTHING_TO_POST: "Der er intet at bogføre."
   ERR_SALES_CANNOT_POST_TYPE: "%1 %2 kan ikke bogføres."
+  ERR_SALES_PROJECT_USAGE_NOT_OPEN: "%2 %3 i %6 %4: Projektforbruget, som linjen fakturerer (udlignings-id %5), er allerede faktureret eller ikke længere åbent."
   ERR_PURCH_RESET_VENDOR_LINES: "Du kan ikke nulstille %1, fordi dokumentet stadig har en eller flere linjer."
   ERR_PURCH_QTY_LESS_THAN: "%1 må ikke være mindre end %2."
   ERR_PURCH_CANNOT_RECEIVE_MORE: "Du kan ikke modtage mere end %1 enheder."

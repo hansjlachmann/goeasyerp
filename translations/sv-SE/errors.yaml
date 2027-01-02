@@ -381,6 +381,7 @@ errors:
   ERR_SALES_SHIP_OR_INVOICE: "Ange Ja i %1 och/eller %2."
   ERR_SALES_NOTHING_TO_POST: "Det finns inget att bokföra."
   ERR_SALES_CANNOT_POST_TYPE: "%1 %2 kan inte bokföras."
+  ERR_SALES_PROJECT_USAGE_NOT_OPEN: "%2 %3 i %6 %4: Projektförbrukningen som raden fakturerar (utjämnings-ID %5) är redan fakturerad eller inte längre öppen."
   ERR_PURCH_RESET_VENDOR_LINES: "Du kan inte återställa %1 eftersom dokumentet fortfarande har en eller flera rader."
   ERR_PURCH_QTY_LESS_THAN: "%1 får inte vara mindre än %2."
   ERR_PURCH_CANNOT_RECEIVE_MORE: "Du kan inte ta emot mer än %1 enheter."

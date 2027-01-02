@@ -12,6 +12,7 @@ const (
 	ErrSalesShipOrInvoice       ErrorCode = "ERR_SALES_SHIP_OR_INVOICE"
 	ErrSalesNothingToPost       ErrorCode = "ERR_SALES_NOTHING_TO_POST"
 	ErrSalesCannotPostType      ErrorCode = "ERR_SALES_CANNOT_POST_TYPE"
+	ErrSalesProjectUsageNotOpen ErrorCode = "ERR_SALES_PROJECT_USAGE_NOT_OPEN"
 )
 
 // SalesShipOrInvoice: an order is posted with neither Ship nor Invoice ("Please enter Yes in
@@ -29,6 +30,15 @@ func SalesNothingToPost() *AppError {
 // "Document Type Quote cannot be posted."
 func SalesCannotPostType(table, field string, value any) *AppError {
 	return raised(&AppError{Code: ErrSalesCannotPostType, Table: table, Field: field, Value: value})
+}
+
+// SalesProjectUsageNotOpen: the project usage a sales line invoices has no open entry with its
+// Project Applies-to ID, or another line of the document invoices it ("Sales Line 20000 of
+// Invoice 1001: the project usage it invoices …"; the document type's caption is the last
+// parameter, the field's own caption is not shown)
+func SalesProjectUsageNotOpen(table string, documentType any, documentNo string, lineNo int, appliesToID string) *AppError {
+	return raised(&AppError{Code: ErrSalesProjectUsageNotOpen, Table: table, Field: "document_type", WithTableCaption: true,
+		Params: []string{strconv.Itoa(lineNo), documentNo, appliesToID}, Value: documentType})
 }
 
 // SalesQtyLessThan: a line's quantity is below what was shipped or invoiced ("Quantity must not

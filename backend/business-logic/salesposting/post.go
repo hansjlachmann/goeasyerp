@@ -217,6 +217,10 @@ func (p *SalesPost) checkAndUpdate() error {
 	if !somethingToPost {
 		return apperrors.SalesNothingToPost()
 	}
+	err := p.checkProjectUsage()
+	if err != nil {
+		return err
+	}
 
 	// the posted documents' numbers
 	p.createShipment = salesHeader.Ship && somethingToShip && (salesHeader.Document_type == gtables.SalesHeader_Document_type.Order ||
@@ -249,7 +253,7 @@ func (p *SalesPost) checkAndUpdate() error {
 			salesHeader.Posting_no = salesHeader.No
 		}
 	}
-	err := p.prepareDropShipments()
+	err = p.prepareDropShipments()
 	if err != nil {
 		return err
 	}

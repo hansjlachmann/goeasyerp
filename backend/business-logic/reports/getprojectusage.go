@@ -17,7 +17,8 @@ import (
 // lines — per project, phase, task, step, type and number the remaining amounts summed by unit of
 // measure, work type and dimensions (the classic Job Posting Buffer); each line's Project
 // Applies-to ID is the first entry's number with the sign of its amount, and the entries it
-// invoices are marked with it, so posting the invoice applies the sale to them.
+// invoices are marked with it, so posting the invoice applies the sale to them. Usage that is on
+// an unposted sales line already is not offered again.
 const GetProjectUsageID = 294
 
 func init() {
@@ -49,6 +50,8 @@ type getProjectUsage struct {
 	group       string // the entries' group (project, phase, task, step, type, no — GroupTotalFields)
 	project     *gtables.Project
 	inserted    int
+	// appliesToIDOnLine: the Applies-to IDs looked up, and whether a sales line carries them
+	appliesToIDOnLine map[types.Code]bool
 }
 
 func (r *getProjectUsage) Definition() *Definition {
@@ -80,6 +83,7 @@ func (r *getProjectUsage) onPreReport(run *Run) error {
 	if !ok || salesHeader.No == "" {
 		return system.Error(i18n.GetInstance().Message("GET_PROJECT_USAGE_NO_DOCUMENT", fcodeunits.CurrentLanguage()))
 	}
+	r.appliesToIDOnLine = map[types.Code]bool{}
 	r.salesHeader = gtables.NewSalesHeader(run)
 	err := r.salesHeader.GetOrError(map[string]interface{}{"document_type": salesHeader.Document_type, "no": salesHeader.No})
 	if err != nil {
@@ -127,6 +131,9 @@ func (r *getProjectUsage) onAfterGetRecord(projectLedgEntry *gtables.ProjectLedg
 	if r.project.Bill_to_customer_no != r.salesHeader.Bill_to_customer_no {
 		return nil
 	}
+	if r.onUnpostedSalesLine(projectLedgEntry.Applies_to_id, run) {
+		return nil
+	}
 	key := projectUsageKey{projectLedgEntry.Project_no, projectLedgEntry.Type, projectLedgEntry.No, projectLedgEntry.Unit_of_measure_code,
 		projectLedgEntry.Work_type_code, projectLedgEntry.Dimension_1_code, projectLedgEntry.Dimension_2_code}
 	var buffer *projectUsageBuffer
@@ -164,6 +171,24 @@ func (r *getProjectUsage) onAfterGetRecord(projectLedgEntry *gtables.ProjectLedg
 	}
 	entry.Applies_to_id = types.Code(buffer.appliesToID + sign)
 	return entry.ModifyOrError(false)
+}
+
+// onUnpostedSalesLine: a sales line carries the Applies-to ID — its document invoices the usage
+// marked with it (a mark no line carries is free: its document was deleted without posting).
+// Looked up once per ID: many entries share one
+func (r *getProjectUsage) onUnpostedSalesLine(appliesToID types.Code, run *Run) bool {
+	if appliesToID == "" {
+		return false
+	}
+	onLine, checked := r.appliesToIDOnLine[appliesToID]
+	if checked {
+		return onLine
+	}
+	salesLine := gtables.NewSalesLine(run)
+	salesLine.SetRange("project_applies_to_id", appliesToID)
+	onLine = !salesLine.IsEmpty()
+	r.appliesToIDOnLine[appliesToID] = onLine
+	return onLine
 }
 
 // clearProjectAppliesToID: the entries marked with an Applies-to ID lose it
