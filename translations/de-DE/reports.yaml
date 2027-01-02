@@ -1520,6 +1520,11 @@ reports:
     texts:
       WINDOW_INCREASE: "Artikelzugangsposten werden verarbeitet...\n\nLfd. Nr.        #1######\nLetzte Lfd. Nr. #2######"
       WINDOW_DECREASE: "Artikelabgangsposten werden verarbeitet...\n\nLfd. Nr.        #1######\nLetzte Lfd. Nr. #2######"
+      SKIPPED: "%1 Artikelposten wurden nicht reguliert:\n%2"
+      SKIPPED_ENTRY: "Posten %1, Artikel %2: %3"
+      ENTRY_MISSING: "Posten %1, mit dem er ausgeglichen ist, ist nicht vorhanden"
+      ENTRY_WITHOUT_QUANTITY: "Posten %1, mit dem er ausgeglichen ist, hat keine Menge"
+      NO_APPLICATION: "der Posten, von dem er umgelagert wurde, ist unbekannt"
   "1002":
     caption: "Lagerregulierung buchen"
     options:

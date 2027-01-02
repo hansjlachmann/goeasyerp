@@ -1520,6 +1520,11 @@ reports:
     texts:
       WINDOW_INCREASE: "Bearbetar artikelökningar...\n\nLöpnr           #1######\nSenaste löpnr   #2######"
       WINDOW_DECREASE: "Bearbetar artikelminskningar...\n\nLöpnr           #1######\nSenaste löpnr   #2######"
+      SKIPPED: "%1 artikeltransaktioner justerades inte:\n%2"
+      SKIPPED_ENTRY: "Transaktion %1, artikel %2: %3"
+      ENTRY_MISSING: "transaktion %1, som den är kopplad till, finns inte"
+      ENTRY_WITHOUT_QUANTITY: "transaktion %1, som den är kopplad till, saknar antal"
+      NO_APPLICATION: "transaktionen den överfördes från är okänd"
   "1002":
     caption: "Bokför lagerkostnad i redovisning"
     options:

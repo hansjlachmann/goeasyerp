@@ -685,6 +685,12 @@ func (t *ItemApplicationEntry) SyncKeys(db database.Executor, company string, db
 	}
 	// Index "company$Table$key"; a global table's indexes are shared by all companies:
 	// "Table$key" (a company prefix created a copy of every index per company)
+	if _, err := db.Exec(fmt.Sprintf(`CREATE INDEX IF NOT EXISTS "%s" ON "%s" (applied_to_entry_no, entry_no)`,
+		tables.CompanyTable(company, "Item_Application_Entry")+"$applied_to_entry", tableName)); err != nil {
+		return fmt.Errorf("failed to create index applied_to_entry: %w", err)
+	}
+	// Index "company$Table$key"; a global table's indexes are shared by all companies:
+	// "Table$key" (a company prefix created a copy of every index per company)
 	if _, err := db.Exec(fmt.Sprintf(`CREATE INDEX IF NOT EXISTS "%s" ON "%s" (document_no, posting_date)`,
 		tables.CompanyTable(company, "Item_Application_Entry")+"$document", tableName)); err != nil {
 		return fmt.Errorf("failed to create index document: %w", err)

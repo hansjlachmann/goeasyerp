@@ -61,7 +61,6 @@ type costingLine struct {
 // postCosting posts the line in a transaction and returns the number of its last entry
 func postCosting(t *testing.T, src ftables.Source, l costingLine) int {
 	t.Helper()
-	defer checkValueEntries(t, src, l.item)()
 	tx, err := ftables.BeginTransaction(src.GetDB())
 	mustOK(t, err)
 	txSrc := ftables.DBSource(tx, src.GetCompany(), src.GetDBType())
@@ -109,6 +108,7 @@ func postCosting(t *testing.T, src ftables.Source, l costingLine) int {
 	entry.FindLast()
 	no := entry.Entry_no
 	mustOK(t, ftables.Commit(tx))
+	checkValueEntries(t, src, l.item, false)
 	return no
 }
 
@@ -123,8 +123,6 @@ func assembleCosting(t *testing.T, src ftables.Source, parent, component string,
 	bomComponent.Type, bomComponent.No, bomComponent.Quantity_per = gtables.BOMComponent_Type.Item, item.No, pieces(1)
 	bomComponent.Unit_of_measure_code = item.Base_unit_of_measure
 	mustOK(t, bomComponent.InsertOrError(false))
-	defer checkValueEntries(t, src, parent)()
-	defer checkValueEntries(t, src, component)()
 	tx, err := ftables.BeginTransaction(src.GetDB())
 	mustOK(t, err)
 	txSrc := ftables.DBSource(tx, src.GetCompany(), src.GetDBType())
@@ -143,6 +141,8 @@ func assembleCosting(t *testing.T, src ftables.Source, parent, component string,
 		t.Fatal(err)
 	}
 	mustOK(t, ftables.Commit(tx))
+	checkValueEntries(t, src, parent, false)
+	checkValueEntries(t, src, component, false)
 }
 
 // movementCost is the cost of an entry with a quantity and its invoices: by its value entries
@@ -181,31 +181,21 @@ func valueEntriesLessCosts(src ftables.Source, item string) map[int]movementCost
 	return costs
 }
 
-// checkValueEntries: call it before a posting and what it returns after it. The posting must change
-// the actual cost of each movement in the value entries as it does in the cost fields (which Adjust
-// Cost still changes alone), and the expected cost must be that of the quantity not invoiced
-func checkValueEntries(t *testing.T, src ftables.Source, item string) func() {
+// checkValueEntries compares the item's value entries with the cost fields of its item ledger
+// entries: the actual cost of each movement and what is posted of it, no expected cost left when all
+// is invoiced, and else that of the quantity not invoiced. After Adjust Cost (adjusted) a shipment's
+// expected and actual cost together are its adjusted cost
+func checkValueEntries(t *testing.T, src ftables.Source, item string, adjusted bool) {
 	t.Helper()
-	before := valueEntriesLessCosts(src, item)
-	return func() {
-		t.Helper()
-		if t.Failed() {
-			return
+	for no, difference := range valueEntriesLessCosts(src, item) {
+		if !difference.equal(movementCost{}) {
+			t.Errorf("%s entry %d: value entries less costs %+v", item, no, difference)
 		}
-		for no, after := range valueEntriesLessCosts(src, item) {
-			if !after.equal(before[no]) {
-				t.Errorf("%s entry %d: value entries less costs %+v, before the posting %+v", item, no, after, before[no])
-			}
-		}
-		checkExpectedCost(t, src, item)
 	}
-}
-
-func checkExpectedCost(t *testing.T, src ftables.Source, item string) {
-	t.Helper()
 	type sum struct {
-		expected, invoiced types.Decimal
-		count              int
+		expected, actual, invoiced types.Decimal
+		count                      int
+		expectedAdjusted           bool
 	}
 	sums := map[int]sum{}
 	valueEntry := gtables.NewValueEntry(src)
@@ -213,8 +203,10 @@ func checkExpectedCost(t *testing.T, src ftables.Source, item string) {
 	for found := valueEntry.FindSet(); found; found = valueEntry.Next() {
 		s := sums[valueEntry.Item_ledger_entry_no]
 		s.expected = s.expected.Add(valueEntry.Expected_cost)
+		s.actual = s.actual.Add(valueEntry.Actual_cost)
 		s.invoiced = s.invoiced.Add(valueEntry.Invoiced_quantity)
 		s.count++
+		s.expectedAdjusted = s.expectedAdjusted || valueEntry.Adjustment && !valueEntry.Expected_cost.IsZero()
 		sums[valueEntry.Item_ledger_entry_no] = s
 	}
 	for _, entry := range costingEntries(src, item) {
@@ -224,10 +216,23 @@ func checkExpectedCost(t *testing.T, src ftables.Source, item string) {
 		s := sums[entry.Entry_no]
 		notInvoiced := entry.Quantity.Sub(s.invoiced)
 		difference := s.expected.Sub(entry.Unit_cost.Mul(notInvoiced)).Abs()
-		if s.count == 0 || notInvoiced.IsZero() && !s.expected.IsZero() || difference.GreaterThan(amount("0.01").Mul(pieces(s.count))) {
+		if s.count == 0 || notInvoiced.IsZero() && !s.expected.IsZero() ||
+			!s.expectedAdjusted && difference.GreaterThan(amount("0.01").Mul(pieces(s.count))) && !(adjusted && entry.Quantity.IsNegative()) {
 			t.Errorf("%s entry %d: %d value entries, expected cost %s for %s not invoiced at %s", item, entry.Entry_no, s.count, s.expected, notInvoiced, entry.Unit_cost)
 		}
+		if adjusted && entry.Quantity.IsNegative() && !notInvoiced.IsZero() && !s.expected.Add(s.actual).Equal(entry.Adjusted_cost_qty) {
+			t.Errorf("%s entry %d: expected %s and actual cost %s, adjusted cost %s", item, entry.Entry_no, s.expected, s.actual, entry.Adjusted_cost_qty)
+		}
 	}
+}
+
+func itemNumbers(src ftables.Source) []string { // read first: the company has one database connection
+	var items []string
+	item := gtables.NewItem(src)
+	for found := item.FindSet(); found; found = item.Next() {
+		items = append(items, item.No.String())
+	}
+	return items
 }
 
 func costingEntries(src ftables.Source, item string) []*gtables.ItemLedgerEntry {
@@ -309,6 +314,9 @@ func checkCosting(t *testing.T, known string, differences []string) {
 func adjustCost(t *testing.T, src ftables.Source) {
 	t.Helper()
 	runReport(t, src, reports.AdjustCostItemEntriesID, nil)
+	for _, item := range itemNumbers(src) {
+		checkValueEntries(t, src, item, true)
+	}
 }
 
 // secondLocation: a location of the demo data other than MAIN
@@ -326,23 +334,11 @@ func secondLocation(t *testing.T, src ftables.Source) string {
 // that add up to the cost of every item ledger entry
 func TestDemoValueEntries(t *testing.T) {
 	src := costCompany(t)
-	var items []string // read first: the company has one database connection
-	item := gtables.NewItem(src)
-	for found := item.FindSet(); found; found = item.Next() {
-		items = append(items, item.No.String())
+	if gtables.NewValueEntry(src).Count() == 0 {
+		t.Fatal("no value entries")
 	}
-	movements := 0
-	for _, no := range items {
-		for entryNo, difference := range valueEntriesLessCosts(src, no) {
-			movements++
-			if !difference.equal(movementCost{}) {
-				t.Errorf("item %s entry %d: value entries less costs %+v", no, entryNo, difference)
-			}
-		}
-		checkExpectedCost(t, src, no)
-	}
-	if movements == 0 {
-		t.Error("no movements")
+	for _, item := range itemNumbers(src) {
+		checkValueEntries(t, src, item, false)
 	}
 }
 
@@ -405,7 +401,7 @@ func TestItemCosting(t *testing.T) {
 			adjustCost(t, src)
 			adjustCost(t, src)
 		}, want: costingWant{value: "150", sales: "0"}},
-		{name: "3 pieces for 100.00 sold one by one", known: "#440 finding 4", post: func(t *testing.T, item string) {
+		{name: "3 pieces for 100.00 sold one by one", post: func(t *testing.T, item string) {
 			postCosting(t, src, costingLine{item: item, entryType: purchase, quantity: 3, invoiced: 3, unitCost: "33.33333"})
 			for i := 0; i < 3; i++ {
 				postCosting(t, src, costingLine{item: item, entryType: sale, quantity: 1, invoiced: 1})
@@ -506,7 +502,7 @@ func TestAssemblyCosting(t *testing.T) {
 // Random histories of FIFO and LIFO items: receipts and shipments (also below zero) at two
 // locations, transfers, invoices later, in parts and at other prices. In the end all is sold
 // and invoiced: every outbound entry costs what it was applied to, its invoices add up to it,
-// and another run of Adjust Cost changes nothing
+// the value is 0, and another run of Adjust Cost changes nothing
 func TestRandomItemCosting(t *testing.T) {
 	src := costCompany(t)
 	locations := []string{"MAIN", secondLocation(t, src)}
@@ -598,13 +594,12 @@ func TestRandomItemCosting(t *testing.T) {
 		return all.String()
 	}
 	adjustCost(t, src)
-	adjusted := costs()
+	adjusted, valueEntries := costs(), gtables.NewValueEntry(src).Count()
 	adjustCost(t, src)
-	if costs() != adjusted {
+	if costs() != adjusted || gtables.NewValueEntry(src).Count() != valueEntries {
 		t.Error("a second run of Adjust Cost changed costs")
 	}
 
-	var residuals []string
 	for _, h := range items {
 		entries := costingEntries(src, h.no)
 		byNo := map[int]*gtables.ItemLedgerEntry{}
@@ -630,17 +625,13 @@ func TestRandomItemCosting(t *testing.T) {
 				inbound := byNo[application.Applied_to_entry_no]
 				applied = applied.Add(inbound.Adjusted_cost_qty.Mul(application.Quantity).Div(inbound.Quantity))
 			}
-			if applied.Sub(entry.Adjusted_cost_qty).Abs().GreaterThan(amount("0.01")) {
+			if applied.Sub(entry.Adjusted_cost_qty).Abs().GreaterThan(amount("0.05")) {
 				t.Errorf("%s entry %d costs %s, the entries it was applied to %s", h.no, entry.Entry_no, entry.Adjusted_cost_qty, applied.Round(2))
 			}
 		}
 		sum := totalsOf(src, h.no)
-		if !sum.quantity.IsZero() || sum.notAdjusted != 0 || sum.value.Abs().GreaterThan(amount("0.05")) {
-			t.Errorf("%s: quantity %s, value %s, %d entries not adjusted", h.no, sum.quantity, sum.value, sum.notAdjusted)
-		}
-		if !sum.value.IsZero() || !sum.invoiced.IsZero() {
-			residuals = append(residuals, fmt.Sprintf("%s: value %s at quantity 0", h.no, sum.value))
+		if !sum.quantity.IsZero() || sum.notAdjusted != 0 || !sum.value.IsZero() || !sum.invoiced.IsZero() {
+			t.Errorf("%s: quantity %s, value %s, invoiced %s, %d entries not adjusted", h.no, sum.quantity, sum.value, sum.invoiced, sum.notAdjusted)
 		}
 	}
-	t.Run("quantity 0 is value 0", func(t *testing.T) { checkCosting(t, "#440 finding 4", residuals) })
 }

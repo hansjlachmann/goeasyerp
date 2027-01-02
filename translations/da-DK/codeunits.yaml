@@ -278,6 +278,8 @@ codeunits:
     caption: "Opret demorolle"
   "914":
     caption: "Slet udløbne brugere"
+  "915":
+    caption: "Værdipost - indsæt"
   "906":
     caption: "Vis bogføring"
   "907":

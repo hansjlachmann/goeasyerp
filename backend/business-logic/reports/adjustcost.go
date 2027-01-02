@@ -2,6 +2,7 @@ package reports
 
 import (
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/valueentries"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/system"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
@@ -14,6 +15,9 @@ import (
 // assembled item (BOM) takes the change of its components' cost. The G/L follows with report
 // 1002 Post Inventory Cost to G/L. The additional-currency costs (Add.-Currency Adj. Cost (Qty.),
 // Add.-Curr. Adj. Cost (Inv Qty), the item's Add.-Curr. Average Cost) follow the same way.
+//
+// Every change is also posted as a value entry (adjustcostentries.go). An entry that cannot be
+// adjusted is skipped and named in the message.
 const AdjustCostItemEntriesID = 795
 
 func init() {
@@ -33,6 +37,11 @@ type adjustCostItemEntries struct {
 	oldAddCurrencyAdjCostQty    types.Decimal
 	oldAddCurrencyAdjCostInvQty types.Decimal
 	currency                    *gtables.Currency // the additional reporting currency's rounding
+
+	valueEntries  *valueentries.Writer
+	firstOpenDate types.Date // no adjustment is posted before it
+	skipped       int
+	skippedTexts  []string
 }
 
 func (r *adjustCostItemEntries) Definition() *Definition {
@@ -54,6 +63,8 @@ func (r *adjustCostItemEntries) onPreReport(run *Run) error {
 	r.endDate = run.OptionDate("ending_date")
 	r.item = gtables.NewItem(run)
 	r.bomLedgerEntry = gtables.NewBOMLedgerEntry(run)
+	r.valueEntries = valueentries.NewWriter(run)
+	r.firstOpenDate = tables.FirstOpenPostingDate(run)
 
 	itemLedgEntry := gtables.NewItemLedgerEntry(run)
 	itemLedgEntry.LockTable()
@@ -87,7 +98,11 @@ func (r *adjustCostItemEntries) onPreReport(run *Run) error {
 	r.window.Update(2, lastItemLedgEntryNo)
 	err = r.updateShipments()
 	r.window.Close()
-	return err
+	if err != nil {
+		return err
+	}
+	r.reportSkipped()
+	return nil
 }
 
 // updateReceipts: the inbound entries not adjusted take the cost of their invoices, a transfer
@@ -102,6 +117,7 @@ func (r *adjustCostItemEntries) updateReceipts() error {
 		r.window.Update(1, purchRcptItemEntry.Entry_no)
 		purchReceiptEntry2 := gtables.NewItemLedgerEntry(run)
 		purchReceiptEntry2.Copy(purchRcptItemEntry)
+		transferredFrom := 0
 		if purchRcptItemEntry.Entry_type != gtables.ItemLedgerEntry_Entry_type.Transfer {
 			// Receipt invoices
 			purchCostTracedBack := purchRcptItemEntry.Adjusted_cost_invoiced_qty
@@ -133,22 +149,34 @@ func (r *adjustCostItemEntries) updateReceipts() error {
 			itemApplicationEntry.SetRange("applied_to_entry_no", purchRcptItemEntry.Entry_no)
 			itemApplicationEntry.SetFilter("applied_from_entry_no", "<>0")
 			if !itemApplicationEntry.FindFirst() {
+				err := r.skip(purchRcptItemEntry, notAdjustable{run.Text("NO_APPLICATION")})
+				if err != nil {
+					return err
+				}
 				continue
 			}
-			purchRcptItemEntry2 := gtables.NewItemLedgerEntry(run)
-			err := purchRcptItemEntry2.GetOrError(itemApplicationEntry.Transfered_from_entry_no)
+			transferredFrom = itemApplicationEntry.Transfered_from_entry_no
+			purchRcptItemEntry2, err := r.inboundEntry(transferredFrom)
 			if err != nil {
-				return err
+				err = r.skip(purchRcptItemEntry, err)
+				if err != nil {
+					return err
+				}
+				continue
 			}
-			purchReceiptEntry2.Adjusted_cost_qty = system.Round(
-				purchRcptItemEntry2.Adjusted_cost_qty.Mul(itemApplicationEntry.Quantity).Div(purchRcptItemEntry2.Quantity))
-			purchReceiptEntry2.Add_currency_adj_cost_qty = r.roundAmount(
-				purchRcptItemEntry2.Add_currency_adj_cost_qty.Mul(itemApplicationEntry.Quantity).Div(purchRcptItemEntry2.Quantity))
+			share, rounding := r.appliedCost(r.transferApplication(itemApplicationEntry), purchRcptItemEntry2)
+			received := cost{}.sub(share.add(rounding))
+			purchReceiptEntry2.Adjusted_cost_qty = received.amount
+			purchReceiptEntry2.Add_currency_adj_cost_qty = received.addCurr
 			purchReceiptEntry2.Cost_is_adjusted = purchRcptItemEntry2.Cost_is_adjusted
 			purchReceiptEntry2.Adjusted_cost_invoiced_qty = purchReceiptEntry2.Adjusted_cost_qty
 			purchReceiptEntry2.Add_curr_adj_cost_inv_qty = purchReceiptEntry2.Add_currency_adj_cost_qty
 		}
 		err := purchReceiptEntry2.ModifyOrError(false)
+		if err != nil {
+			return err
+		}
+		err = r.postCostChanges(purchReceiptEntry2, []costChange{{purchRcptItemEntry, purchReceiptEntry2}}, cost{}, nil, []int{transferredFrom})
 		if err != nil {
 			return err
 		}
@@ -176,6 +204,9 @@ func (r *adjustCostItemEntries) updateShipments() error {
 		if !salesRcptItemEntry.Invoiced_quantity.Equal(salesRcptItemEntry.Quantity) || (inPeriod && !itemCostAtAvg) {
 			err := r.adjustShipment(salesRcptItemEntry, itemCostAtAvg)
 			if err != nil {
+				err = r.skip(salesRcptItemEntry, err)
+			}
+			if err != nil {
 				return err
 			}
 		}
@@ -193,22 +224,26 @@ func (r *adjustCostItemEntries) adjustShipment(salesRcptItemEntry *gtables.ItemL
 	purchQtyTracedBack := types.Decimal{}
 	salesQtyTracedBack := types.Decimal{}
 	purchCostIsAdjusted := true
+	oldShipment := gtables.NewItemLedgerEntry(run)
+	oldShipment.Copy(salesRcptItemEntry)
+	var rounding cost
+	var sources []int
 	if !itemCostAtAvg {
 		// Entries closed by the shipment
 		itemApplicationEntry := gtables.NewItemApplicationEntry(run)
 		itemApplicationEntry.SetCurrentKey("item_ledger_entry_no", "applied_to_entry_no", "applied_from_entry_no")
 		itemApplicationEntry.SetRange("item_ledger_entry_no", salesRcptItemEntry.Entry_no)
 		itemApplicationEntry.SetRange("applied_from_entry_no", salesRcptItemEntry.Entry_no)
-		purchRcptItemEntry := gtables.NewItemLedgerEntry(run)
 		for found := itemApplicationEntry.FindSetBuffered(); found; found = itemApplicationEntry.Next() {
-			err := purchRcptItemEntry.GetOrError(itemApplicationEntry.Applied_to_entry_no)
+			purchRcptItemEntry, err := r.inboundEntry(itemApplicationEntry.Applied_to_entry_no)
 			if err != nil {
 				return err
 			}
-			purchCostTracedBack = purchCostTracedBack.Add(
-				purchRcptItemEntry.Adjusted_cost_qty.Div(purchRcptItemEntry.Quantity).Mul(itemApplicationEntry.Quantity))
-			purchCostTracedBackAddCurr = purchCostTracedBackAddCurr.Add(
-				purchRcptItemEntry.Add_currency_adj_cost_qty.Div(purchRcptItemEntry.Quantity).Mul(itemApplicationEntry.Quantity))
+			sources = append(sources, purchRcptItemEntry.Entry_no)
+			share, rest := r.appliedCost(itemApplicationEntry, purchRcptItemEntry)
+			rounding = rounding.add(rest)
+			purchCostTracedBack = purchCostTracedBack.Add(share.amount).Add(rest.amount)
+			purchCostTracedBackAddCurr = purchCostTracedBackAddCurr.Add(share.addCurr).Add(rest.addCurr)
 			purchQtyTracedBack = purchQtyTracedBack.Add(itemApplicationEntry.Quantity)
 			if !purchRcptItemEntry.Cost_is_adjusted {
 				purchCostIsAdjusted = false
@@ -225,6 +260,7 @@ func (r *adjustCostItemEntries) adjustShipment(salesRcptItemEntry *gtables.ItemL
 	qtyToDistribute := types.Decimal{}
 	costToDistribute := types.Decimal{}
 	costToDistributeAddCurr := types.Decimal{}
+	var changes []costChange
 	if salesRcptItemEntry.Invoiced_quantity.Equal(salesRcptItemEntry.Quantity) {
 		salesRcptItemEntry.Adjusted_cost_invoiced_qty = salesRcptItemEntry.Adjusted_cost_qty
 		salesRcptItemEntry.Add_curr_adj_cost_inv_qty = salesRcptItemEntry.Add_currency_adj_cost_qty
@@ -254,6 +290,8 @@ func (r *adjustCostItemEntries) adjustShipment(salesRcptItemEntry *gtables.ItemL
 					salesQtyTracedBack = salesQtyTracedBack.Add(salesInvItemEntry.Invoiced_quantity)
 				}
 			} else {
+				oldInvoice, invoice := gtables.NewItemLedgerEntry(run), gtables.NewItemLedgerEntry(run)
+				oldInvoice.Copy(salesInvItemEntry)
 				salesInvItemEntry.Adjusted_cost_invoiced_qty = system.Round(
 					costToDistribute.Div(qtyToDistribute).Mul(salesInvItemEntry.Invoiced_quantity))
 				salesInvItemEntry.Add_curr_adj_cost_inv_qty = r.roundAmount(
@@ -265,10 +303,8 @@ func (r *adjustCostItemEntries) adjustShipment(salesRcptItemEntry *gtables.ItemL
 				if purchQtyTracedBack.Equal(salesRcptItemEntry.Quantity) && purchCostIsAdjusted {
 					salesInvItemEntry.Cost_is_adjusted = true
 				}
-				err := salesInvItemEntry.ModifyOrError(false)
-				if err != nil {
-					return err
-				}
+				invoice.Copy(salesInvItemEntry)
+				changes = append(changes, costChange{oldInvoice, invoice})
 			}
 		}
 	}
@@ -291,11 +327,47 @@ func (r *adjustCostItemEntries) adjustShipment(salesRcptItemEntry *gtables.ItemL
 			salesShipmentEntry2.Cost_is_adjusted = true
 		}
 	}
+	for _, change := range changes {
+		err := change.new.ModifyOrError(false)
+		if err != nil {
+			return err
+		}
+	}
 	err := salesShipmentEntry2.ModifyOrError(false)
 	if err != nil {
 		return err
 	}
+	if !itemCostAtAvg { // an Average item's invoices keep their cost
+		err = r.postShipmentChanges(oldShipment, salesShipmentEntry2, changes, rounding, sources)
+		if err != nil {
+			return err
+		}
+	}
 	return r.updateBOMFinishedGood(salesShipmentEntry2)
+}
+
+// postShipmentChanges posts the changed costs of a shipment: of the shipment itself when it is
+// invoiced, else of its invoices and the expected cost of what is not invoiced
+func (r *adjustCostItemEntries) postShipmentChanges(oldShipment, shipment *gtables.ItemLedgerEntry, invoices []costChange, rounding cost, sources []int) error {
+	if shipment.Entry_type == gtables.ItemLedgerEntry_Entry_type.Transfer {
+		rounding = cost{} // part of the transferred cost: the entry at the new location has it too
+	}
+	if shipment.Invoiced_quantity.Equal(shipment.Quantity) {
+		return r.postCostChanges(shipment, []costChange{{oldShipment, shipment}}, rounding, nil, sources)
+	}
+	expected := cost{shipment.Adjusted_cost_qty, shipment.Add_currency_adj_cost_qty}
+	invoiced := shipment.Invoiced_quantity
+	invoice := gtables.NewItemLedgerEntry(r.run)
+	invoice.SetCurrentKey("closed_by_entry_no")
+	invoice.SetRange("closed_by_entry_no", shipment.Entry_no)
+	for found := invoice.FindSetBuffered(); found; found = invoice.Next() {
+		expected = expected.sub(invoicedCost(invoice))
+		invoiced = invoiced.Add(invoice.Invoiced_quantity)
+	}
+	if !invoiced.Equal(shipment.Quantity) {
+		return r.postCostChanges(shipment, invoices, cost{}, &expected, sources) // the rounding follows with the last invoice
+	}
+	return r.postCostChanges(shipment, invoices, rounding, nil, sources)
 }
 
 // getItem (GetItem): the item of an entry, kept between entries
@@ -364,6 +436,8 @@ func (r *adjustCostItemEntries) updateBOMFinishedGood(itemLedgerEntry *gtables.I
 	if r.item.Costing_method == gtables.Item_Costing_method.Standard {
 		return nil
 	}
+	oldAssembled := gtables.NewItemLedgerEntry(r.run)
+	oldAssembled.Copy(itemLedgerEntry2)
 	hundred := types.NewDecimalFromInt(100)
 	one := types.NewDecimalFromInt(1)
 	indirectFactor := one.Add(r.item.Indirect_cost_percent.Div(hundred))
@@ -376,6 +450,10 @@ func (r *adjustCostItemEntries) updateBOMFinishedGood(itemLedgerEntry *gtables.I
 	itemLedgerEntry2.Add_currency_adj_cost_qty = r.roundAmount(itemLedgerEntry2.Add_currency_adj_cost_qty.Add(addCurrencyCostQtyChange))
 	itemLedgerEntry2.Add_curr_adj_cost_inv_qty = r.roundAmount(itemLedgerEntry2.Add_curr_adj_cost_inv_qty.Add(addCurrencyCostInvQtyChange))
 	err := itemLedgerEntry2.ModifyOrError(false)
+	if err != nil {
+		return err
+	}
+	err = r.postCostChanges(itemLedgerEntry2, []costChange{{oldAssembled, itemLedgerEntry2}}, cost{}, nil, []int{itemLedgerEntry.Entry_no})
 	if err != nil {
 		return err
 	}

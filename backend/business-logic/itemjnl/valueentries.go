@@ -29,8 +29,8 @@ func (p *ItemJnlPostLine) RunCostLater(itemJnlLine *gtables.ItemJournalLine) err
 
 // InsertValueEntry writes the value entry of an item ledger entry from its costs
 func (p *ItemJnlPostLine) InsertValueEntry(itemLedgEntry *gtables.ItemLedgerEntry) error {
-	movement := p.movementOf(itemLedgEntry)
-	valueEntry := p.newValueEntry(itemLedgEntry, movement)
+	movement := p.valueEntries.MovementOf(itemLedgEntry)
+	valueEntry := p.valueEntries.New(itemLedgEntry, movement)
 	valueEntry.Invoiced_quantity = itemLedgEntry.Invoiced_quantity
 	valueEntry.Actual_cost = itemLedgEntry.Adjusted_cost_invoiced_qty
 	valueEntry.Add_curr_actual_cost = itemLedgEntry.Add_curr_adj_cost_inv_qty
@@ -47,19 +47,7 @@ func (p *ItemJnlPostLine) InsertValueEntry(itemLedgEntry *gtables.ItemLedgerEntr
 			return err
 		}
 	}
-	return p.insertValueEntry(valueEntry)
-}
-
-// movementOf returns the entry with the quantity that an item ledger entry is about: the receipt
-// or shipment of an invoice, else the entry itself (also when date compression removed the receipt)
-func (p *ItemJnlPostLine) movementOf(itemLedgEntry *gtables.ItemLedgerEntry) *gtables.ItemLedgerEntry {
-	if itemLedgEntry.Quantity.IsZero() && itemLedgEntry.Closed_by_entry_no != 0 {
-		movement := gtables.NewItemLedgerEntry(p.src)
-		if movement.Get(itemLedgEntry.Closed_by_entry_no) {
-			return movement
-		}
-	}
-	return itemLedgEntry
+	return p.valueEntries.Insert(valueEntry)
 }
 
 // takeBackExpectedCost: an invoice takes back its share of the expected cost that the value
@@ -87,9 +75,9 @@ func (p *ItemJnlPostLine) takeBackExpectedCost(valueEntry *gtables.ValueEntry, m
 // insertCostChanges writes the cost changes of entries posted before (adjustSalesInv) as
 // adjustments on the date of the entry that caused them
 func (p *ItemJnlPostLine) insertCostChanges() error {
-	causedBy := p.valueEntryNo
+	causedBy := p.valueEntries.LastNo()
 	for _, change := range p.costChanges {
-		valueEntry := p.newValueEntry(change.itemLedgEntry, p.movementOf(change.itemLedgEntry))
+		valueEntry := p.valueEntries.New(change.itemLedgEntry, p.valueEntries.MovementOf(change.itemLedgEntry))
 		valueEntry.Adjustment = true
 		valueEntry.Caused_by_entry_no = causedBy
 		valueEntry.Posting_date = p.itemLedgEntry.Posting_date
@@ -100,57 +88,11 @@ func (p *ItemJnlPostLine) insertCostChanges() error {
 		valueEntry.Add_curr_actual_cost = change.addCurrActual
 		valueEntry.Cost_posted_to_gl = change.posted
 		valueEntry.Add_curr_cost_posted_to_gl = change.addCurrPosted
-		err := p.insertValueEntry(valueEntry)
+		err := p.valueEntries.Insert(valueEntry)
 		if err != nil {
 			return err
 		}
 	}
 	p.costChanges = nil
 	return nil
-}
-
-// newValueEntry starts a value entry without costs: the item, its place and the valuation date of
-// the movement, the document, posting groups and dimensions of the item ledger entry
-func (p *ItemJnlPostLine) newValueEntry(itemLedgEntry, movement *gtables.ItemLedgerEntry) *gtables.ValueEntry {
-	valueEntry := gtables.NewValueEntry(p.src)
-	valueEntry.InitRecord()
-	valueEntry.Item_ledger_entry_no = movement.Entry_no
-	valueEntry.Item_no = movement.Item_no
-	valueEntry.Variant_code = movement.Variant_code
-	valueEntry.Location_code = movement.Location_code
-	valueEntry.Valuation_date = movement.Posting_date
-	valueEntry.Entry_type = gtables.ValueEntry_Entry_type.DirectCost
-	valueEntry.Posting_date = itemLedgEntry.Posting_date
-	valueEntry.Document_no = itemLedgEntry.Document_no
-	valueEntry.Item_entry_type = gtables.ValueEntryItem_entry_type(itemLedgEntry.Entry_type)
-	valueEntry.Drop_shipment = itemLedgEntry.Drop_shipment
-	valueEntry.Source_type = gtables.ValueEntrySource_type(itemLedgEntry.Source_type)
-	valueEntry.Source_no = itemLedgEntry.Source_no
-	valueEntry.Salespers_purch_code = itemLedgEntry.Salespers_purch_code
-	valueEntry.Inventory_posting_group = itemLedgEntry.Inventory_posting_group
-	valueEntry.Gen_bus_posting_group = itemLedgEntry.Gen_bus_posting_group
-	valueEntry.Gen_prod_posting_group = itemLedgEntry.Gen_prod_posting_group
-	valueEntry.Dimension_1_code = itemLedgEntry.Dimension_1_code
-	valueEntry.Dimension_2_code = itemLedgEntry.Dimension_2_code
-	valueEntry.Reason_code = itemLedgEntry.Reason_code
-	valueEntry.Source_code = itemLedgEntry.Source_code
-	valueEntry.User_id = itemLedgEntry.User_id
-	return valueEntry
-}
-
-// insertValueEntry inserts a value entry with the next entry number
-func (p *ItemJnlPostLine) insertValueEntry(valueEntry *gtables.ValueEntry) error {
-	if p.valueEntryNo == 0 {
-		last := gtables.NewValueEntry(p.src)
-		last.LockTable()
-		if last.FindLast() {
-			p.valueEntryNo = last.Entry_no
-		}
-	}
-	p.valueEntryNo = p.valueEntryNo + 1
-	valueEntry.Entry_no = p.valueEntryNo
-	valueEntry.Gl_pending = !valueEntry.Actual_cost.Equal(valueEntry.Cost_posted_to_gl) ||
-		!valueEntry.Add_curr_actual_cost.Equal(valueEntry.Add_curr_cost_posted_to_gl)
-	valueEntry.Created_at = types.Now()
-	return valueEntry.InsertOrError(false)
 }

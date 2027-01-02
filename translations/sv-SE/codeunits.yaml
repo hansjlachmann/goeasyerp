@@ -278,6 +278,8 @@ codeunits:
     caption: "Skapa demoroll"
   "914":
     caption: "Ta bort utgångna användare"
+  "915":
+    caption: "Värdetransaktion - infoga"
   "906":
     caption: "Förhandsgranskning av bokföring"
   "907":

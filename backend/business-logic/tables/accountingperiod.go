@@ -1,6 +1,7 @@
 package tables
 
 import (
+	ftables "github.com/hansjlachmann/goeasyerp/backend/foundation/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
 )
@@ -56,4 +57,21 @@ func (accountingPeriodLogic) OnValidate_Starting_date(rec *gtables.AccountingPer
 // OnValidate_New_fiscal_year: not in a date locked period
 func (accountingPeriodLogic) OnValidate_New_fiscal_year(rec *gtables.AccountingPeriod) error {
 	return rec.TestField("date_locked", false)
+}
+
+// FirstOpenPostingDate is the first date a correction may be posted on: the later of Allow Posting
+// From (General Ledger Setup) and the day after the last closed accounting period; no date when
+// neither is set
+func FirstOpenPostingDate(src ftables.Source) types.Date {
+	date := gtables.GetGeneralLedgerSetup(src).Allow_posting_from
+	closed := gtables.NewAccountingPeriod(src)
+	closed.SetRange("closed", true)
+	if closed.FindLast() {
+		next := gtables.NewAccountingPeriod(src)
+		next.Starting_date = closed.Starting_date
+		if next.Find(">") && next.Starting_date.After(date) {
+			date = next.Starting_date
+		}
+	}
+	return date
 }

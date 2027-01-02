@@ -278,6 +278,8 @@ codeunits:
     caption: "Create Demo Role"
   "914":
     caption: "Delete Expired Users"
+  "915":
+    caption: "Value Entry - Insert"
   "906":
     caption: "Posting Preview"
   "907":

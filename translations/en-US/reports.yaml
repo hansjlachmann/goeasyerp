@@ -1520,6 +1520,11 @@ reports:
     texts:
       WINDOW_INCREASE: "Processing item increase entries...\n\nEntry No.       #1######\nLast Entry No.  #2######"
       WINDOW_DECREASE: "Processing item decrease entries...\n\nEntry No.       #1######\nLast Entry No.  #2######"
+      SKIPPED: "%1 item ledger entries were not adjusted:\n%2"
+      SKIPPED_ENTRY: "Entry %1, item %2: %3"
+      ENTRY_MISSING: "entry %1, which it was applied to, does not exist"
+      ENTRY_WITHOUT_QUANTITY: "entry %1, which it was applied to, has no quantity"
+      NO_APPLICATION: "the entry it was transferred from is unknown"
   "1002":
     caption: "Post Inventory Cost to G/L"
     options:
