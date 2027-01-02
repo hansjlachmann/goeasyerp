@@ -4,6 +4,10 @@
       "additionalProperties": false,
       "description": "Action represents a page action/button",
       "properties": {
+        "add_attachments": {
+          "description": "AddAttachments (optional): the action asks for files and attaches them to the Posted Document of the page's header fields document_no and posting_date as typed, then the list loads again (Navigate's Add Attachment); the server refuses it unless they name one posted document",
+          "type": "boolean"
+        },
         "apply_header_fields": {
           "description": "ApplyHeaderFields (optional): the page's header fields as typed become its parameters and the list loads again — a temporary source page searches again (Navigate's Find)",
           "type": "boolean"
@@ -82,6 +86,10 @@
       "additionalProperties": false,
       "description": "Action represents a page action/button",
       "properties": {
+        "add_attachments": {
+          "description": "AddAttachments (optional): the action asks for files and attaches them to the Posted Document of the page's header fields document_no and posting_date as typed, then the list loads again (Navigate's Add Attachment); the server refuses it unless they name one posted document",
+          "type": "boolean"
+        },
         "after": {
           "description": "Placed after this one (a field by its source, the others by name); else at the end.",
           "type": "string"

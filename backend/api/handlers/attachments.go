@@ -9,6 +9,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 
 	apitypes "github.com/hansjlachmann/goeasyerp/backend/api/types"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/navigate"
 	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/blobfile"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/database"
@@ -24,7 +25,12 @@ import (
 
 // Document attachments (table 1173): files attached to a record of any table by its RecordID.
 //
-//	POST   /api/attachments                    multipart record_id, description, file → the entry
+//	POST   /api/attachments                    multipart record_id, description, file → the entry;
+//	                                           document_no and posting_date instead of record_id:
+//	                                           on that document's Posted Document, made for its
+//	                                           first file (Navigate's Add Attachment)
+//	GET    /api/attachments/posted-document?document_no=<no>&posting_date=<date>
+//	                                           whether such a file can be attached (400: why not)
 //	GET    /api/attachments?record_id=<id>     the record's attachments (no content)
 //	GET    /api/attachments?table=<t>&key=<k>  the same by the table's registry name and the
 //	                                           record's key as the table API writes it (a card)
@@ -52,6 +58,7 @@ func (h *AttachmentsHandler) Register(api fiber.Router) {
 	g := api.Group("/attachments")
 	g.Post("/", h.Attach)
 	g.Get("/", h.List)
+	g.Get("/posted-document", h.CheckPostedDocument)
 	g.Get("/:entry_no/download", h.Download)
 	g.Get("/:entry_no/preview", h.Preview)
 	g.Delete("/:entry_no", h.Delete)
@@ -144,16 +151,19 @@ func attachmentJSON(a *gtables.DocumentAttachment, language string) fiber.Map {
 	}
 }
 
-// insert writes a new attachment in a transaction of its own
-func (h *AttachmentsHandler) insert(r *attachmentRequest, fill func(a *gtables.DocumentAttachment)) (*gtables.DocumentAttachment, error) {
+// insert writes a new attachment in a transaction of its own; fill sets its fields, and may write
+// the record it belongs to (kept only with the attachment)
+func (h *AttachmentsHandler) insert(r *attachmentRequest, fill func(a *gtables.DocumentAttachment) error) (*gtables.DocumentAttachment, error) {
 	tx, err := ftables.BeginTransaction(h.db)
 	if err != nil {
 		return nil, err
 	}
 	attachment := gtables.NewDocumentAttachment(ftables.DBSource(tx, r.sess.GetCompany(), h.dbType))
 	attachment.Init()
-	fill(attachment)
-	err = attachment.InsertOrError(true)
+	err = fill(attachment)
+	if err == nil {
+		err = attachment.InsertOrError(true)
+	}
 	if err != nil {
 		_ = ftables.Rollback(tx)
 		return nil, err
@@ -165,18 +175,58 @@ func (h *AttachmentsHandler) insert(r *attachmentRequest, fill func(a *gtables.D
 	return attachment, nil
 }
 
-// Attach stores an uploaded file on a record (multipart: record_id, description, file)
+// postedDocumentKey checks the document no. and posting date a file is attached by: the user's
+// permissions, and that they name one posted document; ok false: the refusal was sent
+func (h *AttachmentsHandler) postedDocumentKey(r *attachmentRequest, documentNo, postingDate string) (types.Code, types.Date, bool, error) {
+	if ok, err := r.allowed(session.PermInsert, recordid.New(gtables.PostedDocumentTableID), session.PermModify); !ok {
+		return "", types.Date{}, false, err
+	}
+	no, date, err := navigate.PostedDocumentKey(ftables.DBSource(h.db, r.sess.GetCompany(), h.dbType), documentNo, postingDate)
+	if err != nil {
+		return "", types.Date{}, false, r.c.Status(400).JSON(apitypes.NewErrorResponse(errorMessage(err, r.language)))
+	}
+	return no, date, true, nil
+}
+
+// CheckPostedDocument tells whether files can be attached to the document with a number and
+// posting date, before the user picks them; it writes nothing
+func (h *AttachmentsHandler) CheckPostedDocument(c *fiber.Ctx) error {
+	r, err := h.begin(c)
+	if r == nil {
+		return err
+	}
+	if _, _, ok, err := h.postedDocumentKey(r, c.Query("document_no"), c.Query("posting_date")); !ok {
+		return err
+	}
+	return c.JSON(apitypes.NewSuccessResponse(nil))
+}
+
+// Attach stores an uploaded file on a record (multipart: record_id, description, file), or on the
+// Posted Document of document_no and posting_date
 func (h *AttachmentsHandler) Attach(c *fiber.Ctx) error {
 	r, err := h.begin(c)
 	if r == nil {
 		return err
 	}
-	id, ok, err := r.recordID(c.FormValue("record_id"))
-	if !ok {
-		return err
-	}
-	if ok, err := r.allowed(session.PermInsert, id, session.PermModify); !ok {
-		return err
+	// owner gives the record the file belongs to, in the transaction that stores the file
+	var owner func(a *gtables.DocumentAttachment) (recordid.RecordID, error)
+	if c.FormValue("record_id") == "" && (c.FormValue("document_no") != "" || c.FormValue("posting_date") != "") {
+		no, date, ok, err := h.postedDocumentKey(r, c.FormValue("document_no"), c.FormValue("posting_date"))
+		if !ok {
+			return err
+		}
+		owner = func(a *gtables.DocumentAttachment) (recordid.RecordID, error) {
+			return navigate.FindPostedDocument(a, no, date)
+		}
+	} else {
+		id, ok, err := r.recordID(c.FormValue("record_id"))
+		if !ok {
+			return err
+		}
+		if ok, err := r.allowed(session.PermInsert, id, session.PermModify); !ok {
+			return err
+		}
+		owner = func(*gtables.DocumentAttachment) (recordid.RecordID, error) { return id, nil }
 	}
 	header, err := c.FormFile("file")
 	if err != nil {
@@ -194,11 +244,16 @@ func (h *AttachmentsHandler) Attach(c *fiber.Ctx) error {
 	if err != nil {
 		return r.fail(400, apperrors.AttachmentNoFile())
 	}
-	attachment, err := h.insert(r, func(a *gtables.DocumentAttachment) {
+	attachment, err := h.insert(r, func(a *gtables.DocumentAttachment) error {
+		id, err := owner(a)
+		if err != nil {
+			return err
+		}
 		a.Record_id = types.Text(id.String())
 		a.File_name = types.Text(header.Filename)
 		a.Description = types.Text(c.FormValue("description"))
 		a.Content = data
+		return nil
 	})
 	if err != nil {
 		return c.Status(400).JSON(apitypes.NewErrorResponse(errorMessage(err, r.language)))
@@ -334,11 +389,12 @@ func (h *AttachmentsHandler) Link(c *fiber.Ctx) error {
 	if ok, err := r.allowed(session.PermInsert, target, session.PermModify); !ok {
 		return err
 	}
-	attachment, err := h.insert(r, func(a *gtables.DocumentAttachment) {
+	attachment, err := h.insert(r, func(a *gtables.DocumentAttachment) error {
 		a.Record_id = types.Text(target.String())
 		a.File_name = source.File_name
 		a.Description = source.Description
 		a.Content = source.Content
+		return nil
 	})
 	if err != nil {
 		return c.Status(400).JSON(apitypes.NewErrorResponse(errorMessage(err, r.language)))

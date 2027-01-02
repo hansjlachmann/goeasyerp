@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    add_attachment: "Add Attachment"
     attachments: "Attachments"
     reset_to_default: "Reset to Default"
     try_on_text_or_file: "Try on Text or File"

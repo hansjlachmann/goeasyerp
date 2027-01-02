@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    add_attachment: "Tilføj vedhæftet fil"
     attachments: "Vedhæftede filer"
     reset_to_default: "Nulstil til standard"
     try_on_text_or_file: "Prøv på tekst eller fil"

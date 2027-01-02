@@ -79,6 +79,15 @@ page:
           value: attachment_filter
           optional: true
 
+    # a file that arrives after the posting: to the Posted Document of the Document No. and
+    # Posting Date above
+    - name: Add Attachment
+      shortcut: Alt+J
+      caption: Add Attachment
+      image: Attach
+      promoted: true
+      add_attachments: true
+
     # the tables found and their entries (report 35 Document Entries)
     - name: Print
       shortcut: Ctrl+P

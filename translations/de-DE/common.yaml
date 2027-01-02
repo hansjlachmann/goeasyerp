@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    add_attachment: "Anhang hinzufügen"
     attachments: "Anhänge"
     reset_to_default: "Auf Standard zurücksetzen"
     try_on_text_or_file: "Mit Text oder Datei testen"

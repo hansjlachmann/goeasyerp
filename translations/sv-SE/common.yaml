@@ -8,6 +8,7 @@ common:
 
   # Common actions
   actions:
+    add_attachment: "Lägg till bilaga"
     attachments: "Bilagor"
     reset_to_default: "Återställ standard"
     try_on_text_or_file: "Prova på text eller fil"

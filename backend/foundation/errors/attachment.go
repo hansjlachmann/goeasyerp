@@ -14,6 +14,9 @@ const (
 	ErrAttachmentNoFile          ErrorCode = "ERR_ATTACHMENT_NO_FILE"
 	ErrAttachmentNoPermission    ErrorCode = "ERR_ATTACHMENT_NO_PERMISSION"
 	ErrAttachmentPosted          ErrorCode = "ERR_ATTACHMENT_POSTED"
+	ErrAttachmentDocumentBlank   ErrorCode = "ERR_ATTACHMENT_DOCUMENT_BLANK"
+	ErrAttachmentOneValue        ErrorCode = "ERR_ATTACHMENT_ONE_VALUE"
+	ErrAttachmentNothingPosted   ErrorCode = "ERR_ATTACHMENT_NOTHING_POSTED"
 )
 
 // FileEmpty: an uploaded file has no bytes
@@ -61,4 +64,18 @@ func AttachmentNoPermission(table string) *AppError {
 // SUPER
 func AttachmentPosted(fileName, document string) *AppError {
 	return raised(&AppError{Code: ErrAttachmentPosted, Params: []string{fileName, document}})
+}
+
+// AttachmentDocumentBlank: Navigate's Add Attachment without a Document No. or Posting Date
+func AttachmentDocumentBlank() *AppError { return raised(&AppError{Code: ErrAttachmentDocumentBlank}) }
+
+// AttachmentOneValue: the field (its caption) has a range, a list or a wildcard, where a file is
+// attached to one document
+func AttachmentOneValue(field string) *AppError {
+	return raised(&AppError{Code: ErrAttachmentOneValue, Params: []string{field}})
+}
+
+// AttachmentNothingPosted: no entry or posted document has the number and posting date
+func AttachmentNothingPosted(documentNo, postingDate string) *AppError {
+	return raised(&AppError{Code: ErrAttachmentNothingPosted, Params: []string{documentNo, postingDate}})
 }
